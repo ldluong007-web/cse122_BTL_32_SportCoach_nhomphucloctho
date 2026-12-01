@@ -1,0 +1,759 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2400" height="4220" viewBox="0 0 2400 4220" role="img" aria-labelledby="dsTitle dsDesc" style="font-family:'Be Vietnam Pro','Segoe UI',Arial,sans-serif">
+  <title id="dsTitle">SportCoach — Design System (dựng lại theo prototype demon/)</title>
+  <desc id="dsDesc">Bảng quy chuẩn thiết kế SportCoach: token màu xanh lá thể thao trên nền giấy sáng, font Be Vietnam Pro và Bungee, cùng các thành phần button, form, card, chip, avatar, navbar, sidebar, topbar, auth layout, drawer, modal, toast, player, chart và timeline.</desc>
+  <defs>
+    <style>
+      text{font-family:'Be Vietnam Pro','Segoe UI',Arial,sans-serif}
+      .tB{font-family:'Bungee','Be Vietnam Pro',sans-serif;font-weight:400}
+      .ink{fill:#182420}.mut{fill:#5C6B62}.wht{fill:#FFFFFF}.grn{fill:#0E7A3D}.pine{fill:#0C2B18}
+      .lime{fill:#A3E635}.org{fill:#F4632E}.blu{fill:#1D6FE0}.dng{fill:#E11D48}.wrn{fill:#F59E0B}
+      .lbl{font-size:11px;font-weight:800;letter-spacing:.08em;fill:#5C6B62}
+      .b8{font-weight:800}.b7{font-weight:700}.b6{font-weight:600}
+    </style>
+    <linearGradient id="grLogo" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#A3E635"/><stop offset="1" stop-color="#0E7A3D"/>
+    </linearGradient>
+    <linearGradient id="grBtn" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#14934B"/><stop offset="1" stop-color="#0A5C2E"/>
+    </linearGradient>
+    <linearGradient id="grStatG" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#14934B"/><stop offset="1" stop-color="#0A5C2E"/>
+    </linearGradient>
+    <filter id="sh" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="10" stdDeviation="14" flood-color="#0C2B18" flood-opacity="0.10"/>
+    </filter>
+    <clipPath id="shellClip"><rect x="40" y="1892" width="1160" height="340" rx="16"/></clipPath>
+    <clipPath id="authClip"><rect x="40" y="2288" width="1160" height="340" rx="16"/></clipPath>
+  </defs>
+
+  <rect width="2400" height="4220" fill="#F3F4EE"/>
+
+  <!-- ===== HEADER ===== -->
+  <rect x="40" y="40" width="6" height="52" rx="3" fill="#0E7A3D"/>
+  <text x="64" y="78" class="tB pine" font-size="38">SPORTCOACH · DESIGN SYSTEM</text>
+  <text x="64" y="108" class="mut" font-size="14.5">Dựng lại chính xác theo token và component của prototype trong demon/ · phong cách xanh lá thể thao, xanh rừng, nền giấy sáng</text>
+  <text x="2360" y="68" text-anchor="end" class="ink b8" font-size="13">CSE122 · BTL-32 · Nhóm Phúc Lộc Thọ</text>
+  <text x="2360" y="90" text-anchor="end" class="mut" font-size="11.5">Nguồn: demon/index.html · login.html · register.html · sportcoach.html</text>
+  <text x="2360" y="110" text-anchor="end" class="mut" font-size="11.5">Card 16px · Button 13px · Sidebar 248 · Topbar 66 · Navbar 70 · Container 1200</text>
+  <line x1="40" y1="140" x2="2360" y2="140" stroke="#E2E6DA" stroke-width="1.5"/>
+
+  <!-- ===== 01 MÀU SẮC ===== -->
+  <rect x="40" y="164" width="14" height="14" rx="3" fill="#A3E635"/>
+  <text x="64" y="180" class="tB pine" font-size="21">01 · BẢNG MÀU TOKEN</text>
+  <text x="2360" y="180" text-anchor="end" class="mut" font-size="11.5">18 token :root lấy từ 4 tệp HTML của demon/</text>
+
+  <!-- row 1: nhóm xanh thương hiệu và trung tính -->
+  <g>
+    <rect x="40" y="200" width="240" height="132" rx="12" fill="#FFFFFF" stroke="#E2E6DA"/>
+    <rect x="50" y="212" width="52" height="52" rx="8" fill="#0E7A3D"/>
+    <text x="112" y="238" class="ink b8" font-size="12">--green</text>
+    <text x="112" y="258" class="grn b7" font-size="11.5">#0E7A3D</text>
+    <text x="112" y="282" class="mut" font-size="10">Màu thương hiệu</text>
+    <text x="112" y="298" class="mut" font-size="10">Nút chính · viền focus</text>
+  </g>
+  <g>
+    <rect x="300" y="200" width="240" height="132" rx="12" fill="#FFFFFF" stroke="#E2E6DA"/>
+    <rect x="310" y="212" width="52" height="52" rx="8" fill="#14934B"/>
+    <text x="372" y="238" class="ink b8" font-size="12">--green-hi</text>
+    <text x="372" y="258" fill="#14934B" font-weight="700" font-size="11.5">#14934B</text>
+    <text x="372" y="282" class="mut" font-size="10">Xanh sáng hơn</text>
+    <text x="372" y="298" class="mut" font-size="10">Đầu gradient nút</text>
+  </g>
+  <g>
+    <rect x="560" y="200" width="240" height="132" rx="12" fill="#FFFFFF" stroke="#E2E6DA"/>
+    <rect x="570" y="212" width="52" height="52" rx="8" fill="#0A5C2E"/>
+    <text x="632" y="238" class="ink b8" font-size="12">--green-deep</text>
+    <text x="632" y="258" fill="#0A5C2E" font-weight="700" font-size="11.5">#0A5C2E</text>
+    <text x="632" y="282" class="mut" font-size="10">Xanh đậm hơn</text>
+    <text x="632" y="298" class="mut" font-size="10">Cuối gradient nút</text>
+  </g>
+  <g>
+    <rect x="820" y="200" width="240" height="132" rx="12" fill="#FFFFFF" stroke="#E2E6DA"/>
+    <rect x="830" y="212" width="52" height="52" rx="8" fill="#0C2B18"/>
+    <text x="892" y="238" class="ink b8" font-size="12">--pine</text>
+    <text x="892" y="258" class="pine b7" font-size="11.5">#0C2B18</text>
+    <text x="892" y="282" class="mut" font-size="10">Xanh rừng: sidebar</text>
+    <text x="892" y="298" class="mut" font-size="10">Nền tối · tiêu đề</text>
+  </g>
+  <g>
+    <rect x="1080" y="200" width="240" height="132" rx="12" fill="#FFFFFF" stroke="#E2E6DA"/>
+    <rect x="1090" y="212" width="52" height="52" rx="8" fill="#A3E635"/>
+    <text x="1152" y="238" class="ink b8" font-size="12">--lime</text>
+    <text x="1152" y="258" class="ink b7" font-size="11.5">#A3E635</text>
+    <text x="1152" y="282" class="mut" font-size="10">Nhấn · active</text>
+    <text x="1152" y="298" class="mut" font-size="10">CTA trên nền tối</text>
+  </g>
+  <g>
+    <rect x="1340" y="200" width="240" height="132" rx="12" fill="#FFFFFF" stroke="#E2E6DA"/>
+    <rect x="1350" y="212" width="52" height="52" rx="8" fill="#16A34A"/>
+    <text x="1412" y="238" class="ink b8" font-size="12">--ok</text>
+    <text x="1412" y="258" fill="#16A34A" font-weight="700" font-size="11.5">#16A34A</text>
+    <text x="1412" y="282" class="mut" font-size="10">Trạng thái thành công</text>
+    <text x="1412" y="298" class="mut" font-size="10">Đã lưu, hoàn thành</text>
+  </g>
+  <g>
+    <rect x="1600" y="200" width="240" height="132" rx="12" fill="#FFFFFF" stroke="#E2E6DA"/>
+    <rect x="1610" y="212" width="52" height="52" rx="8" fill="#F3F4EE" stroke="#E2E6DA"/>
+    <text x="1672" y="238" class="ink b8" font-size="12">--paper</text>
+    <text x="1672" y="258" class="ink b7" font-size="11.5">#F3F4EE</text>
+    <text x="1672" y="282" class="mut" font-size="10">Nền giấy</text>
+    <text x="1672" y="298" class="mut" font-size="10">Toàn bộ hệ thống</text>
+  </g>
+  <g>
+    <rect x="1860" y="200" width="240" height="132" rx="12" fill="#FFFFFF" stroke="#E2E6DA"/>
+    <rect x="1870" y="212" width="52" height="52" rx="8" fill="#FFFFFF" stroke="#E2E6DA"/>
+    <text x="1932" y="238" class="ink b8" font-size="12">--surface</text>
+    <text x="1932" y="258" class="ink b7" font-size="11.5">#FFFFFF</text>
+    <text x="1932" y="282" class="mut" font-size="10">Card · input</text>
+    <text x="1932" y="298" class="mut" font-size="10">Navbar · topbar</text>
+  </g>
+  <g>
+    <rect x="2120" y="200" width="240" height="132" rx="12" fill="#FFFFFF" stroke="#E2E6DA"/>
+    <rect x="2130" y="212" width="52" height="52" rx="8" fill="#182420"/>
+    <text x="2192" y="238" class="ink b8" font-size="12">--ink</text>
+    <text x="2192" y="258" class="ink b7" font-size="11.5">#182420</text>
+    <text x="2192" y="282" class="mut" font-size="10">Chữ chính</text>
+    <text x="2192" y="298" class="mut" font-size="10">Tiêu đề nội dung</text>
+  </g>
+
+  <!-- row 2: nhóm xanh dương, cam và ngữ nghĩa -->
+  <g>
+    <rect x="40" y="348" width="240" height="132" rx="12" fill="#FFFFFF" stroke="#E2E6DA"/>
+    <rect x="50" y="360" width="52" height="52" rx="8" fill="#5C6B62"/>
+    <text x="112" y="386" class="ink b8" font-size="12">--muted</text>
+    <text x="112" y="406" class="mut b7" font-size="11.5">#5C6B62</text>
+    <text x="112" y="430" class="mut" font-size="10">Chữ phụ, nhãn</text>
+    <text x="112" y="446" class="mut" font-size="10">Meta, mô tả</text>
+  </g>
+  <g>
+    <rect x="300" y="348" width="240" height="132" rx="12" fill="#FFFFFF" stroke="#E2E6DA"/>
+    <rect x="310" y="360" width="52" height="52" rx="8" fill="#E2E6DA"/>
+    <text x="372" y="386" class="ink b8" font-size="12">--line</text>
+    <text x="372" y="406" class="ink b7" font-size="11.5">#E2E6DA</text>
+    <text x="372" y="430" class="mut" font-size="10">Viền card, input</text>
+    <text x="372" y="446" class="mut" font-size="10">Đường chia cách</text>
+  </g>
+  <g>
+    <rect x="560" y="348" width="240" height="132" rx="12" fill="#FFFFFF" stroke="#E2E6DA"/>
+    <rect x="570" y="360" width="52" height="52" rx="8" fill="#1D6FE0"/>
+    <text x="632" y="386" class="ink b8" font-size="12">--blue</text>
+    <text x="632" y="406" class="blu b7" font-size="11.5">#1D6FE0</text>
+    <text x="632" y="430" class="mut" font-size="10">Vai trò Học sinh</text>
+    <text x="632" y="446" class="mut" font-size="10">Thông tin, chip blue</text>
+  </g>
+  <g>
+    <rect x="820" y="348" width="240" height="132" rx="12" fill="#FFFFFF" stroke="#E2E6DA"/>
+    <rect x="830" y="360" width="52" height="52" rx="8" fill="#F4632E"/>
+    <text x="892" y="386" class="ink b8" font-size="12">--orange</text>
+    <text x="892" y="406" class="org b7" font-size="11.5">#F4632E</text>
+    <text x="892" y="430" class="mut" font-size="10">Nút phụ</text>
+    <text x="892" y="446" class="mut" font-size="10">Huy hiệu, cảnh báo</text>
+  </g>
+  <g>
+    <rect x="1080" y="348" width="240" height="132" rx="12" fill="#FFFFFF" stroke="#E2E6DA"/>
+    <rect x="1090" y="360" width="52" height="52" rx="8" fill="#F5B301"/>
+    <text x="1152" y="386" class="ink b8" font-size="12">--gold</text>
+    <text x="1152" y="406" fill="#F5B301" font-weight="700" font-size="11.5">#F5B301</text>
+    <text x="1152" y="430" class="mut" font-size="10">Huy chương</text>
+    <text x="1152" y="446" class="mut" font-size="10">Xếp hạng, điểm cao</text>
+  </g>
+  <g>
+    <rect x="1340" y="348" width="240" height="132" rx="12" fill="#FFFFFF" stroke="#E2E6DA"/>
+    <rect x="1350" y="360" width="52" height="52" rx="8" fill="#8B5CF6"/>
+    <text x="1412" y="386" class="ink b8" font-size="12">--purple</text>
+    <text x="1412" y="406" fill="#8B5CF6" font-weight="700" font-size="11.5">#8B5CF6</text>
+    <text x="1412" y="430" class="mut" font-size="10">Nhóm Thể dục</text>
+    <text x="1412" y="446" class="mut" font-size="10">Chip danh mục</text>
+  </g>
+  <g>
+    <rect x="1600" y="348" width="240" height="132" rx="12" fill="#FFFFFF" stroke="#E2E6DA"/>
+    <rect x="1610" y="360" width="52" height="52" rx="8" fill="#0EA5E9"/>
+    <text x="1672" y="386" class="ink b8" font-size="12">--cyan</text>
+    <text x="1672" y="406" fill="#0EA5E9" font-weight="700" font-size="11.5">#0EA5E9</text>
+    <text x="1672" y="430" class="mut" font-size="10">Nhóm Bơi lội</text>
+    <text x="1672" y="446" class="mut" font-size="10">Chip danh mục</text>
+  </g>
+  <g>
+    <rect x="1860" y="348" width="240" height="132" rx="12" fill="#FFFFFF" stroke="#E2E6DA"/>
+    <rect x="1870" y="360" width="52" height="52" rx="8" fill="#F59E0B"/>
+    <text x="1932" y="386" class="ink b8" font-size="12">--warn</text>
+    <text x="1932" y="406" class="wrn b7" font-size="11.5">#F59E0B</text>
+    <text x="1932" y="430" class="mut" font-size="10">Bản nháp</text>
+    <text x="1932" y="446" class="mut" font-size="10">Chờ chấm, cảnh báo</text>
+  </g>
+  <g>
+    <rect x="2120" y="348" width="240" height="132" rx="12" fill="#FFFFFF" stroke="#E2E6DA"/>
+    <rect x="2130" y="360" width="52" height="52" rx="8" fill="#E11D48"/>
+    <text x="2192" y="386" class="ink b8" font-size="12">--danger</text>
+    <text x="2192" y="406" class="dng b7" font-size="11.5">#E11D48</text>
+    <text x="2192" y="430" class="mut" font-size="10">Lỗi, nút xoá</text>
+    <text x="2192" y="446" class="mut" font-size="10">Trạng thái nguy hiểm</text>
+  </g>
+
+
+
+  <!-- ===== 02 CHỮ & LOGO ===== -->
+  <rect x="40" y="500" width="14" height="14" rx="3" fill="#A3E635"/>
+  <text x="64" y="516" class="tB pine" font-size="21">02 · CHỮ VÀ LOGO</text>
+
+  <rect x="40" y="536" width="1500" height="300" rx="16" fill="#FFFFFF" stroke="#E2E6DA"/>
+  <line x1="840" y1="560" x2="840" y2="812" stroke="#E2E6DA"/>
+  <text x="68" y="578" class="lbl">BE VIETNAM PRO · NỘI DUNG</text>
+  <text x="68" y="614" class="ink b8" font-size="30">Giáo dục thể chất trực quan</text>
+  <text x="68" y="640" class="mut" font-size="12">400 / 500 / 600 / 700 / 800 · body 14.5px · line-height 1.55</text>
+  <text x="68" y="676" class="ink" font-size="14">Học sinh ôn tập đúng kỹ thuật giữa các buổi; giáo viên soạn giáo án và chấm điểm.</text>
+  <text x="68" y="704" class="mut" font-size="12">Be Vietnam Pro 14px · dùng cho input, meta và mô tả card.</text>
+  <text x="68" y="740" class="mut b8" font-size="11.5" letter-spacing="1.2">NHÃN BIỂU MẪU · UPPERCASE · LETTER-SPACING .05EM</text>
+  <text x="68" y="776" class="mut" font-size="12.5">Cỡ chữ: Display 36 · H1 24 · H2 20 · Card 16 · Body 14.5 · Meta 11.5 · Input 14</text>
+
+  <text x="868" y="578" class="lbl">BUNGEE · TIÊU ĐỀ VÀ SỐ LIỆU</text>
+  <text x="868" y="632" class="tB pine" font-size="34">SPORTCOACH</text>
+  <text x="868" y="668" class="tB pine" font-size="20">GIÁO ÁN TUẦN 14</text>
+  <text x="868" y="706" class="mut" font-size="12">Bungee 400 · display, heading trang, KPI 30px, % vòng tiến độ 17px</text>
+  <text x="868" y="736" class="mut" font-size="12">Dùng cho logo chữ, tiêu đề section và con số nổi bật.</text>
+
+  <rect x="1560" y="536" width="800" height="300" rx="16" fill="#FFFFFF" stroke="#E2E6DA"/>
+  <text x="1588" y="576" class="lbl">LOGO SPORTCOACH</text>
+  <rect x="1588" y="596" width="46" height="46" rx="14" fill="url(#grLogo)"/>
+  <circle cx="1611" cy="620" r="9.5" fill="none" stroke="#0C2B18" stroke-width="2.4"/>
+  <path d="M1604 601 L1611 611 L1618 601" fill="none" stroke="#0C2B18" stroke-width="2.4" stroke-linecap="round"/>
+  <text x="1648" y="612" class="tB pine" font-size="17">SPORTCOACH</text>
+  <text x="1648" y="630" class="mut b7" font-size="8.5" letter-spacing="1.4">GIÁO DỤC THỂ CHẤT</text>
+  <rect x="1588" y="664" width="744" height="96" rx="12" fill="#0C2B18"/>
+  <rect x="1608" y="694" width="36" height="36" rx="11" fill="url(#grLogo)"/>
+  <circle cx="1626" cy="712" r="7" fill="none" stroke="#0C2B18" stroke-width="2"/>
+  <text x="1654" y="713" class="tB wht" font-size="14">SPORTCOACH</text>
+  <text x="1654" y="727" class="lime b7" font-size="8" letter-spacing="1.2">GIÁO DỤC THỂ CHẤT</text>
+  <text x="1588" y="790" class="mut" font-size="11">Brandmark 46×46 · radius 14 · gradient 140° --lime → --green</text>
+  <text x="1588" y="810" class="mut" font-size="11">Wordmark Bungee 19px · phụ đề 10.5px uppercase · dark variant trên --pine</text>
+
+  <!-- ===== 03 BUTTON ===== -->
+  <rect x="40" y="856" width="14" height="14" rx="3" fill="#A3E635"/>
+  <text x="64" y="872" class="tB pine" font-size="21">03 · BUTTON · RADIUS 13px</text>
+  <rect x="40" y="892" width="2320" height="170" rx="16" fill="#FFFFFF" stroke="#E2E6DA"/>
+  <text x="68" y="924" class="lbl">CÁC BIẾN THỂ</text>
+  <text x="2332" y="924" text-anchor="end" class="mut" font-size="11">cao 41px · padding 11×20 · 13.5px/800 · chữ trắng</text>
+
+  <rect x="68" y="944" width="240" height="41" rx="13" fill="url(#grBtn)"/>
+  <text x="188" y="970" text-anchor="middle" class="wht b8" font-size="13.5">Đăng nhập hệ thống</text>
+  <rect x="328" y="944" width="190" height="41" rx="13" fill="#F4632E"/>
+  <text x="423" y="970" text-anchor="middle" class="wht b8" font-size="13.5">Tạo tài khoản</text>
+  <rect x="538" y="944" width="180" height="41" rx="13" fill="#FFFFFF" stroke="#E2E6DA" stroke-width="1.5"/>
+  <text x="628" y="970" text-anchor="middle" class="ink b8" font-size="13.5">Xem thử</text>
+  <rect x="738" y="944" width="170" height="41" rx="13" fill="#E11D48"/>
+  <text x="823" y="970" text-anchor="middle" class="wht b8" font-size="13.5">Xoá tuần</text>
+  <rect x="928" y="944" width="180" height="41" rx="13" fill="#F3F4EE" stroke="#E2E6DA" stroke-width="1.5"/>
+  <text x="1018" y="970" text-anchor="middle" class="mut b8" font-size="13.5">Đã xuất bản</text>
+  <rect x="1128" y="948" width="150" height="33" rx="11" fill="url(#grBtn)"/>
+  <text x="1203" y="969" text-anchor="middle" class="wht b8" font-size="12.5">Thêm video</text>
+
+  <text x="68" y="1016" class="mut" font-size="11.5">Primary: gradient --green-hi → --green-deep · hover nâng 2px · active scale .97 · focus ring 3px</text>
+  <text x="68" y="1036" class="mut" font-size="11.5">Secondary = --orange · Outline = --surface + viền --line (hover viền --green) · Danger = --danger · Disabled = --paper + chữ --muted</text>
+
+  <!-- ===== 04 BIỂU MẪU ===== -->
+  <rect x="40" y="1082" width="14" height="14" rx="3" fill="#A3E635"/>
+  <text x="64" y="1098" class="tB pine" font-size="21">04 · INPUT · SELECT · TEXTAREA</text>
+
+  <rect x="40" y="1118" width="565" height="240" rx="16" fill="#FFFFFF" stroke="#E2E6DA"/>
+  <text x="64" y="1146" class="lbl">01 · INPUT — MẶC ĐỊNH</text>
+  <text x="64" y="1176" class="mut b8" font-size="10.5" letter-spacing=".5">HỌ VÀ TÊN *</text>
+  <rect x="64" y="1186" width="517" height="41" rx="12" fill="#FFFFFF" stroke="#E2E6DA" stroke-width="1.5"/>
+  <text x="82" y="1212" class="mut" font-size="13.5">Ví dụ: Nguyễn Minh Khôi</text>
+  <text x="64" y="1246" class="mut" font-size="11">Helper 11.5px · --muted</text>
+  <text x="64" y="1272" class="mut" font-size="11">Cao 41px · radius 12 · viền 1.5px --line · chữ 14px</text>
+
+  <rect x="625" y="1118" width="565" height="240" rx="16" fill="#FFFFFF" stroke="#E2E6DA"/>
+  <text x="649" y="1146" class="lbl">02 · INPUT — FOCUS</text>
+  <text x="649" y="1176" class="mut b8" font-size="10.5" letter-spacing=".5">EMAIL *</text>
+  <rect x="641" y="1182" width="525" height="49" rx="15" fill="#0E7A3D" fill-opacity="0.14"/>
+  <rect x="645" y="1186" width="517" height="41" rx="12" fill="#FFFFFF" stroke="#0E7A3D" stroke-width="1.5"/>
+  <text x="663" y="1212" class="ink" font-size="13.5">thuha.10a1@school.edu.vn</text>
+  <text x="649" y="1246" class="grn b6" font-size="11">Focus: viền --green + halo 3px</text>
+  <text x="649" y="1272" class="mut" font-size="11">Áp dụng cho mọi input, select, textarea</text>
+
+  <rect x="1210" y="1118" width="565" height="240" rx="16" fill="#FFFFFF" stroke="#E2E6DA"/>
+  <text x="1234" y="1146" class="lbl">03 · SELECT</text>
+  <text x="1234" y="1176" class="mut b8" font-size="10.5" letter-spacing=".5">VAI TRÒ TRUY CẬP</text>
+  <rect x="1234" y="1186" width="517" height="41" rx="12" fill="#FFFFFF" stroke="#E2E6DA" stroke-width="1.5"/>
+  <text x="1252" y="1212" class="ink" font-size="13.5">Học sinh</text>
+  <path d="M1727 1203 l6 6 6-6" fill="none" stroke="#5C6B62" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="1234" y="1246" class="mut" font-size="11">Mũi tên 16px · chọn vai trò truy cập</text>
+  <text x="1234" y="1272" class="mut" font-size="11">Radius và viền giống input · chữ 14px</text>
+
+  <rect x="1795" y="1118" width="565" height="240" rx="16" fill="#FFFFFF" stroke="#E2E6DA"/>
+  <text x="1819" y="1146" class="lbl">04 · TEXTAREA + LỖI</text>
+  <text x="1819" y="1176" class="mut b8" font-size="10.5" letter-spacing=".5">NỘI DUNG GÓP Ý *</text>
+  <rect x="1819" y="1186" width="517" height="78" rx="12" fill="#FFFFFF" stroke="#E11D48" stroke-width="1.5"/>
+  <text x="1837" y="1212" class="mut" font-size="13.5">Hãy nhập tối thiểu 10 ký tự</text>
+  <text x="1819" y="1288" class="dng b6" font-size="11">Nội dung góp ý tối thiểu 10 ký tự.</text>
+  <text x="1819" y="1314" class="mut" font-size="11">Lỗi: viền --danger · chữ lỗi 11.5px · textarea cao 78px</text>
+
+  <!-- ===== 05 CARD · STAT · CHIP · BADGE · AVATAR ===== -->
+  <rect x="40" y="1378" width="14" height="14" rx="3" fill="#A3E635"/>
+  <text x="64" y="1394" class="tB pine" font-size="21">05 · CARD · STAT · CHIP · BADGE · AVATAR</text>
+
+  <rect x="40" y="1414" width="620" height="260" rx="16" fill="#FFFFFF" stroke="#E2E6DA" filter="url(#sh)"/>
+  <text x="68" y="1448" class="lbl">CARD · RADIUS 16px</text>
+  <text x="68" y="1484" class="ink b8" font-size="16">Giáo án tuần 14</text>
+  <rect x="548" y="1462" width="84" height="24" rx="999" fill="#0E7A3D" fill-opacity="0.12" stroke="#0E7A3D" stroke-opacity="0.35"/>
+  <text x="590" y="1478" text-anchor="middle" class="grn b8" font-size="11">Đã xuất bản</text>
+  <text x="68" y="1506" class="mut" font-size="11.5">01–06/12 · Lớp 10A1 · 3 động tác · 45 phút</text>
+  <line x1="68" y1="1522" x2="632" y2="1522" stroke="#E2E6DA"/>
+  <rect x="68" y="1536" width="564" height="36" rx="10" fill="#F3F4EE"/>
+  <text x="84" y="1559" class="ink b6" font-size="12">Khởi động khớp vai</text>
+  <text x="616" y="1559" text-anchor="end" class="mut" font-size="10.5">5 phút</text>
+  <rect x="68" y="1576" width="564" height="36" rx="10" fill="#F3F4EE"/>
+  <text x="84" y="1599" class="ink b6" font-size="12">Squat cơ bản</text>
+  <text x="616" y="1599" text-anchor="end" class="mut" font-size="10.5">3 × 12</text>
+  <rect x="68" y="1616" width="150" height="32" rx="11" fill="url(#grBtn)"/>
+  <text x="143" y="1637" text-anchor="middle" class="wht b8" font-size="12.5">Mở giáo án</text>
+  <text x="68" y="1666" class="mut" font-size="10">Nền --surface · viền --line · shadow 0 14px 34px -18px</text>
+
+  <text x="708" y="1448" class="lbl">STAT CARD</text>
+  <rect x="680" y="1464" width="560" height="96" rx="16" fill="url(#grStatG)"/>
+  <circle cx="1170" cy="1480" r="42" fill="#FFFFFF" fill-opacity="0.12"/>
+  <text x="712" y="1506" class="tB wht" font-size="30">12</text>
+  <text x="712" y="1532" class="wht" font-size="11.5">Giáo án đã xuất bản</text>
+  <rect x="680" y="1576" width="560" height="96" rx="16" fill="#1D6FE0"/>
+  <circle cx="1170" cy="1592" r="42" fill="#FFFFFF" fill-opacity="0.12"/>
+  <text x="712" y="1618" class="tB wht" font-size="30">05</text>
+  <text x="712" y="1644" class="wht" font-size="11.5">Bài kỹ thuật chờ chấm</text>
+  <text x="680" y="1696" class="mut" font-size="10.5">6 biến thể màu trong prototype: xanh lá, xanh dương, cam, vàng, tím, cyan</text>
+  <text x="680" y="1714" class="mut" font-size="10.5">Số KPI Bungee 30px · icon 24px · vòng trang trí trắng 12%</text>
+
+  <text x="1288" y="1448" class="lbl">CHIP VÀ BADGE</text>
+  <rect x="1288" y="1466" width="104" height="24" rx="999" fill="#0E7A3D" fill-opacity="0.12" stroke="#0E7A3D" stroke-opacity="0.35"/>
+  <text x="1340" y="1483" text-anchor="middle" class="grn b8" font-size="11">Đã xuất bản</text>
+  <rect x="1404" y="1466" width="86" height="24" rx="999" fill="#F59E0B" fill-opacity="0.12" stroke="#F59E0B" stroke-opacity="0.4"/>
+  <text x="1447" y="1483" text-anchor="middle" class="wrn b8" font-size="11">Bản nháp</text>
+  <rect x="1502" y="1466" width="92" height="24" rx="999" fill="#1D6FE0" fill-opacity="0.12" stroke="#1D6FE0" stroke-opacity="0.35"/>
+  <text x="1548" y="1483" text-anchor="middle" class="blu b8" font-size="11">Chờ chấm</text>
+  <rect x="1288" y="1500" width="86" height="24" rx="999" fill="#1D6FE0" fill-opacity="0.12" stroke="#1D6FE0" stroke-opacity="0.35"/>
+  <text x="1331" y="1517" text-anchor="middle" class="blu b8" font-size="11">Học sinh</text>
+  <rect x="1386" y="1500" width="100" height="24" rx="999" fill="#F4632E" fill-opacity="0.12" stroke="#F4632E" stroke-opacity="0.35"/>
+  <text x="1436" y="1517" text-anchor="middle" class="org b8" font-size="11">Cường độ 4</text>
+  <rect x="1498" y="1500" width="82" height="24" rx="999" fill="#E11D48" fill-opacity="0.12" stroke="#E11D48" stroke-opacity="0.35"/>
+  <text x="1539" y="1517" text-anchor="middle" class="dng b8" font-size="11">Quá hạn</text>
+  <rect x="1592" y="1500" width="66" height="24" rx="999" fill="#182420" fill-opacity="0.06" stroke="#E2E6DA"/>
+  <text x="1625" y="1517" text-anchor="middle" class="mut b8" font-size="11">Tất cả</text>
+  <rect x="1288" y="1552" width="26" height="18" rx="9" fill="#F4632E"/>
+  <text x="1301" y="1565" text-anchor="middle" class="wht b8" font-size="10.5">5</text>
+  <text x="1326" y="1566" class="mut" font-size="11.5">Badge số đếm trên mục menu</text>
+  <text x="1288" y="1600" class="mut" font-size="10.5">Chip: nền màu 12% · viền 35% · chữ 11.5px/800</text>
+  <text x="1288" y="1618" class="mut" font-size="10.5">Badge: cao 18px · nền --orange · đặt góc phải sidebar</text>
+
+  <text x="1868" y="1448" class="lbl">AVATAR</text>
+  <circle cx="1912" cy="1512" r="28" fill="url(#grLogo)"/>
+  <text x="1912" y="1517" text-anchor="middle" class="pine b8" font-size="12">MĐ</text>
+  <circle cx="1984" cy="1512" r="22" fill="#1D6FE0"/>
+  <text x="1984" y="1517" text-anchor="middle" class="wht b8" font-size="10.5">TH</text>
+  <circle cx="2044" cy="1512" r="18" fill="#F4632E"/>
+  <text x="2044" y="1517" text-anchor="middle" class="wht b8" font-size="9.5">A</text>
+  <circle cx="1940" cy="1534" r="5" fill="#A3E635" stroke="#F3F4EE" stroke-width="2"/>
+  <text x="2080" y="1504" class="mut" font-size="11">46 / 36 / 28px</text>
+  <text x="2080" y="1522" class="mut" font-size="11">Gradient cho giáo viên</text>
+  <text x="2080" y="1540" class="mut" font-size="11">Xanh dương cho học sinh</text>
+  <text x="1868" y="1584" class="mut" font-size="10.5">Chữ cái đầu họ tên (initials) · 800</text>
+  <text x="1868" y="1602" class="mut" font-size="10.5">Chấm online 10px · viền --paper 2px</text>
+
+  <!-- ===== 06 NAVBAR ===== -->
+  <rect x="40" y="1694" width="14" height="14" rx="3" fill="#A3E635"/>
+  <text x="64" y="1710" class="tB pine" font-size="21">06 · NAVBAR LANDING · 70px</text>
+  <text x="2360" y="1710" text-anchor="end" class="mut" font-size="11.5">container tối đa 1200px</text>
+  <rect x="600" y="1730" width="1200" height="70" rx="14" fill="#FFFFFF" stroke="#E2E6DA" filter="url(#sh)"/>
+  <rect x="620" y="1743" width="44" height="44" rx="13" fill="url(#grLogo)"/>
+  <circle cx="642" cy="1765" r="8" fill="none" stroke="#0C2B18" stroke-width="2.2"/>
+  <text x="676" y="1764" class="tB pine" font-size="16">SPORTCOACH</text>
+  <text x="676" y="1778" class="mut b7" font-size="7.5" letter-spacing="1.3">GIÁO DỤC THỂ CHẤT</text>
+  <text x="900" y="1770" class="ink b7" font-size="12.5">Chức năng</text>
+  <text x="980" y="1770" class="ink b7" font-size="12.5">Môn thể chất</text>
+  <text x="1076" y="1770" class="ink b7" font-size="12.5">Gói sử dụng</text>
+  <text x="1172" y="1770" class="ink b7" font-size="12.5">Vai trò</text>
+  <text x="1236" y="1770" class="ink b7" font-size="12.5">Góp ý</text>
+  <rect x="1400" y="1752" width="120" height="26" rx="999" fill="#FFFFFF" stroke="#E2E6DA"/>
+  <circle cx="1416" cy="1765" r="4" fill="#0E7A3D"/>
+  <text x="1428" y="1769" class="ink b6" font-size="10.5">Chế độ Khách</text>
+  <rect x="1532" y="1747" width="100" height="34" rx="11" fill="#FFFFFF" stroke="#E2E6DA" stroke-width="1.5"/>
+  <text x="1582" y="1769" text-anchor="middle" class="ink b8" font-size="12">Đăng nhập</text>
+  <rect x="1644" y="1747" width="136" height="34" rx="11" fill="url(#grBtn)"/>
+  <text x="1712" y="1769" text-anchor="middle" class="wht b8" font-size="12">Tạo tài khoản</text>
+  <text x="600" y="1836" class="mut" font-size="11">Cao 70px · sticky top 0 · nền --paper 90% + blur 12px · viền dưới --line</text>
+  <text x="600" y="1854" class="mut" font-size="11">Logo 44px · link 12.5px/700 · nút nhỏ cao 34px · mobile ≤760px dùng hamburger</text>
+
+  <!-- ===== 07 APP SHELL ===== -->
+  <rect x="40" y="1866" width="14" height="14" rx="3" fill="#A3E635"/>
+  <text x="64" y="1882" class="tB pine" font-size="21">07 · APP SHELL · SIDEBAR 248 + TOPBAR 66</text>
+
+  <g clip-path="url(#shellClip)">
+    <rect x="40" y="1892" width="1160" height="340" rx="16" fill="#F3F4EE"/>
+    <rect x="40" y="1892" width="248" height="340" fill="#0C2B18"/>
+    <rect x="288" y="1892" width="912" height="66" fill="#FFFFFF"/>
+    <line x1="288" y1="1958" x2="1200" y2="1958" stroke="#E2E6DA"/>
+
+    <rect x="64" y="1920" width="34" height="34" rx="10" fill="url(#grLogo)"/>
+    <circle cx="81" cy="1937" r="6.5" fill="none" stroke="#0C2B18" stroke-width="1.9"/>
+    <text x="108" y="1936" class="tB wht" font-size="12">SPORTCOACH</text>
+    <text x="108" y="1949" class="lime b7" font-size="7" letter-spacing="1">GIÁO DỤC THỂ CHẤT</text>
+
+    <rect x="64" y="1966" width="200" height="58" rx="10" fill="#FFFFFF" fill-opacity="0.10"/>
+    <circle cx="90" cy="1995" r="17" fill="#A3E635"/>
+    <text x="90" y="1999" text-anchor="middle" class="pine b8" font-size="9.5">MĐ</text>
+    <text x="116" y="1990" class="wht b7" font-size="11">Trần Minh Đức</text>
+    <text x="116" y="2004" class="wht" fill-opacity="0.6" font-size="8.5">GV Giáo dục thể chất</text>
+
+    <text x="64" y="2044" class="lime b8" font-size="8" letter-spacing="1.2">GIẢNG DẠY</text>
+    <rect x="64" y="2054" width="200" height="36" rx="10" fill="#FFFFFF" fill-opacity="0.14"/>
+    <rect x="76" y="2066" width="10" height="10" rx="3" fill="#A3E635"/>
+    <text x="96" y="2080" class="wht b6" font-size="11">Tổng quan</text>
+    <rect x="76" y="2106" width="10" height="10" rx="3" fill="#FFFFFF" fill-opacity="0.35"/>
+    <text x="96" y="2118" class="wht" fill-opacity="0.75" font-size="11">Giáo án theo tuần</text>
+    <rect x="76" y="2144" width="10" height="10" rx="3" fill="#FFFFFF" fill-opacity="0.35"/>
+    <text x="96" y="2156" class="wht" fill-opacity="0.75" font-size="11">Thư viện động tác</text>
+    <rect x="232" y="2142" width="22" height="16" rx="8" fill="#F4632E"/>
+    <text x="243" y="2154" text-anchor="middle" class="wht b8" font-size="9">3</text>
+    <rect x="76" y="2182" width="10" height="10" rx="3" fill="#FFFFFF" fill-opacity="0.35"/>
+    <text x="96" y="2194" class="wht" fill-opacity="0.75" font-size="11">Chấm điểm kỹ thuật</text>
+    <rect x="232" y="2180" width="22" height="16" rx="8" fill="#F4632E"/>
+    <text x="243" y="2192" text-anchor="middle" class="wht b8" font-size="9">5</text>
+    <line x1="64" y1="2198" x2="264" y2="2198" stroke="#FFFFFF" stroke-opacity="0.16"/>
+    <rect x="64" y="2202" width="200" height="28" rx="9" fill="none" stroke="#FFFFFF" stroke-opacity="0.22"/>
+    <text x="92" y="2221" class="wht" fill-opacity="0.78" font-size="10.5">Đăng xuất / đổi vai trò</text>
+
+    <path d="M312 1912 h16 M312 1920 h16 M312 1928 h16" stroke="#182420" stroke-width="2" stroke-linecap="round"/>
+    <text x="348" y="1932" class="mut" font-size="12">Bảng điều khiển /</text>
+    <text x="466" y="1932" class="ink b8" font-size="12">Tổng quan</text>
+    <circle cx="1044" cy="1925" r="4" fill="#0E7A3D"/>
+    <text x="1056" y="1929" class="mut" font-size="10.5">Đã đồng bộ</text>
+    <circle cx="1148" cy="1925" r="12" fill="none" stroke="#E2E6DA"/>
+    <path d="M1142 1929 v-5 l4-4 h2 v9" fill="none" stroke="#5C6B62" stroke-width="1.6" stroke-linejoin="round"/>
+
+    <text x="320" y="2004" class="tB pine" font-size="17">BẢNG ĐIỀU KHIỂN</text>
+    <text x="320" y="2022" class="mut" font-size="10.5">Thứ Ba, 01/12 · Lớp 10A1 đang học Tuần 14</text>
+    <rect x="320" y="2036" width="400" height="168" rx="12" fill="#FFFFFF" stroke="#E2E6DA"/>
+    <text x="344" y="2072" class="ink b8" font-size="12.5">Chờ chấm gần đây</text>
+    <circle cx="356" cy="2098" r="9" fill="#F4632E" fill-opacity="0.15"/>
+    <text x="376" y="2102" class="ink b6" font-size="11">Nguyễn Thu Hà</text>
+    <text x="696" y="2102" text-anchor="end" class="mut" font-size="9.5">Chấm</text>
+    <circle cx="356" cy="2130" r="9" fill="#F4632E" fill-opacity="0.15"/>
+    <text x="376" y="2134" class="ink b6" font-size="11">Lê Minh Quân</text>
+    <text x="696" y="2134" text-anchor="end" class="mut" font-size="9.5">Chấm</text>
+    <circle cx="356" cy="2162" r="9" fill="#F4632E" fill-opacity="0.15"/>
+    <text x="376" y="2166" class="ink b6" font-size="11">Phạm Gia Hân</text>
+    <text x="696" y="2166" text-anchor="end" class="mut" font-size="9.5">Chấm</text>
+
+    <rect x="744" y="2036" width="432" height="168" rx="12" fill="#FFFFFF" stroke="#E2E6DA"/>
+    <text x="768" y="2072" class="ink b8" font-size="12.5">Thao tác nhanh</text>
+    <rect x="768" y="2086" width="384" height="40" rx="10" fill="#F3F4EE"/>
+    <text x="784" y="2111" class="ink b6" font-size="11">Soạn giáo án tuần 14</text>
+    <text x="1136" y="2111" text-anchor="end" class="grn b8" font-size="11">→</text>
+    <rect x="768" y="2136" width="384" height="40" rx="10" fill="#F3F4EE"/>
+    <text x="784" y="2161" class="ink b6" font-size="11">Xem bài đã chấm</text>
+    <text x="1136" y="2161" text-anchor="end" class="grn b8" font-size="11">→</text>
+  </g>
+
+  <text x="1240" y="1920" class="lbl">THÀNH PHẦN</text>
+  <text x="1240" y="1952" class="mut" font-size="11.5">Sidebar 248px · nền --pine · item active nền trắng 14%</text>
+  <text x="1240" y="1978" class="mut" font-size="11.5">Topbar 66px · nền --surface · viền dưới --line</text>
+  <text x="1240" y="2004" class="mut" font-size="11.5">Brandline: tile 34px gradient --lime → --green</text>
+  <text x="1240" y="2030" class="mut" font-size="11.5">Nav 4 mục theo vai trò · badge số đếm --orange</text>
+  <text x="1240" y="2056" class="mut" font-size="11.5">Menu mobile ≤920px: sidebar ẩn, hamburger mở</text>
+  <text x="1240" y="2082" class="mut" font-size="11.5">Vùng nội dung: nền --paper · card --surface</text>
+  <text x="1240" y="2108" class="mut" font-size="11.5">Tiêu đề trang: Bungee 17–20px uppercase</text>
+  <text x="1240" y="2134" class="mut" font-size="11.5">Topbar phải: trạng thái đồng bộ + nút âm thanh</text>
+  <text x="1240" y="2160" class="mut" font-size="11.5">Item nav cao 36px · radius 10 · icon 10px</text>
+
+  <!-- ===== 08 AUTH ===== -->
+  <rect x="40" y="2262" width="14" height="14" rx="3" fill="#A3E635"/>
+  <text x="64" y="2278" class="tB pine" font-size="21">08 · AUTH LAYOUT</text>
+  <text x="2360" y="2278" text-anchor="end" class="mut" font-size="11.5">grid 1.05fr / 1fr · form rộng tối đa 440px</text>
+
+  <g clip-path="url(#authClip)">
+    <rect x="40" y="2288" width="1160" height="340" fill="#F3F4EE"/>
+    <rect x="40" y="2288" width="594" height="340" fill="#0C2B18"/>
+    <circle cx="470" cy="2458" r="92" fill="none" stroke="#A3E635" stroke-opacity="0.18" stroke-width="2"/>
+    <line x1="470" y1="2366" x2="470" y2="2550" stroke="#A3E635" stroke-opacity="0.14"/>
+    <rect x="76" y="2316" width="46" height="46" rx="14" fill="url(#grLogo)"/>
+    <circle cx="99" cy="2339" r="9" fill="none" stroke="#0C2B18" stroke-width="2.3"/>
+    <path d="M92 2321 L99 2331 L106 2321" fill="none" stroke="#0C2B18" stroke-width="2.3" stroke-linecap="round"/>
+    <text x="134" y="2338" class="tB wht" font-size="15">SPORTCOACH</text>
+    <text x="134" y="2352" class="lime b7" font-size="8" letter-spacing="1.3">HỆ THỐNG GDTC SỐ</text>
+    <text x="76" y="2410" class="tB wht" font-size="23">DẠY CHUẨN ĐỘNG TÁC,</text>
+    <text x="76" y="2440" class="tB lime" font-size="23">HỌC VUI THỂ CHẤT.</text>
+    <text x="76" y="2468" class="wht" fill-opacity="0.72" font-size="11.5">Giáo viên dựng giáo án, quản lý video và chấm điểm kỹ thuật.</text>
+    <text x="76" y="2486" class="wht" fill-opacity="0.72" font-size="11.5">Học sinh ôn tập trực quan, ghi nhật ký và theo dõi thể lực.</text>
+    <rect x="76" y="2508" width="18" height="18" rx="6" fill="#A3E635" fill-opacity="0.16"/>
+    <text x="104" y="2521" class="wht" fill-opacity="0.85" font-size="11">Giáo án theo tuần · Video động tác</text>
+    <rect x="76" y="2534" width="18" height="18" rx="6" fill="#A3E635" fill-opacity="0.16"/>
+    <text x="104" y="2547" class="wht" fill-opacity="0.85" font-size="11">Chấm điểm rubric · Nhật ký và biểu đồ</text>
+
+    <rect x="700" y="2320" width="420" height="288" rx="16" fill="#FFFFFF" filter="url(#sh)"/>
+    <text x="724" y="2346" class="ink b8" font-size="16">Đăng nhập</text>
+    <text x="724" y="2364" class="mut" font-size="10.5">Nhập thông tin tài khoản của bạn.</text>
+    <text x="724" y="2390" class="mut b8" font-size="9.5" letter-spacing=".5">EMAIL HOẶC TÊN ĐĂNG NHẬP *</text>
+    <rect x="724" y="2398" width="372" height="32" rx="10" fill="#FFFFFF" stroke="#E2E6DA" stroke-width="1.5"/>
+    <text x="738" y="2419" class="mut" font-size="11">thuha.10a1@school.edu.vn</text>
+    <text x="724" y="2444" class="mut b8" font-size="9.5" letter-spacing=".5">MẬT KHẨU *</text>
+    <rect x="724" y="2452" width="372" height="32" rx="10" fill="#FFFFFF" stroke="#E2E6DA" stroke-width="1.5"/>
+    <text x="738" y="2473" class="ink" font-size="11">••••••</text>
+    <rect x="724" y="2494" width="372" height="34" rx="11" fill="url(#grBtn)"/>
+    <text x="910" y="2516" text-anchor="middle" class="wht b8" font-size="12.5">Đăng nhập vào hệ thống</text>
+    <text x="724" y="2546" class="mut b8" font-size="9">HOẶC DÙNG THỬ NHANH</text>
+    <rect x="724" y="2556" width="178" height="32" rx="10" fill="#FFFFFF" stroke="#E2E6DA" stroke-width="1.5"/>
+    <text x="813" y="2576" text-anchor="middle" class="ink b7" font-size="10.5">Giáo viên</text>
+    <rect x="918" y="2556" width="178" height="32" rx="10" fill="#FFFFFF" stroke="#E2E6DA" stroke-width="1.5"/>
+    <text x="1007" y="2576" text-anchor="middle" class="ink b7" font-size="10.5">Học sinh</text>
+  </g>
+  <text x="40" y="2652" class="mut" font-size="11">Grid 1.05fr / 1fr · panel trái --pine + vòng trang trí --lime 18% · panel phải --paper bo 28px góc trái · nút bo 13px</text>
+  <text x="40" y="2670" class="mut" font-size="11">Đăng nhập nhanh chỉ phục vụ thử nghiệm prototype — không phải cơ chế xác thực tài khoản thực tế.</text>
+
+  <!-- ===== 09 DRAWER · MODAL · TOAST ===== -->
+  <rect x="40" y="2690" width="14" height="14" rx="3" fill="#A3E635"/>
+  <text x="64" y="2706" class="tB pine" font-size="21">09 · DRAWER · MODAL · TOAST</text>
+
+  <rect x="40" y="2716" width="760" height="300" rx="16" fill="#FFFFFF" stroke="#E2E6DA"/>
+  <rect x="40" y="2716" width="760" height="56" rx="16" fill="#F3F4EE"/>
+  <text x="64" y="2746" class="ink b8" font-size="13.5">Giáo án tuần 14 — Lớp 10A1</text>
+  <text x="64" y="2762" class="mut" font-size="10.5">01–06/12 · Bản nháp, học sinh chưa thấy</text>
+  <path d="M760 2736 l10 10 M770 2736 l-10 10" stroke="#5C6B62" stroke-width="2" stroke-linecap="round"/>
+  <text x="64" y="2796" class="mut b8" font-size="9" letter-spacing=".5">TÊN TUẦN</text>
+  <rect x="64" y="2802" width="320" height="32" rx="10" fill="#FFFFFF" stroke="#E2E6DA" stroke-width="1.5"/>
+  <text x="78" y="2823" class="ink" font-size="11">Tuần 14</text>
+  <text x="404" y="2796" class="mut b8" font-size="9" letter-spacing=".5">THỜI GIAN</text>
+  <rect x="404" y="2802" width="320" height="32" rx="10" fill="#FFFFFF" stroke="#E2E6DA" stroke-width="1.5"/>
+  <text x="418" y="2823" class="ink" font-size="11">01–06/12</text>
+  <rect x="64" y="2846" width="660" height="46" rx="10" fill="#FFFFFF" stroke="#E2E6DA" stroke-width="1.5"/>
+  <text x="78" y="2874" class="mut" font-size="11">Mục tiêu bài học: squat đúng biên độ, lunge giữ thăng bằng</text>
+  <rect x="64" y="2908" width="150" height="32" rx="11" fill="#FFFFFF" stroke="#E2E6DA" stroke-width="1.5"/>
+  <text x="139" y="2929" text-anchor="middle" class="ink b8" font-size="11.5">Lưu thông tin</text>
+  <rect x="230" y="2908" width="170" height="32" rx="11" fill="url(#grBtn)"/>
+  <text x="315" y="2929" text-anchor="middle" class="wht b8" font-size="11.5">Xuất bản</text>
+  <rect x="416" y="2908" width="130" height="32" rx="11" fill="#E11D48"/>
+  <text x="481" y="2929" text-anchor="middle" class="wht b8" font-size="11.5">Xoá tuần</text>
+  <text x="40" y="3042" class="mut" font-size="11">Drawer: trượt từ phải · scrim --pine 55% + blur 4px · header 56px · thao tác dưới cùng</text>
+
+  <rect x="820" y="2716" width="760" height="300" rx="16" fill="#0C2B18" fill-opacity="0.55"/>
+  <text x="844" y="2750" class="wht" fill-opacity="0.7" font-size="10.5">scrim --pine 55%</text>
+  <rect x="930" y="2766" width="540" height="230" rx="16" fill="#FFFFFF" filter="url(#sh)"/>
+  <text x="954" y="2798" class="ink b8" font-size="14">Thêm video động tác</text>
+  <path d="M1430 2790 l10 10 M1440 2790 l-10 10" stroke="#5C6B62" stroke-width="2" stroke-linecap="round"/>
+  <text x="954" y="2824" class="mut b8" font-size="9" letter-spacing=".5">TÊN ĐỘNG TÁC</text>
+  <rect x="954" y="2830" width="476" height="30" rx="10" fill="#FFFFFF" stroke="#E2E6DA" stroke-width="1.5"/>
+  <text x="968" y="2850" class="mut" font-size="11">VD: Squat cơ bản</text>
+  <text x="954" y="2884" class="mut b8" font-size="9" letter-spacing=".5">DANH MỤC</text>
+  <rect x="954" y="2890" width="476" height="30" rx="10" fill="#FFFFFF" stroke="#E2E6DA" stroke-width="1.5"/>
+  <text x="968" y="2910" class="ink" font-size="11">Thể lực</text>
+  <path d="M1410 2903 l6 6 6-6" fill="none" stroke="#5C6B62" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="1256" y="2944" width="110" height="32" rx="11" fill="#FFFFFF" stroke="#E2E6DA" stroke-width="1.5"/>
+  <text x="1311" y="2965" text-anchor="middle" class="ink b8" font-size="11.5">Huỷ</text>
+  <rect x="1380" y="2944" width="140" height="32" rx="11" fill="url(#grBtn)"/>
+  <text x="1450" y="2965" text-anchor="middle" class="wht b8" font-size="11.5">Thêm video</text>
+  <text x="820" y="3042" class="mut" font-size="11">Modal: căn giữa · radius 16 · header 40px · đóng bằng ESC hoặc nút X</text>
+
+  <rect x="1600" y="2726" width="340" height="52" rx="12" fill="#0C2B18"/>
+  <circle cx="1626" cy="2752" r="13" fill="#A3E635"/>
+  <path d="M1620 2752 l4 4 8-9" fill="none" stroke="#0C2B18" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="1650" y="2748" class="wht b7" font-size="12">Đã lưu nhật ký luyện tập</text>
+  <text x="1650" y="2764" class="wht" fill-opacity="0.6" font-size="10">Lưu trên trình duyệt · tự ẩn sau 2.6s</text>
+
+  <rect x="1600" y="2790" width="340" height="52" rx="12" fill="#FFFFFF" stroke="#E2E6DA"/>
+  <circle cx="1626" cy="2816" r="13" fill="#E11D48" fill-opacity="0.12"/>
+  <text x="1626" y="2821" text-anchor="middle" class="dng b8" font-size="12">!</text>
+  <text x="1650" y="2812" class="ink b7" font-size="12">Không lưu được dữ liệu.</text>
+  <text x="1650" y="2828" class="mut" font-size="10">Kiểm tra dung lượng trình duyệt</text>
+
+  <rect x="1600" y="2854" width="340" height="44" rx="10" fill="#0C2B18"/>
+  <text x="1624" y="2881" class="wht" font-size="11.5">Đã xoá buổi tập hôm nay</text>
+  <text x="1916" y="2881" text-anchor="end" class="lime b8" font-size="11.5">HOÀN TÁC</text>
+
+  <text x="1600" y="2924" class="mut" font-size="11">Toast: góc phải màn hình · radius 12 · tự ẩn 2.6s</text>
+  <text x="1600" y="2942" class="mut" font-size="11">Undo snackbar: hiện 5s · hành động --lime</text>
+  <text x="1600" y="3042" class="mut" font-size="11">Chữ toast 12px/700 · nền --pine hoặc --surface</text>
+
+  <text x="1990" y="2746" class="lbl">THỨ TỰ LỚP PHỦ</text>
+  <text x="1990" y="2778" class="mut" font-size="11">1 · Scrim --pine 55% + blur 4px</text>
+  <text x="1990" y="2804" class="mut" font-size="11">2 · Drawer / Modal · radius 16</text>
+  <text x="1990" y="2830" class="mut" font-size="11">3 · Toast / Undo · lớp trên cùng, tự ẩn</text>
+  <text x="1990" y="2868" class="mut" font-size="11">Toast không chặn thao tác · aria-live polite</text>
+  <text x="1990" y="2894" class="mut" font-size="11">Đóng bằng ESC, nút X hoặc bấm scrim</text>
+  <text x="1990" y="2932" class="mut" font-size="11">Nút trong drawer: outline → primary → danger</text>
+
+  <!-- ===== 10 PLAYER & CHART ===== -->
+  <rect x="40" y="3080" width="14" height="14" rx="3" fill="#A3E635"/>
+  <text x="64" y="3096" class="tB pine" font-size="21">10 · PLAYER VÀ CHART</text>
+  <text x="2360" y="3096" text-anchor="end" class="mut" font-size="11.5">Canvas 2D · dữ liệu seed LocalStorage</text>
+
+  <rect x="40" y="3116" width="580" height="280" rx="16" fill="#FFFFFF" stroke="#E2E6DA"/>
+  <text x="68" y="3148" class="lbl">PLAYER · CANVAS 2D</text>
+  <rect x="68" y="3160" width="524" height="168" rx="12" fill="#F3F4EE" stroke="#E2E6DA"/>
+  <line x1="96" y1="3306" x2="564" y2="3306" stroke="#E2E6DA" stroke-width="2"/>
+  <circle cx="300" cy="3232" r="15" fill="#0C2B18"/>
+  <circle cx="300" cy="3232" r="22" fill="none" stroke="#A3E635" stroke-width="3" stroke-linecap="round" stroke-dasharray="70 80"/>
+  <line x1="300" y1="3247" x2="300" y2="3286" stroke="#0E7A3D" stroke-width="10" stroke-linecap="round"/>
+  <line x1="300" y1="3256" x2="264" y2="3238" stroke="#0E7A3D" stroke-width="8" stroke-linecap="round"/>
+  <line x1="300" y1="3256" x2="336" y2="3238" stroke="#0E7A3D" stroke-width="8" stroke-linecap="round"/>
+  <line x1="300" y1="3286" x2="278" y2="3306" stroke="#0E7A3D" stroke-width="8" stroke-linecap="round"/>
+  <line x1="300" y1="3286" x2="322" y2="3306" stroke="#0E7A3D" stroke-width="8" stroke-linecap="round"/>
+  <circle cx="150" cy="3222" r="20" fill="#A3E635"/>
+  <path d="M145 3213 l12 9 -12 9 z" fill="#0C2B18"/>
+  <rect x="68" y="3340" width="32" height="30" rx="8" fill="#0C2B18"/>
+  <path d="M79 3347 l9 8 -9 8 z" fill="#FFFFFF"/>
+  <rect x="112" y="3352" width="300" height="6" rx="3" fill="#E2E6DA"/>
+  <rect x="112" y="3352" width="150" height="6" rx="3" fill="#0E7A3D"/>
+  <circle cx="262" cy="3355" r="6" fill="#FFFFFF" stroke="#0E7A3D" stroke-width="2"/>
+  <text x="424" y="3360" class="mut" font-size="10.5">0:12 / 0:45</text>
+  <rect x="516" y="3340" width="76" height="24" rx="999" fill="#FFFFFF" stroke="#E2E6DA"/>
+  <text x="554" y="3356" text-anchor="middle" class="ink b7" font-size="10.5">1×</text>
+  <text x="68" y="3384" class="mut" font-size="10.5">Tua · tốc độ 0.5–2× · đếm nhịp · thanh tiến trình</text>
+
+  <rect x="640" y="3116" width="560" height="280" rx="16" fill="#FFFFFF" stroke="#E2E6DA"/>
+  <text x="668" y="3148" class="lbl">CHART ĐƯỜNG</text>
+  <line x1="692" y1="3336" x2="1152" y2="3336" stroke="#E2E6DA"/>
+  <line x1="692" y1="3196" x2="692" y2="3336" stroke="#E2E6DA"/>
+  <line x1="692" y1="3200" x2="1152" y2="3200" stroke="#E2E6DA" stroke-width="0.8" stroke-dasharray="3 4"/>
+  <line x1="692" y1="3245" x2="1152" y2="3245" stroke="#E2E6DA" stroke-width="0.8" stroke-dasharray="3 4"/>
+  <line x1="692" y1="3290" x2="1152" y2="3290" stroke="#E2E6DA" stroke-width="0.8" stroke-dasharray="3 4"/>
+  <line x1="692" y1="3230" x2="1152" y2="3230" stroke="#F4632E" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <polyline points="712,3300 762,3288 812,3292 862,3270 912,3262 962,3238 1012,3246 1062,3218" fill="none" stroke="#0E7A3D" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <g fill="#0E7A3D">
+    <circle cx="712" cy="3300" r="3"/><circle cx="762" cy="3288" r="3"/><circle cx="812" cy="3292" r="3"/><circle cx="862" cy="3270" r="3"/>
+    <circle cx="912" cy="3262" r="3"/><circle cx="962" cy="3238" r="3"/><circle cx="1012" cy="3246" r="3"/><circle cx="1062" cy="3218" r="3"/>
+  </g>
+  <text x="712" y="3352" class="mut" font-size="8.5">T1</text>
+  <text x="862" y="3352" class="mut" font-size="8.5">T4</text>
+  <text x="1062" y="3352" class="mut" font-size="8.5">T8</text>
+  <text x="700" y="3194" class="mut" font-size="8.5">190 cm</text>
+  <text x="668" y="3378" class="mut" font-size="10.5">Đường mục tiêu nét đứt --orange · 8 tuần gần nhất</text>
+
+  <rect x="1220" y="3116" width="560" height="280" rx="16" fill="#FFFFFF" stroke="#E2E6DA"/>
+  <text x="1248" y="3148" class="lbl">CHART CỘT</text>
+  <line x1="1268" y1="3330" x2="1752" y2="3330" stroke="#E2E6DA"/>
+  <rect x="1272" y="3270" width="34" height="60" rx="6" fill="#0E7A3D"/>
+  <rect x="1334" y="3246" width="34" height="84" rx="6" fill="#0E7A3D"/>
+  <rect x="1396" y="3278" width="34" height="52" rx="6" fill="#0E7A3D"/>
+  <rect x="1458" y="3234" width="34" height="96" rx="6" fill="#0E7A3D"/>
+  <rect x="1520" y="3260" width="34" height="70" rx="6" fill="#0E7A3D"/>
+  <rect x="1582" y="3290" width="34" height="40" rx="6" fill="#0E7A3D"/>
+  <rect x="1644" y="3220" width="34" height="110" rx="6" fill="#F4632E"/>
+  <text x="1289" y="3346" text-anchor="middle" class="mut" font-size="8.5">T2</text>
+  <text x="1351" y="3346" text-anchor="middle" class="mut" font-size="8.5">T3</text>
+  <text x="1413" y="3346" text-anchor="middle" class="mut" font-size="8.5">T4</text>
+  <text x="1475" y="3346" text-anchor="middle" class="mut" font-size="8.5">T5</text>
+  <text x="1537" y="3346" text-anchor="middle" class="mut" font-size="8.5">T6</text>
+  <text x="1599" y="3346" text-anchor="middle" class="mut" font-size="8.5">T7</text>
+  <text x="1661" y="3346" text-anchor="middle" class="mut" font-size="8.5">CN</text>
+  <text x="1248" y="3378" class="mut" font-size="10.5">Cột cam = hôm nay · phút luyện 7 ngày</text>
+
+  <rect x="1800" y="3116" width="560" height="280" rx="16" fill="#FFFFFF" stroke="#E2E6DA"/>
+  <text x="1828" y="3148" class="lbl">CHART RADAR</text>
+  <line x1="2080" y1="3255" x2="2080" y2="3160" stroke="#E2E6DA"/>
+  <line x1="2080" y1="3255" x2="2170" y2="3226" stroke="#E2E6DA"/>
+  <line x1="2080" y1="3255" x2="2136" y2="3332" stroke="#E2E6DA"/>
+  <line x1="2080" y1="3255" x2="2024" y2="3332" stroke="#E2E6DA"/>
+  <line x1="2080" y1="3255" x2="1990" y2="3226" stroke="#E2E6DA"/>
+  <polygon points="2080,3181 2145,3234 2128,3320 2045,3303 2017,3234" fill="#0E7A3D" fill-opacity="0.18" stroke="#0E7A3D" stroke-width="2"/>
+  <polygon points="2080,3198 2130,3239 2114,3301 2052,3293 2030,3239" fill="none" stroke="#F4632E" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <text x="2080" y="3152" text-anchor="middle" class="mut" font-size="8.5">Bật xa</text>
+  <text x="2186" y="3226" class="mut" font-size="8.5">Chạy 30m</text>
+  <text x="2152" y="3348" text-anchor="middle" class="mut" font-size="8.5">Gập bụng</text>
+  <text x="2008" y="3348" text-anchor="middle" class="mut" font-size="8.5">Dẻo</text>
+  <text x="1972" y="3226" text-anchor="end" class="mut" font-size="8.5">Sức bền</text>
+  <text x="1828" y="3378" class="mut" font-size="10.5">Xanh: bạn · cam đứt: TB lớp 10A1</text>
+
+  <text x="40" y="3420" class="mut" font-size="11">Player phát mô phỏng chuyển động (canvas 230px) · Chart vẽ bằng Canvas 2D, không dùng thư viện ngoài.</text>
+
+  <!-- ===== 11 TIMELINE ===== -->
+  <rect x="40" y="3440" width="14" height="14" rx="3" fill="#A3E635"/>
+  <text x="64" y="3456" class="tB pine" font-size="21">11 · TIMELINE BÀI HỌC · 3 KHỐI</text>
+
+  <rect x="40" y="3476" width="2320" height="360" rx="16" fill="#FFFFFF" stroke="#E2E6DA"/>
+  <line x1="96" y1="3530" x2="96" y2="3790" stroke="#E2E6DA" stroke-width="2"/>
+
+  <circle cx="96" cy="3536" r="7" fill="#FFFFFF" stroke="#0E7A3D" stroke-width="3.5"/>
+  <text x="120" y="3541" class="ink b8" font-size="12">KHỞI ĐỘNG</text>
+  <rect x="230" y="3526" width="64" height="20" rx="999" fill="#F3F4EE"/>
+  <text x="262" y="3540" text-anchor="middle" class="mut b7" font-size="10">5 phút</text>
+  <rect x="120" y="3552" width="1100" height="56" rx="12" fill="#FFFFFF" stroke="#E2E6DA"/>
+  <rect x="134" y="3564" width="32" height="32" rx="9" fill="#0E7A3D" fill-opacity="0.12"/>
+  <path d="M143 3576 h14 M143 3582 h14" stroke="#0E7A3D" stroke-width="2" stroke-linecap="round"/>
+  <text x="178" y="3578" class="ink b7" font-size="12">Xoay khớp cổ tay, cổ chân</text>
+  <text x="178" y="3596" class="mut" font-size="10.5">2 hiệp × 10 lần · Khởi động</text>
+  <circle cx="1176" cy="3580" r="11" fill="none" stroke="#E2E6DA" stroke-width="1.5"/>
+  <path d="M1171 3580 l4 4 7-8" fill="none" stroke="#5C6B62" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M1200 3574 l6 6 -6 6" fill="none" stroke="#5C6B62" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <circle cx="96" cy="3636" r="7" fill="#FFFFFF" stroke="#F59E0B" stroke-width="3.5"/>
+  <text x="120" y="3641" class="ink b8" font-size="12">VẬN ĐỘNG CHÍNH</text>
+  <rect x="290" y="3626" width="72" height="20" rx="999" fill="#F3F4EE"/>
+  <text x="326" y="3640" text-anchor="middle" class="mut b7" font-size="10">30 phút</text>
+  <rect x="120" y="3652" width="1100" height="56" rx="12" fill="#FFFFFF" stroke="#E2E6DA"/>
+  <rect x="134" y="3664" width="32" height="32" rx="9" fill="#F59E0B" fill-opacity="0.14"/>
+  <rect x="141" y="3674" width="18" height="4" rx="2" fill="#F59E0B"/>
+  <rect x="141" y="3682" width="12" height="4" rx="2" fill="#F59E0B"/>
+  <text x="178" y="3678" class="ink b7" font-size="12">Squat cơ bản</text>
+  <text x="178" y="3696" class="mut" font-size="10.5">3 hiệp × 12 lần · Cơ bản</text>
+  <circle cx="1176" cy="3680" r="11" fill="none" stroke="#E2E6DA" stroke-width="1.5"/>
+  <path d="M1171 3680 l4 4 7-8" fill="none" stroke="#5C6B62" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M1200 3674 l6 6 -6 6" fill="none" stroke="#5C6B62" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <circle cx="96" cy="3736" r="7" fill="#FFFFFF" stroke="#1D6FE0" stroke-width="3.5"/>
+  <text x="120" y="3741" class="ink b8" font-size="12">THẢ LỎNG</text>
+  <rect x="216" y="3726" width="64" height="20" rx="999" fill="#F3F4EE"/>
+  <text x="248" y="3740" text-anchor="middle" class="mut b7" font-size="10">10 phút</text>
+  <rect x="120" y="3752" width="1100" height="56" rx="12" fill="#FFFFFF" stroke="#E2E6DA"/>
+  <rect x="134" y="3764" width="32" height="32" rx="9" fill="#1D6FE0" fill-opacity="0.12"/>
+  <circle cx="150" cy="3776" r="6" fill="none" stroke="#1D6FE0" stroke-width="1.8"/>
+  <text x="178" y="3778" class="ink b7" font-size="12">Giãn cơ toàn thân</text>
+  <text x="178" y="3796" class="mut" font-size="10.5">2 hiệp × 30 giây · Thả lỏng</text>
+  <circle cx="1176" cy="3780" r="11" fill="none" stroke="#E2E6DA" stroke-width="1.5"/>
+  <path d="M1171 3780 l4 4 7-8" fill="none" stroke="#5C6B62" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M1200 3774 l6 6 -6 6" fill="none" stroke="#5C6B62" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <text x="1260" y="3548" class="lbl">QUY ƯỚC</text>
+  <text x="1260" y="3576" class="mut" font-size="11">Chấm tròn màu theo khối:</text>
+  <text x="1260" y="3596" class="mut" font-size="11">Khởi động --green · Vận động chính --warn</text>
+  <text x="1260" y="3614" class="mut" font-size="11">Thả lỏng --blue</text>
+  <text x="1260" y="3650" class="mut" font-size="11">Đường nối 2px --line · item cao 56px · radius 12</text>
+  <text x="1260" y="3676" class="mut" font-size="11">Item: icon 32px + tên 12/700 + meta 10.5px</text>
+  <text x="1260" y="3702" class="mut" font-size="11">Nút hoàn thành: vòng 22px, xong đổi nền --green</text>
+  <text x="1260" y="3728" class="mut" font-size="11">Chevron mở rộng: xoay 180° khi mở động tác</text>
+  <text x="1260" y="3764" class="mut" font-size="11">Chip thời lượng: cao 20px · nền --paper · chữ --muted</text>
+
+  <!-- ===== 12 THÔNG SỐ ===== -->
+  <rect x="40" y="3856" width="14" height="14" rx="3" fill="#A3E635"/>
+  <text x="64" y="3872" class="tB pine" font-size="21">12 · THÔNG SỐ KÍCH THƯỚC VÀ RESPONSIVE</text>
+
+  <rect x="40" y="3892" width="2320" height="200" rx="16" fill="#FFFFFF" stroke="#E2E6DA"/>
+  <text x="68" y="3924" class="lbl">BO GÓC · BÓNG · FOCUS</text>
+  <rect x="68" y="3936" width="120" height="28" rx="8" fill="#F3F4EE" stroke="#E2E6DA"/>
+  <text x="128" y="3955" text-anchor="middle" class="ink b7" font-size="10.5">Card 16px</text>
+  <rect x="196" y="3936" width="120" height="28" rx="8" fill="#F3F4EE" stroke="#E2E6DA"/>
+  <text x="256" y="3955" text-anchor="middle" class="ink b7" font-size="10.5">Button 13px</text>
+  <rect x="324" y="3936" width="130" height="28" rx="8" fill="#F3F4EE" stroke="#E2E6DA"/>
+  <text x="389" y="3955" text-anchor="middle" class="ink b7" font-size="10.5">Button nhỏ 11px</text>
+  <rect x="68" y="3972" width="110" height="28" rx="8" fill="#F3F4EE" stroke="#E2E6DA"/>
+  <text x="123" y="3991" text-anchor="middle" class="ink b7" font-size="10.5">Chip 999px</text>
+  <rect x="186" y="3972" width="150" height="28" rx="8" fill="#F3F4EE" stroke="#E2E6DA"/>
+  <text x="261" y="3991" text-anchor="middle" class="ink b7" font-size="10.5">Panel auth 28px</text>
+  <rect x="344" y="3972" width="110" height="28" rx="8" fill="#F3F4EE" stroke="#E2E6DA"/>
+  <text x="399" y="3991" text-anchor="middle" class="ink b7" font-size="10.5">Input 12px</text>
+  <text x="68" y="4032" class="mut" font-size="11">Shadow: 0 14px 34px -18px rgba(18,36,24,.35)</text>
+  <text x="68" y="4054" class="mut" font-size="11">Focus ring: viền --green + halo 3px</text>
+
+  <line x1="520" y1="3920" x2="520" y2="4070" stroke="#E2E6DA"/>
+  <text x="556" y="3924" class="lbl">KÍCH THƯỚC</text>
+  <text x="556" y="3955" class="mut" font-size="11.5">Sidebar 248px · Topbar 66px</text>
+  <text x="556" y="3981" class="mut" font-size="11.5">Navbar landing 70px (nút nhỏ 34px)</text>
+  <text x="556" y="4007" class="mut" font-size="11.5">Container tối đa 1200px · padding 24px</text>
+  <text x="556" y="4033" class="mut" font-size="11.5">Form auth tối đa 440px · card stat cao 96px</text>
+  <text x="556" y="4059" class="mut" font-size="11.5">Item nav 36px · hàng nhật ký 56px</text>
+
+  <line x1="1200" y1="3920" x2="1200" y2="4070" stroke="#E2E6DA"/>
+  <text x="1236" y="3924" class="lbl">RESPONSIVE</text>
+  <text x="1236" y="3955" class="mut" font-size="11.5">≥ 1081px: desktop, layout 2 cột đầy đủ</text>
+  <text x="1236" y="3981" class="mut" font-size="11.5">921–1080px: tablet, chuyển 1 cột</text>
+  <text x="1236" y="4007" class="mut" font-size="11.5">≤ 920px: sidebar ẩn, hamburger mở menu</text>
+  <text x="1236" y="4033" class="mut" font-size="11.5">Auth ≤ 900px: một cột · đăng ký ≤ 520px thu gọn</text>
+  <text x="1236" y="4059" class="mut" font-size="11.5">Landing ≤ 1024px / ≤ 760px: nav thu gọn, lưới dồn cột</text>
+
+  <text x="40" y="4160" class="mut" font-size="10.5">Bản dựng lại từ prototype trong demon/ · không sử dụng bảng navy-blue của thiết kế cũ · toàn bộ token và mã màu ở mục 01.</text>
+</svg>

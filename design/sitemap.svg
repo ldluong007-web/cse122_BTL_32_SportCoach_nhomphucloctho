@@ -1,0 +1,313 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="2400" height="1240" viewBox="0 0 2400 1240"
+     font-family="'Be Vietnam Pro', 'Segoe UI', Arial, sans-serif"
+     role="img" aria-labelledby="sitemapTitle sitemapDesc">
+  <title id="sitemapTitle">Sitemap hệ thống SportCoach</title>
+  <desc id="sitemapDesc">Sơ đồ phân cấp 24 màn hình SportCoach theo bốn vai trò Khách, Học sinh, Giáo viên, Quản trị viên và nhóm dùng chung; mỗi thẻ ghi mã màn hình và trạng thái ĐÃ CÓ, MỘT PHẦN hoặc DỰ KIẾN theo prototype demon/.</desc>
+
+  <defs>
+    <linearGradient id="gradGuest" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#0EA5E9"/>
+      <stop offset="1" stop-color="#1D6FE0"/>
+    </linearGradient>
+    <linearGradient id="gradStudent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#1D6FE0"/>
+      <stop offset="1" stop-color="#0C2B18"/>
+    </linearGradient>
+    <linearGradient id="gradTeacher" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#14934B"/>
+      <stop offset="1" stop-color="#0A5C2E"/>
+    </linearGradient>
+    <linearGradient id="gradAdmin" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#F4632E"/>
+      <stop offset="1" stop-color="#F59E0B"/>
+    </linearGradient>
+    <linearGradient id="gradShared" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#5C6B62"/>
+      <stop offset="1" stop-color="#0C2B18"/>
+    </linearGradient>
+    <linearGradient id="gradRoot" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0C2B18"/>
+      <stop offset="1" stop-color="#0A5C2E"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Nền -->
+  <rect width="2400" height="1240" fill="#F3F4EE"/>
+  <circle cx="2210" cy="120" r="180" fill="#A3E635" opacity="0.10"/>
+  <circle cx="2160" cy="1080" r="220" fill="#0EA5E9" opacity="0.05"/>
+  <circle cx="140" cy="1120" r="180" fill="#F4632E" opacity="0.05"/>
+  <rect x="0" y="0" width="1200" height="8" fill="#0E7A3D"/>
+  <rect x="1200" y="0" width="800" height="8" fill="#A3E635"/>
+  <rect x="2000" y="0" width="400" height="8" fill="#F4632E"/>
+
+  <text x="1200" y="46" text-anchor="middle" font-size="13" font-weight="700" fill="#5C6B62" letter-spacing="3">SITEMAP HỆ THỐNG • NHÓM PHÚC LỘC THỌ • CSE122</text>
+
+  <!-- Chú thích trạng thái -->
+  <text x="1850" y="46" font-size="9.5" font-weight="700" fill="#5C6B62" letter-spacing="1.5">TRẠNG THÁI</text>
+  <rect x="1940" y="28" width="92" height="24" rx="12" fill="#0E7A3D"/>
+  <text x="1986" y="44" text-anchor="middle" font-size="9.5" font-weight="800" fill="#FFFFFF">ĐÃ CÓ</text>
+  <rect x="2042" y="28" width="104" height="24" rx="12" fill="#F5B301"/>
+  <text x="2094" y="44" text-anchor="middle" font-size="9" font-weight="800" fill="#0C2B18">MỘT PHẦN</text>
+  <rect x="2156" y="28" width="96" height="24" rx="12" fill="#FFFFFF" stroke="#F4632E" stroke-width="1.2"/>
+  <text x="2204" y="44" text-anchor="middle" font-size="9" font-weight="800" fill="#F4632E">DỰ KIẾN</text>
+
+  <!-- Kết nối -->
+  <g stroke-linecap="round">
+    <line x1="1200" y1="180" x2="1200" y2="232" stroke="#5C6B62" stroke-width="3"/>
+    <line x1="280" y1="232" x2="2068" y2="232" stroke="#5C6B62" stroke-width="3"/>
+    <line x1="280" y1="232" x2="280" y2="284" stroke="#0EA5E9" stroke-width="3" opacity="0.7"/>
+    <line x1="704" y1="232" x2="704" y2="284" stroke="#1D6FE0" stroke-width="3" opacity="0.7"/>
+    <line x1="1148" y1="232" x2="1148" y2="284" stroke="#0E7A3D" stroke-width="3" opacity="0.7"/>
+    <line x1="1592" y1="232" x2="1592" y2="284" stroke="#F4632E" stroke-width="3" opacity="0.7"/>
+    <line x1="2068" y1="232" x2="2068" y2="284" stroke="#5C6B62" stroke-width="3" opacity="0.7"/>
+  </g>
+  <circle cx="1200" cy="232" r="6" fill="#5C6B62"/>
+  <circle cx="280" cy="232" r="5" fill="#0EA5E9"/>
+  <circle cx="704" cy="232" r="5" fill="#1D6FE0"/>
+  <circle cx="1148" cy="232" r="5" fill="#0E7A3D"/>
+  <circle cx="1592" cy="232" r="5" fill="#F4632E"/>
+  <circle cx="2068" cy="232" r="5" fill="#5C6B62"/>
+
+  <!-- Gốc -->
+  <rect x="948" y="80" width="512" height="104" rx="24" fill="#0C2B18" opacity="0.10"/>
+  <rect x="944" y="72" width="512" height="104" rx="24" fill="url(#gradRoot)"/>
+  <rect x="968" y="98" width="52" height="52" rx="14" fill="#A3E635"/>
+  <text x="994" y="133" text-anchor="middle" font-family="Bungee, 'Be Vietnam Pro', sans-serif" font-size="20" fill="#0C2B18">SC</text>
+  <text x="1036" y="116" font-family="Bungee, 'Be Vietnam Pro', sans-serif" font-size="28" fill="#FFFFFF">SportCoach</text>
+  <text x="1036" y="146" font-size="13" font-weight="500" fill="#A3E635">24 màn hình • 4 vai trò + dùng chung • Mốc 1</text>
+
+  <!-- ================= KHÁCH ================= -->
+  <rect x="84" y="292" width="400" height="844" rx="24" fill="#0C2B18" opacity="0.06"/>
+  <rect x="80" y="284" width="400" height="844" rx="24" fill="#FFFFFF" stroke="#E2E6DA" stroke-width="1.5"/>
+  <path d="M104 284 H456 A24 24 0 0 1 480 308 V376 H80 V308 A24 24 0 0 1 104 284 Z" fill="url(#gradGuest)"/>
+  <text x="104" y="324" font-family="Bungee, 'Be Vietnam Pro', sans-serif" font-size="21" fill="#FFFFFF">Guest — Khách</text>
+  <text x="104" y="348" font-size="12" font-weight="500" fill="#F3F4EE" opacity="0.85">Khám phá công khai, không cần tài khoản</text>
+  <rect x="376" y="300" width="80" height="26" rx="13" fill="#FFFFFF" opacity="0.20"/>
+  <text x="416" y="317" text-anchor="middle" font-size="9.5" font-weight="800" fill="#FFFFFF">3 màn hình</text>
+
+  <rect x="104" y="394" width="352" height="64" rx="14" fill="#FFFFFF" stroke="#E2E6DA"/>
+  <rect x="104" y="404" width="4" height="44" rx="2" fill="#0EA5E9"/>
+  <text x="124" y="418" font-size="10.5" font-weight="800" fill="#0EA5E9" letter-spacing="1">V-01</text>
+  <text x="124" y="440" font-size="15.5" font-weight="600" fill="#182420">Tổng quan môn thể thao</text>
+  <rect x="352" y="404" width="88" height="20" rx="10" fill="#F5B301"/>
+  <text x="396" y="418" text-anchor="middle" font-size="8" font-weight="800" fill="#0C2B18">MỘT PHẦN</text>
+
+  <rect x="104" y="472" width="352" height="64" rx="14" fill="#FFFFFF" stroke="#E2E6DA"/>
+  <rect x="104" y="482" width="4" height="44" rx="2" fill="#0EA5E9"/>
+  <text x="124" y="496" font-size="10.5" font-weight="800" fill="#0EA5E9" letter-spacing="1">V-02</text>
+  <text x="124" y="518" font-size="15.5" font-weight="600" fill="#182420">Xem trước video</text>
+  <rect x="352" y="482" width="88" height="20" rx="10" fill="#F5B301"/>
+  <text x="396" y="496" text-anchor="middle" font-size="8" font-weight="800" fill="#0C2B18">MỘT PHẦN</text>
+
+  <rect x="104" y="550" width="352" height="64" rx="14" fill="#FFFFFF" stroke="#E2E6DA"/>
+  <rect x="104" y="560" width="4" height="44" rx="2" fill="#0EA5E9"/>
+  <text x="124" y="574" font-size="10.5" font-weight="800" fill="#0EA5E9" letter-spacing="1">V-03</text>
+  <text x="124" y="596" font-size="15.5" font-weight="600" fill="#182420">Góp ý môn thể thao</text>
+  <rect x="352" y="560" width="88" height="20" rx="10" fill="#F5B301"/>
+  <text x="396" y="574" text-anchor="middle" font-size="8" font-weight="800" fill="#0C2B18">MỘT PHẦN</text>
+
+  <text x="104" y="1094" font-size="10.5" font-weight="500" fill="#5C6B62">Nguồn: khối giới thiệu, preview và form góp ý</text>
+  <text x="104" y="1110" font-size="10.5" font-weight="500" fill="#5C6B62">trong demon/index.html (lưu localStorage).</text>
+
+  <!-- ================= HỌC SINH ================= -->
+  <rect x="508" y="292" width="400" height="844" rx="24" fill="#0C2B18" opacity="0.06"/>
+  <rect x="504" y="284" width="400" height="844" rx="24" fill="#FFFFFF" stroke="#E2E6DA" stroke-width="1.5"/>
+  <path d="M528 284 H880 A24 24 0 0 1 904 308 V376 H504 V308 A24 24 0 0 1 528 284 Z" fill="url(#gradStudent)"/>
+  <text x="528" y="324" font-family="Bungee, 'Be Vietnam Pro', sans-serif" font-size="21" fill="#FFFFFF">Student — Học sinh</text>
+  <text x="528" y="348" font-size="12" font-weight="500" fill="#F3F4EE" opacity="0.85">Học giáo án, ôn video, ghi nhật ký, theo dõi</text>
+  <rect x="800" y="300" width="80" height="26" rx="13" fill="#FFFFFF" opacity="0.20"/>
+  <text x="840" y="317" text-anchor="middle" font-size="9.5" font-weight="800" fill="#FFFFFF">4 màn hình</text>
+
+  <rect x="528" y="394" width="352" height="64" rx="14" fill="#FFFFFF" stroke="#E2E6DA"/>
+  <rect x="528" y="404" width="4" height="44" rx="2" fill="#1D6FE0"/>
+  <text x="548" y="418" font-size="10.5" font-weight="800" fill="#1D6FE0" letter-spacing="1">S-01</text>
+  <text x="548" y="440" font-size="15.5" font-weight="600" fill="#182420">Dashboard học sinh</text>
+  <rect x="776" y="404" width="88" height="20" rx="10" fill="#0E7A3D"/>
+  <text x="820" y="418" text-anchor="middle" font-size="8" font-weight="800" fill="#FFFFFF">ĐÃ CÓ</text>
+
+  <rect x="528" y="472" width="352" height="64" rx="14" fill="#FFFFFF" stroke="#E2E6DA"/>
+  <rect x="528" y="482" width="4" height="44" rx="2" fill="#1D6FE0"/>
+  <text x="548" y="496" font-size="10.5" font-weight="800" fill="#1D6FE0" letter-spacing="1">S-02</text>
+  <text x="548" y="518" font-size="15.5" font-weight="600" fill="#182420">Xem bài học</text>
+  <rect x="776" y="482" width="88" height="20" rx="10" fill="#0E7A3D"/>
+  <text x="820" y="496" text-anchor="middle" font-size="8" font-weight="800" fill="#FFFFFF">ĐÃ CÓ</text>
+
+  <rect x="528" y="550" width="352" height="64" rx="14" fill="#FFFFFF" stroke="#E2E6DA"/>
+  <rect x="528" y="560" width="4" height="44" rx="2" fill="#1D6FE0"/>
+  <text x="548" y="574" font-size="10.5" font-weight="800" fill="#1D6FE0" letter-spacing="1">S-03</text>
+  <text x="548" y="596" font-size="15.5" font-weight="600" fill="#182420">Nhật ký luyện tập</text>
+  <rect x="776" y="560" width="88" height="20" rx="10" fill="#0E7A3D"/>
+  <text x="820" y="574" text-anchor="middle" font-size="8" font-weight="800" fill="#FFFFFF">ĐÃ CÓ</text>
+
+  <rect x="528" y="628" width="352" height="64" rx="14" fill="#FFFFFF" stroke="#E2E6DA"/>
+  <rect x="528" y="638" width="4" height="44" rx="2" fill="#1D6FE0"/>
+  <text x="548" y="652" font-size="10.5" font-weight="800" fill="#1D6FE0" letter-spacing="1">S-04</text>
+  <text x="548" y="674" font-size="15.5" font-weight="600" fill="#182420">Theo dõi tiến độ</text>
+  <rect x="776" y="638" width="88" height="20" rx="10" fill="#0E7A3D"/>
+  <text x="820" y="652" text-anchor="middle" font-size="8" font-weight="800" fill="#FFFFFF">ĐÃ CÓ</text>
+
+  <text x="528" y="1094" font-size="10.5" font-weight="500" fill="#5C6B62">Tương đương prototype trong SPA:</text>
+  <text x="528" y="1110" font-size="10.5" font-weight="500" fill="#5C6B62">#/student/home, library, diary, progress.</text>
+
+  <!-- ================= GIÁO VIÊN ================= -->
+  <rect x="932" y="292" width="440" height="844" rx="24" fill="#0C2B18" opacity="0.06"/>
+  <rect x="928" y="284" width="440" height="844" rx="24" fill="#FFFFFF" stroke="#E2E6DA" stroke-width="1.5"/>
+  <path d="M952 284 H1344 A24 24 0 0 1 1368 308 V376 H928 V308 A24 24 0 0 1 952 284 Z" fill="url(#gradTeacher)"/>
+  <text x="952" y="324" font-family="Bungee, 'Be Vietnam Pro', sans-serif" font-size="21" fill="#FFFFFF">Teacher — Giáo viên</text>
+  <text x="952" y="348" font-size="12" font-weight="500" fill="#F3F4EE" opacity="0.85">Soạn giáo án, quản lý video, chấm điểm, thi đấu</text>
+  <rect x="1264" y="300" width="80" height="26" rx="13" fill="#FFFFFF" opacity="0.20"/>
+  <text x="1304" y="317" text-anchor="middle" font-size="9.5" font-weight="800" fill="#FFFFFF">5 màn hình</text>
+
+  <rect x="952" y="394" width="392" height="64" rx="14" fill="#FFFFFF" stroke="#E2E6DA"/>
+  <rect x="952" y="404" width="4" height="44" rx="2" fill="#0E7A3D"/>
+  <text x="972" y="418" font-size="10.5" font-weight="800" fill="#0E7A3D" letter-spacing="1">T-01</text>
+  <text x="972" y="440" font-size="15.5" font-weight="600" fill="#182420">Dashboard giáo viên</text>
+  <rect x="1224" y="404" width="88" height="20" rx="10" fill="#0E7A3D"/>
+  <text x="1268" y="418" text-anchor="middle" font-size="8" font-weight="800" fill="#FFFFFF">ĐÃ CÓ</text>
+
+  <rect x="952" y="472" width="392" height="64" rx="14" fill="#FFFFFF" stroke="#E2E6DA"/>
+  <rect x="952" y="482" width="4" height="44" rx="2" fill="#0E7A3D"/>
+  <text x="972" y="496" font-size="10.5" font-weight="800" fill="#0E7A3D" letter-spacing="1">T-02</text>
+  <text x="972" y="518" font-size="15.5" font-weight="600" fill="#182420">Quản lý giáo án</text>
+  <rect x="1224" y="482" width="88" height="20" rx="10" fill="#0E7A3D"/>
+  <text x="1268" y="496" text-anchor="middle" font-size="8" font-weight="800" fill="#FFFFFF">ĐÃ CÓ</text>
+
+  <rect x="952" y="550" width="392" height="64" rx="14" fill="#FFFFFF" stroke="#E2E6DA"/>
+  <rect x="952" y="560" width="4" height="44" rx="2" fill="#0E7A3D"/>
+  <text x="972" y="574" font-size="10.5" font-weight="800" fill="#0E7A3D" letter-spacing="1">T-03</text>
+  <text x="972" y="596" font-size="15.5" font-weight="600" fill="#182420">Quản lý video động tác</text>
+  <rect x="1224" y="560" width="88" height="20" rx="10" fill="#0E7A3D"/>
+  <text x="1268" y="574" text-anchor="middle" font-size="8" font-weight="800" fill="#FFFFFF">ĐÃ CÓ</text>
+
+  <rect x="952" y="628" width="392" height="64" rx="14" fill="#FFFFFF" stroke="#E2E6DA"/>
+  <rect x="952" y="638" width="4" height="44" rx="2" fill="#0E7A3D"/>
+  <text x="972" y="652" font-size="10.5" font-weight="800" fill="#0E7A3D" letter-spacing="1">T-04</text>
+  <text x="972" y="674" font-size="15.5" font-weight="600" fill="#182420">Chấm điểm kỹ năng</text>
+  <rect x="1224" y="638" width="88" height="20" rx="10" fill="#0E7A3D"/>
+  <text x="1268" y="652" text-anchor="middle" font-size="8" font-weight="800" fill="#FFFFFF">ĐÃ CÓ</text>
+
+  <rect x="952" y="706" width="392" height="64" rx="14" fill="#FFFFFF" stroke="#F4632E" stroke-dasharray="6 4"/>
+  <rect x="952" y="716" width="4" height="44" rx="2" fill="#F4632E"/>
+  <text x="972" y="730" font-size="10.5" font-weight="800" fill="#F4632E" letter-spacing="1">T-05</text>
+  <text x="972" y="752" font-size="15.5" font-weight="600" fill="#182420">Quản lý giải đấu</text>
+  <rect x="1224" y="716" width="88" height="20" rx="10" fill="#FFFFFF" stroke="#F4632E" stroke-width="1.2"/>
+  <text x="1268" y="730" text-anchor="middle" font-size="8" font-weight="800" fill="#F4632E">DỰ KIẾN</text>
+
+  <text x="952" y="1094" font-size="10.5" font-weight="500" fill="#5C6B62">T-01 → T-04 tương đương #/teacher/home, plans,</text>
+  <text x="952" y="1110" font-size="10.5" font-weight="500" fill="#5C6B62">library, grading; T-05 chưa có trong prototype.</text>
+
+  <!-- ================= QUẢN TRỊ ================= -->
+  <rect x="1396" y="292" width="400" height="844" rx="24" fill="#0C2B18" opacity="0.06"/>
+  <rect x="1392" y="284" width="400" height="844" rx="24" fill="#FFFFFF" stroke="#E2E6DA" stroke-width="1.5"/>
+  <path d="M1416 284 H1768 A24 24 0 0 1 1792 308 V376 H1392 V308 A24 24 0 0 1 1416 284 Z" fill="url(#gradAdmin)"/>
+  <text x="1416" y="324" font-family="Bungee, 'Be Vietnam Pro', sans-serif" font-size="21" fill="#FFFFFF">Admin — Quản trị</text>
+  <text x="1416" y="348" font-size="12" font-weight="500" fill="#FFFFFF" opacity="0.9">Tài khoản, khối lớp, môn thể thao, cấu hình</text>
+  <rect x="1688" y="300" width="80" height="26" rx="13" fill="#FFFFFF" opacity="0.22"/>
+  <text x="1728" y="317" text-anchor="middle" font-size="9.5" font-weight="800" fill="#FFFFFF">3 màn hình</text>
+
+  <rect x="1416" y="394" width="352" height="64" rx="14" fill="#FFFFFF" stroke="#F4632E" stroke-dasharray="6 4"/>
+  <rect x="1416" y="404" width="4" height="44" rx="2" fill="#F4632E"/>
+  <text x="1436" y="418" font-size="10.5" font-weight="800" fill="#F4632E" letter-spacing="1">A-01</text>
+  <text x="1436" y="440" font-size="15.5" font-weight="600" fill="#182420">Dashboard quản trị</text>
+  <rect x="1664" y="404" width="88" height="20" rx="10" fill="#FFFFFF" stroke="#F4632E" stroke-width="1.2"/>
+  <text x="1708" y="418" text-anchor="middle" font-size="8" font-weight="800" fill="#F4632E">DỰ KIẾN</text>
+
+  <rect x="1416" y="472" width="352" height="64" rx="14" fill="#FFFFFF" stroke="#F4632E" stroke-dasharray="6 4"/>
+  <rect x="1416" y="482" width="4" height="44" rx="2" fill="#F4632E"/>
+  <text x="1436" y="496" font-size="10.5" font-weight="800" fill="#F4632E" letter-spacing="1">A-02</text>
+  <text x="1436" y="518" font-size="15.5" font-weight="600" fill="#182420">Quản lý tài khoản</text>
+  <rect x="1664" y="482" width="88" height="20" rx="10" fill="#FFFFFF" stroke="#F4632E" stroke-width="1.2"/>
+  <text x="1708" y="496" text-anchor="middle" font-size="8" font-weight="800" fill="#F4632E">DỰ KIẾN</text>
+
+  <rect x="1416" y="550" width="352" height="64" rx="14" fill="#FFFFFF" stroke="#F4632E" stroke-dasharray="6 4"/>
+  <rect x="1416" y="560" width="4" height="44" rx="2" fill="#F4632E"/>
+  <text x="1436" y="574" font-size="10.5" font-weight="800" fill="#F4632E" letter-spacing="1">A-03</text>
+  <text x="1436" y="596" font-size="15.5" font-weight="600" fill="#182420">Cấu hình môn thể thao</text>
+  <rect x="1664" y="560" width="88" height="20" rx="10" fill="#FFFFFF" stroke="#F4632E" stroke-width="1.2"/>
+  <text x="1708" y="574" text-anchor="middle" font-size="8" font-weight="800" fill="#F4632E">DỰ KIẾN</text>
+
+  <text x="1416" y="1094" font-size="10.5" font-weight="500" fill="#5C6B62">Chưa có trong prototype — phạm vi</text>
+  <text x="1416" y="1110" font-size="10.5" font-weight="500" fill="#5C6B62">phát triển ở Mốc 2–3.</text>
+
+  <!-- ================= DÙNG CHUNG ================= -->
+  <rect x="1820" y="292" width="504" height="844" rx="24" fill="#0C2B18" opacity="0.06"/>
+  <rect x="1816" y="284" width="504" height="844" rx="24" fill="#FFFFFF" stroke="#E2E6DA" stroke-width="1.5"/>
+  <path d="M1840 284 H2296 A24 24 0 0 1 2320 308 V376 H1816 V308 A24 24 0 0 1 1840 284 Z" fill="url(#gradShared)"/>
+  <text x="1840" y="324" font-family="Bungee, 'Be Vietnam Pro', sans-serif" font-size="21" fill="#FFFFFF">Shared — Dùng chung</text>
+  <text x="1840" y="348" font-size="12" font-weight="500" fill="#F3F4EE" opacity="0.85">Xác thực, hồ sơ, cài đặt, thông báo, trang lỗi</text>
+  <rect x="2216" y="300" width="80" height="26" rx="13" fill="#FFFFFF" opacity="0.20"/>
+  <text x="2256" y="317" text-anchor="middle" font-size="9.5" font-weight="800" fill="#FFFFFF">9 màn hình</text>
+
+  <rect x="1840" y="394" width="456" height="64" rx="14" fill="#FFFFFF" stroke="#E2E6DA"/>
+  <rect x="1840" y="404" width="4" height="44" rx="2" fill="#5C6B62"/>
+  <text x="1860" y="418" font-size="10.5" font-weight="800" fill="#5C6B62" letter-spacing="1">SH-01</text>
+  <text x="1860" y="440" font-size="15.5" font-weight="600" fill="#182420">Trang chủ</text>
+  <rect x="2208" y="404" width="72" height="20" rx="10" fill="#0E7A3D"/>
+  <text x="2244" y="418" text-anchor="middle" font-size="8" font-weight="800" fill="#FFFFFF">ĐÃ CÓ</text>
+
+  <rect x="1840" y="464" width="456" height="64" rx="14" fill="#FFFFFF" stroke="#E2E6DA"/>
+  <rect x="1840" y="474" width="4" height="44" rx="2" fill="#5C6B62"/>
+  <text x="1860" y="488" font-size="10.5" font-weight="800" fill="#5C6B62" letter-spacing="1">SH-02</text>
+  <text x="1860" y="510" font-size="15.5" font-weight="600" fill="#182420">Đăng nhập</text>
+  <rect x="2208" y="474" width="72" height="20" rx="10" fill="#0E7A3D"/>
+  <text x="2244" y="488" text-anchor="middle" font-size="8" font-weight="800" fill="#FFFFFF">ĐÃ CÓ</text>
+
+  <rect x="1840" y="534" width="456" height="64" rx="14" fill="#FFFFFF" stroke="#E2E6DA"/>
+  <rect x="1840" y="544" width="4" height="44" rx="2" fill="#5C6B62"/>
+  <text x="1860" y="558" font-size="10.5" font-weight="800" fill="#5C6B62" letter-spacing="1">SH-03</text>
+  <text x="1860" y="580" font-size="15.5" font-weight="600" fill="#182420">Đăng ký</text>
+  <rect x="2208" y="544" width="72" height="20" rx="10" fill="#0E7A3D"/>
+  <text x="2244" y="558" text-anchor="middle" font-size="8" font-weight="800" fill="#FFFFFF">ĐÃ CÓ</text>
+
+  <rect x="1840" y="604" width="456" height="64" rx="14" fill="#FFFFFF" stroke="#F4632E" stroke-dasharray="6 4"/>
+  <rect x="1840" y="614" width="4" height="44" rx="2" fill="#F4632E"/>
+  <text x="1860" y="628" font-size="10.5" font-weight="800" fill="#F4632E" letter-spacing="1">SH-04</text>
+  <text x="1860" y="650" font-size="15.5" font-weight="600" fill="#182420">Quên mật khẩu</text>
+  <rect x="2200" y="614" width="80" height="20" rx="10" fill="#FFFFFF" stroke="#F4632E" stroke-width="1.2"/>
+  <text x="2240" y="628" text-anchor="middle" font-size="8" font-weight="800" fill="#F4632E">DỰ KIẾN</text>
+
+  <rect x="1840" y="674" width="456" height="64" rx="14" fill="#FFFFFF" stroke="#F4632E" stroke-dasharray="6 4"/>
+  <rect x="1840" y="684" width="4" height="44" rx="2" fill="#F4632E"/>
+  <text x="1860" y="698" font-size="10.5" font-weight="800" fill="#F4632E" letter-spacing="1">SH-05</text>
+  <text x="1860" y="720" font-size="15.5" font-weight="600" fill="#182420">Hồ sơ cá nhân</text>
+  <rect x="2200" y="684" width="80" height="20" rx="10" fill="#FFFFFF" stroke="#F4632E" stroke-width="1.2"/>
+  <text x="2240" y="698" text-anchor="middle" font-size="8" font-weight="800" fill="#F4632E">DỰ KIẾN</text>
+
+  <rect x="1840" y="744" width="456" height="64" rx="14" fill="#FFFFFF" stroke="#F4632E" stroke-dasharray="6 4"/>
+  <rect x="1840" y="754" width="4" height="44" rx="2" fill="#F4632E"/>
+  <text x="1860" y="768" font-size="10.5" font-weight="800" fill="#F4632E" letter-spacing="1">SH-06</text>
+  <text x="1860" y="790" font-size="15.5" font-weight="600" fill="#182420">Cài đặt</text>
+  <rect x="2200" y="754" width="80" height="20" rx="10" fill="#FFFFFF" stroke="#F4632E" stroke-width="1.2"/>
+  <text x="2240" y="768" text-anchor="middle" font-size="8" font-weight="800" fill="#F4632E">DỰ KIẾN</text>
+
+  <rect x="1840" y="814" width="456" height="64" rx="14" fill="#FFFFFF" stroke="#F4632E" stroke-dasharray="6 4"/>
+  <rect x="1840" y="824" width="4" height="44" rx="2" fill="#F4632E"/>
+  <text x="1860" y="838" font-size="10.5" font-weight="800" fill="#F4632E" letter-spacing="1">SH-07</text>
+  <text x="1860" y="860" font-size="15.5" font-weight="600" fill="#182420">Thông báo</text>
+  <rect x="2200" y="824" width="80" height="20" rx="10" fill="#FFFFFF" stroke="#F4632E" stroke-width="1.2"/>
+  <text x="2240" y="838" text-anchor="middle" font-size="8" font-weight="800" fill="#F4632E">DỰ KIẾN</text>
+
+  <rect x="1840" y="884" width="456" height="64" rx="14" fill="#FFFFFF" stroke="#F4632E" stroke-dasharray="6 4"/>
+  <rect x="1840" y="894" width="4" height="44" rx="2" fill="#F4632E"/>
+  <text x="1860" y="908" font-size="10.5" font-weight="800" fill="#F4632E" letter-spacing="1">SH-08</text>
+  <text x="1860" y="930" font-size="15.5" font-weight="600" fill="#182420">Trang lỗi 403</text>
+  <rect x="2200" y="894" width="80" height="20" rx="10" fill="#FFFFFF" stroke="#F4632E" stroke-width="1.2"/>
+  <text x="2240" y="908" text-anchor="middle" font-size="8" font-weight="800" fill="#F4632E">DỰ KIẾN</text>
+
+  <rect x="1840" y="954" width="456" height="64" rx="14" fill="#FFFFFF" stroke="#F4632E" stroke-dasharray="6 4"/>
+  <rect x="1840" y="964" width="4" height="44" rx="2" fill="#F4632E"/>
+  <text x="1860" y="978" font-size="10.5" font-weight="800" fill="#F4632E" letter-spacing="1">SH-09</text>
+  <text x="1860" y="1000" font-size="15.5" font-weight="600" fill="#182420">Trang lỗi 404</text>
+  <rect x="2200" y="964" width="80" height="20" rx="10" fill="#FFFFFF" stroke="#F4632E" stroke-width="1.2"/>
+  <text x="2240" y="978" text-anchor="middle" font-size="8" font-weight="800" fill="#F4632E">DỰ KIẾN</text>
+
+  <text x="1840" y="1094" font-size="10.5" font-weight="500" fill="#5C6B62">SH-01, SH-02, SH-03 có trang riêng trong demon/;</text>
+  <text x="1840" y="1110" font-size="10.5" font-weight="500" fill="#5C6B62">SH-04 → SH-09 là màn hình dự kiến (chưa có file).</text>
+
+  <!-- Chân bảng -->
+  <line x1="80" y1="1160" x2="2320" y2="1160" stroke="#E2E6DA" stroke-width="1.5"/>
+  <text x="80" y="1192" font-size="12.5" font-weight="600" fill="#5C6B62">Sitemap Mốc 1 • 24 màn hình: 9 dùng chung + 3 Khách + 4 Học sinh + 5 Giáo viên + 3 Quản trị • DỰ KIẾN = chưa có trong prototype demon/</text>
+  <text x="2320" y="1192" text-anchor="end" font-size="12.5" font-weight="500" fill="#5C6B62">Nguồn: docs/screen-list.md</text>
+</svg>
