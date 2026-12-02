@@ -54,13 +54,13 @@ h1,h2,.bt{font-family:'Bungee','Be Vietnam Pro',sans-serif;font-weight:400}
 .side{
   position:fixed;inset:0 auto 0 0;width:var(--side-w);z-index:60;display:flex;flex-direction:column;
   background:linear-gradient(175deg,var(--pine) 0%,var(--pine-2) 70%,#0d3320 100%);color:#dcead9;
-  border-right:1px solid rgba(163,230,53,.15);transition:transform .28s;
+  border-right:1px solid rgba(163,230,53,.15);transition:width .28s,transform .28s;
 }
 .brandline{padding:20px 20px 16px;display:flex;align-items:center;gap:12px;border-bottom:1px dashed rgba(163,230,53,.2)}
 .brandmark{width:40px;height:40px;border-radius:12px;background:linear-gradient(140deg,var(--lime),var(--green-hi));display:grid;place-items:center;font-size:20px}
 .bt{font-size:16px;color:#fff;line-height:1.1}
 .bs{font-size:9.5px;color:#9fc3a8;letter-spacing:.14em;text-transform:uppercase;font-weight:700}
-.side-role{margin:16px 16px 6px;padding:11px 13px;border-radius:13px;display:flex;gap:10px;align-items:center;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1)}
+.side-role{margin:0 0 10px;padding:11px 13px;border-radius:13px;display:flex;gap:10px;align-items:center;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1)}
 .side-role .av{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:13px;color:#fff;background:linear-gradient(140deg,var(--purple),#5b21b6);flex:0 0 auto}
 .side-role b{font-size:13px;display:block}
 .side-role span{font-size:11px;color:#9fc3a8}
@@ -78,14 +78,32 @@ h1,h2,.bt{font-family:'Bungee','Be Vietnam Pro',sans-serif;font-weight:400}
 .logout-btn{display:flex;width:100%;gap:9px;align-items:center;padding:10px 12px;border-radius:11px;font-weight:700;font-size:13px;color:#f0b9c4}
 .logout-btn:hover{background:rgba(225,29,72,.16)}
 
-.mainwrap{margin-left:var(--side-w);min-height:100vh;display:flex;flex-direction:column}
+.mainwrap{margin-left:var(--side-w);min-height:100vh;display:flex;flex-direction:column;transition:margin-left .28s}
 .topbar{
   position:sticky;top:0;z-index:50;height:var(--top-h);display:flex;align-items:center;gap:14px;padding:0 26px;
   background:rgba(243,244,238,.9);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);
 }
 .topbar .crumb{font-size:12px;color:var(--mut);font-weight:600}
 .topbar .crumb b{color:var(--ink);font-size:14.5px;display:block}
-.hambtn{display:none;width:38px;height:38px;border-radius:10px;border:1px solid var(--line);background:var(--surface);place-items:center;font-size:18px}
+.hambtn,.side-collapse-btn{width:38px;height:38px;border-radius:10px;border:1px solid var(--line);background:var(--surface);place-items:center;font-size:18px;cursor:pointer}
+.hambtn{display:none}
+.side-collapse-btn{display:grid}
+@media (min-width:901px){
+  .shell.side-collapsed{--side-w:76px}
+  .shell.side-collapsed .brandline{padding:18px 12px 14px;justify-content:center}
+  .shell.side-collapsed .brandline > div{display:none}
+  .shell.side-collapsed .side nav{padding:12px 10px}
+  .shell.side-collapsed .navlabel{display:none}
+  .shell.side-collapsed .snav{justify-content:center;padding:11px;font-size:0}
+  .shell.side-collapsed .snav::first-letter{font-size:18px}
+  .shell.side-collapsed .snav .badge{position:absolute;top:4px;right:4px;font-size:9.5px;padding:1px 5px}
+  .shell.side-collapsed .side-foot{padding:12px 10px}
+  .shell.side-collapsed .side-role{justify-content:center;padding:8px}
+  .shell.side-collapsed .side-role > div:last-child{display:none}
+  .shell.side-collapsed .logout-btn{justify-content:center;padding:10px;font-size:0}
+  .shell.side-collapsed .logout-btn::first-letter{font-size:17px}
+}
+@media (max-width:900px){.side-collapse-btn{display:none}}
 .page{padding:26px;max-width:1200px;width:100%;margin:0 auto}
 
 /* ============ COMPONENTS ============ */
@@ -200,21 +218,22 @@ tr:last-child td{border-bottom:none}
         <div class="bs">Admin Console</div>
       </div>
     </div>
-    <div class="side-role">
-      <div class="av">AD</div>
-      <div>
-        <b>Quản trị viên</b>
-        <span>Toàn quyền hệ thống</span>
-      </div>
-    </div>
     <nav aria-label="Menu quản trị">
       <div class="navlabel">Quản trị</div>
       <button class="snav active" data-tab="dashboard">📊 Tổng quan hệ thống</button>
       <button class="snav" data-tab="users">👥 Tài khoản & Khối/Lớp</button>
       <button class="snav" data-tab="sports">🏅 Cấu hình môn thể chất</button>
+      <button class="snav" data-tab="database">🗄️ Database &amp; Nhật ký</button>
       <button class="snav" data-tab="feedback">💬 Góp ý từ Khách <span class="badge" id="fbBadge">0</span></button>
     </nav>
     <div class="side-foot">
+      <div class="side-role">
+        <div class="av">AD</div>
+        <div>
+          <b>Quản trị viên</b>
+          <span>Toàn quyền hệ thống</span>
+        </div>
+      </div>
       <button class="logout-btn" id="adminLogoutBtn">🚪 Đăng xuất Admin</button>
     </div>
   </aside>
@@ -222,6 +241,7 @@ tr:last-child td{border-bottom:none}
   <div class="mainwrap">
     <header class="topbar">
       <button class="hambtn" id="hamBtn" aria-label="Mở menu">☰</button>
+      <button class="side-collapse-btn" id="sideCollapseBtn" title="Thu gọn / mở rộng thanh bên" aria-label="Thu gọn hoặc mở rộng thanh bên">☰</button>
       <div class="crumb">
         <span>Cổng Quản trị viên (Ẩn)</span>
         <b id="pageTitle">Tổng quan hệ thống</b>
@@ -239,6 +259,7 @@ tr:last-child td{border-bottom:none}
 
 <div class="toast-zone" id="toastZone"></div>
 
+<script src="db.js"></script>
 <script>
 const ADMIN_KEY = 'sportcoach_admin_v1';
 const USERS_KEY = 'sportcoach_users';
@@ -311,6 +332,9 @@ function loadFeedback() {
 let currentTab = 'dashboard';
 let userSearch = '';
 let userRoleFilter = 'all';
+let dbLoginRoleFilter = 'all';
+let dbActivityRoleFilter = 'all';
+let dbShowPasswords = false;
 
 function updateBadge() {
   document.getElementById('fbBadge').textContent = loadFeedback().length;
@@ -325,6 +349,7 @@ function render() {
     dashboard: 'Tổng quan hệ thống',
     users: 'Quản lý Tài khoản & Khối/Lớp',
     sports: 'Cấu hình Môn thể chất & Tiết học',
+    database: 'Database Tài khoản & Nhật ký hoạt động',
     feedback: 'Góp ý từ Khách'
   };
   document.getElementById('pageTitle').textContent = titleMap[currentTab];
@@ -514,6 +539,120 @@ function render() {
     const clr = document.getElementById('clearFbBtn');
     if (clr) clr.addEventListener('click', () => { localStorage.removeItem(FB_KEY); toast('Đã xóa toàn bộ góp ý.'); render(); });
   }
+
+  if (currentTab === 'database') {
+    const accounts = window.SportCoachDB ? SportCoachDB.getAccounts('all') : [];
+    const loginLogs = window.SportCoachDB ? SportCoachDB.getLoginLogs(dbLoginRoleFilter) : [];
+    const activityLogs = window.SportCoachDB ? SportCoachDB.getActivityLogs(dbActivityRoleFilter) : [];
+    const roleChip = r => r === 'admin' ? '<span class="chip purple">Quản trị viên</span>' : r === 'teacher' ? '<span class="chip orange">Giáo viên</span>' : '<span class="chip blue">Học sinh</span>';
+    const fmtDT = iso => { try { return new Date(iso).toLocaleString('vi-VN'); } catch (e) { return iso; } };
+
+    page.innerHTML = `
+      <div class="pagehead">
+        <div>
+          <h2>Database Tài khoản &amp; Nhật ký</h2>
+          <p class="sub">Lưu trữ tài khoản, mật khẩu, vai trò; nhật ký đăng nhập (gồm cả Quản trị viên) và hoạt động sử dụng web (chỉ Học sinh &amp; Giáo viên).</p>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn btn-g btn-sm" id="togglePassBtn">${dbShowPasswords ? '🙈 Ẩn mật khẩu' : '👁️ Hiện mật khẩu'}</button>
+          <button class="btn btn-p btn-sm" id="exportDbBtn">⬇️ Xuất JSON Database</button>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom:18px">
+        <h3 style="margin-bottom:12px;color:var(--pine)">1. Bảng Tài khoản (${accounts.length})</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Tên tài khoản</th><th>Họ tên</th><th>Mật khẩu</th><th>Vai trò</th><th>Đơn vị / Lớp</th><th>Trạng thái</th></tr></thead>
+            <tbody>
+              ${accounts.map(a => `
+                <tr>
+                  <td><b>${esc(a.username)}</b></td>
+                  <td>${esc(a.name)}</td>
+                  <td><code>${dbShowPasswords ? esc(a.password || '—') : '••••••'}</code></td>
+                  <td>${roleChip(a.role)}</td>
+                  <td>${esc(a.unit || '—')}</td>
+                  <td><span class="chip ${a.status === 'active' ? 'ok' : 'danger'}">${a.status === 'active' ? 'Hoạt động' : 'Đã khóa'}</span></td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom:18px">
+        <div class="toolbar" style="justify-content:space-between">
+          <h3 style="color:var(--pine)">2. Nhật ký Đăng nhập — gồm cả Quản trị viên (${loginLogs.length})</h3>
+          <select class="fsel" id="dbLoginRoleSel">
+            <option value="all" ${dbLoginRoleFilter === 'all' ? 'selected' : ''}>Tất cả vai trò</option>
+            <option value="admin" ${dbLoginRoleFilter === 'admin' ? 'selected' : ''}>Quản trị viên</option>
+            <option value="teacher" ${dbLoginRoleFilter === 'teacher' ? 'selected' : ''}>Giáo viên</option>
+            <option value="student" ${dbLoginRoleFilter === 'student' ? 'selected' : ''}>Học sinh</option>
+          </select>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Thời điểm</th><th>Tài khoản</th><th>Vai trò</th><th>Vị trí</th><th>Thiết bị / Cổng</th><th>Trạng thái</th></tr></thead>
+            <tbody>
+              ${loginLogs.length ? loginLogs.map(l => `
+                <tr>
+                  <td>${esc(fmtDT(l.timestamp))}</td>
+                  <td><b>${esc(l.username)}</b><br><span style="font-size:11.5px;color:var(--mut)">${esc(l.name)}</span></td>
+                  <td>${roleChip(l.role)}</td>
+                  <td>${esc(l.location)}</td>
+                  <td>${esc(l.device)} · <span style="color:var(--mut)">${esc(l.page)}</span></td>
+                  <td><span class="chip ${l.status === 'success' ? 'ok' : 'danger'}">${l.status === 'success' ? 'Thành công' : 'Thất bại'}</span></td>
+                </tr>
+              `).join('') : '<tr><td colspan="6" style="text-align:center;color:var(--mut);padding:20px">Chưa có nhật ký đăng nhập.</td></tr>'}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="toolbar" style="justify-content:space-between">
+          <h3 style="color:var(--pine)">3. Hoạt động sử dụng Web — chỉ Học sinh &amp; Giáo viên (${activityLogs.length})</h3>
+          <select class="fsel" id="dbActRoleSel">
+            <option value="all" ${dbActivityRoleFilter === 'all' ? 'selected' : ''}>Học sinh &amp; Giáo viên</option>
+            <option value="student" ${dbActivityRoleFilter === 'student' ? 'selected' : ''}>Chỉ Học sinh</option>
+            <option value="teacher" ${dbActivityRoleFilter === 'teacher' ? 'selected' : ''}>Chỉ Giáo viên</option>
+          </select>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Thời điểm</th><th>Người dùng</th><th>Vai trò</th><th>Hoạt động</th><th>Chi tiết</th><th>Trang</th></tr></thead>
+            <tbody>
+              ${activityLogs.length ? activityLogs.map(a => `
+                <tr>
+                  <td>${esc(fmtDT(a.timestamp))}</td>
+                  <td><b>${esc(a.name)}</b><br><span style="font-size:11.5px;color:var(--mut)">${esc(a.username)}</span></td>
+                  <td>${roleChip(a.role)}</td>
+                  <td><b>${esc(a.action)}</b></td>
+                  <td>${esc(a.detail || '—')}</td>
+                  <td><code>${esc(a.page)}</code></td>
+                </tr>
+              `).join('') : '<tr><td colspan="6" style="text-align:center;color:var(--mut);padding:20px">Chưa có hoạt động sử dụng web nào.</td></tr>'}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    `;
+
+    document.getElementById('togglePassBtn').addEventListener('click', () => { dbShowPasswords = !dbShowPasswords; render(); });
+    document.getElementById('dbLoginRoleSel').addEventListener('change', e => { dbLoginRoleFilter = e.target.value; render(); });
+    document.getElementById('dbActRoleSel').addEventListener('change', e => { dbActivityRoleFilter = e.target.value; render(); });
+    document.getElementById('exportDbBtn').addEventListener('click', () => {
+      if (!window.SportCoachDB) return;
+      const blob = new Blob([SportCoachDB.exportJSON()], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'sportcoach_database.json';
+      a.click();
+      URL.revokeObjectURL(url);
+      toast('⬇️ Đã xuất file sportcoach_database.json');
+    });
+  }
 }
 
 function openModal(html) {
@@ -608,6 +747,9 @@ document.getElementById('hamBtn').addEventListener('click', () => {
   document.getElementById('adminSide').classList.toggle('open');
   document.getElementById('sideScrim').classList.toggle('show');
 });
+document.getElementById('sideCollapseBtn').addEventListener('click', () => {
+  document.getElementById('adminShell').classList.toggle('side-collapsed');
+});
 document.getElementById('sideScrim').addEventListener('click', () => {
   document.getElementById('adminSide').classList.remove('open');
   document.getElementById('sideScrim').classList.remove('show');
@@ -630,9 +772,24 @@ document.getElementById('adminLoginForm').addEventListener('submit', e => {
   eWrap.classList.remove('invalid');
   pWrap.classList.remove('invalid');
 
-  if (em !== 'admin@sportcoach.edu.vn') { eWrap.classList.add('invalid'); return; }
-  if (pw !== 'admin123') { pWrap.classList.add('invalid'); return; }
+  const adminAcc = window.SportCoachDB ? SportCoachDB.findAccount(em) : null;
+  const expectedEmail = adminAcc && adminAcc.role === 'admin' ? adminAcc.username.toLowerCase() : 'admin@sportcoach.edu.vn';
+  const expectedPass = adminAcc && adminAcc.role === 'admin' ? adminAcc.password : 'admin123';
 
+  if (em !== expectedEmail) {
+    eWrap.classList.add('invalid');
+    if (window.SportCoachDB) SportCoachDB.logLogin({ username: em || 'unknown', name: 'Quản trị viên', role: 'admin', page: 'admin.html', status: 'failed' });
+    return;
+  }
+  if (pw !== expectedPass) {
+    pWrap.classList.add('invalid');
+    if (window.SportCoachDB) SportCoachDB.logLogin({ username: em, name: 'Quản trị viên', role: 'admin', page: 'admin.html', status: 'failed' });
+    return;
+  }
+
+  if (window.SportCoachDB) {
+    SportCoachDB.logLogin({ username: em, name: adminAcc ? adminAcc.name : 'Quản trị viên', role: 'admin', page: 'admin.html', status: 'success' });
+  }
   sessionStorage.setItem(SESSION_KEY, 'ok');
   unlockAdmin();
   toast('✔ Đăng nhập Quản trị viên thành công.');

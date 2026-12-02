@@ -85,18 +85,22 @@ h1,h2,h3.brand{font-family:'Bungee','Be Vietnam Pro',sans-serif;font-weight:400;
 .shell{min-height:100vh}
 .side{position:fixed;inset:0 auto 0 0;width:var(--side-w);z-index:60;display:flex;flex-direction:column;
   background:linear-gradient(175deg,var(--pine) 0%,var(--pine-2) 70%,#0d3320 100%);color:#dcead9;
-  border-right:1px solid rgba(163,230,53,.15);overflow-y:auto;transition:transform .3s cubic-bezier(.22,1,.36,1)}
+  border-right:1px solid rgba(163,230,53,.15);overflow-y:auto;transition:width .28s cubic-bezier(.22,1,.36,1),transform .3s cubic-bezier(.22,1,.36,1)}
 .side .brandline{padding:20px 20px 16px;margin:0;border-bottom:1px dashed rgba(163,230,53,.2)}
 .side .brandmark{width:42px;height:42px;font-size:21px;border-radius:12px}
 .side .bt{font-size:16px}
 .side .bs{font-size:9.5px}
-.side-role{margin:16px 16px 6px;padding:11px 14px;border-radius:13px;display:flex;gap:11px;align-items:center;
+.side-role{margin:0;padding:10px 12px;border-radius:13px;display:flex;gap:10px;align-items:center;
   background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1)}
-.side-role .av{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:13px;color:#fff;flex:0 0 auto}
+.side-role .av{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:13px;color:#fff;flex:0 0 auto;overflow:hidden}
+.side-role .av img{width:100%;height:100%;object-fit:cover;display:block}
+.sr-profile-btn{display:flex;gap:10px;align-items:center;min-width:0;flex:1;text-align:left;padding:2px;border-radius:10px;transition:background .18s}
+.sr-profile-btn:hover{background:rgba(255,255,255,.08)}
 .side-role.t .av{background:linear-gradient(140deg,var(--orange),var(--gold))}
 .side-role.s .av{background:linear-gradient(140deg,var(--blue),var(--cyan))}
-.side-role b{font-size:13px;display:block;line-height:1.3}
-.side-role span{font-size:11px;color:#9fc3a8}
+.side-role .sr-info{min-width:0;flex:1}
+.side-role b{font-size:13px;display:block;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.side-role span{font-size:11px;color:#9fc3a8;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .side nav{padding:12px 14px;display:flex;flex-direction:column;gap:5px;flex:1}
 .side nav .navlabel{font-size:10px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:#7fa587;padding:10px 10px 4px}
 .snav{display:flex;align-items:center;gap:12px;padding:11px 13px;border-radius:12px;font-weight:600;font-size:13.5px;color:#c4d8c2;transition:background .18s,color .18s,transform .18s;position:relative}
@@ -106,10 +110,10 @@ h1,h2,h3.brand{font-family:'Bungee','Be Vietnam Pro',sans-serif;font-weight:400;
 .snav.active::before{content:"";position:absolute;left:-14px;top:20%;bottom:20%;width:4px;border-radius:0 4px 4px 0;background:var(--lime)}
 .snav .badge{margin-left:auto;background:var(--orange);color:#fff;font-size:10.5px;font-weight:800;padding:2px 8px;border-radius:999px}
 .side-foot{padding:14px 16px;border-top:1px dashed rgba(163,230,53,.2)}
-.logout-btn{display:flex;width:100%;gap:10px;align-items:center;padding:11px 13px;border-radius:12px;font-weight:700;font-size:13px;color:#f0b9c4;transition:background .18s}
-.logout-btn:hover{background:rgba(225,29,72,.16)}
-.logout-btn svg{width:18px;height:18px}
-.mainwrap{margin-left:var(--side-w);min-height:100vh;display:flex;flex-direction:column}
+.logout-btn{display:inline-flex;flex:0 0 auto;gap:5px;align-items:center;padding:7px 10px;border-radius:9px;font-weight:700;font-size:12px;color:#f5c2cd;background:rgba(225,29,72,.14);border:1px solid rgba(225,29,72,.28);transition:background .18s}
+.logout-btn:hover{background:rgba(225,29,72,.28)}
+.logout-btn svg{width:15px;height:15px}
+.mainwrap{margin-left:var(--side-w);min-height:100vh;display:flex;flex-direction:column;transition:margin-left .28s cubic-bezier(.22,1,.36,1)}
 .topbar{position:sticky;top:0;z-index:50;height:var(--top-h);display:flex;align-items:center;gap:14px;padding:0 26px;
   background:rgba(243,244,238,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
 .topbar .crumb{font-size:12px;color:var(--mut);font-weight:600}
@@ -122,6 +126,22 @@ h1,h2,h3.brand{font-family:'Bungee','Be Vietnam Pro',sans-serif;font-weight:400;
 .ticon:hover{border-color:var(--green);color:var(--green);transform:translateY(-2px)}
 .ticon svg{width:19px;height:19px}
 .hambtn{display:none}
+.side-collapse-btn{display:grid}
+@media (min-width:921px){
+  .shell.side-collapsed{--side-w:76px}
+  .shell.side-collapsed .side .brandline{padding:18px 12px 14px;justify-content:center}
+  .shell.side-collapsed .side .brandline > div:last-child{display:none}
+  .shell.side-collapsed .side nav{padding:12px 10px}
+  .shell.side-collapsed .side nav .navlabel{display:none}
+  .shell.side-collapsed .snav{justify-content:center;padding:11px}
+  .shell.side-collapsed .snav span:not(.badge){display:none}
+  .shell.side-collapsed .snav .badge{position:absolute;top:4px;right:4px;padding:1px 5px;font-size:9.5px}
+  .shell.side-collapsed .side-foot{padding:12px 10px}
+  .shell.side-collapsed .side-role{flex-direction:column;padding:8px 6px;gap:8px}
+  .shell.side-collapsed .sr-profile-btn{justify-content:center;flex:none}
+  .shell.side-collapsed .side-role .sr-info{display:none}
+  .shell.side-collapsed .logout-btn{padding:6px 8px;font-size:11px}
+}
 .page{padding:28px 26px 60px;max-width:1240px;width:100%;margin:0 auto;animation:pagein .45s cubic-bezier(.22,1,.36,1)}
 @keyframes pagein{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 .side-scrim{position:fixed;inset:0;z-index:55;background:rgba(12,43,24,.5);backdrop-filter:blur(3px);opacity:0;pointer-events:none;transition:opacity .25s}
@@ -366,6 +386,25 @@ select.sortsel{padding:10px 14px;border-radius:13px;border:1.5px solid var(--lin
 .sup-reply{margin-top:10px;padding:10px 12px;border-radius:11px;background:#f1f7ec;border-left:3.5px solid var(--green);font-size:12.5px;line-height:1.5}
 .sup-reply b{color:var(--green-deep);display:block;margin-bottom:3px;font-size:12px}
 @media (max-width:960px){.sup-grid{grid-template-columns:1fr}}
+/* ============ GIAO DIỆN GIẢI ĐẤU & SỰ KIỆN THỂ THAO ============ */
+.tour-live-bar{display:flex;align-items:center;gap:12px;padding:13px 18px;border-radius:15px;background:linear-gradient(110deg,#fff5f0,#fff9f2);border:1.5px solid #f7b89c;margin-bottom:18px;flex-wrap:wrap}
+.live-dot{width:10px;height:10px;border-radius:50%;background:#ef4444;flex:0 0 auto;box-shadow:0 0 0 0 rgba(239,68,68,.55);animation:livepulse 1.4s infinite}
+@keyframes livepulse{0%{box-shadow:0 0 0 0 rgba(239,68,68,.55)}70%{box-shadow:0 0 0 8px rgba(239,68,68,0)}100%{box-shadow:0 0 0 0 rgba(239,68,68,0)}}
+.tour-clock{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:var(--pine);color:#a3e635;font-size:12.5px;font-weight:800;font-variant-numeric:tabular-nums}
+.tour-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px;margin-bottom:24px}
+.tour-card{padding:18px;display:flex;flex-direction:column;gap:10px}
+.tour-card.is-live{border-color:#fca5a5;background:linear-gradient(180deg,#fffbfa,#ffffff)}
+.tour-card.sel{border-color:var(--orange);box-shadow:0 10px 24px -12px rgba(244,99,46,.45)}
+.winner-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 13px;border-radius:12px;background:#f8faf4;border:1px solid var(--line);margin-bottom:8px;flex-wrap:wrap}
+.winner-row.has-prize{background:linear-gradient(110deg,#fffbeb,#f8faf4);border-color:#f5d57a}
+/* ============ GIAO DIỆN HỒ SƠ TÀI KHOẢN ============ */
+.profile-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:20px;align-items:start}
+.profile-av-wrap{display:flex;align-items:center;gap:16px;padding:14px 16px;border-radius:14px;background:#f7faf3;border:1.5px dashed var(--line);margin-bottom:18px;flex-wrap:wrap}
+.profile-av-lg{width:74px;height:74px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:24px;color:#fff;flex:0 0 auto;overflow:hidden;box-shadow:0 8px 20px -8px rgba(14,122,61,.45)}
+.profile-av-lg.t{background:linear-gradient(140deg,var(--orange),var(--gold))}
+.profile-av-lg.s{background:linear-gradient(140deg,var(--blue),var(--cyan))}
+.profile-av-lg img{width:100%;height:100%;object-fit:cover;display:block}
+@media (max-width:960px){.profile-grid{grid-template-columns:1fr}}
 .seg{display:flex;gap:6px}
 .seg button{flex:1;padding:9px 4px;border-radius:10px;border:1.5px solid var(--line);background:#fbfcf8;font-weight:800;font-size:13px;color:var(--mut);transition:all .15s}
 .seg button.on{background:linear-gradient(110deg,var(--green-hi),var(--green-deep));color:#fff;border-color:var(--green-deep)}
@@ -433,6 +472,7 @@ select.sortsel{padding:10px 14px;border-radius:13px;border:1.5px solid var(--lin
   .side.open{transform:none}
   .mainwrap{margin-left:0}
   .hambtn{display:grid}
+  .side-collapse-btn{display:none}
   .login{grid-template-columns:1fr}
   .login-left{padding:36px 26px 10px}
   .login-right{padding:26px 26px 46px}
@@ -460,6 +500,7 @@ select.sortsel{padding:10px 14px;border-radius:13px;border:1.5px solid var(--lin
 <div id="undoZone"></div>
 <div class="chart-tip" id="chartTip"></div>
 
+<script src="db.js"></script>
 <script>
 (function(){
 "use strict";
@@ -496,7 +537,8 @@ const I={
  chev:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>',
  menu:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>',
  sndOn:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor" stroke="none"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>',
- sndOff:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor" stroke="none"/><path d="m15 9 6 6M21 9l-6 6"/></svg>'
+ sndOff:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor" stroke="none"/><path d="m15 9 6 6M21 9l-6 6"/></svg>',
+ trophy:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>'
 };
 
 /* ================= SEED DATA ================= */
@@ -582,10 +624,38 @@ function seed(){
   {id:'q1',student:'Nguyễn Thu Hà',className:'10A1',topic:'Kỹ thuật động tác',question:'Thầy ơi khi tiếp đất bật nhảy tại chỗ em hay bị mỏi nhẹ đầu gối, cần lưu ý góc khuỵu gối như thế nào ạ?',date:isoAdd(-2),status:'answered',reply:'Em nhớ tiếp đất bằng mũi chân trước rồi mới hạ gót, đồng thời khuỵu gối khoảng 120–130 độ để giảm chấn, không khóa khớp gối nhé.',replyDate:isoAdd(-1)},
   {id:'q2',student:'Nguyễn Thu Hà',className:'10A1',topic:'Quy định quay & nộp video',question:'Video chống đẩy em quay góc nghiêng 45 độ hay quay ngang toàn thân để thầy dễ chấm hơn ạ?',date:isoAdd(0),status:'pending',reply:'',replyDate:''}
  ];
+ const msOff=m=>new Date(Date.now()+m*60000).toISOString();
+ const nationalEvents=[
+  {id:'ne1',title:'Hội khỏe Phù Đổng Toàn quốc — Chung kết Điền kinh',sport:'Điền kinh',province:'Hà Nội · Toàn quốc',venue:'Sân vận động Mỹ Đình',startTime:msOff(-45),endTime:msOff(120),participants:1240,joinedBy:['Nguyễn Thu Hà','Trần Minh Đức'],liveNote:'Đang thi đấu nội dung chạy 100m & bật xa THPT'},
+  {id:'ne2',title:'Giải Bơi lội Học sinh Mở rộng TP.HCM',sport:'Bơi lội',province:'TP. Hồ Chí Minh',venue:'CLB Bơi Phú Thọ',startTime:msOff(-20),endTime:msOff(95),participants:380,joinedBy:[],liveNote:'Đang diễn ra lượt bơi chung kết 50m ếch'},
+  {id:'ne3',title:'Giải Bóng đá Học đường Khu vực Miền Trung',sport:'Bóng đá',province:'Đà Nẵng',venue:'Trung tâm TDTT Hòa Xuân',startTime:msOff(95),endTime:msOff(320),participants:520,joinedBy:[],liveNote:'Chuẩn bị khai mạc vòng bảng khu vực'},
+  {id:'ne4',title:'Liên hoan Thể dục Nhịp điệu Trẻ Toàn quốc',sport:'Thể dục nhịp điệu',province:'Cần Thơ · Toàn quốc',venue:'Nhà thi đấu Đa năng Cần Thơ',startTime:msOff(-360),endTime:msOff(-60),participants:640,joinedBy:['Nguyễn Thu Hà'],liveNote:'Đã bế mạc & trao giải toàn đoàn'}
+ ];
+ const tournaments=[
+  {id:'t1',title:'Giải Bật xa & Sức bền Khối 10',sport:'Điền kinh',creator:'Trần Minh Đức',scope:'Khối 10',startTime:msOff(-30),endTime:msOff(90),maxParticipants:40,
+   participants:[
+    {name:'Nguyễn Thu Hà',className:'10A1',joinedAt:isoAdd(-1),score:'192 cm',prize:''},
+    {name:'Lê Quốc Bảo',className:'10A2',joinedAt:isoAdd(-1),score:'198 cm',prize:''},
+    {name:'Phạm Ngọc Mai',className:'10A1',joinedAt:isoAdd(0),score:'185 cm',prize:''}
+   ]},
+  {id:'t2',title:'Hội thi Squat & Chống đẩy Tuần 14',sport:'Thể lực',creator:'Trần Minh Đức',scope:'Toàn trường',startTime:msOff(180),endTime:msOff(420),maxParticipants:60,
+   participants:[
+    {name:'Đỗ Hoàng Nam',className:'10A3',joinedAt:isoAdd(0),score:'—',prize:''}
+   ]},
+  {id:'t3',title:'Giải Chạy 30m Tốc độ Tháng 11',sport:'Điền kinh',creator:'Trần Minh Đức',scope:'Lớp 10A1',startTime:msOff(-1440),endTime:msOff(-1200),maxParticipants:35,
+   participants:[
+    {name:'Nguyễn Thu Hà',className:'10A1',joinedAt:isoAdd(-2),score:'5.8s',prize:'🥇 Giải Nhất'},
+    {name:'Trần Đức Anh',className:'10A3',joinedAt:isoAdd(-2),score:'6.0s',prize:'🥈 Giải Nhì'},
+    {name:'Vũ Khánh Linh',className:'10A2',joinedAt:isoAdd(-2),score:'6.2s',prize:'🥉 Giải Ba'}
+   ]}
+ ];
  return {
   v:1, session:{role:null},
-  users:{teacher:{name:'Trần Minh Đức',title:'GV Giáo dục thể chất · THPT Nguyễn Du'},student:{name:'Nguyễn Thu Hà',title:'Học sinh lớp 10A1'}},
-  videos,weeks,submissions,diary,fitness,questions,
+  users:{
+   teacher:{name:'Trần Minh Đức',title:'GV Giáo dục thể chất · THPT Nguyễn Du',username:'duc.gv@school.edu.vn',birthYear:1990,gmail:'tranminhduc.gdtc@gmail.com',className:'Tổ GDTC · Khối 10',school:'THPT Nguyễn Du',joinedAt:'2025-09-05',avatar:''},
+   student:{name:'Nguyễn Thu Hà',title:'Học sinh lớp 10A1',username:'thuha.10a1@school.edu.vn',birthYear:2009,gmail:'nguyenthuha.10a1@gmail.com',className:'10A1',school:'THPT Nguyễn Du',joinedAt:'2025-09-08',avatar:''}
+  },
+  videos,weeks,submissions,diary,fitness,questions,nationalEvents,tournaments,
   classAvg:{jump:180,sprint:6.0,situps:36,reach:12,endurance:1050},
   classJump:[168,171,173,176,178,180,182,184],
   progress:{}
@@ -600,7 +670,7 @@ const api={
  wait:()=>new Promise(r=>setTimeout(r,120+Math.random()*260)),
  async load(){
   await this.wait();
-  try{const raw=localStorage.getItem(KEY);if(raw){const p=JSON.parse(raw);if(p&&p.v===1){const clsMap={s1:'10A1',s2:'10A2',s3:'10A1',s4:'10A3',s5:'10A2',s6:'10A1',s7:'10A3',s8:'10A1'};if(Array.isArray(p.submissions))p.submissions.forEach(s=>{if(!s.className)s.className=clsMap[s.id]||'10A1';});if(!Array.isArray(p.questions))p.questions=seed().questions;return p;}}}catch(e){}
+  try{const raw=localStorage.getItem(KEY);if(raw){const p=JSON.parse(raw);if(p&&p.v===1){const clsMap={s1:'10A1',s2:'10A2',s3:'10A1',s4:'10A3',s5:'10A2',s6:'10A1',s7:'10A3',s8:'10A1'};if(Array.isArray(p.submissions))p.submissions.forEach(s=>{if(!s.className)s.className=clsMap[s.id]||'10A1';});const sd=seed();if(!p.users)p.users=sd.users;['teacher','student'].forEach(r=>{p.users[r]=Object.assign({},sd.users[r],p.users[r]||{});});if(!Array.isArray(p.questions))p.questions=sd.questions;if(!Array.isArray(p.nationalEvents))p.nationalEvents=sd.nationalEvents;if(!Array.isArray(p.tournaments))p.tournaments=sd.tournaments;return p;}}}catch(e){}
   return seed();
  },
  _saving:0,
@@ -612,6 +682,13 @@ const api={
  }
 };
 function persist(){api.save().catch(()=>toast('⚠️ Không lưu được dữ liệu.'));}
+function logWebActivity(action,detail,page){
+ const role=db&&db.session?db.session.role:null;
+ if(!window.SportCoachDB||(role!=='student'&&role!=='teacher'))return;
+ const u=db.users&&db.users[role]?db.users[role]:{name:role};
+ const uname=db.session.username||(role==='teacher'?'duc.gv@school.edu.vn':'thuha.10a1@school.edu.vn');
+ SportCoachDB.logActivity({username:uname,name:u.name,role,action,detail:detail||'',page:page||location.hash||'#/'+role+'/home'});
+}
 function setSync(busy){const el=$('#sync');if(el){el.classList.toggle('busy',busy);el.querySelector('span:last-child').textContent=busy?'Đang đồng bộ…':'Đã đồng bộ';}}
 
 /* ================= ÂM THANH TƯƠNG TÁC ================= */
@@ -862,7 +939,9 @@ const ui={
  metric:'jump',
  diary:{intensity:3,feel:'good'},
  expanded:null,
- drawerVideo:null,drawerWeek:null
+ drawerVideo:null,drawerWeek:null,
+ sideCollapsed:(()=>{try{return localStorage.getItem('sportcoach_side_collapsed')==='1';}catch(e){return false;}})(),
+ tour:{filter:'all',sel:null}
 };
 const METRICS={
  jump:{label:'Bật xa tại chỗ',unit:' cm',color:HUES[0],goal:200,better:'up',icon:'🦵'},
@@ -878,6 +957,31 @@ const BLOCK_META={warm:{label:'Khởi động',color:'#f5b301',emoji:'🔆'},mai
 function weekItemCount(w){return w.blocks.reduce((a,b)=>a+b.items.length,0);}
 function weekDoneCount(w){return w.blocks.reduce((a,b)=>a+b.items.filter(i=>db.progress[w.id+':'+i.id]).length,0);}
 function pendingCount(){return db.submissions.filter(s=>s.status==='pending').length;}
+function eventStatus(ev){
+ const now=Date.now(),st=Date.parse(ev.startTime),en=Date.parse(ev.endTime);
+ if(now>=st&&now<=en){
+  const left=Math.max(1,Math.ceil((en-now)/60000));
+  return{code:'live',label:'🔴 Đang diễn ra',cls:'danger',timeText:'Còn '+Math.floor(left/60)+'h '+String(left%60).padStart(2,'0')+'p'};
+ }
+ if(now<st){
+  const wait=Math.max(1,Math.ceil((st-now)/60000));
+  return{code:'upcoming',label:'🟡 Sắp diễn ra',cls:'warn',timeText:'Bắt đầu sau '+Math.floor(wait/60)+'h '+String(wait%60).padStart(2,'0')+'p'};
+ }
+ return{code:'ended',label:'⚪ Đã kết thúc',cls:'mut',timeText:'Đã kết thúc'};
+}
+function liveTournamentsCount(){
+ const ev=(db.nationalEvents||[]).filter(e=>eventStatus(e).code==='live').length;
+ const tr=(db.tournaments||[]).filter(t=>eventStatus(t).code==='live').length;
+ return ev+tr;
+}
+function liveJoinedEvents(role){
+ if(!role||!db.users[role])return [];
+ const me=db.users[role].name;
+ const out=[];
+ (db.nationalEvents||[]).forEach(e=>{if(eventStatus(e).code==='live'&&Array.isArray(e.joinedBy)&&e.joinedBy.includes(me))out.push({kind:'Quốc gia',title:e.title,venue:e.province});});
+ (db.tournaments||[]).forEach(t=>{if(eventStatus(t).code==='live'&&((t.participants||[]).some(p=>p.name===me)||t.creator===me))out.push({kind:'Trường',title:t.title,venue:t.scope});});
+ return out;
+}
 function gradeTotal(sc){return Math.round((sc.posture*.3+sc.range*.3+sc.rhythm*.2+sc.finish*.2)*10)/10;}
 function gradeLabel(t){return t>=8.5?['Xuất sắc','ok']:t>=7?['Tốt','blue']:t>=5?['Đạt','warn']:['Chưa đạt','danger'];}
 function streak(){let n=0;for(let i=0;i<60;i++){const d=isoAdd(-i);if(db.diary.some(e=>e.date===d))n++;else if(i>0)break;}return n;}
@@ -899,14 +1003,16 @@ const NAVS={
   {sub:'home',label:'Tổng quan',icon:'home'},
   {sub:'plans',label:'Giáo án theo tuần',icon:'cal'},
   {sub:'library',label:'Thư viện động tác',icon:'video'},
-  {sub:'grading',label:'Chấm điểm kỹ thuật',icon:'clip',badge:()=>pendingCount()}
+  {sub:'grading',label:'Chấm điểm kỹ thuật',icon:'clip',badge:()=>pendingCount()},
+  {sub:'tournaments',label:'Giải đấu',icon:'trophy',badge:()=>liveTournamentsCount()}
  ],
  student:[
   {sub:'home',label:'Học tuần này',icon:'home'},
   {sub:'library',label:'Thư viện động tác',icon:'video'},
   {sub:'diary',label:'Nhật ký luyện tập',icon:'book'},
   {sub:'progress',label:'Tiến độ thể lực',icon:'chart'},
-  {sub:'supervision',label:'Giám sát & Kiểm tra',icon:'clip'}
+  {sub:'supervision',label:'Giám sát & Kiểm tra',icon:'clip'},
+  {sub:'tournaments',label:'Giải đấu',icon:'trophy',badge:()=>liveTournamentsCount()}
  ]
 };
 const TITLES={
@@ -914,13 +1020,19 @@ const TITLES={
  'teacher/plans':['Soạn giảng','Giáo án theo tuần'],
  'teacher/library':['Tư liệu giảng dạy','Thư viện video động tác'],
  'teacher/grading':['Đánh giá học sinh','Chấm điểm kỹ thuật'],
+ 'teacher/tournaments':['Thi đấu & Sự kiện','Giải đấu thể thao'],
+ 'teacher/profile':['Tài khoản','Hồ sơ cá nhân'],
  'student/home':['Học tập','Bài học tuần này'],
  'student/library':['Ôn tập','Thư viện video động tác'],
  'student/diary':['Tự luyện','Nhật ký luyện tập'],
  'student/progress':['Theo dõi','Tiến độ thể lực'],
- 'student/supervision':['Giám sát & Kiểm tra','Nộp bài video & Hỏi giáo viên']
+ 'student/supervision':['Giám sát & Kiểm tra','Nộp bài video & Hỏi giáo viên'],
+ 'student/tournaments':['Thi đấu & Sự kiện','Giải đấu thể thao'],
+ 'student/profile':['Tài khoản','Hồ sơ cá nhân']
 };
+let tourTimer=null;
 function cleanup(){
+ if(tourTimer){clearInterval(tourTimer);tourTimer=null;}
  players.forEach(p=>p.destroy());players.clear();
  for(const k in playerMap)delete playerMap[k];
  charts.length=0;hideTip();
@@ -930,20 +1042,22 @@ function shellHTML(r){
  const role=db.session.role,u=db.users[role];
  const navs=NAVS[role].map(n=>{
   const b=n.badge?n.badge():0;
-  return '<a class="snav'+(r.sub===n.sub?' active':'')+'" href="#/'+role+'/'+n.sub+'">'+I[n.icon]+'<span>'+n.label+'</span>'+(b?'<span class="badge">'+b+'</span>':'')+'</a>';
+  return '<a class="snav'+(r.sub===n.sub?' active':'')+'" href="#/'+role+'/'+n.sub+'" title="'+esc(n.label)+'">'+I[n.icon]+'<span>'+n.label+'</span>'+(b?'<span class="badge">'+b+'</span>':'')+'</a>';
  }).join('');
  const t=TITLES[role+'/'+r.sub]||['',''];
- return '<div class="shell">'
+ return '<div class="shell'+(ui.sideCollapsed?' side-collapsed':'')+'">'
  +'<div class="side-scrim" id="sideScrim" data-action="side-close"></div>'
  +'<aside class="side" id="side">'
  +'<div class="brandline"><div class="brandmark">🏅</div><div><div class="bt">SPORTCOACH</div><div class="bs">Giáo dục thể chất</div></div></div>'
- +'<div class="side-role '+(role==='teacher'?'t':'s')+'"><div class="av">'+esc(initials(u.name))+'</div><div><b>'+esc(u.name)+'</b><span>'+esc(u.title)+'</span></div></div>'
  +'<nav><div class="navlabel">'+(role==='teacher'?'Giảng dạy':'Học tập')+'</div>'+navs+'</nav>'
- +'<div class="side-foot"><button class="logout-btn" data-action="logout">'+I.out+'<span>Đăng xuất / đổi vai trò</span></button></div>'
+ +'<div class="side-foot">'
+ +'<div class="side-role '+(role==='teacher'?'t':'s')+'"><button type="button" class="sr-profile-btn" data-action="open-profile" title="Xem hồ sơ tài khoản"><div class="av">'+(u.avatar?'<img src="'+esc(u.avatar)+'" alt="">':esc(initials(u.name)))+'</div><div class="sr-info"><b>'+esc(u.name)+'</b><span>'+esc(u.title)+'</span></div></button><button class="logout-btn" data-action="logout" title="Đăng xuất">'+I.out+'<span>log</span></button></div>'
+ +'</div>'
  +'</aside>'
  +'<div class="mainwrap">'
  +'<header class="topbar">'
  +'<button class="ticon hambtn" data-action="side-open" aria-label="Mở menu">'+I.menu+'</button>'
+ +'<button class="ticon side-collapse-btn" data-action="side-collapse" title="Thu gọn / mở rộng thanh bên" aria-label="Thu gọn hoặc mở rộng thanh bên">'+I.menu+'</button>'
  +'<div class="crumb">'+esc(t[0])+'<b>'+esc(t[1])+'</b></div>'
  +'<div class="spacer"></div>'
  +'<div class="sync" id="sync"><span class="sd"></span><span>Đã đồng bộ</span></div>'
@@ -965,6 +1079,10 @@ function render(){
  $('#page').innerHTML=pg.html();
  if(pg.mount)pg.mount();
  window.scrollTo(0,0);
+ if(r.page==='student'||r.page==='teacher'){
+  const t=TITLES[key]||[r.page,r.sub];
+  if(render._lastKey!==key){render._lastKey=key;logWebActivity('Xem trang',t[1],'#/'+key);}
+ }
 }
 function refresh(){ // Chỉ dựng lại vùng nội dung, giữ nguyên thanh điều hướng và tiêu đề.
  const r=route();if(r.page==='login'){render();return;}
@@ -1004,6 +1122,7 @@ PAGES.login={
   +'<button class="role-card student" data-action="login" data-role="student"><span class="ric">🎓</span><span><b>Học sinh</b><span>Nguyễn Thu Hà · Lớp 10A1 · Học tuần 13, ghi nhật ký và xem biểu đồ thể lực 8 tuần.</span></span><span class="go">→</span></button>'
   +'<div class="login-feats"><span>📅 Giáo án tuần</span><span>🎬 Video động tác</span><span>📝 Chấm kỹ thuật</span><span>📔 Nhật ký</span><span>📈 Biểu đồ thể lực</span></div>'
   +'<div class="login-note"><span class="dot"></span> Dữ liệu demo qua mock API · tự lưu trên trình duyệt của bạn</div>'
+  +'<div style="margin-top:8px"><a href="index.html" style="color:var(--lime);font-weight:700;font-size:12.5px">← Quay lại Trang chủ</a></div>'
   +'</div></div>';
  },
  mount(){
@@ -1497,14 +1616,203 @@ function diaryEditHTML(e){
  +'<button class="btn btn-p" type="submit" style="width:100%">💾 Lưu thay đổi</button></form></div>';
 }
 
+/* ================= TRANG GIẢI ĐẤU & SỰ KIỆN THỂ THAO ================= */
+function fmtClockVN(d){
+ return d.toLocaleTimeString('vi-VN',{hour12:false})+' · '+d.toLocaleDateString('vi-VN');
+}
+function fmtDTShort(iso){
+ try{const d=new Date(iso);return d.toLocaleTimeString('vi-VN',{hour:'2-digit',minute:'2-digit'})+' '+d.toLocaleDateString('vi-VN');}catch(e){return iso;}
+}
+function tourFormHTML(){
+ const d1=new Date(Date.now()+60*60000),d2=new Date(Date.now()+240*60000);
+ const toLocal=d=>new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,16);
+ return '<div class="modal-head"><h3>🏆 Tạo sự kiện / giải đấu mới</h3><button class="xbtn" data-action="close-modal">'+I.x+'</button></div>'
+ +'<div class="modal-body"><form data-form="tour-create">'
+ +'<div class="field" id="tTitleField"><label>Tên giải đấu / sự kiện *</label><input name="title" placeholder="VD: Giải Bật xa Khối 10 mở rộng"><span class="err">Nhập tên giải đấu (≥ 4 ký tự).</span></div>'
+ +'<div class="frow"><div class="field"><label>Môn thể thao</label><select name="sport"><option>Điền kinh</option><option>Thể lực</option><option>Bóng đá</option><option>Bơi lội</option><option>Thể dục nhịp điệu</option></select></div>'
+ +'<div class="field"><label>Phạm vi tổ chức</label><input name="scope" value="Toàn trường" placeholder="VD: Khối 10 / Lớp 10A1"></div></div>'
+ +'<div class="frow"><div class="field"><label>Bắt đầu</label><input type="datetime-local" name="startTime" value="'+toLocal(d1)+'"></div>'
+ +'<div class="field"><label>Kết thúc</label><input type="datetime-local" name="endTime" value="'+toLocal(d2)+'"></div></div>'
+ +'<div class="field"><label>Số lượng VĐV tối đa</label><input type="number" name="maxParticipants" min="5" max="500" value="40"></div>'
+ +'<button class="btn btn-p" type="submit" style="width:100%">🏆 Tạo &amp; công bố giải đấu</button></form></div>';
+}
+function awardModalHTML(tId,pIdx){
+ const t=(db.tournaments||[]).find(x=>x.id===tId);if(!t||!t.participants[pIdx])return '';
+ const p=t.participants[pIdx];
+ const PRIZES=['','🥇 Giải Nhất','🥈 Giải Nhì','🥉 Giải Ba','🏅 Khuyến khích'];
+ return '<div class="modal-head"><h3>🏅 Cập nhật thành tích &amp; Trao giải</h3><button class="xbtn" data-action="close-modal">'+I.x+'</button></div>'
+ +'<div class="modal-body"><form data-form="tour-award" data-t="'+t.id+'" data-i="'+pIdx+'">'
+ +'<p style="font-size:13.5px;margin-bottom:14px">Thí sinh: <b>'+esc(p.name)+'</b> ('+esc(p.className)+') — <b>'+esc(t.title)+'</b></p>'
+ +'<div class="field"><label>Thành tích / Điểm số</label><input name="score" value="'+esc(p.score==='—'?'':p.score)+'" placeholder="VD: 195 cm hoặc 5.8s hoặc 9.0/10"></div>'
+ +'<div class="field"><label>Danh hiệu / Giải thưởng</label><select name="prize">'+PRIZES.map(pr=>'<option value="'+esc(pr)+'"'+(p.prize===pr?' selected':'')+'>'+(pr||'— Chưa xếp giải —')+'</option>').join('')+'</select></div>'
+ +'<button class="btn btn-o" type="submit" style="width:100%">💾 Lưu kết quả &amp; trao giải</button></form></div>';
+}
+function tournamentsHTML(role){
+ const me=db.users[role]?db.users[role].name:'';
+ const isTeacher=role==='teacher';
+ const f=ui.tour.filter;
+ const events=(db.nationalEvents||[]).filter(e=>f==='all'||eventStatus(e).code===f);
+ const tours=(db.tournaments||[]).slice();
+ if(!ui.tour.sel||!tours.find(t=>t.id===ui.tour.sel))ui.tour.sel=tours.length?tours[0].id:null;
+ const selT=tours.find(t=>t.id===ui.tour.sel);
+ const liveJoined=liveJoinedEvents(role);
+ const totalPart=tours.reduce((a,t)=>a+(t.participants?t.participants.length:0),0);
+ const totalAwarded=tours.reduce((a,t)=>a+(t.participants?t.participants.filter(p=>p.prize).length:0),0);
+
+ return '<div class="pagehead"><div><span class="kicker">Thời gian thực · Toàn quốc &amp; Nhà trường</span><h2>GIẢI ĐẤU &amp; SỰ KIỆN THỂ THAO</h2><p class="sub">Theo dõi sự kiện thể thao trên cả nước theo thời gian thực, nhận thông báo khi sự kiện tham gia đang diễn ra'+(isTeacher?', tạo và giám sát giải đấu của trường.':'.')+'</p></div>'
+ +'<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">'
+ +'<div class="tour-clock" id="tourClock">⏰ '+fmtClockVN(new Date())+'</div>'
+ +(isTeacher?'<button class="btn btn-o" data-action="tour-new">'+I.plus+' Tạo sự kiện / giải đấu</button>':'')
+ +'</div></div>'
+ +(liveJoined.length?
+   '<div class="tour-live-bar"><span class="live-dot"></span><div style="flex:1;min-width:220px"><b style="font-size:13.5px;color:var(--orange-deep)">🔔 Thông báo: Bạn có '+liveJoined.length+' sự kiện tham gia đang diễn ra trực tiếp!</b><div style="font-size:12.5px;color:var(--ink);margin-top:2px">'+liveJoined.map(x=>'<span class="chip danger" style="margin-right:6px;margin-top:4px">['+esc(x.kind)+'] '+esc(x.title)+'</span>').join('')+'</div></div></div>'
+  :'')
+ +'<div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px;flex-wrap:wrap">'
+ +'<h3 style="font-size:17px;color:var(--pine)">🇻🇳 Sự kiện thể thao cả nước (Thời gian thực)</h3>'
+ +'<div class="filters">'
+ +'<button class="fchip'+(f==='all'?' active':'')+'" data-action="tour-filter" data-f="all">Tất cả</button>'
+ +'<button class="fchip'+(f==='live'?' active':'')+'" data-action="tour-filter" data-f="live">🔴 Đang diễn ra</button>'
+ +'<button class="fchip'+(f==='upcoming'?' active':'')+'" data-action="tour-filter" data-f="upcoming">🟡 Sắp diễn ra</button>'
+ +'<button class="fchip'+(f==='ended'?' active':'')+'" data-action="tour-filter" data-f="ended">⚪ Đã kết thúc</button>'
+ +'</div></div>'
+ +'<div class="tour-grid">'
+ +(events.length?events.map(e=>{
+   const st=eventStatus(e);
+   const joined=Array.isArray(e.joinedBy)&&e.joinedBy.includes(me);
+   return '<div class="card tour-card'+(st.code==='live'?' is-live':'')+'">'
+   +'<div style="display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap"><span class="chip '+st.cls+'">'+st.label+'</span><span class="chip blue" data-live-event="'+e.id+'">'+st.timeText+'</span></div>'
+   +'<b style="font-size:15px;line-height:1.35">'+esc(e.title)+'</b>'
+   +'<div style="font-size:12.5px;color:var(--mut)">📍 '+esc(e.province)+' · '+esc(e.venue)+'</div>'
+   +'<div style="font-size:12.5px;color:var(--green-deep);font-weight:700">🏅 '+esc(e.sport)+' · 👥 '+e.participants+' VĐV tham gia</div>'
+   +(e.liveNote?'<div style="font-size:12px;color:var(--ink);background:#f6f9f1;padding:8px 10px;border-radius:9px">📡 '+esc(e.liveNote)+'</div>':'')
+   +'<div style="margin-top:auto;padding-top:6px;display:flex;justify-content:space-between;align-items:center;gap:8px">'
+   +'<span style="font-size:11.5px;color:var(--mut)">'+fmtDTShort(e.startTime)+'</span>'
+   +'<button class="btn btn-sm '+(joined?'btn-p':'btn-g')+'" data-action="toggle-event" data-id="'+e.id+'">'+(joined?'🔔 Đang theo dõi':'+ Theo dõi &amp; nhận TB')+'</button>'
+   +'</div></div>';
+  }).join(''):'<div class="empty"><div class="big">🏟️</div>Không có sự kiện nào ở trạng thái này.</div>')
+ +'</div>'
+
+ +'<h3 style="font-size:17px;color:var(--pine);margin-bottom:12px">'+(isTeacher?'🛡️ Giám sát giải đấu do giáo viên tạo':'🏆 Giải đấu cấp trường (Do giáo viên tổ chức)')+'</h3>'
+ +(isTeacher?
+   '<div class="mini-stat">'
+   +'<div class="ms"><b>'+tours.length+'</b><span>giải đấu đã tạo</span></div>'
+   +'<div class="ms"><b>'+tours.filter(t=>eventStatus(t).code==='live').length+'</b><span>đang diễn ra</span></div>'
+   +'<div class="ms"><b>'+totalPart+'</b><span>lượt VĐV tham gia</span></div>'
+   +'<div class="ms"><b>'+totalAwarded+'</b><span>học sinh đạt giải</span></div>'
+   +'</div>':'')
+ +'<div class="grade-layout">'
+ +'<div class="qlist" style="max-height:none">'
+ +(tours.length?tours.map(t=>{
+   const st=eventStatus(t);
+   const cnt=(t.participants||[]).length;
+   const winners=(t.participants||[]).filter(p=>p.prize).length;
+   return '<button class="qitem'+(selT&&t.id===selT.id?' sel':'')+'" data-action="tour-sel" data-id="'+t.id+'">'
+   +'<span class="qav" style="background:linear-gradient(140deg,var(--orange),var(--gold))">🏆</span>'
+   +'<span style="min-width:0"><b>'+esc(t.title)+'</b><span>'+esc(t.sport)+' · '+esc(t.scope)+' · '+cnt+'/'+t.maxParticipants+' VĐV</span><span>GV: '+esc(t.creator)+(winners?' · 🏅 '+winners+' đạt giải':'')+'</span></span>'
+   +'<span class="qst chip '+st.cls+'">'+st.label.replace(/^.\s*/,'')+'</span></button>';
+  }).join(''):'<div class="empty"><div class="big">🏆</div>Chưa có giải đấu nào.</div>')
+ +'</div>'
+ +'<div class="card grade-panel">'
+ +(selT?(()=>{
+   const st=eventStatus(selT);
+   const parts=selT.participants||[];
+   const joined=parts.some(p=>p.name===me);
+   const winners=parts.filter(p=>p.prize);
+   return '<div style="display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap;margin-bottom:14px">'
+   +'<div><span class="chip '+st.cls+'" style="margin-bottom:6px">'+st.label+' · '+st.timeText+'</span><h3 style="font-size:19px;color:var(--pine)">'+esc(selT.title)+'</h3>'
+   +'<div style="font-size:12.5px;color:var(--mut);margin-top:4px">Môn: <b>'+esc(selT.sport)+'</b> · Phạm vi: <b>'+esc(selT.scope)+'</b> · Giáo viên tạo: <b>'+esc(selT.creator)+'</b></div>'
+   +'<div style="font-size:12px;color:var(--mut);margin-top:2px">⏱ '+fmtDTShort(selT.startTime)+' → '+fmtDTShort(selT.endTime)+' · Số lượng tham gia: <b>'+parts.length+'/'+selT.maxParticipants+'</b></div></div>'
+   +'<div style="display:flex;gap:8px;flex-wrap:wrap">'
+   +(!isTeacher?'<button class="btn btn-sm '+(joined?'btn-d':'btn-p')+'" data-action="toggle-tour" data-id="'+selT.id+'">'+(joined?'✕ Hủy tham gia':'✋ Đăng ký tham gia')+'</button>'
+    :'<button class="btn btn-sm btn-d" data-action="del-tour" data-id="'+selT.id+'">'+I.trash+' Xóa giải</button>')
+   +'</div></div>'
+   +(winners.length?'<div style="margin-bottom:16px"><div style="font-weight:800;font-size:12px;color:var(--orange-deep);text-transform:uppercase;letter-spacing:.08em;margin-bottom:8px">🏅 Bảng vàng đạt giải ('+winners.length+')</div>'
+    +winners.map(w=>'<div class="winner-row has-prize"><div><b>'+esc(w.prize)+'</b> — <b>'+esc(w.name)+'</b> <span class="chip mut">Lớp '+esc(w.className)+'</span></div><span class="chip ok">Thành tích: '+esc(w.score||'—')+'</span></div>').join('')
+    +'</div>':'')
+   +'<div style="font-weight:800;font-size:12px;color:var(--mut);text-transform:uppercase;letter-spacing:.08em;margin-bottom:8px">👥 Danh sách tham gia ('+parts.length+' / '+selT.maxParticipants+')</div>'
+   +(parts.length?parts.map((p,idx)=>'<div class="winner-row'+(p.prize?' has-prize':'')+'">'
+     +'<div><b>'+esc(p.name)+'</b> <span class="chip mut">Lớp '+esc(p.className)+'</span>'+(p.prize?' <span class="chip gold">'+esc(p.prize)+'</span>':'')+'<div style="font-size:11.5px;color:var(--mut);margin-top:2px">Thành tích: <b>'+esc(p.score||'Chưa có')+'</b></div></div>'
+     +(isTeacher?'<button class="btn btn-sm btn-g" data-action="award-open" data-t="'+selT.id+'" data-i="'+idx+'">🏅 Chấm / Trao giải</button>':'')
+     +'</div>').join('')
+    :'<div class="empty" style="padding:24px">Chưa có học sinh nào đăng ký tham gia giải này.</div>');
+  })():'<div class="empty"><div class="big">👈</div>Chọn một giải đấu bên trái để xem chi tiết.</div>')
+ +'</div></div>';
+}
+function mountTournaments(){
+ if(tourTimer)clearInterval(tourTimer);
+ tourTimer=setInterval(()=>{
+  const ck=$('#tourClock');
+  if(ck)ck.textContent='⏰ '+fmtClockVN(new Date());
+  (db.nationalEvents||[]).forEach(e=>{
+   const el=document.querySelector('[data-live-event="'+e.id+'"]');
+   if(el)el.textContent=eventStatus(e).timeText;
+  });
+ },1000);
+}
+PAGES['teacher/tournaments']={html(){return tournamentsHTML('teacher');},mount:mountTournaments};
+PAGES['student/tournaments']={html(){return tournamentsHTML('student');},mount:mountTournaments};
+
+/* ================= TRANG HỒ SƠ TÀI KHOẢN ================= */
+function profileHTML(role){
+ const u=db.users[role]||{};
+ const uname=db.session.username||u.username||(role==='teacher'?'duc.gv@school.edu.vn':'thuha.10a1@school.edu.vn');
+ const acc=window.SportCoachDB?SportCoachDB.findAccount(uname):null;
+ const joinedRaw=u.joinedAt||(acc&&acc.createdAt?acc.createdAt.slice(0,10):'2025-09-05');
+ const roleLabel=role==='teacher'?'Giáo viên':'Học sinh';
+ return '<div class="pagehead"><div><span class="kicker">Tài khoản '+roleLabel+'</span><h2>HỒ SƠ THÔNG TIN TÀI KHOẢN</h2><p class="sub">Xem và cập nhật thông tin cá nhân, ảnh đại diện, trường lớp và đổi mật khẩu bảo mật.</p></div></div>'
+ +'<div class="profile-grid">'
+ +'<div class="card listcard"><h3>🪪 Thông tin cá nhân</h3>'
+ +'<div class="profile-av-wrap">'
+ +'<div class="profile-av-lg '+(role==='teacher'?'t':'s')+'">'+(u.avatar?'<img src="'+esc(u.avatar)+'" alt="">':esc(initials(u.name||'SC')))+'</div>'
+ +'<div style="flex:1;min-width:180px"><b style="font-size:15px;display:block">'+esc(u.name)+'</b><span style="font-size:12px;color:var(--mut);display:block;margin-bottom:8px">'+esc(uname)+' · '+roleLabel+'</span>'
+ +'<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><label class="btn btn-sm btn-g" style="cursor:pointer;margin:0;text-transform:none;letter-spacing:0">📷 Đổi ảnh đại diện<input type="file" accept="image/*" data-input="profile-avatar" style="display:none"></label>'+(u.avatar?'<button type="button" class="btn btn-sm btn-d" data-action="remove-avatar">Xóa ảnh</button>':'')+'</div>'
+ +'</div></div>'
+ +'<form data-form="profile-info">'
+ +'<div class="frow"><div class="field" id="pfNameField"><label>Tên tài khoản (Họ và tên) *</label><input name="name" value="'+esc(u.name||'')+'"><span class="err">Tên tài khoản tối thiểu 2 ký tự.</span></div>'
+ +'<div class="field"><label>Năm sinh</label><input type="number" name="birthYear" min="1950" max="2020" value="'+esc(u.birthYear||'')+'" placeholder="VD: 2009"></div></div>'
+ +'<div class="field" id="pfGmailField"><label>Tên Gmail *</label><input type="email" name="gmail" value="'+esc(u.gmail||'')+'" placeholder="VD: tenban@gmail.com"><span class="err">Vui lòng nhập địa chỉ Gmail/Email hợp lệ.</span></div>'
+ +'<div class="frow"><div class="field"><label>Lớp học / Tổ</label><input name="className" value="'+esc(u.className||'')+'" placeholder="VD: 10A1"></div>'
+ +'<div class="field"><label>Trường học</label><input name="school" value="'+esc(u.school||'')+'" placeholder="VD: THPT Nguyễn Du"></div></div>'
+ +'<div class="frow"><div class="field"><label>Tên đăng nhập hệ thống</label><input value="'+esc(uname)+'" readonly style="background:#f1f3ec;color:var(--mut)"></div>'
+ +'<div class="field"><label>Thời gian tham gia</label><input value="'+fmtDateVN(joinedRaw)+'" readonly style="background:#f1f3ec;color:var(--mut)"></div></div>'
+ +'<button class="btn btn-p" type="submit" style="width:100%">💾 Lưu thông tin hồ sơ</button>'
+ +'</form></div>'
+ +'<div class="card listcard"><h3>🔒 Thay đổi mật khẩu</h3>'
+ +'<p style="font-size:12.5px;color:var(--mut);margin-bottom:16px">Mật khẩu mới sẽ được cập nhật trực tiếp vào cơ sở dữ liệu tài khoản để dùng cho lần đăng nhập tiếp theo.</p>'
+ +'<form data-form="profile-password">'
+ +'<div class="field" id="pfCurPass"><label>Mật khẩu hiện tại *</label><input type="password" name="currentPassword" placeholder="Nhập mật khẩu hiện tại"><span class="err">Mật khẩu hiện tại không đúng.</span></div>'
+ +'<div class="field" id="pfNewPass"><label>Mật khẩu mới *</label><input type="password" name="newPassword" placeholder="Tối thiểu 6 ký tự"><span class="err">Mật khẩu mới phải có ít nhất 6 ký tự.</span></div>'
+ +'<div class="field" id="pfConfPass"><label>Nhập lại mật khẩu mới *</label><input type="password" name="confirmPassword" placeholder="Xác nhận mật khẩu mới"><span class="err">Mật khẩu xác nhận không khớp.</span></div>'
+ +'<button class="btn btn-o" type="submit" style="width:100%">🔑 Cập nhật mật khẩu</button>'
+ +'</form></div>'
+ +'</div>';
+}
+PAGES['teacher/profile']={html(){return profileHTML('teacher');}};
+PAGES['student/profile']={html(){return profileHTML('student');}};
+
 /* ================= ACTIONS ================= */
 // Tập trung các thao tác click; phần tử HTML gọi action qua data-action.
 const actions={
- 'login'(el){db.session.role=el.dataset.role;persist();sOk();location.hash='#/'+el.dataset.role+'/home';if(route().page!=='login')render();toast('👋 Xin chào, '+db.users[el.dataset.role].name+'!');},
- 'logout'(){db.session.role=null;persist();sPop();location.hash='#/login';render();},
+ 'login'(el){
+  const role=el.dataset.role;
+  const uname=role==='teacher'?'duc.gv@school.edu.vn':'thuha.10a1@school.edu.vn';
+  db.session={role,username:uname};persist();sOk();
+  if(window.SportCoachDB)SportCoachDB.logLogin({username:uname,name:db.users[role].name,role,page:'sportcoach.html',status:'success'});
+  location.hash='#/'+role+'/home';if(route().page!=='login')render();toast('👋 Xin chào, '+db.users[role].name+'!');
+  const live=liveJoinedEvents(role);if(live.length)setTimeout(()=>toast('🔔 Có '+live.length+' sự kiện thể thao bạn tham gia đang diễn ra!'),900);
+ },
+ 'logout'(){db.session={role:null,username:''};persist();sPop();window.location.href='login.html';},
  'toggle-sound'(){soundOn=!soundOn;const b=$('#soundBtn');if(b){b.innerHTML=soundOn?I.sndOn:I.sndOff;b.title='Âm thanh: '+(soundOn?'Bật':'Tắt');}if(soundOn)sOk();toast(soundOn?'🔊 Âm thanh bật':'🔇 Âm thanh tắt');},
  'side-open'(){$('#side').classList.add('open');$('#sideScrim').classList.add('show');sPop();},
  'side-close'(){$('#side').classList.remove('open');$('#sideScrim').classList.remove('show');},
+ 'open-profile'(){const r=db.session.role;if(r){location.hash='#/'+r+'/profile';sTick();}},
+ 'remove-avatar'(){const r=db.session.role;if(!r||!db.users[r])return;db.users[r].avatar='';persist();sDel();toast('🗑️ Đã xóa ảnh đại diện.');render();},
+ 'side-collapse'(){
+  ui.sideCollapsed=!ui.sideCollapsed;
+  try{localStorage.setItem('sportcoach_side_collapsed',ui.sideCollapsed?'1':'0');}catch(e){}
+  const sh=$('.shell');if(sh)sh.classList.toggle('side-collapsed',ui.sideCollapsed);
+  sTick();
+ },
  'close-drawer'(){closeDrawer();sPop();},
  'close-modal'(){closeModal();sPop();},
  'undo'(){if(undoState){const fn=undoState;clearUndo();fn();persist();sOk();toast('↩ Đã hoàn tác.');}},
@@ -1570,6 +1878,7 @@ const actions={
   const scores=s.status==='graded'?readRubricFromDOM():Object.assign({},ui.grade.scores);
   s.scores=scores;s.comment=$('#gComment').value.trim();s.status='graded';
   persist();sOk();
+  logWebActivity('Chấm điểm kỹ thuật',s.student+' ('+gradeTotal(scores).toFixed(1)+'/10)','#/'+'teacher/grading');
   toast('🏅 Đã chấm '+s.student+': '+gradeTotal(scores).toFixed(1)+'/10 — '+gradeLabel(gradeTotal(scores))[0]);
   refresh();
  },
@@ -1587,6 +1896,7 @@ const actions={
   const now=!db.progress[key];
   if(now)db.progress[key]=true;else delete db.progress[key];
   persist();
+  logWebActivity(now?'Hoàn thành động tác bài học':'Bỏ đánh dấu động tác','Tuần '+el.dataset.w,'#/student/home');
   if(now){sOk();toast('✅ Hoàn thành! Tiếp tục phát huy nhé.');}else sTick();
   refresh();
  },
@@ -1608,6 +1918,47 @@ const actions={
   if(!Array.isArray(db.questions))return;
   const idx=db.questions.findIndex(x=>x.id===el.dataset.id);if(idx<0)return;
   db.questions.splice(idx,1);persist();sDel();toast('🗑️ Đã xóa câu hỏi.');refresh();
+ },
+ /* Các thao tác Giải đấu & Sự kiện thể thao */
+ 'tour-filter'(el){ui.tour.filter=el.dataset.f;refresh();sTick();},
+ 'tour-sel'(el){ui.tour.sel=el.dataset.id;refresh();sTick();},
+ 'tour-new'(){openModal(tourFormHTML());sPop();},
+ 'award-open'(el){openModal(awardModalHTML(el.dataset.t,+el.dataset.i));sPop();},
+ 'del-tour'(el){
+  const idx=(db.tournaments||[]).findIndex(t=>t.id===el.dataset.id);if(idx<0)return;
+  const name=db.tournaments[idx].title;
+  db.tournaments.splice(idx,1);ui.tour.sel=null;persist();sDel();
+  logWebActivity('Xóa giải đấu',name,'#/teacher/tournaments');
+  toast('🗑️ Đã xóa giải «'+name+'».');refresh();
+ },
+ 'toggle-event'(el){
+  const role=db.session.role,me=db.users[role]?db.users[role].name:'';
+  const ev=(db.nationalEvents||[]).find(x=>x.id===el.dataset.id);if(!ev||!me)return;
+  if(!Array.isArray(ev.joinedBy))ev.joinedBy=[];
+  const idx=ev.joinedBy.indexOf(me);
+  if(idx>=0){ev.joinedBy.splice(idx,1);ev.participants=Math.max(0,ev.participants-1);toast('Đã hủy theo dõi sự kiện.');}
+  else{
+   ev.joinedBy.push(me);ev.participants+=1;
+   const st=eventStatus(ev);
+   toast(st.code==='live'?'🔔 Sự kiện «'+ev.title+'» ĐANG DIỄN RA!':'🔔 Đã theo dõi & bật thông báo cho sự kiện.');
+   logWebActivity('Theo dõi sự kiện thể thao',ev.title,'#/'+role+'/tournaments');
+  }
+  persist();sOk();refresh();
+ },
+ 'toggle-tour'(el){
+  const role=db.session.role,me=db.users[role]?db.users[role].name:'';
+  const t=(db.tournaments||[]).find(x=>x.id===el.dataset.id);if(!t||!me)return;
+  if(!Array.isArray(t.participants))t.participants=[];
+  const idx=t.participants.findIndex(p=>p.name===me);
+  if(idx>=0){t.participants.splice(idx,1);toast('Đã hủy đăng ký tham gia giải.');}
+  else{
+   if(t.participants.length>=t.maxParticipants){toast('⚠️ Giải đã đủ số lượng VĐV tối đa.');return;}
+   t.participants.push({name:me,className:'10A1',joinedAt:todayISO(),score:'—',prize:''});
+   const st=eventStatus(t);
+   toast(st.code==='live'?'🔔 Bạn đã tham gia giải ĐANG DIỄN RA!':'✋ Đã đăng ký tham gia «'+t.title+'»!');
+   logWebActivity('Đăng ký tham gia giải đấu',t.title,'#/'+role+'/tournaments');
+  }
+  persist();sOk();refresh();
  },
  /* Điều khiển phát, dừng và tua video mô phỏng */
  'p-play'(el){
@@ -1639,6 +1990,24 @@ const inputs={
   const f=el.files&&el.files[0];
   const meta=$('#subFileMeta');
   if(meta)meta.textContent=f?('📎 Đã chọn: '+f.name+' ('+(f.size/1024/1024).toFixed(2)+' MB)'):'Chưa chọn tệp video (nếu thử nhanh có thể bỏ trống để dùng video mẫu).';
+ },
+ 'profile-avatar'(el){
+  const f=el.files&&el.files[0];const role=db.session.role;
+  if(!f||!role||!db.users[role])return;
+  const rd=new FileReader();
+  rd.onload=ev=>{
+   const img=new Image();
+   img.onload=()=>{
+    const cv=document.createElement('canvas');const sz=160;cv.width=sz;cv.height=sz;
+    const ctx=cv.getContext('2d');const m=Math.min(img.width,img.height);
+    ctx.drawImage(img,(img.width-m)/2,(img.height-m)/2,m,m,0,0,sz,sz);
+    db.users[role].avatar=cv.toDataURL('image/jpeg',0.82);
+    persist();sOk();logWebActivity('Cập nhật ảnh đại diện',db.users[role].name,'#/'+role+'/profile');
+    toast('📷 Đã cập nhật ảnh đại diện!');render();
+   };
+   img.src=ev.target.result;
+  };
+  rd.readAsDataURL(f);
  }
 };
 const forms={
@@ -1685,6 +2054,7 @@ const forms={
   if(act.length<3)return;
   db.diary.unshift({id:uid(),date:f.date.value||todayISO(),activity:act,videoId:f.videoId.value,minutes:clamp(+f.minutes.value||25,1,300),intensity:ui.diary.intensity,feel:ui.diary.feel,note:f.note.value.trim()});
   persist();sOk();toast('📔 Đã ghi buổi tập — biểu đồ đã cập nhật!');
+  logWebActivity('Ghi nhật ký luyện tập',act+' ('+clamp(+f.minutes.value||25,1,300)+' phút)','#/'+'student/diary');
   refresh();
  },
  'diary-edit'(f){
@@ -1717,6 +2087,7 @@ const forms={
    studentNote:f.note.value.trim()
   });
   persist();sOk();
+  logWebActivity('Nộp video kiểm tra',(v?v.title:'Bài tập')+' ('+fileName+')','#/'+'student/supervision');
   toast('🎬 Đã nộp video «'+(v?v.title:'bài tập')+'» — giáo viên sẽ chấm sớm!');
   refresh();
  },
@@ -1737,8 +2108,87 @@ const forms={
    replyDate:''
   });
   persist();sOk();
+  logWebActivity('Hỏi giáo viên','Chủ đề: '+f.topic.value,'#/'+'student/supervision');
   toast('✉️ Đã gửi câu hỏi cho giáo viên!');
   refresh();
+ },
+ 'tour-create'(f){
+  const title=f.title.value.trim();
+  $('#tTitleField').classList.toggle('invalid',title.length<4);
+  if(title.length<4)return;
+  const st=f.startTime.value?new Date(f.startTime.value).toISOString():new Date().toISOString();
+  const en=f.endTime.value?new Date(f.endTime.value).toISOString():new Date(Date.now()+180*60000).toISOString();
+  const rec={
+   id:uid(),
+   title,
+   sport:f.sport.value,
+   creator:db.users.teacher.name,
+   scope:f.scope.value.trim()||'Toàn trường',
+   startTime:st,
+   endTime:en,
+   maxParticipants:clamp(+f.maxParticipants.value||40,5,500),
+   participants:[]
+  };
+  if(!Array.isArray(db.tournaments))db.tournaments=[];
+  db.tournaments.unshift(rec);
+  ui.tour.sel=rec.id;
+  persist();sOk();closeModal();
+  logWebActivity('Tạo giải đấu thể thao',title+' ('+rec.sport+')','#/teacher/tournaments');
+  toast('🏆 Đã tạo giải đấu «'+title+'»!');
+  refresh();
+ },
+ 'tour-award'(f){
+  const t=(db.tournaments||[]).find(x=>x.id===f.dataset.t);
+  const p=t&&t.participants?t.participants[+f.dataset.i]:null;
+  if(!p)return;
+  p.score=f.score.value.trim()||'—';
+  p.prize=f.prize.value;
+  persist();sOk();closeModal();
+  logWebActivity('Cập nhật giải thưởng',p.name+': '+(p.prize||'Cập nhật điểm')+' ('+t.title+')','#/teacher/tournaments');
+  toast('🏅 Đã lưu kết quả cho '+p.name+'!');
+  refresh();
+ },
+ 'profile-info'(f){
+  const role=db.session.role;if(!role||!db.users[role])return;
+  const name=f.name.value.trim();
+  const gmail=f.gmail.value.trim();
+  const birthYear=+f.birthYear.value||'';
+  const className=f.className.value.trim();
+  const school=f.school.value.trim();
+  let ok=true;
+  $('#pfNameField').classList.toggle('invalid',name.length<2);if(name.length<2)ok=false;
+  $('#pfGmailField').classList.toggle('invalid',!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(gmail));if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(gmail))ok=false;
+  if(!ok)return;
+  const u=db.users[role];
+  u.name=name;u.gmail=gmail;u.birthYear=birthYear;u.className=className;u.school=school;
+  u.title=role==='teacher'
+   ?('GV Giáo dục thể chất'+(school?' · '+school:''))
+   :('Học sinh'+(className?' lớp '+className:''));
+  const uname=db.session.username||u.username||(role==='teacher'?'duc.gv@school.edu.vn':'thuha.10a1@school.edu.vn');
+  if(window.SportCoachDB)SportCoachDB.upsertAccount({username:uname,name,role,unit:className||school||'—'});
+  persist();sOk();
+  logWebActivity('Cập nhật hồ sơ tài khoản',name+' · '+(className||'—'),'#/'+role+'/profile');
+  toast('💾 Đã lưu thông tin hồ sơ!');
+  render();
+ },
+ 'profile-password'(f){
+  const role=db.session.role;if(!role||!db.users[role])return;
+  const cur=f.currentPassword.value;
+  const np=f.newPassword.value;
+  const cf=f.confirmPassword.value;
+  const uname=db.session.username||db.users[role].username||(role==='teacher'?'duc.gv@school.edu.vn':'thuha.10a1@school.edu.vn');
+  const acc=window.SportCoachDB?SportCoachDB.findAccount(uname):null;
+  let ok=true;
+  const curBad=acc&&acc.password?acc.password!==cur:cur.length<1;
+  $('#pfCurPass').classList.toggle('invalid',curBad);if(curBad)ok=false;
+  $('#pfNewPass').classList.toggle('invalid',np.length<6);if(np.length<6)ok=false;
+  $('#pfConfPass').classList.toggle('invalid',cf!==np||cf.length<6);if(cf!==np||cf.length<6)ok=false;
+  if(!ok)return;
+  if(window.SportCoachDB)SportCoachDB.updatePassword(uname,np);
+  sOk();
+  logWebActivity('Đổi mật khẩu tài khoản',uname,'#/'+role+'/profile');
+  toast('🔒 Đã cập nhật mật khẩu mới thành công!');
+  f.reset();
  }
 };
 
