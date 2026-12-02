@@ -345,6 +345,64 @@ select.sortsel{padding:10px 14px;border-radius:13px;border:1.5px solid var(--lin
 .totalbox .tnum{font-family:'Bungee';font-size:38px;line-height:1;color:var(--pine)}
 .totalbox .tmax{font-size:13px;color:var(--mut);font-weight:700}
 
+/* ============ TUẦN NÀY TẬP GÌ (CAROUSEL MÔN HỌC) ============ */
+.wt-wrap{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;margin-bottom:22px;box-shadow:var(--shadow);overflow:hidden}
+.wt-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+.wt-head h3{font-size:16.5px;font-weight:800;color:var(--pine);display:flex;align-items:center;gap:8px}
+.wt-hint{font-size:12px;color:var(--mut);font-weight:600}
+.wt-marquee{overflow:hidden;position:relative;padding:4px 0;mask-image:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent)}
+.wt-track{display:flex;gap:14px;width:max-content;animation:wtScroll 40s linear infinite}
+.wt-marquee.paused .wt-track{animation-play-state:paused}
+@keyframes wtScroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.wt-card{flex:0 0 220px;text-align:left;padding:14px 16px;border-radius:14px;border:1.5px solid var(--line);background:#fbfcf8;transition:border-color .18s,box-shadow .18s,background .18s}
+.wt-card:hover{border-color:var(--green)}
+.wt-card.active{border-color:var(--orange);background:#fff8f4;box-shadow:0 10px 22px -12px rgba(244,99,46,.45)}
+.wt-card .wt-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.wt-card .wt-em{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;font-size:18px;background:#eaf3e4}
+.wt-card b{display:block;font-size:14px;color:var(--pine);margin-bottom:3px}
+.wt-card span{display:block;font-size:11.5px;color:var(--mut);line-height:1.4}
+.wt-tasks{margin-top:16px;padding:16px 18px;border-radius:14px;background:linear-gradient(120deg,#f5faf0,#fbfcf8);border:1.5px solid #cfe3bf;animation:pagein .28s ease}
+.wt-tasks-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;flex-wrap:wrap}
+.wt-tasks-list{list-style:none;display:flex;flex-direction:column;gap:8px}
+.wt-tasks-list li{display:flex;align-items:flex-start;gap:9px;font-size:13px;padding:8px 11px;border-radius:10px;background:var(--surface);border:1px solid var(--line)}
+.wt-tasks-list li::before{content:"✔";color:var(--green);font-weight:800;flex:0 0 auto}
+
+/* ============ LỊCH TẬP TUẦN NÀY (CAROUSEL KHỐI VẬN ĐỘNG) ============ */
+.wb-wrap{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:13px 18px 14px;margin-bottom:20px;box-shadow:var(--shadow);overflow:hidden}
+.wb-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:11px;flex-wrap:wrap}
+.wb-head h3{font-size:15.5px;font-weight:800;color:var(--pine);display:flex;align-items:center;gap:8px}
+.wb-ctrl{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.wb-ctrl button.wb-nav{width:28px;height:28px;border-radius:8px;border:1px solid var(--line);background:#fbfcf8;font-size:15px;font-weight:800;color:var(--green);display:grid;place-items:center;cursor:pointer;transition:.18s;line-height:1}
+.wb-ctrl button.wb-nav:hover{border-color:var(--green);background:#f2f8ec}
+.wb-dots{display:flex;gap:6px;align-items:center}
+.wb-dot{width:20px;height:7px;border-radius:99px;border:0;background:#dfe6d3;cursor:pointer;transition:.25s;padding:0}
+.wb-dot.active{background:var(--green);width:32px}
+.wb-hint{font-size:11.5px;color:var(--mut);font-weight:600}
+.wb-viewport{overflow:hidden;border-radius:14px}
+.wb-track{display:flex;transition:transform .55s cubic-bezier(.22,.61,.36,1)}
+.wb-slide{flex:0 0 100%;min-width:0}
+.wb-slide-head{display:flex;align-items:center;gap:9px;margin-bottom:9px}
+.wb-slide-head .wb-em{width:32px;height:32px;border-radius:9px;display:grid;place-items:center;font-size:17px;background:#eaf3e4;flex:0 0 auto}
+.wb-slide.warm .wb-em{background:#fdf4dd}
+.wb-slide.cool .wb-em{background:#e2f4fd}
+.wb-slide-head h4{font-size:15px;font-weight:800;color:var(--pine)}
+.wb-empty{padding:16px;color:var(--mut);font-size:13px;text-align:center;border:1px dashed var(--line);border-radius:12px}
+.wb-act{display:flex;align-items:center;gap:10px;padding:8px 11px;border:1px solid var(--line);border-radius:10px;background:#fbfcf8;margin-bottom:7px}
+.wb-act:last-child{margin-bottom:0}
+.wb-act-em{width:30px;height:30px;border-radius:8px;display:grid;place-items:center;font-size:15px;background:#eef5e8;flex:0 0 auto}
+.wb-act-info{flex:1;min-width:0}
+.wb-act-info b{font-size:13px;display:block;line-height:1.25}
+.wb-act-info span{font-size:11px;color:var(--mut)}
+.wb-act .li-check{width:26px;height:26px}
+.wb-act .li-check svg{width:13px;height:13px}
+
+/* Ba khối Mục tiêu / Luyện tiếp / Tuần này tập gì cùng hàng dưới lịch tập (tỉ lệ 1:1:2) */
+.home-cards{display:grid;grid-template-columns:1fr 1fr 2fr;gap:18px;align-items:start;margin-bottom:22px}
+.home-cards>div{min-width:0}
+.home-cards .ringwrap{gap:10px;margin-bottom:12px}
+.home-cards .ringwrap svg{width:60px;height:60px}
+.home-cards .ringwrap .rpct{font-size:18px}
+
 /* ============ GIAO DIỆN BÀI HỌC HỌC SINH ============ */
 .lesson-layout{display:grid;grid-template-columns:300px 1fr;gap:22px;align-items:start}
 .lesson-side{position:sticky;top:calc(var(--top-h) + 20px)}
@@ -463,7 +521,7 @@ select.sortsel{padding:10px 14px;border-radius:13px;border:1.5px solid var(--lin
 
 /* Điều chỉnh bố cục khi mở trên màn hình nhỏ */
 @media (max-width:1080px){
-  .grade-layout,.diary-layout,.lesson-layout,.dash-grid,.prog-grid{grid-template-columns:1fr}
+  .grade-layout,.diary-layout,.lesson-layout,.dash-grid,.prog-grid,.home-cards{grid-template-columns:1fr}
   .lesson-side{position:static}
   .qlist{max-height:320px}
 }
@@ -936,6 +994,7 @@ const ui={
  lib:{q:'',cat:'all',sort:'new'},
  grade:{sel:null,filter:'pending',q:'',subject:'all',className:'all',date:'',scores:{posture:7,range:7,rhythm:7,finish:7}},
  studentWeek:'w13',
+ selectedSubject:null,
  metric:'jump',
  diary:{intensity:3,feel:'good'},
  expanded:null,
@@ -1031,8 +1090,10 @@ const TITLES={
  'student/profile':['Tài khoản','Hồ sơ cá nhân']
 };
 let tourTimer=null;
+let wbTimer=null,wbIdx=0,wbGo=null,wbCount=0;
 function cleanup(){
  if(tourTimer){clearInterval(tourTimer);tourTimer=null;}
+ if(wbTimer){clearInterval(wbTimer);wbTimer=null;}
  players.forEach(p=>p.destroy());players.clear();
  for(const k in playerMap)delete playerMap[k];
  charts.length=0;hideTip();
@@ -1352,6 +1413,80 @@ function updateGradeTotal(){
 }
 
 /* ================= TRANG CHỦ HỌC SINH ================= */
+const WEEK_SUBJECTS=[
+ {id:'sub_dk',name:'Điền kinh',emoji:'🏃',tag:'Trọng tâm',desc:'Bật nhảy tại chỗ, nâng cao đùi & chạy bước ngắn.',tasks:[
+  'Thực hiện bật nhảy tại chỗ 4 hiệp × 8 lần, tiếp đất khuỵu gối giảm chấn.',
+  'Chạy nâng cao đùi tại chỗ 3 hiệp × 30 giây giữ lưng thẳng.',
+  'Quay video 1 tổ động tác bật nhảy nộp vào mục Giám sát & Kiểm tra.'
+ ]},
+ {id:'sub_tl',name:'Thể lực',emoji:'💪',tag:'Bắt buộc',desc:'Chống đẩy, Squat & phát triển sức mạnh cơ lõi.',tasks:[
+  'Hoàn thành chống đẩy đúng tư thế 3 hiệp × 5 lần (không võng lưng).',
+  'Thực hiện Squat chuẩn 3 hiệp × 12 lần, gối không vượt mũi chân.',
+  'Ghi nhận cường độ buổi tập vào Nhật ký luyện tập hôm nay.'
+ ]},
+ {id:'sub_td',name:'Thể dục cơ bản',emoji:'🤸',tag:'Nhịp điệu',desc:'Jumping Jacks, phối hợp nhịp tay chân đều đặn.',tasks:[
+  'Tập Jumping Jacks chạm gối biến thể 2 hiệp × 30 giây.',
+  'Duy trì nhịp thở 2-2 đều đặn trong suốt bài tập.',
+  'Tự kiểm tra độ đồng đều nhịp tay – chân trước gương hoặc qua video.'
+ ]},
+ {id:'sub_kd',name:'Khởi động',emoji:'🔆',tag:'Nền tảng',desc:'Xoay khớp vai, cổ tay, cổ chân trước vận động.',tasks:[
+  'Xoay khớp vai 2 hiệp × 10 vòng (ra trước và ra sau).',
+  'Khởi động kỹ cổ chân, đầu gối tối thiểu 5 phút trước khi tập chính.'
+ ]},
+ {id:'sub_bd',name:'Bóng đá',emoji:'⚽',tag:'Tự chọn',desc:'Cảm giác bóng, chuyền bóng ngắn & di chuyển linh hoạt.',tasks:[
+  'Tâng bóng bằng mu bàn chân tối thiểu 20 lần liên tiếp.',
+  'Ôn kỹ thuật dẫn bóng đổi hướng giữa các cọc tiêu trong 15 phút.'
+ ]},
+ {id:'sub_bl',name:'Bơi lội',emoji:'🏊',tag:'An toàn',desc:'Kỹ thuật thở nước, đạp chân ếch & an toàn dưới nước.',tasks:[
+  'Ôn lại quy tắc an toàn hồ bơi và khởi động làm nóng trước khi xuống nước.',
+  'Thực hành nhịp thở dưới nước (hít bằng miệng, thở ra đều bằng mũi) 10 lần.'
+ ]},
+ {id:'sub_th',name:'Thả lỏng',emoji:'🧘',tag:'Hồi phục',desc:'Vặn mình biên độ chậm & hít thở sâu sau buổi tập.',tasks:[
+  'Vặn mình thả lỏng 1 hiệp × 10 nhịp, hít sâu 4s – thở ra 6s.',
+  'Giãn cơ đùi và bắp chân 5 phút để tránh căng cơ sau buổi tập.'
+ ]}
+];
+function wtTasksHTML(sub){
+ if(!sub)return '';
+ return '<div class="wt-tasks">'
+ +'<div class="wt-tasks-head"><div><b style="font-size:15px;color:var(--pine)">📋 Nhiệm vụ phải làm — Môn '+esc(sub.name)+'</b><div style="font-size:12px;color:var(--mut)">'+esc(sub.desc)+'</div></div>'
+ +'<button type="button" class="btn btn-sm btn-g" data-action="clear-subject">✕ Bỏ chọn (tiếp tục quay)</button></div>'
+ +'<ul class="wt-tasks-list">'+sub.tasks.map(t=>'<li><span>'+esc(t)+'</span></li>').join('')+'</ul>'
+ +'</div>';
+}
+// Dựng một hoạt động trong khối (chỉ hiển thị, không phát video).
+function lessonItemHTML(w,i){
+ const v=vid(i.videoId);if(!v)return '';
+ const c=CATS[v.cat];const dn=!!db.progress[w.id+':'+i.id];
+ return '<div class="wb-act">'
+ +'<span class="wb-act-em">'+c.emoji+'</span>'
+ +'<div class="wb-act-info"><b>'+esc(v.title)+'</b><span>'+i.sets+' hiệp × '+esc(i.reps)+'</span></div>'
+ +'<button class="li-check'+(dn?' done':'')+'" data-action="complete-item" data-w="'+w.id+'" data-i="'+i.id+'" title="Đánh dấu hoàn thành" aria-label="Đánh dấu hoàn thành">'+I.check+'</button>'
+ +'</div>';
+}
+// Dựng một slide khối (Khởi động / Vận động chính / Thả lỏng).
+function lessonSlideHTML(w,b,idx){
+ const meta=BLOCK_META[b.type];
+ const items=b.items.map(i=>lessonItemHTML(w,i)).join('');
+ return '<div class="wb-slide '+b.type+'" data-i="'+idx+'">'
+ +'<div class="wb-slide-head"><span class="wb-em">'+meta.emoji+'</span><h4>'+esc(b.title)+'</h4><span class="chip mut">⏱ '+b.mins+' phút</span></div>'
+ +(items||'<div class="wb-empty">Khối này chưa có động tác.</div>')
+ +'</div>';
+}
+// Carousel tự chuyển các khối lịch tập, mỗi khối hiển thị 5 giây.
+function weekBlocksHTML(w){
+ if(!w.blocks.length)return '';
+ return '<section class="wb-wrap" aria-label="Lịch tập tuần này">'
+ +'<div class="wb-head"><h3>🗓️ Lịch tập tuần này</h3>'
+ +'<div class="wb-ctrl">'
+ +'<button type="button" class="wb-nav" data-action="wb-prev" aria-label="Khối trước">‹</button>'
+ +'<div class="wb-dots">'+w.blocks.map((b,k)=>'<button type="button" class="wb-dot'+(k===0?' active':'')+'" data-action="wb-dot" data-i="'+k+'" aria-label="Xem khối '+esc(b.title)+'"></button>').join('')+'</div>'
+ +'<button type="button" class="wb-nav" data-action="wb-next" aria-label="Khối sau">›</button>'
+ +'<span class="wb-hint">Tự chuyển 5 giây</span>'
+ +'</div></div>'
+ +'<div class="wb-viewport" id="wbViewport"><div class="wb-track" id="wbTrack">'+w.blocks.map((b,k)=>lessonSlideHTML(w,b,k)).join('')+'</div></div>'
+ +'</section>';
+}
 // Hiển thị giáo án tuần, tiến độ hoàn thành và danh sách động tác.
 PAGES['student/home']={
  html(){
@@ -1363,13 +1498,15 @@ PAGES['student/home']={
   const pct=total?Math.round(done/total*100):0;
   const C=2*Math.PI*34;
   const st=streak();
+  const selSub=WEEK_SUBJECTS.find(s=>s.id===ui.selectedSubject)||null;
+  const cardHTML=s=>'<button type="button" class="wt-card'+(ui.selectedSubject===s.id?' active':'')+'" data-action="select-subject" data-id="'+s.id+'"><div class="wt-top"><span class="wt-em">'+s.emoji+'</span><span class="chip green">'+esc(s.tag)+'</span></div><b>'+esc(s.name)+'</b><span>'+esc(s.desc)+'</span></button>';
   return '<div class="pagehead"><div><span class="kicker">Lớp 10A1 · Giáo án trực quan</span><h2>BÀI HỌC '+esc(w.label.toUpperCase())+'</h2><p class="sub">'+esc(w.theme)+'</p></div>'
   +'<select class="sortsel" data-input="student-week" aria-label="Chọn tuần">'
   +published.map(x=>'<option value="'+x.id+'"'+(x.id===w.id?' selected':'')+'>'+esc(x.label)+' · '+esc(x.range)+'</option>').join('')
   +'</select></div>'
-  +'<div class="lesson-layout">'
-  +'<div class="lesson-side">'
-  +'<div class="card listcard" style="margin-bottom:16px">'
+  +weekBlocksHTML(w)
+  +'<div class="home-cards">'
+  +'<div class="card listcard">'
   +'<div class="ringwrap"><svg viewBox="0 0 86 86"><circle cx="43" cy="43" r="34" fill="none" stroke="#e6e9dd" stroke-width="9"/><circle cx="43" cy="43" r="34" fill="none" stroke="url(#rg)" stroke-width="9" stroke-linecap="round" stroke-dasharray="'+C+'" stroke-dashoffset="'+(C*(1-pct/100))+'" transform="rotate(-90 43 43)"/><defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a3e635"/><stop offset="1" stop-color="#0e7a3d"/></linearGradient></defs><text x="43" y="48" text-anchor="middle" font-family="Bungee" font-size="17" fill="#0a5c2e">'+pct+'%</text></svg>'
   +'<div><span class="rpct">'+done+'/'+total+'</span><span>động tác đã hoàn thành</span><span style="margin-top:6px">🔥 Chuỗi luyện tập: <b style="color:var(--orange-deep)">'+st+' ngày</b></span></div></div>'
   +'<div style="font-weight:800;font-size:12px;color:var(--mut);text-transform:uppercase;letter-spacing:.08em;margin-bottom:9px">🎯 Mục tiêu tuần</div>'
@@ -1380,36 +1517,28 @@ PAGES['student/home']={
   +'<a class="quick-row" href="#/student/supervision"><span class="qi" style="background:#fff2eb">🎬</span><span><b>Giám sát & Kiểm tra</b><span>Nộp video bài tập & hỏi giáo viên</span></span><span class="qa">→</span></a>'
   +'<a class="quick-row" href="#/student/progress"><span class="qi" style="background:#e7eefc">📈</span><span><b>Xem tiến độ thể lực</b><span>Bật xa '+db.fitness[db.fitness.length-1].jump+' cm</span></span><span class="qa">→</span></a>'
   +'</div>'
+  +'<div class="wt-wrap" style="margin-bottom:0">'
+  +'<div class="wt-head"><h3>🗓️ Tuần này tập gì</h3><span class="wt-hint" id="wtHint">'+(selSub?'Đang dừng để xem nhiệm vụ môn '+esc(selSub.name):'Các môn đang xoay chậm — bấm vào một môn để dừng &amp; xem nhiệm vụ phải làm')+'</span></div>'
+  +'<div class="wt-marquee'+(selSub?' paused':'')+'" id="wtMarquee"><div class="wt-track">'+WEEK_SUBJECTS.map(cardHTML).join('')+WEEK_SUBJECTS.map(cardHTML).join('')+'</div></div>'
+  +'<div id="wtTaskPanel">'+(selSub?wtTasksHTML(selSub):'')+'</div>'
   +'</div>'
-  +'<div class="timeline">'
-  +w.blocks.map(b=>{
-    const meta=BLOCK_META[b.type];
-    return '<div class="tblock '+b.type+'"><div class="tb-head"><h3>'+meta.emoji+' '+esc(b.title)+'</h3><span class="chip mut">⏱ '+b.mins+' phút</span></div>'
-    +(b.items.length?b.items.map(i=>{
-      const v=vid(i.videoId);if(!v)return '';
-      const c=CATS[v.cat];const dn=!!db.progress[w.id+':'+i.id];const open=ui.expanded===i.id;
-      return '<div class="litem'+(open?' open':'')+'" data-item="'+i.id+'">'
-      +'<div class="li-head" role="button" tabindex="0" data-action="expand-item" data-id="'+i.id+'">'
-      +'<span class="iemoji">'+c.emoji+'</span>'
-      +'<span style="flex:1;min-width:0"><b>'+esc(v.title)+'</b><span>'+i.sets+' hiệp × '+esc(i.reps)+' · '+esc(v.level)+'</span></span>'
-      +'<button class="li-check'+(dn?' done':'')+'" data-action="complete-item" data-w="'+w.id+'" data-i="'+i.id+'" title="Đánh dấu hoàn thành">'+I.check+'</button>'
-      +'<span class="chev">'+I.chev+'</span></div>'
-      +'<div class="li-body">'
-      +(i.note?'<div class="li-note">📌 Lưu ý của thầy: '+esc(i.note)+'</div>':'')
-      +(open?playerHTML('li-'+i.id):'')
-      +(open?'<ul class="objlist" style="margin-top:12px">'+v.steps.map(s=>'<li>'+esc(s)+'</li>').join('')+'</ul>':'')
-      +'</div></div>';
-    }).join(''):'<div class="card" style="padding:16px;color:var(--mut);font-size:13px">Khối này chưa có động tác.</div>')
-    +'</div>';
-  }).join('')
-  +'</div></div>';
+  +'</div>';
  },
  mount(){
-  if(ui.expanded){
-   const w=week(ui.studentWeek);
-   let item=null;w.blocks.forEach(b=>b.items.forEach(i=>{if(i.id===ui.expanded)item=i;}));
-   if(item){const v=vid(item.videoId);if(v)mountPlayer('li-'+item.id,v.anim,{tempo:v.tempo,autoplay:true});}
-  }
+  if(wbTimer){clearInterval(wbTimer);wbTimer=null;}
+  const track=$('#wbTrack');if(!track)return;
+  const slides=Array.prototype.slice.call(track.children);
+  wbCount=slides.length;if(!wbCount)return;
+  const idx=Math.max(0,Math.min(wbCount-1,wbIdx));
+  wbGo=function(i){
+   wbIdx=((i%wbCount)+wbCount)%wbCount;
+   track.style.transform='translateX(-'+(wbIdx*100)+'%)';
+   $$('.wb-dot').forEach((d,k)=>d.classList.toggle('active',k===wbIdx));
+  };
+  wbGo(idx);
+  const vp=$('#wbViewport');let paused=false;
+  if(vp){vp.addEventListener('mouseenter',()=>{paused=true;});vp.addEventListener('mouseleave',()=>{paused=false;});}
+  wbTimer=setInterval(()=>{if(paused)return;wbGo(wbIdx+1);},5000);
  }
 };
 
@@ -1890,6 +2019,31 @@ const actions={
   ui.expanded=ui.expanded===id?null:id;
   refresh();sTick();
  },
+ 'select-subject'(el){
+  const id=el.dataset.id;
+  ui.selectedSubject=ui.selectedSubject===id?null:id;
+  const sub=WEEK_SUBJECTS.find(s=>s.id===ui.selectedSubject)||null;
+  const mq=$('#wtMarquee'),panel=$('#wtTaskPanel'),hint=$('#wtHint');
+  if(mq)mq.classList.toggle('paused',!!sub);
+  $$('.wt-card').forEach(c=>c.classList.toggle('active',c.dataset.id===ui.selectedSubject));
+  if(panel)panel.innerHTML=sub?wtTasksHTML(sub):'';
+  if(hint)hint.textContent=sub?('Đang dừng để xem nhiệm vụ môn '+sub.name):'Các môn đang xoay chậm — bấm vào một môn để dừng & xem nhiệm vụ phải làm';
+  if(sub)logWebActivity('Xem nhiệm vụ môn tuần này',sub.name,'#/student/home');
+  sTick();
+ },
+ 'clear-subject'(){
+  ui.selectedSubject=null;
+  const mq=$('#wtMarquee'),panel=$('#wtTaskPanel'),hint=$('#wtHint');
+  if(mq)mq.classList.remove('paused');
+  $$('.wt-card').forEach(c=>c.classList.remove('active'));
+  if(panel)panel.innerHTML='';
+  if(hint)hint.textContent='Các môn đang xoay chậm — bấm vào một môn để dừng & xem nhiệm vụ phải làm';
+  sTick();
+ },
+ /* Điều hướng carousel lịch tập (khối vận động) */
+ 'wb-prev'(){if(wbGo)wbGo(wbIdx-1);sTick();},
+ 'wb-next'(){if(wbGo)wbGo(wbIdx+1);sTick();},
+ 'wb-dot'(el){if(wbGo)wbGo(+el.dataset.i);sTick();},
  'complete-item'(el,e){
   e.stopPropagation();
   const key=el.dataset.w+':'+el.dataset.i;
