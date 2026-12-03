@@ -171,6 +171,7 @@ h1,h2,.bt{font-family:'Bungee','Be Vietnam Pro',sans-serif;font-weight:400}
 
 <div class="toast-zone" id="toastZone"></div>
 
+<script src="db.js"></script>
 <script>
 function showToast(msg) {
   const z = document.getElementById('toastZone');
@@ -208,14 +209,23 @@ document.getElementById('registerForm').addEventListener('submit', e => {
   if (!ok) return;
 
   try {
-    const users = JSON.parse(localStorage.getItem('sportcoach_users') || '[]');
-    if (users.some(u => u.email.toLowerCase() === email.toLowerCase())) {
+    if (window.SportCoachDB && SportCoachDB.findAccount(email)) {
       emailWrap.classList.add('invalid');
       emailWrap.querySelector('.err').textContent = 'Email này đã được đăng ký.';
       return;
     }
-    users.push({ name, email, role, unit, password, createdAt: new Date().toISOString() });
-    localStorage.setItem('sportcoach_users', JSON.stringify(users));
+    if (window.SportCoachDB) {
+      SportCoachDB.upsertAccount({ username: email, name, password, role, unit, status: 'active' });
+    } else {
+      const users = JSON.parse(localStorage.getItem('sportcoach_users') || '[]');
+      if (users.some(u => u.email.toLowerCase() === email.toLowerCase())) {
+        emailWrap.classList.add('invalid');
+        emailWrap.querySelector('.err').textContent = 'Email này đã được đăng ký.';
+        return;
+      }
+      users.push({ name, email, role, unit, password, createdAt: new Date().toISOString() });
+      localStorage.setItem('sportcoach_users', JSON.stringify(users));
+    }
   } catch (err) {}
 
   showToast('✔ Tạo tài khoản thành công! Đang chuyển sang trang Đăng nhập...');
