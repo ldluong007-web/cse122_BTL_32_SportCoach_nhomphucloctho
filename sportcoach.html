@@ -449,12 +449,30 @@ select.sortsel{padding:10px 14px;border-radius:13px;border:1.5px solid var(--lin
 .live-dot{width:10px;height:10px;border-radius:50%;background:#ef4444;flex:0 0 auto;box-shadow:0 0 0 0 rgba(239,68,68,.55);animation:livepulse 1.4s infinite}
 @keyframes livepulse{0%{box-shadow:0 0 0 0 rgba(239,68,68,.55)}70%{box-shadow:0 0 0 8px rgba(239,68,68,0)}100%{box-shadow:0 0 0 0 rgba(239,68,68,0)}}
 .tour-clock{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:var(--pine);color:#a3e635;font-size:12.5px;font-weight:800;font-variant-numeric:tabular-nums}
-.tour-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px;margin-bottom:24px}
-.tour-card{padding:18px;display:flex;flex-direction:column;gap:10px}
-.tour-card.is-live{border-color:#fca5a5;background:linear-gradient(180deg,#fffbfa,#ffffff)}
-.tour-card.sel{border-color:var(--orange);box-shadow:0 10px 24px -12px rgba(244,99,46,.45)}
+.tour-main-layout{display:grid;grid-template-columns:1.55fr 1fr;gap:20px;align-items:start}
+.nat-panel{background:rgba(255,255,255,.58);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1.5px solid rgba(14,122,61,.16);border-radius:20px;padding:16px;box-shadow:0 16px 36px -22px rgba(12,43,24,.32)}
+.nat-events-stack{display:flex;flex-direction:column;gap:12px;margin-top:12px}
+.nat-event-card{background:rgba(255,255,255,.72);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(226,230,218,.95);border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:8px;box-shadow:0 8px 20px -14px rgba(18,36,24,.25);animation:natRotateIn .55s cubic-bezier(.22,1,.36,1) backwards}
+.nat-events-stack.is-rotating-out .nat-event-card{animation:natRotateOut .45s cubic-bezier(.55,0,.8,.45) forwards}
+.nat-event-card.is-live{border-color:rgba(244,99,46,.45);background:rgba(255,250,248,.82)}
+@keyframes natRotateIn{from{opacity:0;transform:perspective(700px) rotateX(-16deg) rotateY(8deg) translateY(10px) scale(.96)}to{opacity:1;transform:perspective(700px) rotateX(0) rotateY(0) translateY(0) scale(1)}}
+@keyframes natRotateOut{to{opacity:0;transform:perspective(700px) rotateX(12deg) translateY(36px) scale(.97)}}
+.school-tour-list{display:flex;flex-direction:column;gap:12px}
+.school-tour-card{background:var(--surface);border:1.5px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:var(--shadow);transition:border-color .2s,box-shadow .2s}
+.school-tour-card.expanded{border-color:var(--green);box-shadow:0 18px 36px -20px rgba(14,122,61,.35)}
+.school-tour-head{width:100%;display:flex;align-items:center;gap:12px;padding:15px 18px;text-align:left;background:var(--surface);transition:background .18s}
+.school-tour-head:hover{background:#f7faf3}
+.school-tour-chev{width:28px;height:28px;border-radius:9px;background:#eef3e7;color:var(--pine);display:grid;place-items:center;font-weight:800;font-size:13px;flex:0 0 auto;transition:transform .22s}
+.school-tour-card.expanded .school-tour-chev{transform:rotate(180deg);background:var(--green);color:#fff}
+.school-tour-body{padding:0 18px 18px;border-top:1px dashed var(--line);background:#fcfdf9;animation:expandDown .28s cubic-bezier(.22,1,.36,1);transform-origin:top}
+@keyframes expandDown{from{opacity:0;transform:translateY(-8px) scaleY(.96)}to{opacity:1;transform:none}}
+.tour-media-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px;margin-top:8px}
+.tour-media-item{background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden;position:relative}
+.tour-media-item img,.tour-media-item video{width:100%;height:115px;object-fit:cover;display:block;background:#0c2b18}
+.tour-media-cap{padding:7px 9px;font-size:11.5px;color:var(--mut);display:flex;justify-content:space-between;align-items:center;gap:6px}
 .winner-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 13px;border-radius:12px;background:#f8faf4;border:1px solid var(--line);margin-bottom:8px;flex-wrap:wrap}
 .winner-row.has-prize{background:linear-gradient(110deg,#fffbeb,#f8faf4);border-color:#f5d57a}
+@media (max-width:1080px){.tour-main-layout{grid-template-columns:1fr}}
 /* ============ GIAO DIỆN HỒ SƠ TÀI KHOẢN ============ */
 .profile-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:20px;align-items:start}
 .profile-av-wrap{display:flex;align-items:center;gap:16px;padding:14px 16px;border-radius:14px;background:#f7faf3;border:1.5px dashed var(--line);margin-bottom:18px;flex-wrap:wrap}
@@ -687,20 +705,30 @@ function seed(){
   {id:'ne1',title:'Hội khỏe Phù Đổng Toàn quốc — Chung kết Điền kinh',sport:'Điền kinh',province:'Hà Nội · Toàn quốc',venue:'Sân vận động Mỹ Đình',startTime:msOff(-45),endTime:msOff(120),participants:1240,joinedBy:['Nguyễn Thu Hà','Trần Minh Đức'],liveNote:'Đang thi đấu nội dung chạy 100m & bật xa THPT'},
   {id:'ne2',title:'Giải Bơi lội Học sinh Mở rộng TP.HCM',sport:'Bơi lội',province:'TP. Hồ Chí Minh',venue:'CLB Bơi Phú Thọ',startTime:msOff(-20),endTime:msOff(95),participants:380,joinedBy:[],liveNote:'Đang diễn ra lượt bơi chung kết 50m ếch'},
   {id:'ne3',title:'Giải Bóng đá Học đường Khu vực Miền Trung',sport:'Bóng đá',province:'Đà Nẵng',venue:'Trung tâm TDTT Hòa Xuân',startTime:msOff(95),endTime:msOff(320),participants:520,joinedBy:[],liveNote:'Chuẩn bị khai mạc vòng bảng khu vực'},
-  {id:'ne4',title:'Liên hoan Thể dục Nhịp điệu Trẻ Toàn quốc',sport:'Thể dục nhịp điệu',province:'Cần Thơ · Toàn quốc',venue:'Nhà thi đấu Đa năng Cần Thơ',startTime:msOff(-360),endTime:msOff(-60),participants:640,joinedBy:['Nguyễn Thu Hà'],liveNote:'Đã bế mạc & trao giải toàn đoàn'}
+  {id:'ne4',title:'Liên hoan Thể dục Nhịp điệu Trẻ Toàn quốc',sport:'Thể dục nhịp điệu',province:'Cần Thơ · Toàn quốc',venue:'Nhà thi đấu Đa năng Cần Thơ',startTime:msOff(-360),endTime:msOff(-60),participants:640,joinedBy:['Nguyễn Thu Hà'],liveNote:'Đã bế mạc & trao giải toàn đoàn'},
+  {id:'ne5',title:'Giải Cầu lông Học sinh Trung học Toàn quốc',sport:'Thể lực',province:'Hải Phòng · Toàn quốc',venue:'Cung Thể thao Lạch Tray',startTime:msOff(-15),endTime:msOff(145),participants:520,joinedBy:[],liveNote:'Đang thi đấu vòng bán kết đơn nam & đơn nữ'},
+  {id:'ne6',title:'Ngày hội Chạy Việt dã Truyền thống 2026',sport:'Điền kinh',province:'Huế · Toàn quốc',venue:'Quảng trường Ngọ Môn',startTime:msOff(240),endTime:msOff(480),participants:1420,joinedBy:[],liveNote:'Đang phát Bib & kiểm tra sức khỏe VĐV'}
  ];
  const tournaments=[
   {id:'t1',title:'Giải Bật xa & Sức bền Khối 10',sport:'Điền kinh',creator:'Trần Minh Đức',scope:'Khối 10',startTime:msOff(-30),endTime:msOff(90),maxParticipants:40,
+   description:'Thi đấu bật xa tại chỗ (2 lượt lấy thành tích cao nhất) kết hợp kiểm tra sức bền. Yêu cầu khởi động kỹ cổ chân trước khi vào vạch.',
+   mediaBefore:[{id:'m1',type:'image',name:'Sân bật xa chuẩn bị',url:'data:image/svg+xml;utf8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180"><rect width="320" height="180" fill="#123a22"/><rect x="24" y="24" width="272" height="132" rx="12" fill="none" stroke="#a3e635" stroke-width="3"/><line x1="90" y1="24" x2="90" y2="156" stroke="#f4632e" stroke-width="4"/><text x="160" y="96" fill="#eef4ec" font-size="16" font-family="sans-serif" text-anchor="middle">Khu vực bật xa Khối 10</text></svg>'),note:'Vạch xuất phát & hố cát trước giờ thi',uploadedAt:isoAdd(-1)}],
+   mediaAfter:[],
    participants:[
     {name:'Nguyễn Thu Hà',className:'10A1',joinedAt:isoAdd(-1),score:'192 cm',prize:''},
     {name:'Lê Quốc Bảo',className:'10A2',joinedAt:isoAdd(-1),score:'198 cm',prize:''},
     {name:'Phạm Ngọc Mai',className:'10A1',joinedAt:isoAdd(0),score:'185 cm',prize:''}
    ]},
   {id:'t2',title:'Hội thi Squat & Chống đẩy Tuần 14',sport:'Thể lực',creator:'Trần Minh Đức',scope:'Toàn trường',startTime:msOff(180),endTime:msOff(420),maxParticipants:60,
+   description:'Kiểm tra số lần Squat chuẩn biên độ trong 60 giây và Chống đẩy liên tục. Giám khảo chấm theo Rubric tư thế chuẩn.',
+   mediaBefore:[],mediaAfter:[],
    participants:[
     {name:'Đỗ Hoàng Nam',className:'10A3',joinedAt:isoAdd(0),score:'—',prize:''}
    ]},
   {id:'t3',title:'Giải Chạy 30m Tốc độ Tháng 11',sport:'Điền kinh',creator:'Trần Minh Đức',scope:'Lớp 10A1',startTime:msOff(-1440),endTime:msOff(-1200),maxParticipants:35,
+   description:'Chạy xuất phát cao cự ly 30m tính giờ điện tử. Mỗi học sinh chạy 1 lượt chính thức.',
+   mediaBefore:[],
+   mediaAfter:[{id:'m2',type:'image',name:'Trao giải Chạy 30m',url:'data:image/svg+xml;utf8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180"><rect width="320" height="180" fill="#0e7a3d"/><circle cx="160" cy="72" r="34" fill="#f5b301"/><text x="160" y="80" fill="#0c2b18" font-size="24" font-family="sans-serif" text-anchor="middle">🏅</text><text x="160" y="138" fill="#ffffff" font-size="15" font-family="sans-serif" text-anchor="middle">Tổng kết Giải Chạy 30m</text></svg>'),note:'Khoảnh khắc trao giải Nhất - Nhì - Ba',uploadedAt:isoAdd(-1)}],
    participants:[
     {name:'Nguyễn Thu Hà',className:'10A1',joinedAt:isoAdd(-2),score:'5.8s',prize:'🥇 Giải Nhất'},
     {name:'Trần Đức Anh',className:'10A3',joinedAt:isoAdd(-2),score:'6.0s',prize:'🥈 Giải Nhì'},
@@ -728,7 +756,7 @@ const api={
  wait:()=>new Promise(r=>setTimeout(r,120+Math.random()*260)),
  async load(){
   await this.wait();
-  try{const raw=localStorage.getItem(KEY);if(raw){const p=JSON.parse(raw);if(p&&p.v===1){const clsMap={s1:'10A1',s2:'10A2',s3:'10A1',s4:'10A3',s5:'10A2',s6:'10A1',s7:'10A3',s8:'10A1'};if(Array.isArray(p.submissions))p.submissions.forEach(s=>{if(!s.className)s.className=clsMap[s.id]||'10A1';});const sd=seed();if(!p.users)p.users=sd.users;['teacher','student'].forEach(r=>{p.users[r]=Object.assign({},sd.users[r],p.users[r]||{});});if(!Array.isArray(p.questions))p.questions=sd.questions;if(!Array.isArray(p.nationalEvents))p.nationalEvents=sd.nationalEvents;if(!Array.isArray(p.tournaments))p.tournaments=sd.tournaments;return p;}}}catch(e){}
+  try{const raw=localStorage.getItem(KEY);if(raw){const p=JSON.parse(raw);if(p&&p.v===1){const clsMap={s1:'10A1',s2:'10A2',s3:'10A1',s4:'10A3',s5:'10A2',s6:'10A1',s7:'10A3',s8:'10A1'};if(Array.isArray(p.submissions))p.submissions.forEach(s=>{if(!s.className)s.className=clsMap[s.id]||'10A1';});const sd=seed();if(!p.users)p.users=sd.users;['teacher','student'].forEach(r=>{p.users[r]=Object.assign({},sd.users[r],p.users[r]||{});});if(!Array.isArray(p.questions))p.questions=sd.questions;if(!Array.isArray(p.nationalEvents))p.nationalEvents=sd.nationalEvents;else sd.nationalEvents.forEach(ne=>{if(!p.nationalEvents.some(x=>x.id===ne.id))p.nationalEvents.push(ne);});if(!Array.isArray(p.tournaments))p.tournaments=sd.tournaments;p.tournaments.forEach(t=>{if(!Array.isArray(t.mediaBefore))t.mediaBefore=[];if(!Array.isArray(t.mediaAfter))t.mediaAfter=[];});return p;}}}catch(e){}
   return seed();
  },
  _saving:0,
@@ -1000,7 +1028,7 @@ const ui={
  expanded:null,
  drawerVideo:null,drawerWeek:null,
  sideCollapsed:(()=>{try{return localStorage.getItem('sportcoach_side_collapsed')==='1';}catch(e){return false;}})(),
- tour:{filter:'all',sel:null}
+ tour:{filter:'all',sel:null,natOffset:0,natPaused:false,natElapsed:0}
 };
 const METRICS={
  jump:{label:'Bật xa tại chỗ',unit:' cm',color:HUES[0],goal:200,better:'up',icon:'🦵'},
@@ -1089,10 +1117,11 @@ const TITLES={
  'student/tournaments':['Thi đấu & Sự kiện','Giải đấu thể thao'],
  'student/profile':['Tài khoản','Hồ sơ cá nhân']
 };
-let tourTimer=null;
+let tourTimer=null,natRotateTimer=null;
 let wbTimer=null,wbIdx=0,wbGo=null,wbCount=0;
 function cleanup(){
  if(tourTimer){clearInterval(tourTimer);tourTimer=null;}
+ if(natRotateTimer){clearTimeout(natRotateTimer);natRotateTimer=null;}
  if(wbTimer){clearInterval(wbTimer);wbTimer=null;}
  players.forEach(p=>p.destroy());players.clear();
  for(const k in playerMap)delete playerMap[k];
@@ -1752,18 +1781,43 @@ function fmtClockVN(d){
 function fmtDTShort(iso){
  try{const d=new Date(iso);return d.toLocaleTimeString('vi-VN',{hour:'2-digit',minute:'2-digit'})+' '+d.toLocaleDateString('vi-VN');}catch(e){return iso;}
 }
-function tourFormHTML(){
- const d1=new Date(Date.now()+60*60000),d2=new Date(Date.now()+240*60000);
+function tourFormHTML(editId){
+ const t=editId?(db.tournaments||[]).find(x=>x.id===editId):null;
+ const d1=t?new Date(t.startTime):new Date(Date.now()+60*60000);
+ const d2=t?new Date(t.endTime):new Date(Date.now()+240*60000);
  const toLocal=d=>new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,16);
- return '<div class="modal-head"><h3>🏆 Tạo sự kiện / giải đấu mới</h3><button class="xbtn" data-action="close-modal">'+I.x+'</button></div>'
- +'<div class="modal-body"><form data-form="tour-create">'
- +'<div class="field" id="tTitleField"><label>Tên giải đấu / sự kiện *</label><input name="title" placeholder="VD: Giải Bật xa Khối 10 mở rộng"><span class="err">Nhập tên giải đấu (≥ 4 ký tự).</span></div>'
- +'<div class="frow"><div class="field"><label>Môn thể thao</label><select name="sport"><option>Điền kinh</option><option>Thể lực</option><option>Bóng đá</option><option>Bơi lội</option><option>Thể dục nhịp điệu</option></select></div>'
- +'<div class="field"><label>Phạm vi tổ chức</label><input name="scope" value="Toàn trường" placeholder="VD: Khối 10 / Lớp 10A1"></div></div>'
+ const sports=['Điền kinh','Thể lực','Bóng đá','Bơi lội','Thể dục nhịp điệu'];
+ return '<div class="modal-head"><h3>'+(t?'✏️ Chỉnh sửa thông tin giải đấu':'🏆 Tạo sự kiện / giải đấu mới')+'</h3><button class="xbtn" data-action="close-modal">'+I.x+'</button></div>'
+ +'<div class="modal-body"><form data-form="'+(t?'tour-edit':'tour-create')+'"'+(t?' data-id="'+t.id+'"':'')+'>'
+ +'<div class="field" id="tTitleField"><label>Tên giải đấu / sự kiện *</label><input name="title" value="'+esc(t?t.title:'')+'" placeholder="VD: Giải Bật xa Khối 10 mở rộng"><span class="err">Nhập tên giải đấu (≥ 4 ký tự).</span></div>'
+ +'<div class="frow"><div class="field"><label>Môn thể thao</label><select name="sport">'+sports.map(sp=>'<option'+(t&&t.sport===sp?' selected':'')+'>'+sp+'</option>').join('')+'</select></div>'
+ +'<div class="field"><label>Phạm vi tổ chức</label><input name="scope" value="'+esc(t?t.scope:'Toàn trường')+'" placeholder="VD: Khối 10 / Lớp 10A1"></div></div>'
  +'<div class="frow"><div class="field"><label>Bắt đầu</label><input type="datetime-local" name="startTime" value="'+toLocal(d1)+'"></div>'
  +'<div class="field"><label>Kết thúc</label><input type="datetime-local" name="endTime" value="'+toLocal(d2)+'"></div></div>'
- +'<div class="field"><label>Số lượng VĐV tối đa</label><input type="number" name="maxParticipants" min="5" max="500" value="40"></div>'
- +'<button class="btn btn-p" type="submit" style="width:100%">🏆 Tạo &amp; công bố giải đấu</button></form></div>';
+ +'<div class="field"><label>Số lượng VĐV tối đa</label><input type="number" name="maxParticipants" min="5" max="500" value="'+(t?t.maxParticipants:40)+'"></div>'
+ +'<div class="field"><label>Thông tin chi tiết / Thể lệ cuộc thi</label><textarea name="description" placeholder="Nhập thể lệ, quy định, địa điểm thi đấu...">'+(t?esc(t.description||''):'')+'</textarea></div>'
+ +'<button class="btn btn-p" type="submit" style="width:100%">'+(t?'💾 Lưu cập nhật giải đấu':'🏆 Tạo &amp; công bố giải đấu')+'</button></form></div>';
+}
+function tourMediaModalHTML(tId,phase){
+ const t=(db.tournaments||[]).find(x=>x.id===tId);if(!t)return '';
+ const isBefore=phase==='before';
+ return '<div class="modal-head"><h3>'+(isBefore?'📸 Tải ảnh / video TRƯỚC cuộc thi':'🎬 Tải ảnh / video SAU kết thúc')+'</h3><button class="xbtn" data-action="close-modal">'+I.x+'</button></div>'
+ +'<div class="modal-body"><form data-form="tour-media-add" data-t="'+t.id+'" data-phase="'+phase+'">'
+ +'<p style="font-size:13px;color:var(--mut);margin-bottom:12px">Giải đấu: <b style="color:var(--pine)">'+esc(t.title)+'</b></p>'
+ +'<div class="field"><label>Loại tư liệu</label><select name="mediaType"><option value="image">🖼️ Hình ảnh</option><option value="video">🎬 Video</option></select></div>'
+ +'<div class="field"><label>Chọn tệp ảnh / video từ máy (≤ 1.5MB)</label><input type="file" name="mediaFile" accept="image/*,video/*"></div>'
+ +'<div class="field"><label>Hoặc dán đường dẫn URL ảnh / video</label><input name="mediaUrl" placeholder="https://... (nếu không tải tệp từ máy)"></div>'
+ +'<div class="field"><label>Tiêu đề / Chú thích *</label><input name="note" required placeholder="VD: Khởi động trước giờ thi / Trao huy chương"></div>'
+ +'<button class="btn btn-p" type="submit" style="width:100%">📤 Lưu tư liệu cuộc thi</button></form></div>';
+}
+function tourAddPartModalHTML(tId){
+ const t=(db.tournaments||[]).find(x=>x.id===tId);if(!t)return '';
+ return '<div class="modal-head"><h3>➕ Thêm học sinh tham gia giải</h3><button class="xbtn" data-action="close-modal">'+I.x+'</button></div>'
+ +'<div class="modal-body"><form data-form="tour-part-add" data-t="'+t.id+'">'
+ +'<p style="font-size:13px;color:var(--mut);margin-bottom:12px">Giải đấu: <b style="color:var(--pine)">'+esc(t.title)+'</b></p>'
+ +'<div class="frow"><div class="field"><label>Họ tên học sinh *</label><input name="name" required placeholder="VD: Trần Văn Bình"></div>'
+ +'<div class="field"><label>Lớp *</label><input name="className" required value="10A1" placeholder="10A1"></div></div>'
+ +'<button class="btn btn-p" type="submit" style="width:100%">✔ Thêm vào danh sách VĐV</button></form></div>';
 }
 function awardModalHTML(tId,pIdx){
  const t=(db.tournaments||[]).find(x=>x.id===tId);if(!t||!t.participants[pIdx])return '';
@@ -1776,19 +1830,48 @@ function awardModalHTML(tId,pIdx){
  +'<div class="field"><label>Danh hiệu / Giải thưởng</label><select name="prize">'+PRIZES.map(pr=>'<option value="'+esc(pr)+'"'+(p.prize===pr?' selected':'')+'>'+(pr||'— Chưa xếp giải —')+'</option>').join('')+'</select></div>'
  +'<button class="btn btn-o" type="submit" style="width:100%">💾 Lưu kết quả &amp; trao giải</button></form></div>';
 }
+function natEventsCardsHTML(events,me){
+ if(!events.length)return '<div class="empty" style="padding:24px 12px"><div class="big">🏟️</div>Không có sự kiện nào ở trạng thái này.</div>';
+ const showCount=Math.min(3,events.length);
+ const offset=(ui.tour.natOffset||0)%events.length;
+ const slice=[];
+ for(let i=0;i<showCount;i++)slice.push(events[(offset+i)%events.length]);
+ return slice.map((e,idx)=>{
+  const st=eventStatus(e);
+  const joined=Array.isArray(e.joinedBy)&&e.joinedBy.includes(me);
+  return '<div class="nat-event-card'+(st.code==='live'?' is-live':'')+'" style="animation-delay:'+(idx*75)+'ms">'
+  +'<div style="display:flex;justify-content:space-between;gap:6px;align-items:center;flex-wrap:wrap"><span class="chip '+st.cls+'">'+st.label+'</span><span class="chip blue" data-live-event="'+e.id+'">'+st.timeText+'</span></div>'
+  +'<b style="font-size:14px;line-height:1.35;color:var(--pine)">'+esc(e.title)+'</b>'
+  +'<div style="font-size:12px;color:var(--mut)">📍 '+esc(e.province)+' · '+esc(e.venue)+'</div>'
+  +'<div style="font-size:12px;color:var(--green-deep);font-weight:700">🏅 '+esc(e.sport)+' · 👥 '+e.participants+' VĐV</div>'
+  +(e.liveNote?'<div style="font-size:11.5px;color:var(--ink);background:rgba(243,244,238,.8);padding:6px 9px;border-radius:8px">📡 '+esc(e.liveNote)+'</div>':'')
+  +'<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding-top:4px">'
+  +'<span style="font-size:11px;color:var(--mut)">'+fmtDTShort(e.startTime)+'</span>'
+  +'<button class="btn btn-sm '+(joined?'btn-p':'btn-g')+'" data-action="toggle-event" data-id="'+e.id+'">'+(joined?'🔔 Đang theo dõi':'+ Theo dõi')+'</button>'
+  +'</div></div>';
+ }).join('');
+}
+function tourMediaGridHTML(items,tId,phase,isTeacher){
+ if(!items||!items.length)return '<div style="font-size:12.5px;color:var(--mut);padding:8px 0">Chưa có hình ảnh / video nào được tải lên.</div>';
+ return '<div class="tour-media-grid">'+items.map(m=>'<div class="tour-media-item">'
+  +(m.type==='video'
+    ?'<video src="'+esc(m.url)+'" controls preload="metadata"></video>'
+    :'<img src="'+esc(m.url)+'" alt="'+esc(m.note||m.name)+'">')
+  +'<div class="tour-media-cap"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="'+esc(m.note||m.name)+'">'+esc(m.note||m.name)+'</span>'
+  +(isTeacher?'<button class="btn btn-d btn-sm" style="padding:2px 7px;font-size:11px" data-action="tour-media-del" data-t="'+tId+'" data-phase="'+phase+'" data-m="'+m.id+'" title="Xóa">✕</button>':'')
+  +'</div></div>').join('')+'</div>';
+}
 function tournamentsHTML(role){
  const me=db.users[role]?db.users[role].name:'';
  const isTeacher=role==='teacher';
  const f=ui.tour.filter;
  const events=(db.nationalEvents||[]).filter(e=>f==='all'||eventStatus(e).code===f);
  const tours=(db.tournaments||[]).slice();
- if(!ui.tour.sel||!tours.find(t=>t.id===ui.tour.sel))ui.tour.sel=tours.length?tours[0].id:null;
- const selT=tours.find(t=>t.id===ui.tour.sel);
  const liveJoined=liveJoinedEvents(role);
  const totalPart=tours.reduce((a,t)=>a+(t.participants?t.participants.length:0),0);
  const totalAwarded=tours.reduce((a,t)=>a+(t.participants?t.participants.filter(p=>p.prize).length:0),0);
 
- return '<div class="pagehead"><div><span class="kicker">Thời gian thực · Toàn quốc &amp; Nhà trường</span><h2>GIẢI ĐẤU &amp; SỰ KIỆN THỂ THAO</h2><p class="sub">Theo dõi sự kiện thể thao trên cả nước theo thời gian thực, nhận thông báo khi sự kiện tham gia đang diễn ra'+(isTeacher?', tạo và giám sát giải đấu của trường.':'.')+'</p></div>'
+ return '<div class="pagehead"><div><span class="kicker">Thời gian thực · Toàn quốc &amp; Nhà trường</span><h2>GIẢI ĐẤU &amp; SỰ KIỆN THỂ THAO</h2><p class="sub">Theo dõi sự kiện thể thao trên cả nước theo thời gian thực'+(isTeacher?', tạo và quản lý giải đấu, hình ảnh/video trước &amp; sau cuộc thi.':'. Ấn vào từng giải đấu cấp trường để mở rộng xem chi tiết.')+'</p></div>'
  +'<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">'
  +'<div class="tour-clock" id="tourClock">⏰ '+fmtClockVN(new Date())+'</div>'
  +(isTeacher?'<button class="btn btn-o" data-action="tour-new">'+I.plus+' Tạo sự kiện / giải đấu</button>':'')
@@ -1796,83 +1879,121 @@ function tournamentsHTML(role){
  +(liveJoined.length?
    '<div class="tour-live-bar"><span class="live-dot"></span><div style="flex:1;min-width:220px"><b style="font-size:13.5px;color:var(--orange-deep)">🔔 Thông báo: Bạn có '+liveJoined.length+' sự kiện tham gia đang diễn ra trực tiếp!</b><div style="font-size:12.5px;color:var(--ink);margin-top:2px">'+liveJoined.map(x=>'<span class="chip danger" style="margin-right:6px;margin-top:4px">['+esc(x.kind)+'] '+esc(x.title)+'</span>').join('')+'</div></div></div>'
   :'')
- +'<div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px;flex-wrap:wrap">'
- +'<h3 style="font-size:17px;color:var(--pine)">🇻🇳 Sự kiện thể thao cả nước (Thời gian thực)</h3>'
- +'<div class="filters">'
- +'<button class="fchip'+(f==='all'?' active':'')+'" data-action="tour-filter" data-f="all">Tất cả</button>'
- +'<button class="fchip'+(f==='live'?' active':'')+'" data-action="tour-filter" data-f="live">🔴 Đang diễn ra</button>'
- +'<button class="fchip'+(f==='upcoming'?' active':'')+'" data-action="tour-filter" data-f="upcoming">🟡 Sắp diễn ra</button>'
- +'<button class="fchip'+(f==='ended'?' active':'')+'" data-action="tour-filter" data-f="ended">⚪ Đã kết thúc</button>'
- +'</div></div>'
- +'<div class="tour-grid">'
- +(events.length?events.map(e=>{
-   const st=eventStatus(e);
-   const joined=Array.isArray(e.joinedBy)&&e.joinedBy.includes(me);
-   return '<div class="card tour-card'+(st.code==='live'?' is-live':'')+'">'
-   +'<div style="display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap"><span class="chip '+st.cls+'">'+st.label+'</span><span class="chip blue" data-live-event="'+e.id+'">'+st.timeText+'</span></div>'
-   +'<b style="font-size:15px;line-height:1.35">'+esc(e.title)+'</b>'
-   +'<div style="font-size:12.5px;color:var(--mut)">📍 '+esc(e.province)+' · '+esc(e.venue)+'</div>'
-   +'<div style="font-size:12.5px;color:var(--green-deep);font-weight:700">🏅 '+esc(e.sport)+' · 👥 '+e.participants+' VĐV tham gia</div>'
-   +(e.liveNote?'<div style="font-size:12px;color:var(--ink);background:#f6f9f1;padding:8px 10px;border-radius:9px">📡 '+esc(e.liveNote)+'</div>':'')
-   +'<div style="margin-top:auto;padding-top:6px;display:flex;justify-content:space-between;align-items:center;gap:8px">'
-   +'<span style="font-size:11.5px;color:var(--mut)">'+fmtDTShort(e.startTime)+'</span>'
-   +'<button class="btn btn-sm '+(joined?'btn-p':'btn-g')+'" data-action="toggle-event" data-id="'+e.id+'">'+(joined?'🔔 Đang theo dõi':'+ Theo dõi &amp; nhận TB')+'</button>'
-   +'</div></div>';
-  }).join(''):'<div class="empty"><div class="big">🏟️</div>Không có sự kiện nào ở trạng thái này.</div>')
- +'</div>'
 
- +'<h3 style="font-size:17px;color:var(--pine);margin-bottom:12px">'+(isTeacher?'🛡️ Giám sát giải đấu do giáo viên tạo':'🏆 Giải đấu cấp trường (Do giáo viên tổ chức)')+'</h3>'
+ +'<div class="tour-main-layout">'
+ +'<div>'
+ +'<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;flex-wrap:wrap">'
+ +'<h3 style="font-size:17px;color:var(--pine)">'+(isTeacher?'🏆 Giải đấu cấp trường (Quản lý &amp; Mở rộng)':'🏆 Giải đấu cấp trường (Ấn vào tên giải để xem)')+'</h3>'
+ +'<span style="font-size:12px;color:var(--mut);font-weight:700">'+tours.length+' giải đấu</span>'
+ +'</div>'
  +(isTeacher?
    '<div class="mini-stat">'
-   +'<div class="ms"><b>'+tours.length+'</b><span>giải đấu đã tạo</span></div>'
+   +'<div class="ms"><b>'+tours.length+'</b><span>giải đấu</span></div>'
    +'<div class="ms"><b>'+tours.filter(t=>eventStatus(t).code==='live').length+'</b><span>đang diễn ra</span></div>'
-   +'<div class="ms"><b>'+totalPart+'</b><span>lượt VĐV tham gia</span></div>'
-   +'<div class="ms"><b>'+totalAwarded+'</b><span>học sinh đạt giải</span></div>'
+   +'<div class="ms"><b>'+totalPart+'</b><span>lượt VĐV</span></div>'
+   +'<div class="ms"><b>'+totalAwarded+'</b><span>đạt giải</span></div>'
    +'</div>':'')
- +'<div class="grade-layout">'
- +'<div class="qlist" style="max-height:none">'
+ +'<div class="school-tour-list">'
  +(tours.length?tours.map(t=>{
    const st=eventStatus(t);
-   const cnt=(t.participants||[]).length;
-   const winners=(t.participants||[]).filter(p=>p.prize).length;
-   return '<button class="qitem'+(selT&&t.id===selT.id?' sel':'')+'" data-action="tour-sel" data-id="'+t.id+'">'
-   +'<span class="qav" style="background:linear-gradient(140deg,var(--orange),var(--gold))">🏆</span>'
-   +'<span style="min-width:0"><b>'+esc(t.title)+'</b><span>'+esc(t.sport)+' · '+esc(t.scope)+' · '+cnt+'/'+t.maxParticipants+' VĐV</span><span>GV: '+esc(t.creator)+(winners?' · 🏅 '+winners+' đạt giải':'')+'</span></span>'
-   +'<span class="qst chip '+st.cls+'">'+st.label.replace(/^.\s*/,'')+'</span></button>';
-  }).join(''):'<div class="empty"><div class="big">🏆</div>Chưa có giải đấu nào.</div>')
- +'</div>'
- +'<div class="card grade-panel">'
- +(selT?(()=>{
-   const st=eventStatus(selT);
-   const parts=selT.participants||[];
+   const parts=t.participants||[];
+   const expanded=ui.tour.sel===t.id;
    const joined=parts.some(p=>p.name===me);
    const winners=parts.filter(p=>p.prize);
-   return '<div style="display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap;margin-bottom:14px">'
-   +'<div><span class="chip '+st.cls+'" style="margin-bottom:6px">'+st.label+' · '+st.timeText+'</span><h3 style="font-size:19px;color:var(--pine)">'+esc(selT.title)+'</h3>'
-   +'<div style="font-size:12.5px;color:var(--mut);margin-top:4px">Môn: <b>'+esc(selT.sport)+'</b> · Phạm vi: <b>'+esc(selT.scope)+'</b> · Giáo viên tạo: <b>'+esc(selT.creator)+'</b></div>'
-   +'<div style="font-size:12px;color:var(--mut);margin-top:2px">⏱ '+fmtDTShort(selT.startTime)+' → '+fmtDTShort(selT.endTime)+' · Số lượng tham gia: <b>'+parts.length+'/'+selT.maxParticipants+'</b></div></div>'
-   +'<div style="display:flex;gap:8px;flex-wrap:wrap">'
-   +(!isTeacher?'<button class="btn btn-sm '+(joined?'btn-d':'btn-p')+'" data-action="toggle-tour" data-id="'+selT.id+'">'+(joined?'✕ Hủy tham gia':'✋ Đăng ký tham gia')+'</button>'
-    :'<button class="btn btn-sm btn-d" data-action="del-tour" data-id="'+selT.id+'">'+I.trash+' Xóa giải</button>')
-   +'</div></div>'
-   +(winners.length?'<div style="margin-bottom:16px"><div style="font-weight:800;font-size:12px;color:var(--orange-deep);text-transform:uppercase;letter-spacing:.08em;margin-bottom:8px">🏅 Bảng vàng đạt giải ('+winners.length+')</div>'
-    +winners.map(w=>'<div class="winner-row has-prize"><div><b>'+esc(w.prize)+'</b> — <b>'+esc(w.name)+'</b> <span class="chip mut">Lớp '+esc(w.className)+'</span></div><span class="chip ok">Thành tích: '+esc(w.score||'—')+'</span></div>').join('')
-    +'</div>':'')
-   +'<div style="font-weight:800;font-size:12px;color:var(--mut);text-transform:uppercase;letter-spacing:.08em;margin-bottom:8px">👥 Danh sách tham gia ('+parts.length+' / '+selT.maxParticipants+')</div>'
-   +(parts.length?parts.map((p,idx)=>'<div class="winner-row'+(p.prize?' has-prize':'')+'">'
-     +'<div><b>'+esc(p.name)+'</b> <span class="chip mut">Lớp '+esc(p.className)+'</span>'+(p.prize?' <span class="chip gold">'+esc(p.prize)+'</span>':'')+'<div style="font-size:11.5px;color:var(--mut);margin-top:2px">Thành tích: <b>'+esc(p.score||'Chưa có')+'</b></div></div>'
-     +(isTeacher?'<button class="btn btn-sm btn-g" data-action="award-open" data-t="'+selT.id+'" data-i="'+idx+'">🏅 Chấm / Trao giải</button>':'')
-     +'</div>').join('')
-    :'<div class="empty" style="padding:24px">Chưa có học sinh nào đăng ký tham gia giải này.</div>');
-  })():'<div class="empty"><div class="big">👈</div>Chọn một giải đấu bên trái để xem chi tiết.</div>')
- +'</div></div>';
+   const mBefore=t.mediaBefore||[],mAfter=t.mediaAfter||[];
+   return '<div class="school-tour-card'+(expanded?' expanded':'')+'">'
+   +'<button class="school-tour-head" data-action="tour-toggle-expand" data-id="'+t.id+'" aria-expanded="'+(expanded?'true':'false')+'">'
+   +'<span class="qav" style="background:linear-gradient(140deg,var(--orange),var(--gold))">🏆</span>'
+   +'<span style="flex:1;min-width:0"><b style="font-size:15px;color:var(--pine);display:block">'+esc(t.title)+'</b>'
+   +'<span style="font-size:12px;color:var(--mut)">'+esc(t.sport)+' · '+esc(t.scope)+' · '+parts.length+'/'+t.maxParticipants+' VĐV · GV: '+esc(t.creator)+'</span></span>'
+   +'<span class="chip '+st.cls+'">'+st.label+'</span>'
+   +'<span class="school-tour-chev">▾</span>'
+   +'</button>'
+   +(expanded?
+     '<div class="school-tour-body">'
+     +'<div style="display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap;padding-top:14px;margin-bottom:12px">'
+     +'<div style="font-size:12.5px;color:var(--mut)">⏱ <b>'+fmtDTShort(t.startTime)+'</b> → <b>'+fmtDTShort(t.endTime)+'</b> · <span class="chip blue">'+st.timeText+'</span></div>'
+     +'<div style="display:flex;gap:7px;flex-wrap:wrap">'
+     +(isTeacher?
+       '<button class="btn btn-sm btn-g" data-action="tour-edit" data-id="'+t.id+'">✏️ Sửa thông tin</button>'
+       +'<button class="btn btn-sm btn-g" data-action="tour-add-part" data-id="'+t.id+'">➕ Thêm VĐV</button>'
+       +'<button class="btn btn-sm btn-d" data-action="del-tour" data-id="'+t.id+'">'+I.trash+' Xóa giải</button>'
+      :'<button class="btn btn-sm '+(joined?'btn-d':'btn-p')+'" data-action="toggle-tour" data-id="'+t.id+'">'+(joined?'✕ Hủy tham gia':'✋ Đăng ký tham gia')+'</button>')
+     +'</div></div>'
+     +(t.description?'<div style="background:#f2f7ec;border:1px solid #d7e6c9;border-radius:12px;padding:11px 14px;font-size:13px;color:var(--ink);margin-bottom:14px"><b>📋 Thông tin / Thể lệ:</b> '+esc(t.description)+'</div>':'')
+     +'<div style="margin-bottom:14px">'
+     +'<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">'
+     +'<b style="font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--green-deep)">📸 Hình ảnh &amp; Video TRƯỚC cuộc thi ('+mBefore.length+')</b>'
+     +(isTeacher?'<button class="btn btn-sm btn-g" data-action="tour-media-open" data-t="'+t.id+'" data-phase="before">+ Tải lên trước thi</button>':'')
+     +'</div>'+tourMediaGridHTML(mBefore,t.id,'before',isTeacher)+'</div>'
+     +'<div style="margin-bottom:16px">'
+     +'<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">'
+     +'<b style="font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--orange-deep)">🎬 Hình ảnh &amp; Video SAU khi kết thúc ('+mAfter.length+')</b>'
+     +(isTeacher?'<button class="btn btn-sm btn-g" data-action="tour-media-open" data-t="'+t.id+'" data-phase="after">+ Tải lên sau thi</button>':'')
+     +'</div>'+tourMediaGridHTML(mAfter,t.id,'after',isTeacher)+'</div>'
+     +(winners.length?'<div style="margin-bottom:14px"><div style="font-weight:800;font-size:12px;color:var(--orange-deep);text-transform:uppercase;letter-spacing:.08em;margin-bottom:8px">🏅 Bảng vàng đạt giải ('+winners.length+')</div>'
+      +winners.map(w=>'<div class="winner-row has-prize"><div><b>'+esc(w.prize)+'</b> — <b>'+esc(w.name)+'</b> <span class="chip mut">Lớp '+esc(w.className)+'</span></div><span class="chip ok">Thành tích: '+esc(w.score||'—')+'</span></div>').join('')+'</div>':'')
+     +'<div style="font-weight:800;font-size:12px;color:var(--mut);text-transform:uppercase;letter-spacing:.08em;margin-bottom:8px">👥 Danh sách người tham gia ('+parts.length+' / '+t.maxParticipants+')</div>'
+     +(parts.length?parts.map((p,idx)=>'<div class="winner-row'+(p.prize?' has-prize':'')+'">'
+       +'<div><b>'+esc(p.name)+'</b> <span class="chip mut">Lớp '+esc(p.className)+'</span>'+(p.prize?' <span class="chip gold">'+esc(p.prize)+'</span>':'')+'<div style="font-size:11.5px;color:var(--mut);margin-top:2px">Thành tích: <b>'+esc(p.score||'Chưa có')+'</b></div></div>'
+       +(isTeacher?'<div style="display:flex;gap:6px"><button class="btn btn-sm btn-g" data-action="award-open" data-t="'+t.id+'" data-i="'+idx+'">🏅 Chấm / Trao giải</button><button class="btn btn-sm btn-d" data-action="tour-del-part" data-t="'+t.id+'" data-i="'+idx+'">✕</button></div>':'')
+       +'</div>').join('')
+      :'<div class="empty" style="padding:18px">Chưa có học sinh nào tham gia giải này.</div>')
+     +'</div>'
+    :'')
+   +'</div>';
+  }).join(''):'<div class="empty"><div class="big">🏆</div>Chưa có giải đấu nào.</div>')
+ +'</div></div>'
+
+ +'<aside class="nat-panel" id="natPanel">'
+ +'<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap">'
+ +'<h3 style="font-size:15.5px;color:var(--pine)">🇻🇳 Sự kiện thể thao cả nước</h3>'
+ +'<span class="chip green" style="font-size:10.5px">Xoay 3 sự kiện / 5 giây</span>'
+ +'</div>'
+ +'<div class="filters" style="gap:5px">'
+ +'<button class="fchip'+(f==='all'?' active':'')+'" style="padding:5px 10px;font-size:11.5px" data-action="tour-filter" data-f="all">Tất cả</button>'
+ +'<button class="fchip'+(f==='live'?' active':'')+'" style="padding:5px 10px;font-size:11.5px" data-action="tour-filter" data-f="live">🔴 Live</button>'
+ +'<button class="fchip'+(f==='upcoming'?' active':'')+'" style="padding:5px 10px;font-size:11.5px" data-action="tour-filter" data-f="upcoming">🟡 Sắp tới</button>'
+ +'<button class="fchip'+(f==='ended'?' active':'')+'" style="padding:5px 10px;font-size:11.5px" data-action="tour-filter" data-f="ended">⚪ Kết thúc</button>'
+ +'</div>'
+ +'<div class="nat-events-stack" id="natEventsStack">'+natEventsCardsHTML(events,me)+'</div>'
+ +'</aside>'
+ +'</div>';
 }
 function mountTournaments(){
  if(tourTimer)clearInterval(tourTimer);
+ const np=$('#natPanel');
+ if(np){
+  np.onmouseenter=()=>{ui.tour.natPaused=true;};
+  np.onmouseleave=()=>{ui.tour.natPaused=false;};
+ }
  tourTimer=setInterval(()=>{
   const ck=$('#tourClock');
   if(ck)ck.textContent='⏰ '+fmtClockVN(new Date());
-  (db.nationalEvents||[]).forEach(e=>{
+  const role=db&&db.session?db.session.role:null;
+  const me=role&&db.users[role]?db.users[role].name:'';
+  const f=ui.tour.filter;
+  const events=(db.nationalEvents||[]).filter(e=>f==='all'||eventStatus(e).code===f);
+  const stack=$('#natEventsStack');
+  if(stack&&events.length>3){
+   if(!ui.tour.natPaused&&!stack.classList.contains('is-rotating-out')){
+    ui.tour.natElapsed++;
+    if(ui.tour.natElapsed>=5){
+     ui.tour.natElapsed=0;
+     stack.classList.add('is-rotating-out');
+     natRotateTimer=setTimeout(()=>{
+      natRotateTimer=null;
+      if($('#natEventsStack')!==stack)return;
+      ui.tour.natOffset=(ui.tour.natOffset+1)%events.length;
+      stack.innerHTML=natEventsCardsHTML(events,me);
+      stack.classList.remove('is-rotating-out');
+     },650);
+    }
+   }
+  }else{
+   ui.tour.natElapsed=0;
+  }
+  events.forEach(e=>{
    const el=document.querySelector('[data-live-event="'+e.id+'"]');
    if(el)el.textContent=eventStatus(e).timeText;
   });
@@ -2074,9 +2195,26 @@ const actions={
   db.questions.splice(idx,1);persist();sDel();toast('🗑️ Đã xóa câu hỏi.');refresh();
  },
  /* Các thao tác Giải đấu & Sự kiện thể thao */
- 'tour-filter'(el){ui.tour.filter=el.dataset.f;refresh();sTick();},
+ 'tour-filter'(el){ui.tour.filter=el.dataset.f;ui.tour.natOffset=0;ui.tour.natElapsed=0;refresh();sTick();},
  'tour-sel'(el){ui.tour.sel=el.dataset.id;refresh();sTick();},
+ 'tour-toggle-expand'(el){ui.tour.sel=(ui.tour.sel===el.dataset.id?null:el.dataset.id);refresh();sTick();},
  'tour-new'(){openModal(tourFormHTML());sPop();},
+ 'tour-edit'(el){openModal(tourFormHTML(el.dataset.id));sPop();},
+ 'tour-media-open'(el){openModal(tourMediaModalHTML(el.dataset.t,el.dataset.phase));sPop();},
+ 'tour-media-del'(el){
+  const t=(db.tournaments||[]).find(x=>x.id===el.dataset.t);if(!t)return;
+  const key=el.dataset.phase==='before'?'mediaBefore':'mediaAfter';
+  if(!Array.isArray(t[key]))return;
+  t[key]=t[key].filter(m=>m.id!==el.dataset.m);
+  persist();sDel();logWebActivity('Xóa ảnh/video giải đấu',t.title,'#/teacher/tournaments');toast('🗑️ Đã xóa tư liệu.');refresh();
+ },
+ 'tour-add-part'(el){openModal(tourAddPartModalHTML(el.dataset.id));sPop();},
+ 'tour-del-part'(el){
+  const t=(db.tournaments||[]).find(x=>x.id===el.dataset.t);
+  if(!t||!Array.isArray(t.participants))return;
+  const rem=t.participants.splice(+el.dataset.i,1)[0];
+  persist();sDel();logWebActivity('Xóa VĐV khỏi giải',(rem?rem.name:'')+' ('+t.title+')','#/teacher/tournaments');toast('🗑️ Đã xóa VĐV khỏi danh sách.');refresh();
+ },
  'award-open'(el){openModal(awardModalHTML(el.dataset.t,+el.dataset.i));sPop();},
  'del-tour'(el){
   const idx=(db.tournaments||[]).findIndex(t=>t.id===el.dataset.id);if(idx<0)return;
@@ -2281,6 +2419,9 @@ const forms={
    startTime:st,
    endTime:en,
    maxParticipants:clamp(+f.maxParticipants.value||40,5,500),
+   description:f.description.value.trim(),
+   mediaBefore:[],
+   mediaAfter:[],
    participants:[]
   };
   if(!Array.isArray(db.tournaments))db.tournaments=[];
@@ -2289,6 +2430,60 @@ const forms={
   persist();sOk();closeModal();
   logWebActivity('Tạo giải đấu thể thao',title+' ('+rec.sport+')','#/teacher/tournaments');
   toast('🏆 Đã tạo giải đấu «'+title+'»!');
+  refresh();
+ },
+ 'tour-edit'(f){
+  const t=(db.tournaments||[]).find(x=>x.id===f.dataset.id);if(!t)return;
+  const title=f.title.value.trim();
+  $('#tTitleField').classList.toggle('invalid',title.length<4);
+  if(title.length<4)return;
+  t.title=title;t.sport=f.sport.value;t.scope=f.scope.value.trim()||'Toàn trường';
+  if(f.startTime.value)t.startTime=new Date(f.startTime.value).toISOString();
+  if(f.endTime.value)t.endTime=new Date(f.endTime.value).toISOString();
+  t.maxParticipants=clamp(+f.maxParticipants.value||40,5,500);
+  t.description=f.description.value.trim();
+  persist();sOk();closeModal();
+  logWebActivity('Cập nhật thông tin giải đấu',t.title,'#/teacher/tournaments');
+  toast('💾 Đã cập nhật thông tin giải đấu!');
+  refresh();
+ },
+ 'tour-media-add'(f){
+  const t=(db.tournaments||[]).find(x=>x.id===f.dataset.t);if(!t)return;
+  const phase=f.dataset.phase;
+  const key=phase==='before'?'mediaBefore':'mediaAfter';
+  if(!Array.isArray(t[key]))t[key]=[];
+  const file=f.mediaFile.files&&f.mediaFile.files[0];
+  const urlVal=f.mediaUrl.value.trim();
+  const note=f.note.value.trim()||(file?file.name:'Tư liệu cuộc thi');
+  const mType=f.mediaType.value;
+  const saveMedia=finalUrl=>{
+   t[key].push({id:uid(),type:mType,name:file?file.name:note,url:finalUrl,note,uploadedAt:todayISO()});
+   persist();sOk();closeModal();
+   logWebActivity(phase==='before'?'Đăng ảnh/video trước cuộc thi':'Đăng ảnh/video sau cuộc thi',t.title+' — '+note,'#/teacher/tournaments');
+   toast('📤 Đã lưu tư liệu cuộc thi!');
+   refresh();
+  };
+  if(file){
+   if(file.size>1600000){toast('⚠️ Tệp quá lớn (>1.5MB). Hãy dùng tệp nhỏ hơn hoặc dán URL.');return;}
+   const rd=new FileReader();
+   rd.onload=()=>saveMedia(rd.result);
+   rd.readAsDataURL(file);
+  }else if(urlVal){
+   saveMedia(urlVal);
+  }else{
+   toast('⚠️ Vui lòng chọn tệp hoặc nhập URL ảnh/video.');
+  }
+ },
+ 'tour-part-add'(f){
+  const t=(db.tournaments||[]).find(x=>x.id===f.dataset.t);if(!t)return;
+  if(!Array.isArray(t.participants))t.participants=[];
+  if(t.participants.length>=t.maxParticipants){toast('⚠️ Giải đã đủ số lượng VĐV tối đa.');return;}
+  const name=f.name.value.trim(),className=f.className.value.trim()||'10A1';
+  if(name.length<2)return;
+  t.participants.push({name,className,joinedAt:todayISO(),score:'—',prize:''});
+  persist();sOk();closeModal();
+  logWebActivity('Thêm VĐV vào giải đấu',name+' ('+className+') — '+t.title,'#/teacher/tournaments');
+  toast('✔ Đã thêm '+name+' vào giải đấu!');
   refresh();
  },
  'tour-award'(f){
