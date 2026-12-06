@@ -223,6 +223,7 @@ tr:last-child td{border-bottom:none}
       <button class="snav active" data-tab="dashboard">📊 Tổng quan hệ thống</button>
       <button class="snav" data-tab="users">👥 Tài khoản & Khối/Lớp</button>
       <button class="snav" data-tab="sports">🏅 Cấu hình môn thể chất</button>
+      <button class="snav" data-tab="tournaments">🏆 Giám sát Giải đấu</button>
       <button class="snav" data-tab="database">🗄️ Database &amp; Nhật ký</button>
       <button class="snav" data-tab="feedback">💬 Góp ý từ Khách <span class="badge" id="fbBadge">0</span></button>
     </nav>
@@ -349,6 +350,7 @@ function render() {
     dashboard: 'Tổng quan hệ thống',
     users: 'Quản lý Tài khoản & Khối/Lớp',
     sports: 'Cấu hình Môn thể chất & Tiết học',
+    tournaments: 'Giám sát Giải đấu & Dữ liệu sự kiện',
     database: 'Database Tài khoản & Nhật ký hoạt động',
     feedback: 'Góp ý từ Khách'
   };
@@ -538,6 +540,100 @@ function render() {
     `;
     const clr = document.getElementById('clearFbBtn');
     if (clr) clr.addEventListener('click', () => { localStorage.removeItem(FB_KEY); toast('Đã xóa toàn bộ góp ý.'); render(); });
+  }
+
+  if (currentTab === 'tournaments') {
+    let scDb = null;
+    try { scDb = JSON.parse(localStorage.getItem('sportcoach_db_v1') || 'null'); } catch (e) {}
+    const tours = (scDb && Array.isArray(scDb.tournaments)) ? scDb.tournaments : [];
+    const natEvents = (scDb && Array.isArray(scDb.nationalEvents)) ? scDb.nationalEvents : [];
+    const actLogs = window.SportCoachDB
+      ? SportCoachDB.getActivityLogs('all').filter(a => (a.page || '').includes('tournament') || (a.action || '').toLowerCase().includes('giải') || (a.action || '').toLowerCase().includes('sự kiện'))
+      : [];
+    const fmtDT = iso => { try { return new Date(iso).toLocaleString('vi-VN'); } catch (e) { return iso || '—'; } };
+    const stOf = t => {
+      const now = Date.now(), s = new Date(t.startTime).getTime(), e = new Date(t.endTime).getTime();
+      if (now >= s && now <= e) return { label: '🔴 Đang diễn ra', cls: 'danger' };
+      if (now < s) return { label: '🟡 Sắp diễn ra', cls: 'warn' };
+      return { label: '⚪ Đã kết thúc', cls: 'ok' };
+    };
+    const totalMedia = tours.reduce((acc, t) => acc + (t.mediaBefore ? t.mediaBefore.length : 0) + (t.mediaAfter ? t.mediaAfter.length : 0), 0);
+    const totalParts = tours.reduce((acc, t) => acc + (t.participants ? t.participants.length : 0), 0);
+
+    page.innerHTML = `
+      <div class="pagehead">
+        <div>
+          <h2>Giám sát Giải đấu &amp; Hoạt động</h2>
+          <p class="sub">Theo dõi toàn bộ giải đấu cấp trường, tư liệu ảnh/video trước &amp; sau cuộc thi, người tham gia và nhật ký thao tác.</p>
+        </div>
+        <button class="btn btn-g btn-sm" id="refreshTourAdminBtn">🔄 Làm mới dữ liệu</button>
+      </div>
+      <div class="stats">
+        <div class="stat-card sc-orange"><div class="si">🏆</div><b>${tours.length}</b><span>Giải đấu cấp trường</span></div>
+        <div class="stat-card sc-blue"><div class="si">👥</div><b>${totalParts}</b><span>Lượt VĐV tham gia</span></div>
+        <div class="stat-card sc-green"><div class="si">📸</div><b>${totalMedia}</b><span>Ảnh / Video đã tải lên</span></div>
+        <div class="stat-card sc-purple"><div class="si">🇻🇳</div><b>${natEvents.length}</b><span>Sự kiện cả nước</span></div>
+      </div>
+
+      <div class="card" style="margin-bottom:18px">
+        <h3 style="margin-bottom:12px;color:var(--pine)">1. Danh sách Giải đấu cấp trường &amp; Tư liệu lưu trữ (${tours.length})</h3>
+        ${tours.length ? tours.map(t => {
+          const st = stOf(t);
+          const parts = t.participants || [];
+          const mb = t.mediaBefore || [], ma = t.mediaAfter || [];
+          return `
+            <div style="border:1px solid var(--line);border-radius:14px;padding:15px;margin-bottom:12px;background:#fbfcf8">
+              <div style="display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap">
+                <div>
+                  <b style="font-size:15px;color:var(--pine)">${esc(t.title)}</b>
+                  <div style="font-size:12px;color:var(--mut);margin-top:2px">Môn: <b>${esc(t.sport)}</b> · Phạm vi: <b>${esc(t.scope)}</b> · GV tạo: <b>${esc(t.creator)}</b> · ⏱ ${esc(fmtDT(t.startTime))} → ${esc(fmtDT(t.endTime))}</div>
+                </div>
+                <span class="chip ${st.cls}">${st.label}</span>
+              </div>
+              ${t.description ? `<p style="font-size:13px;color:var(--ink);margin-top:8px;background:#f1f6ec;padding:8px 11px;border-radius:9px">${esc(t.description)}</p>` : ''}
+              <div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:10px;font-size:12.5px">
+                <span>👥 <b>${parts.length}/${t.maxParticipants}</b> VĐV: ${parts.map(p => esc(p.name) + (p.prize ? ' (' + esc(p.prize) + ')' : '')).join(', ') || 'Chưa có'}</span>
+              </div>
+              <div style="display:flex;gap:16px;flex-wrap:wrap;margin-top:10px;font-size:12px;color:var(--mut)">
+                <span>📸 Trước thi: <b>${mb.length}</b> tệp</span>
+                <span>🎬 Sau thi: <b>${ma.length}</b> tệp</span>
+              </div>
+              ${(mb.length || ma.length) ? `
+                <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px">
+                  ${mb.concat(ma).map(m => `
+                    <div style="width:140px;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff">
+                      ${m.type === 'video' ? `<video src="${esc(m.url)}" controls style="width:100%;height:80px;object-fit:cover;background:#0c2b18"></video>` : `<img src="${esc(m.url)}" alt="${esc(m.note || m.name)}" style="width:100%;height:80px;object-fit:cover;display:block">`}
+                      <div style="padding:4px 7px;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(m.note || m.name)}</div>
+                    </div>
+                  `).join('')}
+                </div>
+              ` : ''}
+            </div>
+          `;
+        }).join('') : '<p style="color:var(--mut);font-size:13.5px">Chưa có dữ liệu giải đấu trong localStorage (hãy mở trang Giải đấu trong sportcoach.html để khởi tạo).</p>'}
+      </div>
+
+      <div class="card">
+        <h3 style="margin-bottom:12px;color:var(--pine)">2. Nhật ký Hoạt động Giải đấu &amp; Sự kiện (${actLogs.length})</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Thời điểm</th><th>Người thực hiện</th><th>Vai trò</th><th>Hoạt động</th><th>Chi tiết</th></tr></thead>
+            <tbody>
+              ${actLogs.length ? actLogs.map(a => `
+                <tr>
+                  <td>${esc(fmtDT(a.timestamp))}</td>
+                  <td><b>${esc(a.name)}</b></td>
+                  <td><span class="chip ${a.role === 'teacher' ? 'orange' : 'blue'}">${a.role === 'teacher' ? 'Giáo viên' : 'Học sinh'}</span></td>
+                  <td><b>${esc(a.action)}</b></td>
+                  <td>${esc(a.detail || '—')}</td>
+                </tr>
+              `).join('') : '<tr><td colspan="5" style="text-align:center;color:var(--mut);padding:20px">Chưa có hoạt động giải đấu nào được ghi nhận.</td></tr>'}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    `;
+    document.getElementById('refreshTourAdminBtn').addEventListener('click', () => { toast('🔄 Đã làm mới dữ liệu giải đấu.'); render(); });
   }
 
   if (currentTab === 'database') {
