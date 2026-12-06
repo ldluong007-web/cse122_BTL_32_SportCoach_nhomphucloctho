@@ -146,6 +146,7 @@ Sau đó mở `http://localhost:8000/demon/index.html`.
 > Lưu ý: nếu mở `demon/sportcoach.html` trực tiếp mà chưa đăng nhập, prototype sẽ chuyển về màn hình đăng nhập.
 
 ---
+link xem qua web bằng githud page: https://ldluong007-web.github.io/cse122_BTL_32_SportCoach_nhomphucloctho/demon/index.html
 
 ## 7. Liên kết
 
