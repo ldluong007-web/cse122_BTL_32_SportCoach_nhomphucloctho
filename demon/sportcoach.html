@@ -325,24 +325,46 @@ select.sortsel{padding:10px 14px;border-radius:13px;border:1.5px solid var(--lin
 .objlist li::before{content:"◆";color:var(--lime-deep);font-size:10px;margin-top:4px}
 
 /* ============ GIAO DIỆN CHẤM ĐIỂM ============ */
-.grade-layout{display:grid;grid-template-columns:360px 1fr;gap:20px;align-items:start}
-.grade-filters{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+.grade-layout{display:grid;grid-template-columns:300px minmax(0,1fr) 340px;gap:18px;align-items:start}
+.grade-filters{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
 .grade-filters select,.grade-filters input[type=date]{width:100%;padding:8px 10px;border-radius:11px;border:1.5px solid var(--line);background:var(--surface);font-size:12px;font-weight:600;color:var(--ink)}
 .grade-filters select:focus,.grade-filters input[type=date]:focus{outline:none;border-color:var(--green);box-shadow:0 0 0 3px rgba(14,122,61,.14)}
-.grade-filter-date{grid-column:1 / -1;display:flex;gap:8px;align-items:center}
-.grade-filter-date label{font-size:11.5px;font-weight:700;color:var(--mut);white-space:nowrap}
-.grade-meta-bar{display:flex;justify-content:space-between;align-items:center;font-size:11.5px;color:var(--mut);font-weight:700;margin-bottom:10px;padding:0 2px}
+.grade-dup-toggle{grid-column:1 / -1;display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700;color:var(--danger);background:#fff5f7;border:1px solid #f7cad5;border-radius:10px;padding:7px 10px;cursor:pointer}
+.grade-dup-toggle input{accent-color:var(--danger);width:15px;height:15px}
+.grade-meta-bar{display:flex;justify-content:space-between;align-items:center;font-size:11.5px;color:var(--mut);font-weight:700;margin-bottom:8px;padding:0 2px}
 .grade-reset-btn{background:none;border:none;color:var(--orange-deep);font-weight:800;font-size:11.5px;cursor:pointer;padding:2px 6px;border-radius:8px}
 .grade-reset-btn:hover{background:#fff1eb}
-.qlist{display:flex;flex-direction:column;gap:10px;max-height:calc(100vh - 290px);overflow-y:auto;padding-right:4px}
-.qitem{display:flex;gap:12px;align-items:center;text-align:left;width:100%;background:var(--surface);border:1.5px solid var(--line);border-radius:14px;padding:13px 15px;transition:all .18s}
-.qitem:hover{border-color:var(--green);transform:translateX(3px)}
-.qitem.sel{border-color:var(--orange);background:#fff8f4;box-shadow:0 8px 20px -10px rgba(244,99,46,.4)}
-.qitem .qav{width:38px;height:38px;border-radius:50%;flex:0 0 auto;display:grid;place-items:center;font-weight:800;font-size:12px;color:#fff;background:linear-gradient(140deg,var(--blue),var(--cyan))}
-.qitem b{font-size:13px;display:block;line-height:1.3}
-.qitem span{font-size:11.5px;color:var(--mut)}
-.qitem .qst{margin-left:auto}
-.grade-panel{padding:24px}
+.qlist{display:flex;flex-direction:column;gap:8px;max-height:calc(100vh - 280px);overflow-y:auto;padding-right:4px}
+.qitem{display:flex;gap:10px;align-items:center;text-align:left;width:100%;background:var(--surface);border:1.5px solid var(--line);border-radius:13px;padding:10px 12px;transition:border-color .18s,background .18s}
+.qitem:hover{border-color:var(--green);background:#f9fcf6}
+.qitem.sel{border-color:var(--orange);background:#fff8f4;box-shadow:0 8px 20px -10px rgba(244,99,46,.35)}
+.qitem.is-dup{border-color:#f3a8b8;background:#fff8fa}
+.qitem .qav{width:34px;height:34px;border-radius:50%;flex:0 0 auto;display:grid;place-items:center;font-weight:800;font-size:11.5px;color:#fff;background:linear-gradient(140deg,var(--blue),var(--cyan))}
+.qitem b{font-size:13px;display:block;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.qitem span{font-size:11.5px;color:var(--mut);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.qitem .qst{margin-left:auto;flex:0 0 auto;display:flex;flex-direction:column;align-items:flex-end;gap:4px}
+.dup-tag{font-size:10px;font-weight:800;padding:2px 7px;border-radius:999px;background:#ffe4ea;color:var(--danger);border:1px solid #f7b8c6;white-space:nowrap}
+.grade-panel{padding:20px 22px}
+.grade-video-wrap{max-width:460px;margin:0 auto 16px}
+.grade-video-wrap .player canvas{height:210px}
+.dup-alert{display:flex;gap:10px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;padding:11px 14px;border-radius:12px;background:#fff1f4;border:1.5px solid #f5b8c6;color:#881337;font-size:12.5px;margin-bottom:14px}
+.grade-bot{position:sticky;top:calc(var(--top-h) + 18px);display:flex;flex-direction:column;padding:16px;gap:12px;max-height:calc(100vh - var(--top-h) - 36px)}
+.bot-head{display:flex;align-items:center;gap:10px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.bot-av{width:36px;height:36px;border-radius:11px;background:linear-gradient(135deg,var(--pine),var(--green-hi));color:var(--lime);display:grid;place-items:center;font-size:18px;flex:0 0 auto}
+.bot-summary{background:#f4f8ee;border:1px solid #d7e5c8;border-radius:12px;padding:11px 12px;font-size:12px;display:flex;flex-direction:column;gap:7px}
+.bot-rep-pill{display:inline-flex;align-items:center;gap:6px;font-weight:800;font-size:12px;color:var(--pine);background:#e3f3d3;padding:4px 10px;border-radius:999px;align-self:flex-start}
+.bot-flaws{margin:0;padding-left:16px;color:var(--ink);line-height:1.45}
+.bot-msgs{flex:1;min-height:160px;max-height:280px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;padding-right:3px}
+.bot-msg{padding:9px 11px;border-radius:12px;font-size:12.5px;line-height:1.45;white-space:pre-line}
+.bot-msg.bot{background:#f6f8f2;border:1px solid var(--line);color:var(--ink);align-self:stretch}
+.bot-msg.user{background:var(--pine);color:#eef4ec;align-self:flex-end;max-width:88%}
+.bot-chips{display:flex;flex-wrap:wrap;gap:6px}
+.bot-chip{font-size:11px;font-weight:700;padding:5px 9px;border-radius:999px;background:#eef4e6;border:1px solid #d2e2c2;color:var(--green-deep);transition:background .15s}
+.bot-chip:hover{background:#e1edd3}
+.bot-form{display:flex;gap:7px}
+.bot-form input{flex:1;min-width:0;padding:9px 11px;border-radius:11px;border:1.5px solid var(--line);background:#fbfcf8;font-size:12.5px}
+.bot-form input:focus{outline:none;border-color:var(--green)}
+@media (max-width:1280px){.grade-layout{grid-template-columns:280px minmax(0,1fr)}.grade-bot{grid-column:1 / -1;position:static;max-height:none}}
 .rubric{display:flex;flex-direction:column;gap:16px;margin:18px 0}
 .rrow .rlab{display:flex;justify-content:space-between;font-size:12.5px;font-weight:800;margin-bottom:7px}
 .rrow .rlab .rval{color:var(--orange-deep);font-size:14px;font-variant-numeric:tabular-nums}
@@ -695,14 +717,15 @@ function seed(){
     {id:'b143',type:'cool',title:'Thả lỏng',mins:5,items:[]}]}
  ];
  const submissions=[
-  {id:'s1',student:'Nguyễn Thu Hà',className:'10A1',videoId:'v8',weekId:'w13',date:isoAdd(-1),status:'pending',scores:null,comment:''},
-  {id:'s2',student:'Lê Quốc Bảo',className:'10A2',videoId:'v6',weekId:'w13',date:isoAdd(-1),status:'pending',scores:null,comment:''},
-  {id:'s3',student:'Phạm Ngọc Mai',className:'10A1',videoId:'v2',weekId:'w12',date:isoAdd(-2),status:'pending',scores:null,comment:''},
-  {id:'s4',student:'Đỗ Hoàng Nam',className:'10A3',videoId:'v3',weekId:'w12',date:isoAdd(-2),status:'pending',scores:null,comment:''},
-  {id:'s5',student:'Vũ Khánh Linh',className:'10A2',videoId:'v1',weekId:'w13',date:isoAdd(-3),status:'pending',scores:null,comment:''},
-  {id:'s6',student:'Nguyễn Thu Hà',className:'10A1',videoId:'v2',weekId:'w12',date:isoAdd(-5),status:'graded',scores:{posture:8.5,range:8,rhythm:7.5,finish:8},comment:'Tư thế tốt, xuống chưa đủ sâu ở 3 lần cuối. Giữ lưng thẳng hơn khi đứng lên.'},
-  {id:'s7',student:'Trần Đức Anh',className:'10A3',videoId:'v4',weekId:'w12',date:isoAdd(-6),status:'graded',scores:{posture:7,range:6.5,rhythm:8,finish:7},comment:'Đùi nâng chưa tới ngang hông, nhịp tốt. Khắc phục biên độ ở buổi sau.'},
-  {id:'s8',student:'Nguyễn Thu Hà',className:'10A1',videoId:'v4',weekId:'w11',date:isoAdd(-9),status:'graded',scores:{posture:7.5,range:7,rhythm:8.5,finish:7.5},comment:'Nhịp đều, thân trên hơi ngả sau khi mệt — chú ý siết cơ bụng.'}
+  {id:'s1',student:'Nguyễn Thu Hà',className:'10A1',videoId:'v8',weekId:'w13',date:isoAdd(-1),fileName:'bat_nhay_thuha_10a1.mp4',status:'pending',scores:null,comment:''},
+  {id:'s2',student:'Lê Quốc Bảo',className:'10A2',videoId:'v6',weekId:'w13',date:isoAdd(-1),fileName:'chong_day_bao_10a2.mp4',status:'pending',scores:null,comment:''},
+  {id:'s3',student:'Phạm Ngọc Mai',className:'10A1',videoId:'v2',weekId:'w12',date:isoAdd(-2),fileName:'squat_mai_10a1.mp4',status:'pending',scores:null,comment:''},
+  {id:'s4',student:'Đỗ Hoàng Nam',className:'10A3',videoId:'v3',weekId:'w12',date:isoAdd(-2),fileName:'lunge_nam_10a3.mp4',status:'pending',scores:null,comment:''},
+  {id:'s5',student:'Vũ Khánh Linh',className:'10A2',videoId:'v1',weekId:'w13',date:isoAdd(-3),fileName:'jumping_jacks_linh.mp4',status:'pending',scores:null,comment:''},
+  {id:'s9',student:'Nguyễn Minh Khôi',className:'10A2',videoId:'v6',weekId:'w13',date:isoAdd(-1),fileName:'chong_day_bao_10a2.mp4',status:'pending',scores:null,comment:'',studentNote:'Em nộp bài chống đẩy tuần 13 ạ.'},
+  {id:'s6',student:'Nguyễn Thu Hà',className:'10A1',videoId:'v2',weekId:'w12',date:isoAdd(-5),fileName:'squat_thuha_10a1.mp4',status:'graded',scores:{posture:8.5,range:8,rhythm:7.5,finish:8},comment:'Tư thế tốt, xuống chưa đủ sâu ở 3 lần cuối. Giữ lưng thẳng hơn khi đứng lên.'},
+  {id:'s7',student:'Trần Đức Anh',className:'10A3',videoId:'v4',weekId:'w12',date:isoAdd(-6),fileName:'nang_cao_dui_ducanh.mp4',status:'graded',scores:{posture:7,range:6.5,rhythm:8,finish:7},comment:'Đùi nâng chưa tới ngang hông, nhịp tốt. Khắc phục biên độ ở buổi sau.'},
+  {id:'s8',student:'Nguyễn Thu Hà',className:'10A1',videoId:'v4',weekId:'w11',date:isoAdd(-9),fileName:'nang_cao_dui_thuha.mp4',status:'graded',scores:{posture:7.5,range:7,rhythm:8.5,finish:7.5},comment:'Nhịp đều, thân trên hơi ngả sau khi mệt — chú ý siết cơ bụng.'}
  ];
  const diary=[
   {id:'d1',date:isoAdd(0),activity:'Bật nhảy tại chỗ + chống đẩy',videoId:'v8',minutes:25,intensity:4,feel:'good',note:'Bật được 4 hiệp liên tục, tiếp đất đã êm hơn.'},
@@ -1048,7 +1071,7 @@ function radarChart(cv,axes,aVals,bVals,opts){
 // Trạng thái điều khiển bộ lọc, trang đang xem và dữ liệu form trong phiên.
 const ui={
  lib:{q:'',cat:'all',sort:'new'},
- grade:{sel:null,filter:'pending',q:'',subject:'all',className:'all',date:'',scores:{posture:7,range:7,rhythm:7,finish:7}},
+ grade:{sel:null,filter:'pending',q:'',subject:'all',className:'all',sort:'date-desc',dupOnly:false,scores:{posture:7,range:7,rhythm:7,finish:7},botMsgs:{}},
  studentWeek:'w13',
  selectedSubject:null,
  metric:'jump',
@@ -1393,45 +1416,141 @@ function videoDrawerHTML(v){
 /* ================= TRANG CHẤM ĐIỂM ================= */
 function normVN(s){return String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').replace(/Đ/g,'D').toLowerCase().trim();}
 function fmtDateVN(iso){if(!iso)return '—';const p=iso.split('-');return p.length===3?p[2]+'/'+p[1]+'/'+p[0]:iso;}
-// Giáo viên chọn bài nộp, tìm kiếm theo tên học sinh, môn đang học, lớp, ngày up video và chấm điểm.
+function detectDuplicateSubmission(s,allSubs){
+ const reasons=[];
+ const fn=(s.fileName||'').trim().toLowerCase();
+ if(fn){
+  const sameFile=allSubs.filter(x=>x.id!==s.id&&(x.fileName||'').trim().toLowerCase()===fn);
+  if(sameFile.length){
+   const names=sameFile.map(x=>x.student+' ('+(x.className||'10A1')+')').join(', ');
+   reasons.push('Trùng tệp video «'+s.fileName+'» với: '+names);
+  }
+ }
+ const sameTask=allSubs.filter(x=>x.id!==s.id&&x.student===s.student&&x.videoId===s.videoId&&x.weekId===s.weekId);
+ if(sameTask.length)reasons.push('Nộp trùng động tác này '+ (sameTask.length+1) +' lần trong cùng tuần.');
+ return {isDup:reasons.length>0,reasons};
+}
+function analyzeSubmission(s,allSubs){
+ const v=vid(s.videoId);
+ const dup=detectDuplicateSubmission(s,allSubs);
+ const dur=v?v.dur:24;
+ const tempo=v?v.tempo:1.8;
+ const reps=Math.max(1,Math.round(dur/tempo));
+ const FLAWS={
+  jumpingJacks:['Biên độ vung tay qua đầu ở 3 nhịp cuối chưa chạm hết tầm.','Nhịp tiếp đất đôi lúc hơi nặng gót, cần giữ nhịp 2-2 đều hơn.'],
+  squat:['Đùi xuống chưa đạt song song sàn ở một số lần lặp cuối.','Gối có xu hướng hơi chụm vào trong khi đẩy người đứng lên.'],
+  lunge:['Bước chân chưa đủ dài, thân trên hơi đổ về trước khi hạ gối.','Chưa giữ ổn định thăng bằng hông ở bên chân không thuận.'],
+  highKnees:['Đùi nâng chưa đạt 90° ngang hông khi tăng tốc nửa sau bài.','Tay đánh chưa đồng bộ với nhịp nâng gối ở giây cuối.'],
+  armCircles:['Vòng xoay vai chưa mở hết biên độ ra phía sau.','Tốc độ xoay hơi nhanh ở lượt đảo chiều.'],
+  pushUp:['Hông hơi võng nhẹ xuống sàn ở 2 lần chống đẩy cuối.','Khuỷu tay mở hơi rộng (>60°), cần khép gần thân hơn.'],
+  plank:['Lưng dưới hơi võng nhẹ vào 10 giây cuối bài.','Đầu hơi ngẩng lên thay vì giữ thẳng trục cổ – cột sống.'],
+  verticalJump:['Chưa khuỵu gối đủ sâu để lấy đà trước khi bật.','Tiếp đất chưa êm, cần khuỵu gối giảm chấn ngay khi chạm sàn.'],
+  slowSquat:['Pha hạ trọng tâm (3 giây) chưa giữ đều tốc độ ở nhịp cuối.','Gót chân hơi nhấc nhẹ khi xuống sâu.'],
+  fastHighKnees:['Nhịp bước giảm rõ rệt ở 1/3 thời gian cuối.','Biên độ nâng gối chưa đều giữa chân trái và chân phải.'],
+  fastJacks:['Hai tay chưa duỗi thẳng hoàn toàn khi đưa lên cao.','Nhịp thở hơi gấp khi duy trì tốc độ cao.'],
+  torsoTwist:['Xoay thân trên hơi nhanh, chưa giữ căng nhẹ ở điểm cuối mỗi bên.','Hông còn xoay theo thân trên thay vì cố định hướng về trước.']
+ };
+ const issues=(v&&FLAWS[v.anim])?FLAWS[v.anim].slice():['Cần giữ ổn định tư thế chuẩn bị ở đầu mỗi hiệp.','Chú ý hoàn thành trọn vẹn biên độ động tác.'];
+ if(dup.isDup)issues.unshift('⚠️ Vi phạm quy định nộp bài: '+dup.reasons[0]);
+ const suggested=dup.isDup
+  ?{posture:5,range:5,rhythm:5,finish:4}
+  :(s.status==='graded'&&s.scores?Object.assign({},s.scores):{posture:8,range:7.5,rhythm:8,finish:7.5});
+ const draftComment=dup.isDup
+  ?'Cảnh báo sai quy định nộp bài ('+dup.reasons.join('; ')+'). Em cần tự quay và nộp lại video thực hành cá nhân mới.'
+  :'Hoàn thành khoảng '+reps+' lần thực hiện ('+dur+'s). Lưu ý khắc phục: '+issues.join(' ');
+ return {reps,dur,tempo,issues,dup,suggested,draftComment};
+}
+function ensureBotThread(s,analysis){
+ if(!ui.grade.botMsgs[s.id]){
+  const v=vid(s.videoId);
+  ui.grade.botMsgs[s.id]=[{
+   from:'bot',
+   text:'Đã phân tích bài «'+(v?v.title:'—')+'» của '+s.student+'.\n• Số lần thực hiện ước tính: ~'+analysis.reps+' nhịp ('+analysis.dur+'s).\n• Điểm cần lưu ý: '+analysis.issues[0]
+  }];
+ }
+ return ui.grade.botMsgs[s.id];
+}
+function replyGradingBot(s,q,allSubs){
+ const a=analyzeSubmission(s,allSubs);
+ const nq=normVN(q);
+ if(nq.includes('trung')||nq.includes('quy dinh')||nq.includes('vi pham')){
+  return a.dup.isDup
+   ?'⚠️ Phát hiện sai quy định nộp bài:\n- '+a.dup.reasons.join('\n- ')+'\nĐề xuất: Yêu cầu học sinh quay lại video mới trước khi tính điểm chính thức.'
+   :'✔ Không phát hiện trùng tệp video hay nộp trùng động tác trong cùng tuần cho bài của '+s.student+'.';
+ }
+ if(nq.includes('diem')||nq.includes('tieu chi')||nq.includes('goi y')){
+  const sc=a.suggested;
+  return '🎯 Gợi ý điểm 4 tiêu chí ('+gradeTotal(sc).toFixed(1)+'/10):\n• Tư thế chuẩn bị: '+sc.posture+'\n• Biên độ động tác: '+sc.range+'\n• Nhịp độ & phối hợp: '+sc.rhythm+'\n• Độ chính xác kết thúc: '+sc.finish+(a.dup.isDup?'\n(Đã trừ điểm do nghi vấn trùng video)':'');
+ }
+ if(nq.includes('nhan xet')||nq.includes('soan')){
+  return '✍️ Gợi ý nhận xét:\n"'+a.draftComment+'"';
+ }
+ return '📊 Tổng hợp video của '+s.student+':\n• Số lần thực hiện: ~'+a.reps+' nhịp (nhịp chuẩn '+a.tempo+'s/lần trong '+a.dur+'s).\n• Các điểm chưa tốt:\n- '+a.issues.join('\n- ');
+}
+// Giáo viên chọn bài nộp, tìm kiếm, sắp xếp, phát hiện trùng video và chấm điểm cùng chatbot hỗ trợ.
 PAGES['teacher/grading']={
  html(){
   const g=ui.grade;
-  const allSubs=db.submissions.slice().sort((a,b)=>b.date.localeCompare(a.date));
+  const allSubs=db.submissions.slice();
+  const dupMap={};
+  allSubs.forEach(s=>{dupMap[s.id]=detectDuplicateSubmission(s,allSubs);});
+  const dupCount=allSubs.filter(s=>dupMap[s.id].isDup).length;
   const byStatus=g.filter==='all'?allSubs:allSubs.filter(s=>s.status===g.filter);
   const subjects=[...new Set(db.submissions.map(s=>vid(s.videoId)?.cat).filter(Boolean))];
   const classes=[...new Set(db.submissions.map(s=>s.className||'10A1'))].sort();
-  let list=byStatus;
+  let list=byStatus.slice();
   if(g.subject!=='all')list=list.filter(s=>(vid(s.videoId)?.cat||'')===g.subject);
   if(g.className!=='all')list=list.filter(s=>(s.className||'10A1')===g.className);
-  if(g.date)list=list.filter(s=>s.date===g.date);
+  if(g.dupOnly)list=list.filter(s=>dupMap[s.id].isDup);
   if(g.q){
    const nq=normVN(g.q);
    list=list.filter(s=>{
     const v=vid(s.videoId);
-    const hay=normVN([s.student,s.className||'10A1',v?v.cat:'',v?v.title:'',fmtDateVN(s.date),s.date].join(' '));
+    const hay=normVN([s.student,s.className||'10A1',v?v.cat:'',v?v.title:'',s.fileName||'',fmtDateVN(s.date)].join(' '));
     return hay.includes(nq);
    });
   }
+  const sortMode=g.sort||'date-desc';
+  list.sort((a,b)=>{
+   if(sortMode==='dup-first'){
+    const da=dupMap[a.id].isDup?0:1,dbp=dupMap[b.id].isDup?0:1;
+    if(da!==dbp)return da-dbp;
+   }
+   if(sortMode==='name-asc')return a.student.localeCompare(b.student,'vi');
+   if(sortMode==='date-asc')return a.date.localeCompare(b.date);
+   if(sortMode==='score-desc'){
+    const sa=a.status==='graded'?gradeTotal(a.scores):-1,sb=b.status==='graded'?gradeTotal(b.scores):-1;
+    if(sb!==sa)return sb-sa;
+   }
+   return b.date.localeCompare(a.date);
+  });
   if(!g.sel||!list.find(s=>s.id===g.sel))g.sel=list.length?list[0].id:null;
   const sel=list.find(s=>s.id===g.sel);
-  const hasFilter=!!(g.q||g.subject!=='all'||g.className!=='all'||g.date);
-  return '<div class="pagehead"><div><span class="kicker">Đánh giá học sinh · '+(g.className==='all'?'Tất cả lớp':'Lớp '+esc(g.className))+'</span><h2>CHẤM ĐIỂM KỸ THUẬT</h2><p class="sub">Tìm kiếm học sinh theo tên, môn đang học, lớp, ngày upload video và chấm theo rubric 4 tiêu chí.</p></div>'
+  const hasFilter=!!(g.q||g.subject!=='all'||g.className!=='all'||g.dupOnly||sortMode!=='date-desc');
+  return '<div class="pagehead"><div><span class="kicker">Đánh giá học sinh · '+(g.className==='all'?'Tất cả lớp':'Lớp '+esc(g.className))+'</span><h2>CHẤM ĐIỂM KỸ THUẬT</h2><p class="sub">Danh sách bài nộp đơn giản hóa, cảnh báo trùng lặp video sai quy định và trợ lý AI hỗ trợ chấm điểm.</p></div>'
   +'<div class="filters"><button class="fchip'+(g.filter==='pending'?' active':'')+'" data-action="grade-filter" data-f="pending">⏳ Chờ chấm ('+pendingCount()+')</button><button class="fchip'+(g.filter==='graded'?' active':'')+'" data-action="grade-filter" data-f="graded">✔ Đã chấm</button><button class="fchip'+(g.filter==='all'?' active':'')+'" data-action="grade-filter" data-f="all">Tất cả</button></div></div>'
   +'<div class="grade-layout">'
-  +'<div><div class="searchbox" style="max-width:none;margin-bottom:8px">'+I.search+'<input data-input="grade-q" placeholder="Tìm tên học sinh, môn, lớp, ngày…" value="'+esc(g.q)+'"></div>'
+  +'<div><div class="searchbox" style="max-width:none;margin-bottom:8px">'+I.search+'<input data-input="grade-q" placeholder="Tìm tên HS, lớp, tên file…" value="'+esc(g.q)+'"></div>'
   +'<div class="grade-filters">'
-  +'<select data-input="grade-subject" aria-label="Lọc theo môn đang học"><option value="all">Môn: Tất cả</option>'+subjects.map(c=>'<option value="'+esc(c)+'"'+(g.subject===c?' selected':'')+'>'+esc(c)+'</option>').join('')+'</select>'
+  +'<select data-input="grade-sort" aria-label="Sắp xếp danh sách">'
+  +'<option value="date-desc"'+(sortMode==='date-desc'?' selected':'')+'>Sắp xếp: Mới nhất</option>'
+  +'<option value="date-asc"'+(sortMode==='date-asc'?' selected':'')+'>Sắp xếp: Cũ nhất</option>'
+  +'<option value="name-asc"'+(sortMode==='name-asc'?' selected':'')+'>Sắp xếp: Tên A → Z</option>'
+  +'<option value="score-desc"'+(sortMode==='score-desc'?' selected':'')+'>Sắp xếp: Điểm cao nhất</option>'
+  +'<option value="dup-first"'+(sortMode==='dup-first'?' selected':'')+'>Ưu tiên: Trùng video</option>'
+  +'</select>'
   +'<select data-input="grade-class" aria-label="Lọc theo lớp"><option value="all">Lớp: Tất cả</option>'+classes.map(c=>'<option value="'+esc(c)+'"'+(g.className===c?' selected':'')+'>Lớp '+esc(c)+'</option>').join('')+'</select>'
-  +'<div class="grade-filter-date"><label for="gradeDate">Ngày up:</label><input id="gradeDate" type="date" data-input="grade-date" value="'+esc(g.date)+'"></div>'
+  +'<select data-input="grade-subject" aria-label="Lọc theo môn" style="grid-column:1 / -1"><option value="all">Môn: Tất cả</option>'+subjects.map(c=>'<option value="'+esc(c)+'"'+(g.subject===c?' selected':'')+'>'+esc(c)+'</option>').join('')+'</select>'
+  +'<label class="grade-dup-toggle"><input type="checkbox" data-input="grade-dup-only"'+(g.dupOnly?' checked':'')+'> Chỉ hiện bài trùng video ('+dupCount+')</label>'
   +'</div>'
-  +'<div class="grade-meta-bar"><span>Hiển thị '+list.length+' / '+byStatus.length+' bài</span>'+(hasFilter?'<button class="grade-reset-btn" type="button" data-action="grade-reset">✕ Xóa bộ lọc</button>':'')+'</div>'
+  +'<div class="grade-meta-bar"><span>'+list.length+' / '+byStatus.length+' học sinh</span>'+(hasFilter?'<button class="grade-reset-btn" type="button" data-action="grade-reset">✕ Đặt lại</button>':'')+'</div>'
   +'<div class="qlist" id="qlist">'
-  +(list.length?list.map(s=>{const v=vid(s.videoId);const t=s.status==='graded'?gradeTotal(s.scores):null;const cls=s.className||'10A1';
-    return '<button class="qitem'+(s.id===g.sel?' sel':'')+'" data-action="grade-sel" data-id="'+s.id+'"><span class="qav">'+esc(initials(s.student))+'</span><span style="min-width:0"><b>'+esc(s.student)+'</b><span>'+esc(v?v.title:'—')+'</span><span>Lớp '+esc(cls)+' · '+esc(v?v.cat:'—')+' · '+fmtDateVN(s.date)+'</span></span><span class="qst chip '+(s.status==='pending'?'warn':gradeLabel(t)[1])+'">'+(s.status==='pending'?'Chờ':t)+'</span></button>';}).join('')
+  +(list.length?list.map(s=>{const v=vid(s.videoId);const t=s.status==='graded'?gradeTotal(s.scores):null;const cls=s.className||'10A1';const isDup=dupMap[s.id].isDup;
+    return '<button class="qitem'+(s.id===g.sel?' sel':'')+(isDup?' is-dup':'')+'" data-action="grade-sel" data-id="'+s.id+'"><span class="qav">'+esc(initials(s.student))+'</span><span style="min-width:0;flex:1"><b>'+esc(s.student)+'</b><span>Lớp '+esc(cls)+' · '+esc(v?v.title:'—')+' · '+fmtDateVN(s.date)+'</span></span><span class="qst"><span class="chip '+(s.status==='pending'?'warn':gradeLabel(t)[1])+'">'+(s.status==='pending'?'Chờ':t)+'</span>'+(isDup?'<span class="dup-tag">⚠️ Trùng video</span>':'')+'</span></button>';}).join('')
    :'<div class="empty"><div class="big">🗂</div>Không có bài nào phù hợp bộ lọc.</div>')
   +'</div></div>'
-  +'<div class="card grade-panel" id="gradePanel">'+(sel?gradePanelHTML(sel):'<div class="empty"><div class="big">👈</div>Chọn một bài bên trái để bắt đầu chấm.</div>')+'</div>'
+  +'<div class="card grade-panel" id="gradePanel">'+(sel?gradePanelHTML(sel,dupMap[sel.id]):'<div class="empty"><div class="big">👈</div>Chọn một học sinh bên trái để chấm.</div>')+'</div>'
+  +'<aside class="card grade-bot" id="gradeBot">'+(sel?gradeBotHTML(sel,allSubs):'<div class="empty" style="padding:28px 12px"><div class="big">🤖</div>Chọn bài nộp để trợ lý AI phân tích số lần thực hiện và lỗi kỹ thuật.</div>')+'</aside>'
   +'</div>';
  },
  mount(){const sel=db.submissions.find(s=>s.id===ui.grade.sel);if(sel)mountGradePlayer(sel);}
@@ -1442,15 +1561,17 @@ const RUBRIC=[
  ['rhythm','Nhịp độ & phối hợp',20],
  ['finish','Độ chính xác kết thúc',20]
 ];
-function gradePanelHTML(s){
+function gradePanelHTML(s,dupInfo){
  const v=vid(s.videoId);const w=week(s.weekId);
  const sc=s.status==='graded'?s.scores:ui.grade.scores;
  const total=gradeTotal(sc);const gl=gradeLabel(total);
- return '<div style="display:flex;gap:14px;align-items:center;margin-bottom:16px;flex-wrap:wrap">'
- +'<span class="qav" style="width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#fff;background:linear-gradient(140deg,var(--blue),var(--cyan))">'+esc(initials(s.student))+'</span>'
- +'<div><b style="font-size:16px">'+esc(s.student)+'</b><div style="font-size:12.5px;color:var(--mut)">Lớp '+esc(s.className||'10A1')+' · Môn '+esc(v?v.cat:'—')+' · '+esc(v?v.title:'—')+' · '+esc(w?w.label:'')+' · up '+fmtDateVN(s.date)+'</div>'+(s.fileName?'<div style="font-size:12px;color:var(--green-deep);margin-top:3px">📎 Video nộp: <b>'+esc(s.fileName)+'</b></div>':'')+(s.studentNote?'<div style="font-size:12px;color:var(--mut);margin-top:2px">💬 Ghi chú HS: '+esc(s.studentNote)+'</div>':'')+'</div>'
+ const dup=dupInfo||detectDuplicateSubmission(s,db.submissions);
+ return '<div style="display:flex;gap:12px;align-items:center;margin-bottom:14px;flex-wrap:wrap">'
+ +'<span class="qav" style="width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#fff;background:linear-gradient(140deg,var(--blue),var(--cyan))">'+esc(initials(s.student))+'</span>'
+ +'<div><b style="font-size:15.5px">'+esc(s.student)+'</b><div style="font-size:12px;color:var(--mut)">Lớp '+esc(s.className||'10A1')+' · '+esc(v?v.title:'—')+' · '+esc(w?w.label:'')+' · '+fmtDateVN(s.date)+'</div>'+(s.fileName?'<div style="font-size:11.5px;color:var(--green-deep);margin-top:2px">📎 Tệp: <b>'+esc(s.fileName)+'</b></div>':'')+(s.studentNote?'<div style="font-size:11.5px;color:var(--mut);margin-top:2px">💬 '+esc(s.studentNote)+'</div>':'')+'</div>'
  +'<span class="chip '+(s.status==='pending'?'warn':'ok')+'" style="margin-left:auto">'+(s.status==='pending'?'⏳ Chờ chấm':'✔ Đã chấm')+'</span></div>'
- +(v?playerHTML('gp'):'')
+ +(dup.isDup?'<div class="dup-alert"><div><b>⚠️ Phát hiện trùng lặp video (Sai quy định nộp bài)</b><div>'+esc(dup.reasons.join(' · '))+'</div></div><button type="button" class="btn btn-d btn-sm" data-action="bot-apply-comment" data-id="'+s.id+'">Chèn cảnh báo vào nhận xét</button></div>':'')
+ +(v?'<div class="grade-video-wrap">'+playerHTML('gp')+'</div>':'')
  +'<div class="rubric">'
  +RUBRIC.map(r=>'<div class="rrow"><div class="rlab"><span>'+r[1]+' <span class="rweight">('+r[2]+'%)</span></span><span class="rval" data-rv="'+r[0]+'">'+sc[r[0]].toFixed(1)+'</span></div>'
   +'<input type="range" min="0" max="10" step="0.5" value="'+sc[r[0]]+'" data-input="rubric" data-k="'+r[0]+'" style="--fill:'+(sc[r[0]]*10)+'%"></div>').join('')
@@ -1461,6 +1582,26 @@ function gradePanelHTML(s){
  +'<button class="btn btn-o" data-action="save-grade" data-id="'+s.id+'">🏅 '+(s.status==='graded'?'Cập nhật điểm':'Lưu điểm & gửi học sinh')+'</button>'
  +(s.status==='graded'?'<button class="btn btn-g" data-action="ungrade" data-id="'+s.id+'">↩ Chấm lại</button>':'')
  +'</div>';
+}
+function gradeBotHTML(s,allSubs){
+ const a=analyzeSubmission(s,allSubs);
+ const msgs=ensureBotThread(s,a);
+ return '<div class="bot-head"><div class="bot-av">🤖</div><div><b style="font-size:14px;color:var(--pine);display:block">Trợ lý AI hỗ trợ chấm điểm</b><span style="font-size:11.5px;color:var(--mut)">Phân tích bài của '+esc(s.student)+'</span></div></div>'
+ +'<div class="bot-summary">'
+ +'<span class="bot-rep-pill">🔁 Thực hiện trong video: ~'+a.reps+' lần ('+a.dur+'s)</span>'
+ +'<div style="font-weight:800;font-size:11.5px;color:var(--orange-deep)">Các điểm chưa tốt còn mắc phải:</div>'
+ +'<ul class="bot-flaws">'+a.issues.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>'
+ +'<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:2px">'
+ +'<button type="button" class="btn btn-sm btn-g" data-action="bot-apply-scores" data-id="'+s.id+'">🎯 Điền điểm gợi ý</button>'
+ +'<button type="button" class="btn btn-sm btn-g" data-action="bot-apply-comment" data-id="'+s.id+'">✍️ Điền nhận xét</button>'
+ +'</div></div>'
+ +'<div class="bot-msgs" id="botMsgs">'+msgs.map(m=>'<div class="bot-msg '+m.from+'">'+esc(m.text)+'</div>').join('')+'</div>'
+ +'<div class="bot-chips">'
+ +'<button type="button" class="bot-chip" data-action="bot-ask" data-id="'+s.id+'" data-q="Tóm tắt số lần thực hiện và lỗi kỹ thuật">📊 Số lần &amp; lỗi</button>'
+ +'<button type="button" class="bot-chip" data-action="bot-ask" data-id="'+s.id+'" data-q="Gợi ý điểm 4 tiêu chí">🎯 Gợi ý điểm</button>'
+ +'<button type="button" class="bot-chip" data-action="bot-ask" data-id="'+s.id+'" data-q="Kiểm tra trùng lặp video">🔍 Trùng video</button>'
+ +'</div>'
+ +'<form class="bot-form" data-form="bot-chat" data-id="'+s.id+'"><input name="msg" placeholder="Hỏi trợ lý về bài nộp này…" autocomplete="off"><button class="btn btn-p btn-sm" type="submit">Gửi</button></form>';
 }
 function mountGradePlayer(s){const v=vid(s.videoId);if(v)mountPlayer('gp',v.anim,{tempo:v.tempo,autoplay:true});}
 function updateGradeTotal(){
@@ -2209,12 +2350,36 @@ const actions={
  },
  /* Các thao tác chấm điểm bài nộp */
  'grade-filter'(el){ui.grade.filter=el.dataset.f;ui.grade.sel=null;refresh();sTick();},
- 'grade-reset'(){ui.grade.q='';ui.grade.subject='all';ui.grade.className='all';ui.grade.date='';ui.grade.sel=null;refresh();sTick();},
+ 'grade-reset'(){ui.grade.q='';ui.grade.subject='all';ui.grade.className='all';ui.grade.sort='date-desc';ui.grade.dupOnly=false;ui.grade.sel=null;refresh();sTick();},
  'grade-sel'(el){
   ui.grade.sel=el.dataset.id;
   const s=db.submissions.find(x=>x.id===el.dataset.id);
   if(s&&s.status==='pending')ui.grade.scores={posture:7,range:7,rhythm:7,finish:7};
   refresh();sTick();
+ },
+ 'bot-ask'(el){
+  const s=db.submissions.find(x=>x.id===el.dataset.id);if(!s)return;
+  const q=el.dataset.q||'';
+  const a=analyzeSubmission(s,db.submissions);
+  const thread=ensureBotThread(s,a);
+  thread.push({from:'user',text:q});
+  thread.push({from:'bot',text:replyGradingBot(s,q,db.submissions)});
+  refresh();sTick();
+  const bm=$('#botMsgs');if(bm)bm.scrollTop=bm.scrollHeight;
+ },
+ 'bot-apply-scores'(el){
+  const s=db.submissions.find(x=>x.id===el.dataset.id);if(!s)return;
+  const a=analyzeSubmission(s,db.submissions);
+  ui.grade.scores=Object.assign({},a.suggested);
+  if(s.status==='graded')s.scores=Object.assign({},a.suggested);
+  refresh();sOk();toast('🎯 Đã điền điểm gợi ý theo phân tích.');
+ },
+ 'bot-apply-comment'(el){
+  const s=db.submissions.find(x=>x.id===el.dataset.id);if(!s)return;
+  const a=analyzeSubmission(s,db.submissions);
+  const box=$('#gComment');
+  if(box){box.value=a.draftComment;box.focus();}
+  sOk();toast('✍️ Đã điền nhận xét gợi ý.');
  },
  'goto-grade'(el){ui.grade.sel=el.dataset.id;ui.grade.filter='pending';location.hash='#/teacher/grading';},
  'save-grade'(el){
@@ -2403,7 +2568,8 @@ const inputs={
  'grade-q'(el){ui.grade.q=el.value;const pos=el.selectionStart;refresh();const ni=document.querySelector('input[data-input="grade-q"]');if(ni){ni.focus();ni.setSelectionRange(pos,pos);}},
  'grade-subject'(el){ui.grade.subject=el.value;ui.grade.sel=null;refresh();sTick();},
  'grade-class'(el){ui.grade.className=el.value;ui.grade.sel=null;refresh();sTick();},
- 'grade-date'(el){ui.grade.date=el.value;ui.grade.sel=null;refresh();sTick();},
+ 'grade-sort'(el){ui.grade.sort=el.value;refresh();sTick();},
+ 'grade-dup-only'(el){ui.grade.dupOnly=!!el.checked;ui.grade.sel=null;refresh();sTick();},
  'rubric'(el){
   const k=el.dataset.k;const v=+el.value;
   ui.grade.scores[k]=v;
@@ -2626,6 +2792,16 @@ const forms={
   logWebActivity('Thêm VĐV vào giải đấu',name+' ('+className+') — '+t.title,'#/teacher/tournaments');
   toast('✔ Đã thêm '+name+' vào giải đấu!');
   refresh();
+ },
+ 'bot-chat'(f){
+  const s=db.submissions.find(x=>x.id===f.dataset.id);if(!s)return;
+  const q=(f.msg.value||'').trim();if(!q)return;
+  const a=analyzeSubmission(s,db.submissions);
+  const thread=ensureBotThread(s,a);
+  thread.push({from:'user',text:q});
+  thread.push({from:'bot',text:replyGradingBot(s,q,db.submissions)});
+  refresh();sTick();
+  const bm=$('#botMsgs');if(bm)bm.scrollTop=bm.scrollHeight;
  },
  'tour-award'(f){
   const t=(db.tournaments||[]).find(x=>x.id===f.dataset.t);
