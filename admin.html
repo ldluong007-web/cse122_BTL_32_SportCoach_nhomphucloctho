@@ -226,6 +226,7 @@ tr:last-child td{border-bottom:none}
       <button class="snav" data-tab="users" title="Tài khoản &amp; Khối/Lớp"><span class="nav-icon" aria-hidden="true">👥</span><span class="nav-text">Tài khoản &amp; Khối/Lớp</span></button>
       <button class="snav" data-tab="sports" title="Cấu hình môn thể chất"><span class="nav-icon" aria-hidden="true">🏅</span><span class="nav-text">Cấu hình môn thể chất</span></button>
       <button class="snav" data-tab="tournaments" title="Giám sát Giải đấu"><span class="nav-icon" aria-hidden="true">🏆</span><span class="nav-text">Giám sát Giải đấu</span></button>
+      <button class="snav" data-tab="storage" title="Tài nguyên &amp; MinIO"><span class="nav-icon" aria-hidden="true">☁️</span><span class="nav-text">Tài nguyên &amp; MinIO</span></button>
       <button class="snav" data-tab="database" title="Database &amp; Nhật ký"><span class="nav-icon" aria-hidden="true">🗄️</span><span class="nav-text">Database &amp; Nhật ký</span></button>
       <button class="snav" data-tab="feedback" title="Góp ý từ Khách"><span class="nav-icon" aria-hidden="true">💬</span><span class="nav-text">Góp ý từ Khách</span><span class="badge" id="fbBadge">0</span></button>
     </nav>
@@ -353,6 +354,7 @@ function render() {
     users: 'Quản lý Tài khoản & Khối/Lớp',
     sports: 'Cấu hình Môn thể chất & Tiết học',
     tournaments: 'Giám sát Giải đấu & Dữ liệu sự kiện',
+    storage: 'Quản lý Tài nguyên đã tải lên & MinIO',
     database: 'Database Tài khoản & Nhật ký hoạt động',
     feedback: 'Góp ý từ Khách'
   };
@@ -750,7 +752,306 @@ function render() {
       URL.revokeObjectURL(url);
       toast('⬇️ Đã xuất file sportcoach_database.json');
     });
+  } else if (currentTab === 'storage') {
+    renderStorageTab(page);
   }
+}
+
+const MINIO_API = 'http://localhost:8080/api';
+const RETENTION_KEY = 'sportcoach_minio_retention_v1';
+const APP_DB_KEY = 'sportcoach_db_v1';
+let storageBucketFilter = 'all';
+let storageSearch = '';
+let storageCache = null;
+
+function fmtBytes(bytes) {
+  const b = Number(bytes || 0);
+  if (b < 1024) return b + ' B';
+  if (b < 1048576) return (b / 1024).toFixed(1) + ' KB';
+  return (b / 1048576).toFixed(2) + ' MB';
+}
+function loadLocalRetention() {
+  try {
+    const r = JSON.parse(localStorage.getItem(RETENTION_KEY) || 'null');
+    if (r) return r;
+  } catch (e) {}
+  return { enabled: false, retention_days: 30, delete_video_too: true, updated_at: null };
+}
+function saveLocalRetention(pol) {
+  localStorage.setItem(RETENTION_KEY, JSON.stringify(pol));
+}
+function loadLocalAppDB() {
+  try { return JSON.parse(localStorage.getItem(APP_DB_KEY) || 'null'); } catch (e) { return null; }
+}
+function saveLocalAppDB(d) {
+  try { localStorage.setItem(APP_DB_KEY, JSON.stringify(d)); } catch (e) {}
+}
+function cleanupLocalGraded(days) {
+  const appDb = loadLocalAppDB();
+  if (!appDb || !Array.isArray(appDb.submissions)) return 0;
+  const cutoff = Date.now() - days * 86400000;
+  const before = appDb.submissions.length;
+  appDb.submissions = appDb.submissions.filter(s => {
+    if (s.status !== 'graded') return true;
+    const t = new Date(s.date + 'T00:00:00').getTime();
+    return Number.isNaN(t) || t >= cutoff;
+  });
+  const removed = before - appDb.submissions.length;
+  if (removed > 0) saveLocalAppDB(appDb);
+  return removed;
+}
+
+async function fetchStorageData() {
+  let online = false;
+  let overview = null;
+  let items = [];
+  let policy = loadLocalRetention();
+
+  try {
+    const h = await fetch(MINIO_API + '/health', { signal: AbortSignal.timeout(1500) });
+    if (h.ok) {
+      online = true;
+      const [ov, lecs, subs, ress] = await Promise.all([
+        fetch(MINIO_API + '/admin/overview').then(r => r.json()),
+        fetch(MINIO_API + '/lectures').then(r => r.json()),
+        fetch(MINIO_API + '/submissions').then(r => r.json()),
+        fetch(MINIO_API + '/results').then(r => r.json())
+      ]);
+      overview = ov;
+      if (ov && ov.policy) { policy = ov.policy; saveLocalRetention(policy); }
+      lecs.forEach(x => items.push({
+        id: x.key, bucket: 'sportcoach-lectures', bucketLabel: 'Video bài giảng',
+        title: x.title || x.fileName, owner: x.teacher || 'Giáo viên',
+        size: x.size || 0, date: (x.uploadedAt || '').slice(0, 10),
+        url: x.url || '', status: 'Bài giảng', source: 'minio', key: x.key
+      }));
+      subs.forEach(x => items.push({
+        id: x.key, bucket: 'sportcoach-submissions', bucketLabel: 'Bài tập học sinh',
+        title: x.fileName || x.key, owner: (x.student || 'Học sinh') + ' (' + (x.className || '10A1') + ')',
+        size: x.size || 0, date: (x.uploadedAt || '').slice(0, 10),
+        url: x.url || '', status: x.isDuplicate ? '⚠️ Trùng video' : 'Bài nộp HS', source: 'minio', key: x.key
+      }));
+      ress.forEach(x => items.push({
+        id: x.key, bucket: 'sportcoach-results', bucketLabel: 'Kết quả chấm điểm',
+        title: 'Kết quả: ' + (x.student || x.submission_id) + ' (' + (x.total ?? '—') + '/10)',
+        owner: x.teacher || 'Giáo viên', size: 0, date: (x.savedAt || '').slice(0, 10),
+        url: '', status: x.grade_label || 'Đã chấm', source: 'minio', key: x.key
+      }));
+    }
+  } catch (e) { online = false; }
+
+  if (!online) {
+    const appDb = loadLocalAppDB() || { videos: [], submissions: [] };
+    (appDb.videos || []).forEach(v => items.push({
+      id: v.id, bucket: 'sportcoach-lectures', bucketLabel: 'Video bài giảng',
+      title: v.title, owner: 'Giáo viên (Demo)', size: 0, date: v.createdAt || '—',
+      url: v.minioUrl || '', status: v.cat || 'Bài giảng', source: 'local', localType: 'video'
+    }));
+    (appDb.submissions || []).forEach(s => {
+      items.push({
+        id: s.id, bucket: 'sportcoach-submissions', bucketLabel: 'Bài tập học sinh',
+        title: s.fileName || ('bai_nop_' + s.id + '.mp4'), owner: s.student + ' (' + (s.className || '10A1') + ')',
+        size: 0, date: s.date || '—', url: s.minioUrl || '',
+        status: s.status === 'graded' ? '✔ Đã chấm' : '⏳ Chờ chấm', source: 'local', localType: 'submission'
+      });
+      if (s.status === 'graded') {
+        items.push({
+          id: s.id + '_res', bucket: 'sportcoach-results', bucketLabel: 'Kết quả chấm điểm',
+          title: 'Kết quả: ' + s.student + ' · ' + (s.comment ? s.comment.slice(0, 42) + '…' : 'Đã chấm'),
+          owner: 'Giáo viên', size: 0, date: s.date || '—', url: '',
+          status: 'Đã chấm', source: 'local', localType: 'result', subId: s.id
+        });
+      }
+    });
+  }
+  storageCache = { online, overview, items, policy };
+  return storageCache;
+}
+
+async function renderStorageTab(page) {
+  page.innerHTML = '<div class="card"><p style="color:var(--mut)">⏳ Đang tải thông tin không gian lưu trữ MinIO…</p></div>';
+  const st = await fetchStorageData();
+  if (currentTab !== 'storage') return;
+
+  const pol = st.policy || loadLocalRetention();
+  const ov = st.overview;
+  const lecCount = ov ? (ov.buckets['sportcoach-lectures']?.count || 0) : st.items.filter(i => i.bucket === 'sportcoach-lectures').length;
+  const subCount = ov ? (ov.buckets['sportcoach-submissions']?.count || 0) : st.items.filter(i => i.bucket === 'sportcoach-submissions').length;
+  const resCount = ov ? (ov.buckets['sportcoach-results']?.count || 0) : st.items.filter(i => i.bucket === 'sportcoach-results').length;
+  const totalBytes = ov ? ov.totalBytes : 0;
+
+  const q = storageSearch.trim().toLowerCase();
+  const filtered = st.items.filter(it => {
+    if (storageBucketFilter !== 'all' && it.bucket !== storageBucketFilter) return false;
+    if (q && !(it.title + ' ' + it.owner + ' ' + it.bucketLabel).toLowerCase().includes(q)) return false;
+    return true;
+  });
+
+  page.innerHTML = `
+    <div class="pagehead">
+      <div>
+        <h2>Tài nguyên đã tải lên &amp; MinIO</h2>
+        <p class="sub">Quản lý 3 bucket lưu trữ (Bài giảng · Bài tập học sinh · Kết quả chấm) và chính sách tự động xóa bài tập đã chấm quá hạn.</p>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+        <span class="chip ${st.online ? 'ok' : 'warn'}">${st.online ? '🟢 MinIO Online (' + esc(ov.endpoint) + ')' : '🟡 Demo cục bộ (Chưa bật MinIO API)'}</span>
+        <a class="btn btn-g btn-sm" href="http://localhost:9001" target="_blank" rel="noopener">🖥️ Mở MinIO Console</a>
+        <button class="btn btn-p btn-sm" id="refreshStorageBtn">🔄 Làm mới</button>
+      </div>
+    </div>
+
+    <div class="stats">
+      <div class="stat-card sc-green"><div class="si">💾</div><b>${st.online ? fmtBytes(totalBytes) : st.items.length + ' mục'}</b><span>${st.online ? 'Tổng dung lượng MinIO' : 'Tài nguyên trong bộ nhớ cục bộ'}</span></div>
+      <div class="stat-card sc-blue"><div class="si">🎬</div><b>${lecCount}</b><span>Video bài giảng (lectures)</span></div>
+      <div class="stat-card sc-orange"><div class="si">📤</div><b>${subCount}</b><span>Bài tập học sinh (submissions)</span></div>
+      <div class="stat-card sc-purple"><div class="si">🏅</div><b>${resCount}</b><span>Kết quả đã chấm (results)</span></div>
+    </div>
+
+    <div class="card" style="margin-bottom:20px">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px">
+        <div>
+          <h3 style="margin:0">⏱️ Cài đặt tự động xóa bài tập đã chấm</h3>
+          <p style="font-size:12.5px;color:var(--mut);margin-top:3px">Hệ thống tự động dọn dẹp kết quả chấm điểm (và video bài nộp kèm theo) sau khoảng thời gian lưu trữ đã cấu hình.</p>
+        </div>
+        <span class="chip ${pol.enabled ? 'ok' : 'mut'}">${pol.enabled ? '✔ Đang bật (' + pol.retention_days + ' ngày)' : '⏸ Đang tắt'}</span>
+      </div>
+      <form id="retentionForm" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;align-items:end">
+        <div class="field" style="margin:0">
+          <label for="retDays">Thời gian giữ bài đã chấm (ngày)</label>
+          <input id="retDays" type="number" min="1" max="3650" value="${pol.retention_days || 30}">
+        </div>
+        <div class="field" style="margin:0">
+          <label style="display:flex;align-items:center;gap:8px;text-transform:none;font-size:13px;color:var(--ink);cursor:pointer;padding:10px 12px;border:1.5px solid var(--line);border-radius:11px;background:#fbfcf8">
+            <input id="retEnabled" type="checkbox" ${pol.enabled ? 'checked' : ''} style="width:16px;height:16px;accent-color:var(--green)">
+            Bật tự động xóa theo lịch
+          </label>
+        </div>
+        <div class="field" style="margin:0">
+          <label style="display:flex;align-items:center;gap:8px;text-transform:none;font-size:13px;color:var(--ink);cursor:pointer;padding:10px 12px;border:1.5px solid var(--line);border-radius:11px;background:#fbfcf8">
+            <input id="retDelVideo" type="checkbox" ${pol.delete_video_too !== false ? 'checked' : ''} style="width:16px;height:16px;accent-color:var(--orange)">
+            Xóa kèm video bài nộp trên MinIO
+          </label>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button type="submit" class="btn btn-p btn-sm">💾 Lưu cấu hình</button>
+          <button type="button" class="btn btn-d btn-sm" id="runCleanupBtn">🧹 Dọn dẹp ngay</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="card">
+      <div class="toolbar">
+        <h3 style="margin:0">🗂️ Danh sách tài nguyên đã tải lên (${filtered.length})</h3>
+        <div class="search" style="flex:1;min-width:200px">
+          <input id="storageSearchInput" placeholder="Tìm theo tên tệp, bài giảng, học sinh…" value="${esc(storageSearch)}">
+        </div>
+        <select id="storageBucketSel" aria-label="Lọc theo bucket" style="padding:9px 12px;border-radius:11px;border:1.5px solid var(--line);font-size:13px">
+          <option value="all" ${storageBucketFilter === 'all' ? 'selected' : ''}>Tất cả bucket</option>
+          <option value="sportcoach-lectures" ${storageBucketFilter === 'sportcoach-lectures' ? 'selected' : ''}>🎬 Video bài giảng</option>
+          <option value="sportcoach-submissions" ${storageBucketFilter === 'sportcoach-submissions' ? 'selected' : ''}>📤 Bài tập học sinh</option>
+          <option value="sportcoach-results" ${storageBucketFilter === 'sportcoach-results' ? 'selected' : ''}>🏅 Kết quả chấm điểm</option>
+        </select>
+      </div>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>Tài nguyên / Tiêu đề</th><th>Bucket</th><th>Người tải / HS</th><th>Dung lượng</th><th>Ngày</th><th>Trạng thái</th><th>Thao tác</th></tr></thead>
+          <tbody>
+            ${filtered.length ? filtered.map(it => `
+              <tr>
+                <td><b>${esc(it.title)}</b></td>
+                <td><span class="chip mut">${esc(it.bucketLabel)}</span></td>
+                <td>${esc(it.owner)}</td>
+                <td>${it.size ? fmtBytes(it.size) : '—'}</td>
+                <td>${esc(it.date)}</td>
+                <td><span class="chip ${String(it.status).includes('Trùng') ? 'danger' : 'ok'}">${esc(it.status)}</span></td>
+                <td style="display:flex;gap:6px;flex-wrap:wrap">
+                  ${it.url ? `<a class="btn btn-g btn-sm" href="${esc(it.url)}" target="_blank" rel="noopener">▶ Xem</a>` : ''}
+                  <button class="btn btn-d btn-sm" data-del-res="${esc(it.id)}" data-bucket="${esc(it.bucket)}" data-source="${esc(it.source)}" data-ltype="${esc(it.localType || '')}" data-subid="${esc(it.subId || '')}">🗑️ Xóa</button>
+                </td>
+              </tr>
+            `).join('') : '<tr><td colspan="7" style="text-align:center;color:var(--mut);padding:24px">Không có tài nguyên nào phù hợp bộ lọc.</td></tr>'}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  `;
+
+  document.getElementById('refreshStorageBtn').addEventListener('click', () => renderStorageTab(page));
+  document.getElementById('storageSearchInput').addEventListener('input', e => {
+    storageSearch = e.target.value;
+    renderStorageTab(page);
+  });
+  document.getElementById('storageBucketSel').addEventListener('change', e => {
+    storageBucketFilter = e.target.value;
+    renderStorageTab(page);
+  });
+
+  document.getElementById('retentionForm').addEventListener('submit', async e => {
+    e.preventDefault();
+    const nextPol = {
+      enabled: document.getElementById('retEnabled').checked,
+      retention_days: Math.max(1, Math.min(3650, parseInt(document.getElementById('retDays').value, 10) || 30)),
+      delete_video_too: document.getElementById('retDelVideo').checked,
+      updated_at: new Date().toISOString()
+    };
+    saveLocalRetention(nextPol);
+    if (st.online) {
+      try {
+        await fetch(MINIO_API + '/admin/retention', {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(nextPol)
+        });
+      } catch (err) {}
+    }
+    toast('💾 Đã lưu cấu hình tự động xóa sau ' + nextPol.retention_days + ' ngày.');
+    renderStorageTab(page);
+  });
+
+  document.getElementById('runCleanupBtn').addEventListener('click', async () => {
+    const days = Math.max(1, parseInt(document.getElementById('retDays').value, 10) || 30);
+    const delVid = document.getElementById('retDelVideo').checked;
+    if (!confirm('Xóa toàn bộ bài tập đã chấm cũ hơn ' + days + ' ngày?')) return;
+    let totalDeleted = cleanupLocalGraded(days);
+    if (st.online) {
+      try {
+        const res = await fetch(MINIO_API + '/admin/cleanup?days=' + days + '&delete_video_too=' + delVid, { method: 'POST' });
+        if (res.ok) {
+          const j = await res.json();
+          totalDeleted = Math.max(totalDeleted, j.deleted_count || 0);
+        }
+      } catch (err) {}
+    }
+    toast(totalDeleted > 0 ? '🧹 Đã dọn dẹp ' + totalDeleted + ' bài tập đã chấm quá hạn.' : '✔ Không có bài tập đã chấm nào quá hạn ' + days + ' ngày.');
+    renderStorageTab(page);
+  });
+
+  page.querySelectorAll('[data-del-res]').forEach(btn => {
+    btn.addEventListener('click', async () => {
+      if (!confirm('Xóa tài nguyên này khỏi hệ thống?')) return;
+      const id = btn.dataset.delRes;
+      const bucket = btn.dataset.bucket;
+      const source = btn.dataset.source;
+      if (source === 'minio') {
+        try {
+          await fetch(MINIO_API + '/objects?bucket=' + encodeURIComponent(bucket) + '&key=' + encodeURIComponent(id), { method: 'DELETE' });
+        } catch (err) {}
+      } else {
+        const appDb = loadLocalAppDB();
+        if (appDb) {
+          if (btn.dataset.ltype === 'video') appDb.videos = (appDb.videos || []).filter(v => v.id !== id);
+          if (btn.dataset.ltype === 'submission') appDb.submissions = (appDb.submissions || []).filter(s => s.id !== id);
+          if (btn.dataset.ltype === 'result') {
+            const sub = (appDb.submissions || []).find(s => s.id === btn.dataset.subid);
+            if (sub) { sub.status = 'pending'; sub.scores = null; sub.comment = ''; }
+          }
+          saveLocalAppDB(appDb);
+        }
+      }
+      toast('🗑️ Đã xóa tài nguyên.');
+      renderStorageTab(page);
+    });
+  });
 }
 
 function openModal(html) {
@@ -854,9 +1155,22 @@ document.getElementById('sideScrim').addEventListener('click', () => {
 });
 
 // Auth Gate Logic
+async function autoCleanupIfEnabled() {
+  const pol = loadLocalRetention();
+  if (!pol.enabled) return;
+  const localDeleted = cleanupLocalGraded(pol.retention_days || 30);
+  let minioDeleted = 0;
+  try {
+    const res = await fetch(MINIO_API + '/admin/cleanup', { method: 'POST', signal: AbortSignal.timeout(1500) });
+    if (res.ok) { const j = await res.json(); minioDeleted = j.deleted_count || 0; }
+  } catch (e) {}
+  const total = Math.max(localDeleted, minioDeleted);
+  if (total > 0) toast('🧹 Tự động dọn dẹp ' + total + ' bài tập đã chấm quá hạn (' + pol.retention_days + ' ngày).');
+}
 function unlockAdmin() {
   document.getElementById('adminGate').style.display = 'none';
   document.getElementById('adminShell').classList.add('active');
+  autoCleanupIfEnabled();
   render();
 }
 if (sessionStorage.getItem(SESSION_KEY) === 'ok') unlockAdmin();
