@@ -469,13 +469,58 @@ select.sortsel{padding:10px 14px;border-radius:13px;border:1.5px solid var(--lin
 /* ============ GIAO DIỆN NHẬT KÝ ============ */
 .diary-layout{display:grid;grid-template-columns:340px 1fr;gap:20px;align-items:start}
 /* ============ GIAO DIỆN GIÁM SÁT & KIỂM TRA ============ */
-.sup-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
-.sup-file-box{padding:12px 14px;border:1.5px dashed var(--line);border-radius:12px;background:#f8faf4;font-size:12.5px}
+.sup-stage{display:grid;grid-template-columns:1fr;gap:16px;align-items:start}
+.sup-hover-dock{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}
+.sup-hover-box{background:var(--surface);border:1.5px solid var(--line);border-radius:14px;box-shadow:var(--shadow);overflow:hidden;transition:border-color .18s,box-shadow .18s}
+.sup-hover-box.open{border-color:var(--green);box-shadow:0 18px 34px -20px rgba(14,122,61,.35)}
+.sup-hover-head{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;text-align:left;background:#fbfcf8;font-weight:800;font-size:13px;color:var(--pine)}
+.sup-hover-head .hint{font-size:10.5px;font-weight:700;color:var(--mut)}
+.sup-hover-body{display:none;padding:12px 14px 14px;border-top:1px dashed var(--line);background:var(--surface);max-height:340px;overflow-y:auto;animation:expandDown .18s ease}
+.sup-hover-box.open .sup-hover-body{display:block}
+.sup-file-box{padding:11px 13px;border:1.5px dashed var(--line);border-radius:12px;background:#f8faf4;font-size:12px}
 .sup-file-box input[type=file]{width:100%;font-size:12px;margin-top:6px}
 .sup-file-meta{margin-top:6px;font-size:11.5px;color:var(--green-deep);font-weight:700}
-.sup-reply{margin-top:10px;padding:10px 12px;border-radius:11px;background:#f1f7ec;border-left:3.5px solid var(--green);font-size:12.5px;line-height:1.5}
-.sup-reply b{color:var(--green-deep);display:block;margin-bottom:3px;font-size:12px}
-@media (max-width:960px){.sup-grid{grid-template-columns:1fr}}
+.sup-reply{margin-top:8px;padding:9px 11px;border-radius:10px;background:#f1f7ec;border-left:3.5px solid var(--green);font-size:12px;line-height:1.45}
+.sup-reply b{color:var(--green-deep);display:block;margin-bottom:2px;font-size:11.5px}
+.sup-tabs{display:inline-flex;gap:6px;padding:4px;border-radius:11px;background:#eaf0e2;border:1px solid var(--line);margin-bottom:12px}
+.sup-tab{padding:6px 12px;border-radius:8px;font-size:12px;font-weight:800;color:var(--mut);transition:background .15s,color .15s}
+.sup-tab.active{background:var(--surface);color:var(--pine);box-shadow:0 4px 10px -4px rgba(18,36,24,.2)}
+.sup-sub-item{background:#fbfcf8;border:1.5px solid var(--line);border-radius:13px;padding:12px 13px;margin-bottom:9px;transition:border-color .15s}
+.sup-sub-item.sel{border-color:var(--green);background:#f4faee}
+
+/* HLV AI dạng chatbot gọn: thẻ video và thẻ chat tách riêng, 3 cột trên màn hình lớn */
+.coach-video-card,.coach-chat-card{display:flex;flex-direction:column;padding:0;overflow:hidden;border-radius:18px}
+.coach-card-head{display:flex;align-items:center;gap:10px;padding:10px 16px;background:linear-gradient(120deg,var(--pine),#1c4a2e);color:#eef4ec}
+.coach-card-head .coach-av{width:36px;height:36px;border-radius:11px;background:linear-gradient(135deg,var(--lime),var(--green-hi));color:var(--pine);display:grid;place-items:center;font-size:17px;flex:0 0 auto}
+.coach-card-head b{font-size:13.5px;display:block;line-height:1.3}
+.coach-card-head .cc-status{font-size:10.5px;color:#9fc3a8;display:flex;align-items:center;gap:5px;margin-top:2px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.coach-card-head .cc-dot{width:7px;height:7px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 3px rgba(163,230,53,.2);flex:0 0 auto}
+.coach-card-head .cc-chip{margin-left:auto;font-size:11px;font-weight:800;padding:4px 10px;border-radius:999px;background:rgba(163,230,53,.16);color:var(--lime);border:1px solid rgba(163,230,53,.35);flex:0 0 auto}
+.coach-video{padding:12px 14px}
+.coach-video video,.coach-video .player canvas{width:100%;max-height:190px;border-radius:12px}
+.coach-video video{background:#0c2b18}
+.coach-video .player canvas{height:190px}
+.coach-video-meta{display:flex;align-items:center;gap:7px;flex-wrap:wrap;padding:10px 2px 0;font-size:11.5px;color:var(--mut)}
+.coach-video-meta b{color:var(--pine);font-size:12px}
+.coach-bot{display:flex;flex-direction:column;padding:12px 16px 14px;gap:9px}
+.coach-bot .bot-msgs{max-height:170px}
+.sup-empty{grid-column:1 / -1}
+@media (max-width:960px){.sup-hover-dock{grid-template-columns:1fr}}
+/* Màn hình lớn đủ chỗ: trái = nộp bài/lịch sử (hover) · giữa = video · phải = chatbot AI */
+@media (min-width:1360px){
+  .sup-stage{grid-template-columns:288px minmax(0,1fr) 332px}
+  .sup-hover-dock{grid-template-columns:1fr}
+  .sup-hover-head .hint{display:none}
+  .sup-hover-body{max-height:460px}
+  .sup-hover-dock .frow{grid-template-columns:1fr}
+  .coach-video-card,.coach-chat-card{position:sticky;top:calc(var(--top-h) + 18px)}
+  .coach-video video,.coach-video .player canvas{max-height:280px}
+  .coach-video .player canvas{height:280px}
+  .coach-chat-card{max-height:calc(100vh - var(--top-h) - 36px)}
+  .coach-chat-card .coach-bot{flex:1;min-height:0}
+  .coach-chat-card .bot-msgs{max-height:none}
+  .sup-empty{grid-column:2 / -1}
+}
 /* ============ GIAO DIỆN GIẢI ĐẤU & SỰ KIỆN THỂ THAO ============ */
 .tour-live-bar{display:flex;align-items:center;gap:12px;padding:13px 18px;border-radius:15px;background:linear-gradient(110deg,#fff5f0,#fff9f2);border:1.5px solid #f7b89c;margin-bottom:18px;flex-wrap:wrap}
 .live-dot{width:10px;height:10px;border-radius:50%;background:#ef4444;flex:0 0 auto;box-shadow:0 0 0 0 rgba(239,68,68,.55);animation:livepulse 1.4s infinite}
@@ -826,7 +871,22 @@ function logWebActivity(action,detail,page){
  const uname=db.session.username||(role==='teacher'?'duc.gv@school.edu.vn':'thuha.10a1@school.edu.vn');
  SportCoachDB.logActivity({username:uname,name:u.name,role,action,detail:detail||'',page:page||location.hash||'#/'+role+'/home'});
 }
-function setSync(busy){const el=$('#sync');if(el){el.classList.toggle('busy',busy);el.querySelector('span:last-child').textContent=busy?'Đang đồng bộ…':'Đã đồng bộ';}}
+function setSync(busy){
+ const el=$('#sync');if(!el)return;
+ el.classList.toggle('busy',busy);
+ el.querySelector('span:last-child').textContent=busy?'Đang đồng bộ…':(minioOnline?'MinIO Online':'Lưu cục bộ');
+}
+const MINIO_API='http://localhost:8080/api';
+let minioOnline=false;
+async function checkMinIO(){
+ try{
+  const res=await fetch(MINIO_API+'/health',{signal:AbortSignal.timeout(1500)});
+  minioOnline=res.ok;
+ }catch(e){minioOnline=false;}
+ setSync(false);
+ return minioOnline;
+}
+checkMinIO();
 
 /* ================= ÂM THANH TƯƠNG TÁC ================= */
 // Tạo âm nhỏ khi người dùng nhấn nút, lưu điểm hoặc xóa dữ liệu.
@@ -1079,7 +1139,8 @@ const ui={
  expanded:null,
  drawerVideo:null,drawerWeek:null,
  sideCollapsed:(()=>{try{return localStorage.getItem('sportcoach_side_collapsed')==='1';}catch(e){return false;}})(),
- tour:{filter:'all',schoolFilter:'all',q:'',sport:'all',partQ:'',partFilter:'all',sel:null,natOffset:0,natPaused:false,natElapsed:0}
+ tour:{filter:'all',schoolFilter:'all',q:'',sport:'all',partQ:'',partFilter:'all',sel:null,natOffset:0,natPaused:false,natElapsed:0},
+ sup:{tab:'subs',sel:null,coachMsgs:{}}
 };
 const METRICS={
  jump:{label:'Bật xa tại chỗ',unit:' cm',color:HUES[0],goal:200,better:'up',icon:'🦵'},
@@ -1426,6 +1487,13 @@ function detectDuplicateSubmission(s,allSubs){
    reasons.push('Trùng tệp video «'+s.fileName+'» với: '+names);
   }
  }
+ if(s.fileHash){
+  const sameHash=allSubs.filter(x=>x.id!==s.id&&x.fileHash&&x.fileHash===s.fileHash);
+  if(sameHash.length){
+   const names=sameHash.map(x=>x.student+' ('+(x.className||'10A1')+')').join(', ');
+   reasons.push('Trùng mã SHA-256 trên MinIO với bài của: '+names);
+  }
+ }
  const sameTask=allSubs.filter(x=>x.id!==s.id&&x.student===s.student&&x.videoId===s.videoId&&x.weekId===s.weekId);
  if(sameTask.length)reasons.push('Nộp trùng động tác này '+ (sameTask.length+1) +' lần trong cùng tuần.');
  return {isDup:reasons.length>0,reasons};
@@ -1571,7 +1639,7 @@ function gradePanelHTML(s,dupInfo){
  +'<div><b style="font-size:15.5px">'+esc(s.student)+'</b><div style="font-size:12px;color:var(--mut)">Lớp '+esc(s.className||'10A1')+' · '+esc(v?v.title:'—')+' · '+esc(w?w.label:'')+' · '+fmtDateVN(s.date)+'</div>'+(s.fileName?'<div style="font-size:11.5px;color:var(--green-deep);margin-top:2px">📎 Tệp: <b>'+esc(s.fileName)+'</b></div>':'')+(s.studentNote?'<div style="font-size:11.5px;color:var(--mut);margin-top:2px">💬 '+esc(s.studentNote)+'</div>':'')+'</div>'
  +'<span class="chip '+(s.status==='pending'?'warn':'ok')+'" style="margin-left:auto">'+(s.status==='pending'?'⏳ Chờ chấm':'✔ Đã chấm')+'</span></div>'
  +(dup.isDup?'<div class="dup-alert"><div><b>⚠️ Phát hiện trùng lặp video (Sai quy định nộp bài)</b><div>'+esc(dup.reasons.join(' · '))+'</div></div><button type="button" class="btn btn-d btn-sm" data-action="bot-apply-comment" data-id="'+s.id+'">Chèn cảnh báo vào nhận xét</button></div>':'')
- +(v?'<div class="grade-video-wrap">'+playerHTML('gp')+'</div>':'')
+ +(s.minioUrl?'<div class="grade-video-wrap"><video src="'+esc(s.minioUrl)+'" controls preload="metadata" style="width:100%;max-height:240px;border-radius:14px;background:#0c2b18"></video></div>':(v?'<div class="grade-video-wrap">'+playerHTML('gp')+'</div>':''))
  +'<div class="rubric">'
  +RUBRIC.map(r=>'<div class="rrow"><div class="rlab"><span>'+r[1]+' <span class="rweight">('+r[2]+'%)</span></span><span class="rval" data-rv="'+r[0]+'">'+sc[r[0]].toFixed(1)+'</span></div>'
   +'<input type="range" min="0" max="10" step="0.5" value="'+sc[r[0]]+'" data-input="rubric" data-k="'+r[0]+'" style="--fill:'+(sc[r[0]]*10)+'%"></div>').join('')
@@ -1821,7 +1889,41 @@ PAGES['student/progress']={
 };
 
 /* ================= TRANG GIÁM SÁT & KIỂM TRA (HỌC SINH) ================= */
-// Học sinh nộp bài kiểm tra bằng video và gửi câu hỏi về các điều cần lưu ý cho giáo viên.
+function buildPersonalCoachReport(s,allSubs){
+ const v=vid(s.videoId);
+ const a=analyzeSubmission(s,allSubs);
+ const GOOD={
+  jumpingJacks:['Nhịp bật tách chân và khép chân tương đối đều ở giai đoạn đầu.','Giữ được trục thân thẳng khi tiếp đất.'],
+  squat:['Lưng giữ thẳng tốt trong pha hạ người xuống.','Khoảng cách hai bàn chân ổn định, vững trọng tâm.'],
+  lunge:['Thân trên giữ thẳng, không bị gập bụng quá mức.','Bước chân có lực đẩy tốt khi trở về vị trí đứng.'],
+  highKnees:['Tốc độ chuyển chân nhanh và dứt khoát.','Tư thế đầu và vai giữ ổn định khi chạy tại chỗ.'],
+  pushUp:['Nhịp hạ và đẩy người lên rõ ràng, không vội vàng.','Bàn tay đặt chắc và thẳng hàng với vai.'],
+  verticalJump:['Lực bật mạnh, giữ được phương thẳng đứng khi lên cao.','Tay đánh hỗ trợ tạo đà tốt.']
+ };
+ const strengths=(v&&GOOD[v.anim])?GOOD[v.anim]:['Hoàn thành đủ thời lượng bài tập và quay rõ toàn thân.','Tinh thần tự giác luyện tập và nộp bài đúng tuần học.'];
+ const DRILLS={
+  jumpingJacks:'Tập chậm lại 10 nhịp đầu để vung tay chạm đỉnh đầu, sau đó tăng dần lên nhịp '+a.tempo+'s.',
+  squat:'Đặt một ghế thấp phía sau để tập cảm giác hạ hông song song sàn mà không chụm gối.',
+  lunge:'Tập trước gương với nhịp 2s xuống – 1s giữ – 1s lên để ổn định thăng bằng hông.',
+  highKnees:'Đặt hai tay ngang hông làm mốc chạm đùi trong 20 giây mỗi hiệp.',
+  pushUp:'Tập chống đẩy nghiêng tay lên bục cao 40cm để rèn gồng cơ lõi không võng lưng.',
+  verticalJump:'Tập tiếp đất êm 3 hiệp × 6 lần với độ khuỵu gối ~120–130° không phát tiếng động lớn.'
+ };
+ const drill=(v&&DRILLS[v.anim])?DRILLS[v.anim]:'Ôn lại video mẫu tốc độ 0.5× và quay góc nghiêng 45° ở lần nộp tiếp theo.';
+ return {v,a,strengths,drill};
+}
+function replyCoachBot(s,q,allSubs){
+ const {v,a,strengths,drill}=buildPersonalCoachReport(s,allSubs);
+ const nq=normVN(q);
+ if(nq.includes('lung')||nq.includes('tu the')||nq.includes('sua')||nq.includes('chinh')){
+  return '💪 Mẹo chỉnh kỹ thuật cho bài '+(v?v.title:'này')+':\n'+a.issues.join(' ')+'\n👉 Bài tập bổ trợ: '+drill;
+ }
+ if(nq.includes('tho')||nq.includes('nhip')){
+  return '🌬️ Nhịp thở & tốc độ khuyến nghị: hít vào ở pha chuẩn bị/hạ người, thở ra đều khi phát lực. Duy trì nhịp ~'+a.tempo+'s/lần như video vừa nộp.';
+ }
+ return '🏅 HLV AI nhận định bài «'+(v?v.title:'—')+'»:\n• Điểm mạnh: '+strengths[0]+'\n• Cần cải thiện: '+a.issues[0]+'\n• Gợi ý buổi tới: '+drill;
+}
+// Học sinh nộp bài kiểm tra bằng video (hiện khi trỏ vào), xem video hiện hữu cùng chatbot AI Huấn luyện viên cá nhân.
 PAGES['student/supervision']={
  html(){
   const me=db.users.student.name;
@@ -1830,61 +1932,142 @@ PAGES['student/supervision']={
   const myQs=(db.questions||[]).filter(q=>q.student===me).slice().sort((a,b)=>b.date.localeCompare(a.date));
   const published=db.weeks.filter(w=>w.status==='published');
   const TOPICS=['Kỹ thuật động tác','An toàn & phòng tránh chấn thương','Quy định quay & nộp video','Chế độ tập luyện & hồi phục','Khác'];
-  return '<div class="pagehead"><div><span class="kicker">Học sinh lớp 10A1 · Kiểm tra & Trao đổi</span><h2>GIÁM SÁT & KIỂM TRA</h2><p class="sub">Nộp video thực hành để giáo viên chấm điểm kỹ thuật và đặt câu hỏi về những điều cần lưu ý khi tập luyện.</p></div></div>'
+  if(!ui.sup.sel||!mySubs.find(s=>s.id===ui.sup.sel))ui.sup.sel=mySubs.length?mySubs[0].id:null;
+  const selSub=mySubs.find(s=>s.id===ui.sup.sel)||null;
+  const coach=selSub?buildPersonalCoachReport(selSub,db.submissions):null;
+  if(selSub&&coach&&!ui.sup.coachMsgs[selSub.id]){
+   ui.sup.coachMsgs[selSub.id]=[{
+    from:'bot',
+    text:'Chào '+me.split(' ').slice(-1)[0]+'! Mình đã xem bài «'+(coach.v?coach.v.title:'—')+'» (~'+coach.a.reps+' nhịp / '+coach.a.dur+'s).\n✅ Làm tốt: '+coach.strengths[0]+'\n⚠️ Cần chỉnh: '+coach.a.issues[0]+'\n🎯 Gợi ý: '+coach.drill
+   }];
+  }
+  const coachMsgs=selSub?(ui.sup.coachMsgs[selSub.id]||[]):[];
+  const supTab=ui.sup.tab||'subs';
+  const selTotal=selSub&&selSub.status==='graded'&&selSub.scores?gradeTotal(selSub.scores):null;
+  const selGl=selTotal!==null?gradeLabel(selTotal):null;
+
+  return '<div class="pagehead"><div><span class="kicker">Học sinh lớp 10A1 · Kiểm tra &amp; HLV AI</span><h2>GIÁM SÁT &amp; KIỂM TRA</h2><p class="sub">Trỏ vào các thanh chức năng phía trên để nộp bài hoặc xem lịch sử; tập trung theo dõi video và trao đổi trực tiếp cùng HLV AI.</p></div></div>'
   +'<div class="mini-stat">'
   +'<div class="ms"><b>'+mySubs.length+'</b><span>video đã nộp</span></div>'
   +'<div class="ms"><b>'+myGraded.length+'</b><span>bài đã chấm điểm</span></div>'
-  +'<div class="ms"><b>'+(mySubs.length-myGraded.length)+'</b><span>bài đang chờ chấm</span></div>'
-  +'<div class="ms"><b>'+myQs.length+'</b><span>câu hỏi gửi giáo viên</span></div>'
+  +'<div class="ms"><b>'+(mySubs.length-myGraded.length)+'</b><span>bài chờ chấm</span></div>'
+  +'<div class="ms"><b>'+myQs.length+'</b><span>câu hỏi gửi thầy</span></div>'
   +'</div>'
-  +'<div class="sup-grid">'
-  +'<div>'
-  +'<div class="card listcard" style="margin-bottom:16px"><h3>🎬 Nộp bài kiểm tra bằng video</h3>'
+
+  +'<div class="sup-stage">'
+  +'<div class="sup-hover-dock">'
+  +'<div class="sup-hover-box" data-sup-hover="submit">'
+  +'<button type="button" class="sup-hover-head" aria-expanded="false"><span>🎬 Nộp video thực hành mới</span><span class="hint">Trỏ vào để mở ▾</span></button>'
+  +'<div class="sup-hover-body">'
   +'<form data-form="student-submit">'
   +'<div class="frow"><div class="field"><label>Tuần học</label><select name="weekId">'+published.map(w=>'<option value="'+w.id+'"'+(w.id===ui.studentWeek?' selected':'')+'>'+esc(w.label)+'</option>').join('')+'</select></div>'
-  +'<div class="field"><label>Động tác / Môn kiểm tra</label><select name="videoId">'+db.videos.map(v=>'<option value="'+v.id+'">'+esc(v.title)+' ('+esc(v.cat)+')</option>').join('')+'</select></div></div>'
-  +'<div class="field"><label>Chọn tệp video thực hành *</label><div class="sup-file-box"><div>Hỗ trợ định dạng MP4, MOV, WebM (quay rõ toàn thân khi thực hiện động tác).</div><input type="file" name="videoFile" accept="video/*" data-input="sub-video-file"><div class="sup-file-meta" id="subFileMeta">Chưa chọn tệp video (nếu thử nhanh có thể bỏ trống để dùng video mẫu).</div></div></div>'
-  +'<div class="field"><label>Ghi chú gửi giáo viên</label><textarea name="note" placeholder="VD: Em quay góc nghiêng 45 độ, nhờ thầy xem giúp tư thế lưng khi xuống sâu…"></textarea></div>'
-  +'<button class="btn btn-p" type="submit" style="width:100%">📤 Nộp bài video để chấm</button>'
-  +'</form></div>'
-  +'<div style="font-weight:800;font-size:13px;color:var(--mut);text-transform:uppercase;letter-spacing:.08em;margin-bottom:12px">📋 Lịch sử bài nộp kiểm tra ('+mySubs.length+')</div>'
-  +(mySubs.length?mySubs.map(s=>{
-    const v=vid(s.videoId);const w=week(s.weekId);
-    const total=s.status==='graded'&&s.scores?gradeTotal(s.scores):null;
-    const gl=total!==null?gradeLabel(total):null;
-    return '<div class="card" style="padding:16px;margin-bottom:12px">'
-    +'<div style="display:flex;gap:10px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap">'
-    +'<div><b style="font-size:14px">'+esc(v?v.title:'—')+'</b><div style="font-size:12px;color:var(--mut);margin-top:2px">Môn '+esc(v?v.cat:'—')+' · '+esc(w?w.label:'')+' · Nộp '+fmtDateVN(s.date)+'</div></div>'
-    +'<span class="chip '+(s.status==='pending'?'warn':gl[1])+'">'+(s.status==='pending'?'⏳ Chờ chấm':'🏅 '+total.toFixed(1)+'/10 · '+gl[0])+'</span>'
-    +'</div>'
-    +(s.fileName?'<div style="font-size:12px;color:var(--green-deep);margin-top:6px">📎 Tệp đã nộp: <b>'+esc(s.fileName)+'</b></div>':'')
-    +(s.studentNote?'<div style="font-size:12px;color:var(--mut);margin-top:4px">💬 Ghi chú của bạn: '+esc(s.studentNote)+'</div>':'')
-    +(s.status==='graded'&&s.scores?'<div class="dmeta" style="margin-top:8px"><span class="chip mut">Tư thế: '+s.scores.posture+'</span><span class="chip mut">Biên độ: '+s.scores.range+'</span><span class="chip mut">Nhịp độ: '+s.scores.rhythm+'</span><span class="chip mut">Kết thúc: '+s.scores.finish+'</span></div>':'')
-    +(s.status==='graded'&&s.comment?'<div class="sup-reply"><b>📌 Nhận xét của giáo viên:</b>'+esc(s.comment)+'</div>':'')
-    +'</div>';
-   }).join('')
-   :'<div class="empty"><div class="big">🎬</div>Bạn chưa nộp video kiểm tra nào.</div>')
+  +'<div class="field"><label>Động tác kiểm tra</label><select name="videoId">'+db.videos.map(v=>'<option value="'+v.id+'">'+esc(v.title)+' ('+esc(v.cat)+')</option>').join('')+'</select></div></div>'
+  +'<div class="field"><label>Tệp video thực hành (MP4, MOV, WebM)</label><div class="sup-file-box"><input type="file" name="videoFile" accept="video/*" data-input="sub-video-file"><div class="sup-file-meta" id="subFileMeta">Chưa chọn tệp (có thể bỏ trống để dùng video mẫu).</div></div></div>'
+  +'<div class="field"><label>Ghi chú gửi giáo viên</label><textarea name="note" placeholder="VD: Em quay góc nghiêng 45 độ…"></textarea></div>'
+  +'<button class="btn btn-p btn-sm" type="submit" style="width:100%">📤 Nộp bài &amp; Phân tích AI</button>'
+  +'</form>'
+  +'</div></div>'
+
+  +'<div class="sup-hover-box" data-sup-hover="history">'
+  +'<button type="button" class="sup-hover-head" aria-expanded="false"><span>📋 Bài đã nộp ('+mySubs.length+') · 💬 Hỏi giáo viên ('+myQs.length+')</span><span class="hint">Trỏ vào để xem ▾</span></button>'
+  +'<div class="sup-hover-body">'
+  +'<div class="sup-tabs" role="tablist">'
+  +'<button type="button" class="sup-tab'+(supTab==='subs'?' active':'')+'" data-action="sup-tab" data-tab="subs">📋 Bài đã nộp ('+mySubs.length+')</button>'
+  +'<button type="button" class="sup-tab'+(supTab==='qa'?' active':'')+'" data-action="sup-tab" data-tab="qa">💬 Hỏi giáo viên ('+myQs.length+')</button>'
   +'</div>'
-  +'<div>'
-  +'<div class="card listcard" style="margin-bottom:16px"><h3>💬 Hỏi giáo viên về các điều cần lưu ý</h3>'
-  +'<form data-form="student-question">'
-  +'<div class="field"><label>Chủ đề cần lưu ý</label><select name="topic">'+TOPICS.map(t=>'<option value="'+esc(t)+'">'+esc(t)+'</option>').join('')+'</select></div>'
-  +'<div class="field" id="qTextField"><label>Câu hỏi / Điều cần thầy giải đáp *</label><textarea name="question" placeholder="VD: Khi tập squat em hay bị nhức cổ chân, cần điều chỉnh tư thế bàn chân ra sao ạ?"></textarea><span class="err">Vui lòng nhập nội dung câu hỏi (≥ 5 ký tự).</span></div>'
-  +'<button class="btn btn-o" type="submit" style="width:100%">✉️ Gửi câu hỏi cho giáo viên</button>'
-  +'</form></div>'
-  +'<div style="font-weight:800;font-size:13px;color:var(--mut);text-transform:uppercase;letter-spacing:.08em;margin-bottom:12px">📌 Câu hỏi & Lưu ý từ giáo viên ('+myQs.length+')</div>'
-  +(myQs.length?myQs.map(q=>'<div class="card" style="padding:16px;margin-bottom:12px">'
-    +'<div style="display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap">'
-    +'<span class="chip blue">'+esc(q.topic)+'</span>'
-    +'<div style="display:flex;gap:6px;align-items:center"><span class="chip '+(q.status==='answered'?'ok':'warn')+'">'+(q.status==='answered'?'✔ Đã giải đáp':'⏳ Chờ thầy trả lời')+'</span><button class="vtool del" data-action="del-question" data-id="'+q.id+'" title="Xoá câu hỏi">'+I.trash+'</button></div>'
-    +'</div>'
-    +'<div style="font-size:13.5px;font-weight:600;margin-top:8px;line-height:1.5">'+esc(q.question)+'</div>'
-    +'<div style="font-size:11.5px;color:var(--mut);margin-top:4px">Gửi ngày '+fmtDateVN(q.date)+'</div>'
-    +(q.status==='answered'&&q.reply?'<div class="sup-reply"><b>📌 Lưu ý / Giải đáp của giáo viên ('+fmtDateVN(q.replyDate)+'):</b>'+esc(q.reply)+'</div>':'')
-    +'</div>').join('')
-   :'<div class="empty"><div class="big">💬</div>Chưa có câu hỏi nào. Hãy gửi thắc mắc của bạn cho giáo viên!</div>')
+  +(supTab==='subs'?
+    (mySubs.length?mySubs.map(s=>{
+      const v=vid(s.videoId);const w=week(s.weekId);
+      const total=s.status==='graded'&&s.scores?gradeTotal(s.scores):null;
+      const gl=total!==null?gradeLabel(total):null;
+      const isSel=selSub&&selSub.id===s.id;
+      return '<div class="sup-sub-item'+(isSel?' sel':'')+'">'
+      +'<div style="display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap">'
+      +'<div><b style="font-size:13.5px">'+esc(v?v.title:'—')+'</b><div style="font-size:11.5px;color:var(--mut)">'+esc(w?w.label:'')+' · '+fmtDateVN(s.date)+'</div></div>'
+      +'<span class="chip '+(s.status==='pending'?'warn':gl[1])+'">'+(s.status==='pending'?'⏳ Chờ chấm':'🏅 '+total.toFixed(1)+'/10')+'</span>'
+      +'</div>'
+      +(s.status==='graded'&&s.comment?'<div class="sup-reply"><b>📌 Thầy nhận xét:</b>'+esc(s.comment)+'</div>':'')
+      +'<div style="margin-top:8px;display:flex;justify-content:flex-end"><button type="button" class="btn btn-sm '+(isSel?'btn-p':'btn-g')+'" data-action="sup-sel" data-id="'+s.id+'">'+(isSel?'✔ Đang xem':'▶ Mở video &amp; AI')+'</button></div>'
+      +'</div>';
+     }).join('')
+     :'<div class="empty" style="padding:18px">Chưa có bài nộp nào.</div>')
+   :('<form data-form="student-question" style="margin-bottom:12px">'
+     +'<div class="field"><label>Chủ đề</label><select name="topic">'+TOPICS.map(t=>'<option value="'+esc(t)+'">'+esc(t)+'</option>').join('')+'</select></div>'
+     +'<div class="field" id="qTextField"><label>Câu hỏi gửi giáo viên *</label><textarea name="question" placeholder="Nhập câu hỏi cần giải đáp…"></textarea><span class="err">Vui lòng nhập nội dung câu hỏi (≥ 5 ký tự).</span></div>'
+     +'<button class="btn btn-o btn-sm" type="submit" style="width:100%">✉️ Gửi câu hỏi</button>'
+     +'</form>'
+     +(myQs.length?myQs.map(q=>'<div class="sup-sub-item">'
+       +'<div style="display:flex;gap:6px;align-items:center;justify-content:space-between;flex-wrap:wrap">'
+       +'<span class="chip blue">'+esc(q.topic)+'</span>'
+       +'<div style="display:flex;gap:6px;align-items:center"><span class="chip '+(q.status==='answered'?'ok':'warn')+'">'+(q.status==='answered'?'✔ Đã trả lời':'⏳ Chờ trả lời')+'</span><button class="vtool del" data-action="del-question" data-id="'+q.id+'" title="Xoá câu hỏi" aria-label="Xóa câu hỏi">'+I.trash+'</button></div>'
+       +'</div>'
+       +'<div style="font-size:12.5px;font-weight:600;margin-top:6px">'+esc(q.question)+'</div>'
+       +(q.status==='answered'&&q.reply?'<div class="sup-reply"><b>📌 Giáo viên ('+fmtDateVN(q.replyDate)+'):</b>'+esc(q.reply)+'</div>':'')
+       +'</div>').join('')
+      :'<div class="empty" style="padding:14px">Chưa có câu hỏi nào.</div>')))
+  +'</div></div>'
   +'</div>'
+
+  +(selSub&&coach?
+    '<div class="card coach-video-card">'
+    +'<div class="coach-card-head">'
+    +'<div class="coach-av">🎬</div>'
+    +'<div style="flex:1;min-width:0"><b>Video bài nộp</b><span class="cc-status">'+esc(selSub.fileName||'video_mau.mp4')+' · 🗓 Nộp '+fmtDateVN(selSub.date)+'</span></div>'
+    +'<span class="cc-chip">'+(selSub.status==='pending'?'⏳ Chờ chấm':'🏅 '+selTotal.toFixed(1)+'/10')+'</span>'
+    +'</div>'
+    +'<div class="coach-video">'
+    +(selSub.minioUrl?'<video src="'+esc(selSub.minioUrl)+'" controls preload="metadata"></video>':(coach.v?playerHTML('sup_pv'):''))
+    +'<div class="coach-video-meta">'
+    +'<b>🎬 '+esc(coach.v?coach.v.title:'—')+'</b>'
+    +'<span class="bot-rep-pill">🔁 ~'+coach.a.reps+' nhịp</span>'
+    +'<span class="chip mut">⏱ '+coach.a.tempo+'s/nhịp · 🕒 '+coach.a.dur+'s</span>'
+    +'</div>'
+    +'</div>'
+    +'</div>'
+
+    +'<div class="card coach-chat-card">'
+    +'<div class="coach-card-head">'
+    +'<div class="coach-av">🏋️</div>'
+    +'<div style="flex:1;min-width:0"><b>AI Huấn luyện viên cá nhân</b><span class="cc-status"><span class="cc-dot"></span>Trực tuyến · Nhận định trực tiếp video</span></div>'
+    +'</div>'
+    +'<div class="coach-bot">'
+    +(selSub.status==='graded'&&selSub.comment?'<div class="sup-reply"><b>📌 Nhận xét của giáo viên:</b>'+esc(selSub.comment)+'</div>':'')
+    +'<div class="bot-msgs" id="coachMsgs">'+coachMsgs.map(m=>'<div class="bot-msg '+m.from+'">'+esc(m.text)+'</div>').join('')+'</div>'
+    +'<div class="bot-chips">'
+    +'<button type="button" class="bot-chip" data-action="coach-ask" data-id="'+selSub.id+'" data-q="Cách sửa tư thế bài này?">💪 Sửa tư thế</button>'
+    +'<button type="button" class="bot-chip" data-action="coach-ask" data-id="'+selSub.id+'" data-q="Nhịp thở chuẩn khi tập?">🌬️ Nhịp thở</button>'
+    +'<button type="button" class="bot-chip" data-action="coach-ask" data-id="'+selSub.id+'" data-q="Mục tiêu lần nộp tới?">🎯 Mục tiêu</button>'
+    +'</div>'
+    +'<form class="bot-form" data-form="coach-chat" data-id="'+selSub.id+'"><input name="msg" placeholder="Nhắn hỏi HLV AI về động tác…" autocomplete="off"><button class="btn btn-p btn-sm" type="submit">Gửi</button></form>'
+    +'</div>'
+    +'</div>'
+   :'<div class="card sup-empty"><div class="empty"><div class="big">🏋️</div>Trỏ vào «Nộp video thực hành mới» để gửi bài đầu tiên cho HLV AI!</div></div>')
   +'</div>';
+ },
+ mount(){
+  const me=db.users.student.name;
+  const mySubs=db.submissions.filter(s=>s.student===me).slice().sort((a,b)=>b.date.localeCompare(a.date));
+  const selSub=mySubs.find(s=>s.id===ui.sup.sel)||mySubs[0]||null;
+  if(selSub&&!selSub.minioUrl){
+   const v=vid(selSub.videoId);
+   if(v)mountPlayer('sup_pv',v.anim,{tempo:v.tempo,autoplay:true});
+  }
+  $$('[data-sup-hover]').forEach(box=>{
+   let closeT=null;
+   const head=box.querySelector('.sup-hover-head');
+   const setOpen=on=>{
+    clearTimeout(closeT);
+    box.classList.toggle('open',on);
+    if(head)head.setAttribute('aria-expanded',on?'true':'false');
+   };
+   box.addEventListener('mouseenter',()=>setOpen(true));
+   box.addEventListener('mouseleave',()=>{
+    if(box.contains(document.activeElement)&&document.activeElement.matches('input,select,textarea'))return;
+    closeT=setTimeout(()=>setOpen(false),160);
+   });
+   if(head)head.addEventListener('click',()=>setOpen(!box.classList.contains('open')));
+  });
+  const cm=$('#coachMsgs');if(cm)cm.scrollTop=cm.scrollHeight;
  }
 };
 
@@ -1904,6 +2087,7 @@ function videoFormHTML(v){
  +'<div class="field"><label>Thời lượng video (giây)</label><input type="number" name="dur" min="10" max="300" value="'+v.dur+'"></div>'
  +'<div class="field"><label>Giây / nhịp</label><input type="number" name="tempo" min="0.4" max="6" step="0.05" value="'+v.tempo+'"></div>'
  +'</div>'
+ +'<div class="field"><label>Tệp video bài giảng thực tế (tùy chọn — lưu lên MinIO)</label><input type="file" name="lectureFile" accept="video/*"></div>'
  +'<div class="field" id="vSteps"><label>Các bước kỹ thuật * (mỗi dòng 1 bước)</label><textarea name="steps" placeholder="Bước 1…\nBước 2…">'+esc(v.steps.join('\n'))+'</textarea><span class="err">Cần ít nhất 2 bước hướng dẫn.</span></div>'
  +'<button class="btn btn-p" type="submit" style="width:100%">'+(isEdit?'💾 Lưu thay đổi':'➕ Thêm vào thư viện')+'</button>'
  +'</form></div>';
@@ -2384,12 +2568,18 @@ const actions={
  'goto-grade'(el){ui.grade.sel=el.dataset.id;ui.grade.filter='pending';location.hash='#/teacher/grading';},
  'save-grade'(el){
   const s=db.submissions.find(x=>x.id===el.dataset.id);if(!s)return;
-  const wasPending=s.status==='pending';
   const scores=s.status==='graded'?readRubricFromDOM():Object.assign({},ui.grade.scores);
   s.scores=scores;s.comment=$('#gComment').value.trim();s.status='graded';
+  const total=gradeTotal(scores);const gl=gradeLabel(total);
   persist();sOk();
-  logWebActivity('Chấm điểm kỹ thuật',s.student+' ('+gradeTotal(scores).toFixed(1)+'/10)','#/'+'teacher/grading');
-  toast('🏅 Đã chấm '+s.student+': '+gradeTotal(scores).toFixed(1)+'/10 — '+gradeLabel(gradeTotal(scores))[0]);
+  if(minioOnline){
+   fetch(MINIO_API+'/results/'+encodeURIComponent(s.id),{
+    method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({submission_id:s.id,student:s.student,class_name:s.className||'10A1',video_id:s.videoId,week_id:s.weekId,submission_key:s.minioKey||'',scores,total,grade_label:gl[0],comment:s.comment,teacher:db.users.teacher.name,is_duplicate:detectDuplicateSubmission(s,db.submissions).isDup})
+   }).catch(()=>{});
+  }
+  logWebActivity('Chấm điểm kỹ thuật',s.student+' ('+total.toFixed(1)+'/10)','#/'+'teacher/grading');
+  toast('🏅 Đã chấm '+s.student+': '+total.toFixed(1)+'/10 — '+gl[0]);
   refresh();
  },
  'ungrade'(el){const s=db.submissions.find(x=>x.id===el.dataset.id);if(!s)return;ui.grade.scores=Object.assign({},s.scores);s.status='pending';persist();sPop();toast('↩ Đã chuyển về chờ chấm.');refresh();},
@@ -2452,7 +2642,17 @@ const actions={
  'del-question'(el){
   if(!Array.isArray(db.questions))return;
   const idx=db.questions.findIndex(x=>x.id===el.dataset.id);if(idx<0)return;
-  db.questions.splice(idx,1);persist();sDel();toast('🗑️ Đã xóa câu hỏi.');refresh();
+  const removed=db.questions.splice(idx,1)[0];persist();sDel();refresh();
+  offerUndo('Đã xóa câu hỏi.',()=>{db.questions.splice(Math.min(idx,db.questions.length),0,removed);refresh();});
+ },
+ 'sup-tab'(el){ui.sup.tab=el.dataset.tab;refresh();sTick();},
+ 'sup-sel'(el){ui.sup.sel=el.dataset.id;refresh();sTick();},
+ 'coach-ask'(el){
+  const s=db.submissions.find(x=>x.id===el.dataset.id);if(!s)return;
+  const q=el.dataset.q||'';if(!ui.sup.coachMsgs[s.id])ui.sup.coachMsgs[s.id]=[];
+  ui.sup.coachMsgs[s.id].push({from:'user',text:q});
+  ui.sup.coachMsgs[s.id].push({from:'bot',text:replyCoachBot(s,q,db.submissions)});
+  refresh();sTick();
  },
  /* Các thao tác Giải đấu & Sự kiện thể thao */
  'tour-filter'(el){ui.tour.filter=el.dataset.f;ui.tour.natOffset=0;ui.tour.natElapsed=0;refresh();sTick();},
@@ -2615,12 +2815,25 @@ const forms={
   $('#vSteps').classList.toggle('invalid',steps.length<2);if(steps.length<2)ok=false;
   if(!ok)return;
   const id=f.dataset.id;
+  const lectureFile=f.lectureFile&&f.lectureFile.files&&f.lectureFile.files[0];
   const data={title,cat:f.cat.value,level:f.level.value,anim:f.anim.value,dur:clamp(+f.dur.value||45,10,300),tempo:clamp(+f.tempo.value||1.1,.4,6),steps,desc:steps[0]};
-  if(id){const v=vid(id);Object.assign(v,data);toast('💾 Đã cập nhật «'+title+'»');}
-  else{db.videos.unshift(Object.assign({id:uid(),views:0,createdAt:todayISO()},data));toast('🎬 Đã thêm «'+title+'» vào thư viện');}
-  persist();sOk();closeModal();
-  if($('#vgrid'))refreshGrid();
-  if(ui.drawerVideo&&id&&$('#drawer').classList.contains('open')){const v=vid(id);if(v){openDrawer(videoDrawerHTML(v));mountPlayer('dv',v.anim,{tempo:v.tempo});}}
+  const finishSave=(extra)=>{
+   if(extra)Object.assign(data,extra);
+   if(id){const v=vid(id);Object.assign(v,data);toast('💾 Đã cập nhật «'+title+'»');}
+   else{db.videos.unshift(Object.assign({id:uid(),views:0,createdAt:todayISO()},data));toast('🎬 Đã thêm «'+title+'» vào thư viện');}
+   persist();sOk();closeModal();
+   if($('#vgrid'))refreshGrid();
+   if(ui.drawerVideo&&id&&$('#drawer').classList.contains('open')){const v=vid(id);if(v){openDrawer(videoDrawerHTML(v));mountPlayer('dv',v.anim,{tempo:v.tempo});}}
+  };
+  if(lectureFile&&minioOnline){
+   const fd=new FormData();
+   fd.append('file',lectureFile);fd.append('title',title);fd.append('category',f.cat.value);fd.append('level',f.level.value);fd.append('teacher',db.users.teacher.name);
+   fetch(MINIO_API+'/lectures/upload',{method:'POST',body:fd}).then(r=>r.ok?r.json():null).then(m=>{
+    finishSave(m?{minioKey:m.key,minioUrl:m.url,fileHash:m.sha256}:null);
+   }).catch(()=>finishSave(null));
+   return;
+  }
+  finishSave(null);
  },
  'week-new'(f){
   const label=f.label.value.trim()||'Tuần mới';
@@ -2665,14 +2878,24 @@ const forms={
   toast('📈 Đã ghi kết quả tuần '+rec.week+' — biểu đồ cập nhật!');
   refresh();
  },
- 'student-submit'(f){
+ async 'student-submit'(f){
   const file=f.videoFile&&f.videoFile.files&&f.videoFile.files[0];
   const fileName=file?file.name:'video_thuc_hanh_'+todayISO()+'.mp4';
   const v=vid(f.videoId.value);
+  let minioMeta=null;
+  if(file&&minioOnline){
+   try{
+    const fd=new FormData();
+    fd.append('file',file);fd.append('student',db.users.student.name);fd.append('class_name',db.users.student.className||'10A1');
+    fd.append('video_id',f.videoId.value);fd.append('week_id',f.weekId.value);fd.append('student_note',f.note.value.trim());
+    const res=await fetch(MINIO_API+'/submissions/upload',{method:'POST',body:fd});
+    if(res.ok)minioMeta=await res.json();
+   }catch(e){}
+  }
   db.submissions.unshift({
    id:uid(),
    student:db.users.student.name,
-   className:'10A1',
+   className:db.users.student.className||'10A1',
    videoId:f.videoId.value,
    weekId:f.weekId.value,
    date:todayISO(),
@@ -2680,11 +2903,14 @@ const forms={
    scores:null,
    comment:'',
    fileName,
+   fileHash:minioMeta?minioMeta.sha256:'',
+   minioKey:minioMeta?minioMeta.key:'',
+   minioUrl:minioMeta?minioMeta.url:'',
    studentNote:f.note.value.trim()
   });
   persist();sOk();
   logWebActivity('Nộp video kiểm tra',(v?v.title:'Bài tập')+' ('+fileName+')','#/'+'student/supervision');
-  toast('🎬 Đã nộp video «'+(v?v.title:'bài tập')+'» — giáo viên sẽ chấm sớm!');
+  toast(minioMeta&&minioMeta.isDuplicate?'⚠️ Đã nộp lên MinIO (phát hiện trùng video với bài trước).':'🎬 Đã nộp video «'+(v?v.title:'bài tập')+'»'+(minioMeta?' lên MinIO!':' — giáo viên sẽ chấm sớm!'));
   refresh();
  },
  'student-question'(f){
@@ -2802,6 +3028,14 @@ const forms={
   thread.push({from:'bot',text:replyGradingBot(s,q,db.submissions)});
   refresh();sTick();
   const bm=$('#botMsgs');if(bm)bm.scrollTop=bm.scrollHeight;
+ },
+ 'coach-chat'(f){
+  const s=db.submissions.find(x=>x.id===f.dataset.id);if(!s)return;
+  const q=(f.msg.value||'').trim();if(!q)return;
+  if(!ui.sup.coachMsgs[s.id])ui.sup.coachMsgs[s.id]=[];
+  ui.sup.coachMsgs[s.id].push({from:'user',text:q});
+  ui.sup.coachMsgs[s.id].push({from:'bot',text:replyCoachBot(s,q,db.submissions)});
+  refresh();sTick();
  },
  'tour-award'(f){
   const t=(db.tournaments||[]).find(x=>x.id===f.dataset.t);
