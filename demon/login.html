@@ -115,7 +115,7 @@ h1,h2,.bt{font-family:'Bungee','Be Vietnam Pro',sans-serif;font-weight:400}
         <div class="perk"><span>🏅</span> Chấm điểm Rubric 4 tiêu chí minh bạch</div>
       </div>
     </div>
-    <a href="index.html" class="back-home" style="margin-top:28px">← Quay lại Trang chủ Khách</a>
+    <a href="index.html" class="back-home" style="margin-top:28px">← Quay lại Trang chủ</a>
   </aside>
 
   <main class="auth-right">
@@ -135,7 +135,10 @@ h1,h2,.bt{font-family:'Bungee','Be Vietnam Pro',sans-serif;font-weight:400}
           <div class="err">Vui lòng nhập email hoặc tên đăng nhập.</div>
         </div>
         <div class="field" id="passWrap">
-          <label for="password">Mật khẩu *</label>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+            <label for="password" style="margin-bottom:0">Mật khẩu *</label>
+            <a href="forgot-password.html" style="font-size:12px;font-weight:700;color:var(--green)">Quên mật khẩu?</a>
+          </div>
           <input id="password" type="password" placeholder="Nhập mật khẩu (tối thiểu 6 ký tự)">
           <div class="err">Mật khẩu phải có ít nhất 6 ký tự.</div>
         </div>
@@ -163,6 +166,7 @@ h1,h2,.bt{font-family:'Bungee','Be Vietnam Pro',sans-serif;font-weight:400}
 
       <div class="form-foot">
         Chưa có tài khoản? <a href="register.html">Tạo tài khoản mới</a>
+        <div style="margin-top:10px"><a href="index.html">← Quay lại Trang chủ</a></div>
       </div>
     </div>
   </main>
@@ -170,6 +174,7 @@ h1,h2,.bt{font-family:'Bungee','Be Vietnam Pro',sans-serif;font-weight:400}
 
 <div class="toast-zone" id="toastZone"></div>
 
+<script src="db.js"></script>
 <script>
 function showToast(msg) {
   const z = document.getElementById('toastZone');
@@ -177,13 +182,13 @@ function showToast(msg) {
   setTimeout(() => { z.innerHTML = ''; }, 2600);
 }
 
-function enterDemo(role, customName) {
+function enterDemo(role, customName, username) {
   try {
     const key = 'sportcoach_db_v1';
     const raw = localStorage.getItem(key);
     if (raw) {
       const db = JSON.parse(raw);
-      db.session = { role };
+      db.session = { role, username: username || '' };
       if (customName && db.users && db.users[role]) {
         db.users[role].name = customName;
       }
@@ -212,25 +217,67 @@ document.getElementById('loginForm').addEventListener('submit', e => {
 
   let customName = null;
   try {
-    const users = JSON.parse(localStorage.getItem('sportcoach_users') || '[]');
-    const found = users.find(u => u.email.toLowerCase() === email.toLowerCase());
-    if (found) {
-      if (found.password !== pass) {
-        passWrap.classList.add('invalid');
-        passWrap.querySelector('.err').textContent = 'Mật khẩu không chính xác.';
+    const acc = window.SportCoachDB ? SportCoachDB.findAccount(email) : null;
+    if (acc) {
+      if (acc.role === 'admin') {
+        emailWrap.classList.add('invalid');
+        emailWrap.querySelector('.err').textContent = 'Tài khoản quản trị vui lòng đăng nhập tại cổng admin.';
         return;
       }
-      role = found.role;
-      customName = found.name;
+      if (acc.status === 'locked') {
+        passWrap.classList.add('invalid');
+        passWrap.querySelector('.err').textContent = 'Tài khoản đã bị khóa.';
+        if (window.SportCoachDB) SportCoachDB.logLogin({ username: acc.username, name: acc.name, role: acc.role, page: 'login.html', status: 'failed' });
+        return;
+      }
+      if (acc.password && acc.password !== pass) {
+        passWrap.classList.add('invalid');
+        passWrap.querySelector('.err').textContent = 'Mật khẩu không chính xác.';
+        if (window.SportCoachDB) SportCoachDB.logLogin({ username: acc.username, name: acc.name, role: acc.role, page: 'login.html', status: 'failed' });
+        return;
+      }
+      role = acc.role;
+      customName = acc.name;
+    } else {
+      const users = JSON.parse(localStorage.getItem('sportcoach_users') || '[]');
+      const found = users.find(u => u.email.toLowerCase() === email.toLowerCase());
+      if (found) {
+        if (found.password !== pass) {
+          passWrap.classList.add('invalid');
+          passWrap.querySelector('.err').textContent = 'Mật khẩu không chính xác.';
+          if (window.SportCoachDB) SportCoachDB.logLogin({ username: found.email, name: found.name, role: found.role || role, page: 'login.html', status: 'failed' });
+          return;
+        }
+        role = found.role;
+        customName = found.name;
+      }
     }
   } catch (err) {}
 
+  if (window.SportCoachDB) {
+    SportCoachDB.logLogin({
+      username: email,
+      name: customName || (role === 'teacher' ? 'Trần Minh Đức' : 'Nguyễn Thu Hà'),
+      role,
+      page: 'login.html',
+      status: 'success'
+    });
+  }
+
   showToast('✔ Đăng nhập thành công! Đang chuyển hướng...');
-  setTimeout(() => enterDemo(role, customName), 650);
+  setTimeout(() => enterDemo(role, customName, email), 650);
 });
 
 document.querySelectorAll('[data-quick]').forEach(btn => {
-  btn.addEventListener('click', () => enterDemo(btn.dataset.quick));
+  btn.addEventListener('click', () => {
+    const role = btn.dataset.quick;
+    const demoUser = role === 'teacher' ? 'duc.gv@school.edu.vn' : 'thuha.10a1@school.edu.vn';
+    const demoName = role === 'teacher' ? 'Trần Minh Đức' : 'Nguyễn Thu Hà';
+    if (window.SportCoachDB) {
+      SportCoachDB.logLogin({ username: demoUser, name: demoName, role, page: 'login.html (Demo nhanh)', status: 'success' });
+    }
+    enterDemo(role, null, demoUser);
+  });
 });
 </script>
 </body>

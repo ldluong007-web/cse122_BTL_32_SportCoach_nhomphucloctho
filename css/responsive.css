@@ -1,0 +1,205 @@
+/* ==========================================================================
+   SportCoach — Responsive Breakpoints
+   Owner: PHUNG VU QUYEN (theo docs/team-assignment.md)
+   Breakpoints theo design/ui-design/design-system.svg (mục 12):
+     - Desktop: >= 1081px (layout 2 cột đầy đủ, KPI 4 cột)
+     - Tablet:  921px – 1080px (layout 1 cột, KPI 2 cột)
+     - Mobile:  <= 920px (sidebar ẩn off-canvas, hiện nút hamburger)
+     - Small:   <= 600px (KPI 1 cột, topbar thu gọn)
+   ========================================================================== */
+
+/* ---------- Tablet (921px – 1080px) ---------- */
+@media (max-width: 1080px) {
+  .kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .donut-layout {
+    justify-content: flex-start;
+    gap: 32px;
+    min-height: 170px;
+  }
+
+  .status-meters {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .page-content {
+    padding: 24px 24px 40px;
+  }
+
+  .topbar {
+    padding: 0 24px;
+  }
+}
+
+/* ---------- Mobile & Compact Tablet (<= 920px) ---------- */
+@media (max-width: 920px) {
+  .sidebar {
+    transform: translateX(-102%);
+    box-shadow: 0 20px 50px -15px rgba(0, 0, 0, 0.55);
+  }
+
+  .sidebar.open {
+    transform: translateX(0);
+  }
+
+  .main-wrap {
+    margin-left: 0;
+  }
+
+  .menu-toggle {
+    display: grid;
+  }
+
+  .topbar {
+    padding: 0 18px;
+    gap: 12px;
+  }
+
+  .topbar-search {
+    flex: 1 1 auto;
+    width: auto;
+    max-width: 360px;
+  }
+
+  .page-content {
+    padding: 20px 18px 36px;
+  }
+
+  .page-header h1 {
+    font-size: 21px;
+  }
+
+  .status-meters {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .chart-card,
+  .table-card,
+  .activity-card,
+  .system-status-card {
+    padding: 18px 18px 16px;
+  }
+
+  .demo-footer {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+/* ---------- Small Mobile (<= 600px) ---------- */
+@media (max-width: 600px) {
+  :root {
+    --top-h: 64px;
+  }
+
+  .kpi-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+
+  .kpi-card {
+    min-height: 96px;
+    padding: 16px;
+  }
+
+  .kpi-value {
+    font-size: 24px;
+  }
+
+  .topbar {
+    padding: 0 12px;
+    gap: 8px;
+  }
+
+  .topbar-actions {
+    gap: 8px;
+  }
+
+  .topbar-divider,
+  .topbar-user-name {
+    display: none;
+  }
+
+  .topbar-search input {
+    height: 38px;
+    padding-left: 34px;
+    padding-right: 30px;
+    font-size: 12px;
+  }
+
+  .page-content {
+    padding: 16px 12px 32px;
+  }
+
+  .page-header {
+    margin-bottom: 18px;
+  }
+
+  .page-header h1 {
+    font-size: 19px;
+  }
+
+  .donut-layout {
+    flex-direction: column;
+    align-items: center;
+    text-align: left;
+    gap: 18px;
+  }
+
+  .donut-legend {
+    width: 100%;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .legend-item {
+    min-width: 110px;
+  }
+
+  .chart-canvas-wrap {
+    height: 190px;
+  }
+
+  .card-head {
+    flex-wrap: wrap;
+  }
+
+  .toast-region {
+    left: 12px;
+    right: 12px;
+    bottom: 14px;
+    max-width: none;
+  }
+
+  .state-switcher {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .state-btn {
+    flex: 1;
+    text-align: center;
+    padding: 5px 6px;
+  }
+}
+
+/* ---------- Large Desktop (>= 1440px) ---------- */
+@media (min-width: 1440px) {
+  .page-content {
+    max-width: 1240px;
+    padding: 32px 36px 48px;
+  }
+}

@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="SportCoach A-01 — Dashboard quản trị viên tổng quan hệ thống (dữ liệu minh họa).">
+  <title>SportCoach — Tổng quan hệ thống (A-01)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Bungee&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body data-page="admin-dashboard">
+  <a class="skip-link" href="#mainContent">Bỏ qua điều hướng và đi đến nội dung chính</a>
+
+  <div class="app-shell">
+    <!-- Lớp phủ tối khi mở sidebar trên màn hình nhỏ -->
+    <div class="side-scrim" id="sideScrim" aria-hidden="true"></div>
+
+    <!-- ============ SIDEBAR QUẢN TRỊ VIÊN ============ -->
+    <aside class="sidebar" id="sidebar" aria-label="Điều hướng quản trị viên">
+      <div class="sidebar-brand">
+        <span class="brand-tile" aria-hidden="true">SC</span>
+        <span class="brand-name">SportCoach</span>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Menu chính">
+        <div class="nav-section-label">Quản trị viên</div>
+
+        <a class="nav-link active" href="admin-dashboard.html" aria-current="page">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="3" width="7" height="7" rx="1.5"/>
+            <rect x="14" y="3" width="7" height="7" rx="1.5"/>
+            <rect x="3" y="14" width="7" height="7" rx="1.5"/>
+            <rect x="14" y="14" width="7" height="7" rx="1.5"/>
+          </svg>
+          <span>Tổng quan</span>
+        </a>
+
+        <a class="nav-link" href="admin-user-management.html" data-pending-page="Quản lý tài khoản (A-02)" aria-disabled="true" title="Trang admin-user-management.html chưa triển khai">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="9" cy="8" r="3.5"/>
+            <path d="M3 19c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5"/>
+            <circle cx="17" cy="9.5" r="2.5"/>
+            <path d="M18.5 14c1.9.6 3 2.1 3 4.5"/>
+          </svg>
+          <span>Quản lý tài khoản</span>
+          <span class="nav-tag-soon">Chưa có</span>
+        </a>
+
+        <a class="nav-link" href="admin-sport-config.html" data-pending-page="Quản lý môn thể thao (A-03)" aria-disabled="true" title="Trang admin-sport-config.html chưa triển khai">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="8.5"/>
+            <path d="M12 3.5l2.5 5-2.5 3.5-2.5-3.5z"/>
+            <path d="M4 9.5l5.5 2.5M20 9.5l-5.5 2.5M12 12v8.5"/>
+          </svg>
+          <span>Quản lý môn thể thao</span>
+          <span class="nav-tag-soon">Chưa có</span>
+        </a>
+
+        <a class="nav-link" href="settings.html" data-pending-page="Cài đặt (SH-06)" aria-disabled="true" title="Trang settings.html chưa triển khai">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="3.5"/>
+            <path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3L7 7M17 17l1.7 1.7M18.7 5.3L17 7M7 17l-1.7 1.7"/>
+          </svg>
+          <span>Cài đặt</span>
+          <span class="nav-tag-soon">Chưa có</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-divider" aria-hidden="true"></div>
+
+      <!-- Thẻ trạng thái hệ thống trong sidebar theo ui-teacher-admin.svg -->
+      <section class="sidebar-status-card" aria-label="Trạng thái vận hành minh họa">
+        <div class="sidebar-status-head">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span>Hệ thống ổn định</span>
+        </div>
+        <p>
+          <strong>99,98% thời gian hoạt động</strong> trong 30 ngày gần nhất.<br>
+          Bảo trì định kỳ 20:00 CN.<br>
+          <span style="opacity:0.7;font-size:9.5px">(Số liệu minh họa)</span>
+        </p>
+      </section>
+
+      <!-- Khối tài khoản Admin minh họa ở cuối sidebar -->
+      <div class="sidebar-footer">
+        <div class="sidebar-user">
+          <span class="avatar" aria-hidden="true">TT</span>
+          <div class="sidebar-user-meta">
+            <strong>Thu Trang</strong>
+            <span>Quản trị viên (minh họa)</span>
+          </div>
+          <button type="button" class="icon-btn-dark" data-action="logout-notice" aria-label="Đăng xuất (chưa kết nối xác thực)" title="Đăng xuất">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3"/>
+              <path d="M10 17l5-5-5-5"/>
+              <line x1="15" y1="12" x2="4" y2="12"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ============ KHU VỰC CHÍNH ============ -->
+    <div class="main-wrap">
+      <!-- Topbar cao 72px theo ui-teacher-admin.svg -->
+      <header class="topbar">
+        <button type="button" class="menu-toggle" id="menuToggle" aria-label="Mở menu điều hướng" aria-controls="sidebar" aria-expanded="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7"/>
+            <line x1="4" y1="12" x2="20" y2="12"/>
+            <line x1="4" y1="17" x2="20" y2="17"/>
+          </svg>
+        </button>
+
+        <div class="topbar-search" role="search">
+          <label for="dashboardSearch" class="sr-only">Tìm tài khoản, môn thể thao</label>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="6.5"/>
+            <line x1="16" y1="16" x2="20.5" y2="20.5"/>
+          </svg>
+          <input id="dashboardSearch" type="search" placeholder="Tìm tài khoản, môn thể thao..." autocomplete="off">
+          <button type="button" class="search-clear" id="searchClear" aria-label="Xóa từ khóa tìm kiếm">×</button>
+        </div>
+
+        <div class="topbar-spacer"></div>
+
+        <div class="topbar-actions">
+          <button type="button" class="notify-btn" data-pending-page="Thông báo (SH-07)" aria-label="Thông báo (chưa triển khai)" title="Thông báo (chưa triển khai)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M6 16v-5a6 6 0 1 1 12 0v5l1.5 2h-15z"/>
+              <path d="M10 20a2 2 0 0 0 4 0"/>
+            </svg>
+            <span class="notify-dot" aria-hidden="true"></span>
+          </button>
+
+          <span class="topbar-divider" aria-hidden="true"></span>
+
+          <div class="topbar-user">
+            <span class="avatar avatar-online" aria-hidden="true">TT</span>
+            <span class="topbar-user-name">Thu Trang</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Nội dung chính A-01 -->
+      <main class="page-content" id="mainContent" tabindex="-1">
+        <div class="page-header">
+          <div>
+            <h1>Tổng quan hệ thống</h1>
+            <p class="page-subtitle">
+              <span class="demo-badge">Dữ liệu minh họa</span>
+              <span>Cập nhật lúc 08:30 ngày 01/12/2026 — không phải số liệu vận hành thực tế.</span>
+            </p>
+          </div>
+        </div>
+
+        <!-- TRẠNG THÁI ĐANG TẢI (LOADING) -->
+        <section id="stateLoading" class="is-hidden" aria-live="polite" aria-busy="true" aria-label="Đang tải dữ liệu tổng quan">
+          <div class="kpi-grid">
+            <div class="kpi-card"><div class="skeleton" style="width:55%;height:12px"></div><div class="skeleton" style="width:42%;height:28px;margin:10px 0"></div><div class="skeleton" style="width:68%;height:10px"></div></div>
+            <div class="kpi-card"><div class="skeleton" style="width:45%;height:12px"></div><div class="skeleton" style="width:48%;height:28px;margin:10px 0"></div><div class="skeleton" style="width:72%;height:10px"></div></div>
+            <div class="kpi-card"><div class="skeleton" style="width:50%;height:12px"></div><div class="skeleton" style="width:36%;height:28px;margin:10px 0"></div><div class="skeleton" style="width:65%;height:10px"></div></div>
+            <div class="kpi-card"><div class="skeleton" style="width:55%;height:12px"></div><div class="skeleton" style="width:30%;height:28px;margin:10px 0"></div><div class="skeleton" style="width:70%;height:10px"></div></div>
+          </div>
+          <div class="dashboard-grid">
+            <div class="card chart-card"><div class="skeleton" style="width:40%;height:16px;margin-bottom:16px"></div><div class="skeleton skeleton-chart"></div></div>
+            <div class="card chart-card"><div class="skeleton" style="width:45%;height:16px;margin-bottom:16px"></div><div class="skeleton skeleton-chart"></div></div>
+          </div>
+          <div class="state-panel state-inline">
+            <div class="spinner" aria-hidden="true"></div>
+            <p style="margin-bottom:0">Đang tải số liệu tổng quan hệ thống…</p>
+          </div>
+        </section>
+
+        <!-- TRẠNG THÁI TRỐNG (EMPTY) -->
+        <section id="stateEmpty" class="state-panel is-hidden" aria-live="polite">
+          <div class="state-panel-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="4" width="18" height="16" rx="2"/>
+              <path d="M3 13h5l2 3h4l2-3h5"/>
+            </svg>
+          </div>
+          <h2>Chưa có dữ liệu tổng quan</h2>
+          <p>Hiện chưa có bản ghi tài khoản, môn thể thao hoặc nhật ký hoạt động nào để hiển thị trên Dashboard A-01.</p>
+          <button type="button" class="btn btn-primary btn-sm" data-action="set-state" data-state="ready">Hiển thị lại dữ liệu minh họa</button>
+        </section>
+
+        <!-- TRẠNG THÁI LỖI (ERROR) -->
+        <section id="stateError" class="state-panel is-hidden" role="alert">
+          <div class="state-panel-icon error" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="9"/>
+              <line x1="12" y1="8" x2="12" y2="12"/>
+              <circle cx="12" cy="16" r="0.6" fill="currentColor"/>
+            </svg>
+          </div>
+          <h2>Không thể tải dữ liệu Dashboard</h2>
+          <p>Mô phỏng lỗi kết nối hoặc nguồn dữ liệu tạm thời gián đoạn. Vui lòng thử tải lại.</p>
+          <button type="button" class="btn btn-outline btn-sm" data-action="retry-load">Thử lại</button>
+        </section>
+
+        <!-- TRẠNG THÁI DỮ LIỆU CHÍNH (READY) -->
+        <div id="stateReady">
+          <!-- Hàng 1: 4 thẻ KPI nền trắng viền #E2E6DA -->
+          <section class="kpi-grid" aria-label="Chỉ số tổng quan hệ thống (dữ liệu minh họa)">
+            <article class="kpi-card">
+              <div class="kpi-top">
+                <span class="kpi-label">Tổng tài khoản</span>
+                <span class="kpi-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="9" cy="8" r="3.5"/>
+                    <path d="M3 19c0-3.2 2.7-5.5 6-5.5s6 2.3 6 5.5"/>
+                    <circle cx="17.5" cy="9.5" r="2.5"/>
+                  </svg>
+                </span>
+              </div>
+              <div class="kpi-value">1.248</div>
+              <div class="kpi-meta">Bao gồm mọi vai trò</div>
+            </article>
+
+            <article class="kpi-card">
+              <div class="kpi-top">
+                <span class="kpi-label">Học sinh</span>
+                <span class="kpi-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M3 10l9-4.5L21 10l-9 4.5z"/>
+                    <path d="M6.5 11.8v4.2c0 1.4 2.5 2.5 5.5 2.5s5.5-1.1 5.5-2.5v-4.2"/>
+                    <line x1="21" y1="10" x2="21" y2="15"/>
+                  </svg>
+                </span>
+              </div>
+              <div class="kpi-value">1.086</div>
+              <div class="kpi-meta">Chiếm 87% tổng tài khoản</div>
+            </article>
+
+            <article class="kpi-card">
+              <div class="kpi-top">
+                <span class="kpi-label">Giáo viên</span>
+                <span class="kpi-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="8" r="3.8"/>
+                    <path d="M5 19.5c0-3.5 3.1-6 7-6s7 2.5 7 6"/>
+                  </svg>
+                </span>
+              </div>
+              <div class="kpi-value">142</div>
+              <div class="kpi-meta">Tham gia 4 tổ bộ môn</div>
+            </article>
+
+            <article class="kpi-card">
+              <div class="kpi-top">
+                <span class="kpi-label">Môn thể thao</span>
+                <span class="kpi-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="8.5"/>
+                    <path d="M12 3.5l2.5 5-2.5 3.5-2.5-3.5z"/>
+                    <path d="M4 9.5l5.5 2.5M20 9.5l-5.5 2.5M12 12v8.5"/>
+                  </svg>
+                </span>
+              </div>
+              <div class="kpi-value">12</div>
+              <div class="kpi-meta">6 môn có video minh họa</div>
+            </article>
+          </section>
+
+          <!-- Hàng 2: Biểu đồ tăng trưởng T05–T12 & Donut phân bố vai trò -->
+          <section class="dashboard-grid" aria-label="Biểu đồ thống kê tài khoản (dữ liệu minh họa)">
+            <article class="card chart-card">
+              <div class="card-head">
+                <div>
+                  <h2 class="card-title">Tăng trưởng tài khoản</h2>
+                  <p class="card-sub">Tài khoản mới theo tháng · 8 tháng gần nhất (T05–T12)</p>
+                </div>
+                <span class="chart-badge" aria-label="Tổng 1.248 tài khoản">1.248</span>
+              </div>
+              <div class="chart-canvas-wrap">
+                <canvas id="growthChart" role="img" aria-label="Biểu đồ đường tăng trưởng tài khoản từ tháng 5 đến tháng 12, đạt tổng 1.248 tài khoản minh họa."></canvas>
+              </div>
+            </article>
+
+            <article class="card chart-card">
+              <div class="card-head">
+                <div>
+                  <h2 class="card-title">Phân bố vai trò</h2>
+                  <p class="card-sub">Tổng 1.248 tài khoản</p>
+                </div>
+              </div>
+              <div class="donut-layout">
+                <div class="donut-wrap">
+                  <canvas id="roleDonutChart" role="img" aria-label="Biểu đồ tròn phân bố vai trò: Học sinh 1.086 (87%), Giáo viên 142 (11,4%), Quản trị 20 (1,6%)."></canvas>
+                  <div class="donut-center" aria-hidden="true">
+                    <strong>1.248</strong>
+                    <span>tài khoản</span>
+                  </div>
+                </div>
+                <ul class="donut-legend" aria-label="Chú giải phân bố vai trò">
+                  <li class="legend-item">
+                    <span class="legend-dot student" aria-hidden="true"></span>
+                    <div class="legend-text">
+                      <strong>Học sinh</strong>
+                      <span>1.086 · 87%</span>
+                    </div>
+                  </li>
+                  <li class="legend-item">
+                    <span class="legend-dot teacher" aria-hidden="true"></span>
+                    <div class="legend-text">
+                      <strong>Giáo viên</strong>
+                      <span>142 · 11,4%</span>
+                    </div>
+                  </li>
+                  <li class="legend-item">
+                    <span class="legend-dot admin" aria-hidden="true"></span>
+                    <div class="legend-text">
+                      <strong>Quản trị</strong>
+                      <span>20 · 1,6%</span>
+                    </div>
+                  </li>
+                </ul>
+              </div>
+            </article>
+          </section>
+
+          <!-- Hàng 3: Bảng 4 tài khoản mới & 4 hoạt động hệ thống -->
+          <section class="dashboard-grid" aria-label="Tài khoản mới và hoạt động hệ thống">
+            <article class="card table-card">
+              <div class="card-head">
+                <div>
+                  <h2 class="card-title">Tài khoản mới</h2>
+                </div>
+                <a class="card-link" href="admin-user-management.html" data-pending-page="Quản lý tài khoản (A-02)" aria-disabled="true" title="Trang admin-user-management.html chưa triển khai">Xem tất cả →</a>
+              </div>
+              <div class="table-scroll">
+                <table class="data-table" id="accountsTable" aria-label="Danh sách 4 tài khoản mới minh họa">
+                  <thead>
+                    <tr>
+                      <th scope="col">Họ tên</th>
+                      <th scope="col">Email</th>
+                      <th scope="col">Vai trò</th>
+                      <th scope="col">Trạng thái</th>
+                      <th scope="col">Thời gian</th>
+                    </tr>
+                  </thead>
+                  <tbody id="accountsTableBody">
+                    <tr data-search="đỗ khánh linh khanhlinh@school.edu.vn học sinh hoạt động">
+                      <td class="cell-name">Đỗ Khánh Linh</td>
+                      <td class="cell-email">khanhlinh@school.edu.vn</td>
+                      <td class="cell-role">Học sinh</td>
+                      <td><span class="chip chip-ok">Hoạt động</span></td>
+                      <td class="cell-date">26/11</td>
+                    </tr>
+                    <tr data-search="ngô bảo châu baochau@school.edu.vn giáo viên hoạt động">
+                      <td class="cell-name">Ngô Bảo Châu</td>
+                      <td class="cell-email">baochau@school.edu.vn</td>
+                      <td class="cell-role">Giáo viên</td>
+                      <td><span class="chip chip-ok">Hoạt động</span></td>
+                      <td class="cell-date">25/11</td>
+                    </tr>
+                    <tr data-search="lý minh khang minhkhang@school.edu.vn học sinh chờ xác minh">
+                      <td class="cell-name">Lý Minh Khang</td>
+                      <td class="cell-email">minhkhang@school.edu.vn</td>
+                      <td class="cell-role">Học sinh</td>
+                      <td><span class="chip chip-warn">Chờ xác minh</span></td>
+                      <td class="cell-date">24/11</td>
+                    </tr>
+                    <tr data-search="trịnh thu hà thuhadt@school.edu.vn học sinh hoạt động">
+                      <td class="cell-name">Trịnh Thu Hà</td>
+                      <td class="cell-email">thuhadt@school.edu.vn</td>
+                      <td class="cell-role">Học sinh</td>
+                      <td><span class="chip chip-ok">Hoạt động</span></td>
+                      <td class="cell-date">22/11</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <div id="accountsEmptyFilter" class="state-panel state-inline is-hidden" aria-live="polite" style="margin-top:12px">
+                <h3>Không tìm thấy tài khoản phù hợp</h3>
+                <p style="margin-bottom:0">Thử nhập từ khóa khác như tên, email hoặc vai trò.</p>
+              </div>
+            </article>
+
+            <article class="card activity-card">
+              <div class="card-head">
+                <div>
+                  <h2 class="card-title">Hoạt động hệ thống</h2>
+                </div>
+              </div>
+              <ul class="activity-list" id="activityList" aria-label="Danh sách 4 hoạt động hệ thống minh họa">
+                <li class="activity-item" data-search="tài khoản mới được tạo đỗ khánh linh">
+                  <span class="activity-icon green" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round">
+                      <circle cx="12" cy="8.5" r="3.5"/>
+                      <path d="M5.5 19c0-3 2.9-5 6.5-5s6.5 2 6.5 5"/>
+                    </svg>
+                  </span>
+                  <div class="activity-body">
+                    <strong>Tài khoản mới được tạo</strong>
+                    <span>Đỗ Khánh Linh · 26/11</span>
+                  </div>
+                </li>
+
+                <li class="activity-item" data-search="giáo án được phát hành kỹ thuật chuyền bóng môn thể thao">
+                  <span class="activity-icon ok" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/>
+                      <path d="M4 5.5v15"/>
+                    </svg>
+                  </span>
+                  <div class="activity-body">
+                    <strong>Giáo án được phát hành</strong>
+                    <span>Kỹ thuật chuyền bóng · 25/11</span>
+                  </div>
+                </li>
+
+                <li class="activity-item" data-search="video mới được thêm bơi ếch nâng cao môn thể thao">
+                  <span class="activity-icon warn" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                      <rect x="3" y="5" width="18" height="14" rx="2.5"/>
+                      <polygon points="10,9 16,12 10,15" fill="currentColor" stroke="none"/>
+                    </svg>
+                  </span>
+                  <div class="activity-body">
+                    <strong>Video mới được thêm</strong>
+                    <span>Bơi ếch nâng cao · 24/11</span>
+                  </div>
+                </li>
+
+                <li class="activity-item" data-search="sao lưu dữ liệu hoàn tất tự động">
+                  <span class="activity-icon muted" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                      <ellipse cx="12" cy="6" rx="7" ry="2.5"/>
+                      <path d="M5 6v6c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5V6"/>
+                      <path d="M5 12v6c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5v-6"/>
+                    </svg>
+                  </span>
+                  <div class="activity-body">
+                    <strong>Sao lưu dữ liệu hoàn tất</strong>
+                    <span>Tự động lúc 02:00 · 24/11</span>
+                  </div>
+                </li>
+              </ul>
+              <div id="activityEmptyFilter" class="state-panel state-inline is-hidden" aria-live="polite" style="margin-top:12px">
+                <h3>Không có hoạt động khớp từ khóa</h3>
+              </div>
+            </article>
+          </section>
+
+          <!-- Hàng 4 (bổ sung gọn bên dưới từ wireframe A-01): Trạng thái máy chủ, CSDL và lưu trữ -->
+          <section class="card system-status-card" aria-label="Trạng thái hạ tầng minh họa">
+            <div class="card-head" style="margin-bottom:14px">
+              <div>
+                <h2 class="card-title">Trạng thái hệ thống</h2>
+                <p class="card-sub">Số liệu minh họa theo wireframe A-01 · cập nhật lần cuối: 08:30</p>
+              </div>
+            </div>
+            <div class="status-meters">
+              <div>
+                <div class="meter-head">
+                  <span>Máy chủ</span>
+                  <strong>99,9%</strong>
+                </div>
+                <div class="meter-track" role="progressbar" aria-label="Độ ổn định máy chủ minh họa" aria-valuenow="99.9" aria-valuemin="0" aria-valuemax="100">
+                  <div class="meter-fill ok" style="width:99.9%"></div>
+                </div>
+              </div>
+
+              <div>
+                <div class="meter-head">
+                  <span>Cơ sở dữ liệu</span>
+                  <strong>Ổn định</strong>
+                </div>
+                <div class="meter-track" role="progressbar" aria-label="Trạng thái cơ sở dữ liệu minh họa" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100">
+                  <div class="meter-fill" style="width:100%"></div>
+                </div>
+              </div>
+
+              <div>
+                <div class="meter-head">
+                  <span>Lưu trữ</span>
+                  <strong>68%</strong>
+                </div>
+                <div class="meter-track" role="progressbar" aria-label="Dung lượng lưu trữ đã dùng minh họa" aria-valuenow="68" aria-valuemin="0" aria-valuemax="100">
+                  <div class="meter-fill warn" style="width:68%"></div>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <!-- Chân trang ghi chú dữ liệu minh họa + chuyển nhanh trạng thái kiểm thử -->
+        <footer class="demo-footer">
+          <span>SportCoach · Màn hình A-01 · Toàn bộ số liệu là dữ liệu minh họa phục vụ giao diện Mốc 2.</span>
+          <div class="state-switcher" role="group" aria-label="Xem thử trạng thái màn hình">
+            <button type="button" class="state-btn active" data-action="set-state" data-state="ready" aria-pressed="true">Dữ liệu</button>
+            <button type="button" class="state-btn" data-action="set-state" data-state="loading" aria-pressed="false">Đang tải</button>
+            <button type="button" class="state-btn" data-action="set-state" data-state="empty" aria-pressed="false">Trống</button>
+            <button type="button" class="state-btn" data-action="set-state" data-state="error" aria-pressed="false">Lỗi</button>
+          </div>
+        </footer>
+      </main>
+    </div>
+  </div>
+
+  <!-- Tooltip biểu đồ & vùng thông báo toast -->
+  <div class="chart-tooltip" id="chartTooltip" role="tooltip" aria-hidden="true"></div>
+  <div class="toast-region" id="toastRegion" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="../js/main.js"></script>
+</body>
+</html>
