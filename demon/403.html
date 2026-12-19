@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SportCoach — 403 Không có quyền truy cập</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Bungee&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style/error/error.css">
+</head>
+<body data-error-page="403">
+
+<header class="err-nav">
+  <a href="index.html" class="brandline">
+    <span class="brandmark">🏅</span>
+    <div>
+      <div class="bt">SportCoach</div>
+      <div class="bs">Giáo dục thể chất</div>
+    </div>
+  </a>
+  <a href="index.html" class="nav-back">← Về Trang chủ</a>
+</header>
+
+<main class="err-main">
+  <section class="err-card" aria-labelledby="reasonTitle">
+    <aside class="err-visual">
+      <div>
+        <span class="status-pill danger" id="reasonBadge">⛔ Giới hạn phân quyền</span>
+        <div class="code-wrap">
+          <div class="code-num danger">403</div>
+        </div>
+        <div class="scene-box">
+          <div class="scene-ico">🔒</div>
+          <div>
+            <b>Khu vực được bảo vệ</b>
+            <span>Chức năng này yêu cầu vai trò phù hợp (Học sinh, Giáo viên hoặc Quản trị viên) để truy cập.</span>
+          </div>
+        </div>
+      </div>
+      <div class="meta-foot">
+        <span>Tài nguyên yêu cầu:</span>
+        <code id="errPath">/403.html</code>
+        <span>Thời điểm: <span id="errTime"></span></span>
+      </div>
+    </aside>
+
+    <div class="err-body">
+      <h1 id="reasonTitle">Bạn không có quyền truy cập trang này</h1>
+      <p class="err-desc" id="reasonDesc">
+        Phiên đăng nhập hiện tại không đủ quyền mở khu vực này, hoặc tài khoản của bạn chưa được xác thực đúng vai trò.
+      </p>
+
+      <div class="info-box">
+        <div class="info-box-title">Cách khắc phục nhanh</div>
+        <ul class="check-list">
+          <li>Kiểm tra lại vai trò đang đăng nhập (Học sinh / Giáo viên / Quản trị viên).</li>
+          <li>Đăng nhập lại bằng tài khoản được cấp quyền tương ứng.</li>
+          <li>Nếu tài khoản bị khóa, hãy liên hệ giáo viên hoặc quản trị viên trường.</li>
+        </ul>
+      </div>
+
+      <div class="btn-row">
+        <a href="login.html" class="btn btn-p" id="btnRoleHome">Đăng nhập tài khoản →</a>
+        <button type="button" class="btn btn-g" id="btnGoBack">← Quay lại trang trước</button>
+      </div>
+
+      <div class="quick-links">
+        <div class="quick-links-title">Điều hướng an toàn</div>
+        <div class="qlink-grid">
+          <a class="qlink" href="login.html"><span>🔑</span> Đổi tài khoản đăng nhập</a>
+          <a class="qlink" href="forgot-password.html"><span>📩</span> Khôi phục mật khẩu</a>
+          <a class="qlink" href="index.html"><span>🏠</span> Trang chủ Khách</a>
+          <a class="qlink" href="admin.html"><span>🛡️</span> Cổng Quản trị viên</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="err-foot">
+  🏅 SportCoach — Nhóm Phúc Lộc Thọ (BTL 32 · CSE122) · <a href="index.html">Quay lại trang chủ</a>
+</footer>
+
+<div class="toast-zone" id="toastZone"></div>
+<script src="js/error/error.js"></script>
+</body>
+</html>

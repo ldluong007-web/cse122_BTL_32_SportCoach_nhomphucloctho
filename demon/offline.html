@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SportCoach — Mất kết nối hoặc Bảo trì</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Bungee&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style/error/error.css">
+</head>
+<body data-error-page="offline">
+
+<header class="err-nav">
+  <a href="index.html" class="brandline">
+    <span class="brandmark">🏅</span>
+    <div>
+      <div class="bt">SportCoach</div>
+      <div class="bs">Giáo dục thể chất</div>
+    </div>
+  </a>
+  <a href="index.html" class="nav-back">← Về Trang chủ</a>
+</header>
+
+<main class="err-main">
+  <section class="err-card" aria-labelledby="offlineTitle">
+    <aside class="err-visual">
+      <div>
+        <span class="status-pill info">📡 Kết nối &amp; Bảo trì</span>
+        <div class="code-wrap">
+          <div class="code-num info">503</div>
+        </div>
+        <div class="scene-box">
+          <div class="scene-ico">📶</div>
+          <div>
+            <b>Tạm thời gián đoạn kết nối</b>
+            <span>Trình duyệt không thể tải tài nguyên trực tuyến hoặc hệ thống đang bảo trì nâng cấp.</span>
+          </div>
+        </div>
+      </div>
+      <div class="meta-foot">
+        <span>Đường dẫn trước đó:</span>
+        <code id="errPath">/offline.html</code>
+        <span>Thời điểm: <span id="errTime"></span></span>
+      </div>
+    </aside>
+
+    <div class="err-body">
+      <h1 id="offlineTitle">Kết nối đang tạm gián đoạn</h1>
+      <p class="err-desc">
+        Hãy kiểm tra lại Wi-Fi hoặc dữ liệu di động của bạn. Dữ liệu luyện tập đã lưu cục bộ trên trình duyệt vẫn được giữ an toàn.
+      </p>
+
+      <div class="net-status offline" id="netStatusBox">
+        <span class="net-dot"></span>
+        <span id="netStatusText">Đang kiểm tra trạng thái mạng...</span>
+      </div>
+
+      <div class="info-box">
+        <div class="info-box-title">Gợi ý khi mất mạng</div>
+        <ul class="check-list">
+          <li>Kiểm tra kết nối Wi-Fi / 4G và nhấn nút kiểm tra lại bên dưới.</li>
+          <li>Nhật ký luyện tập demo trên trình duyệt vẫn có thể mở lại ngay khi có mạng.</li>
+        </ul>
+      </div>
+
+      <div class="btn-row">
+        <button type="button" class="btn btn-p" id="btnRetryConn">↻ Kiểm tra kết nối lại</button>
+        <button type="button" class="btn btn-g" id="btnGoBack">← Quay lại trang trước</button>
+        <a href="index.html" class="btn btn-g">Về Trang chủ</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="err-foot">
+  🏅 SportCoach — Nhóm Phúc Lộc Thọ (BTL 32 · CSE122) · <a href="index.html">Trang chủ</a>
+</footer>
+
+<div class="toast-zone" id="toastZone"></div>
+<script src="js/error/error.js"></script>
+</body>
+</html>

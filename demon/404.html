@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SportCoach — 404 Không tìm thấy trang</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Bungee&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style/error/error.css">
+</head>
+<body data-error-page="404">
+
+<header class="err-nav">
+  <a href="index.html" class="brandline">
+    <span class="brandmark">🏅</span>
+    <div>
+      <div class="bt">SportCoach</div>
+      <div class="bs">Giáo dục thể chất</div>
+    </div>
+  </a>
+  <a href="index.html" class="nav-back">← Về Trang chủ</a>
+</header>
+
+<main class="err-main">
+  <section class="err-card" aria-labelledby="errTitle">
+    <aside class="err-visual">
+      <div>
+        <span class="status-pill warn">⚠ Đường dẫn không hợp lệ</span>
+        <div class="code-wrap">
+          <div class="code-num warn">404</div>
+        </div>
+        <div class="scene-box">
+          <div class="scene-ico">🧭</div>
+          <div>
+            <b>Lạc khỏi đường chạy</b>
+            <span>Liên kết bạn truy cập không tồn tại, đã đổi tên hoặc đã bị gỡ khỏi hệ thống.</span>
+          </div>
+        </div>
+      </div>
+      <div class="meta-foot">
+        <span>Đường dẫn ghi nhận:</span>
+        <code id="errPath">/404.html</code>
+        <span>Thời điểm: <span id="errTime"></span></span>
+      </div>
+    </aside>
+
+    <div class="err-body">
+      <h1 id="errTitle">Không tìm thấy trang bạn yêu cầu</h1>
+      <p class="err-desc">
+        Có thể bạn đã nhập sai địa chỉ URL hoặc nhấn vào một liên kết cũ. Hãy tìm nhanh trang cần đến hoặc quay lại màn hình trước đó.
+      </p>
+
+      <form class="quick-search" id="quickJumpForm">
+        <input id="quickJumpInput" type="text" placeholder="Tìm nhanh: học sinh, giáo viên, đăng nhập, quản trị...">
+        <button type="submit" class="btn btn-p">Đi tới</button>
+      </form>
+
+      <div class="btn-row">
+        <a href="index.html" class="btn btn-p">Về Trang chủ</a>
+        <button type="button" class="btn btn-g" id="btnGoBack">← Quay lại trang trước</button>
+      </div>
+
+      <div class="quick-links">
+        <div class="quick-links-title">Lối tắt phổ biến trên SportCoach</div>
+        <div class="qlink-grid">
+          <a class="qlink" href="login.html"><span>🔐</span> Đăng nhập hệ thống</a>
+          <a class="qlink" href="register.html"><span>✨</span> Tạo tài khoản mới</a>
+          <a class="qlink" href="sportcoach.html#/student/home"><span>🎓</span> Không gian Học sinh</a>
+          <a class="qlink" href="sportcoach.html#/teacher/home"><span>🧑‍🏫</span> Không gian Giáo viên</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="err-foot">
+  🏅 SportCoach — Nhóm Phúc Lộc Thọ (BTL 32 · CSE122) · Cần hỗ trợ? <a href="index.html#gop-y">Gửi góp ý tại đây</a>
+</footer>
+
+<div class="toast-zone" id="toastZone"></div>
+<script src="js/error/error.js"></script>
+</body>
+</html>
