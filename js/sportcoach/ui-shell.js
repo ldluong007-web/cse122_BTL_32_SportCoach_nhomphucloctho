@@ -64,8 +64,10 @@ function route(){
  const parts=h.split('/').filter(Boolean);
  if(!db.session.role)return{page:'login'};
  const role=db.session.role;
- if(parts[0]==='login'||parts.length===0)return{page:role};
- if(parts[0]!==role)return{page:role};
+ if(parts[0]==='login'||parts.length===0)return{page:role,sub:'home'};
+ if(parts[0]!==role){
+  return{page:'forbidden',target:'#/'+parts.join('/')};
+ }
  return{page:parts[0],sub:parts[1]||'home'};
 }
 const NAVS={
@@ -142,14 +144,27 @@ const PAGES={};
 function render(){
  cleanup();
  const r=route();
+ if(r.page==='forbidden'){
+  window.location.replace('403.html?reason=role&target='+encodeURIComponent(r.target||''));
+  return;
+ }
  if(db.session.role&&r.page!=='login'){const want='#/'+r.page+'/'+(r.sub||'home');if(location.hash!==want)history.replaceState(null,'',want);}
  const root=$('#root');
  if(r.page==='login'){root.innerHTML=PAGES.login.html();PAGES.login.mount();return;}
- root.innerHTML=shellHTML(r);
  const key=r.page+'/'+r.sub;
- const pg=PAGES[key]||PAGES[r.page+'/home'];
- $('#page').innerHTML=pg.html();
- if(pg.mount)pg.mount();
+ const pg=PAGES[key];
+ if(!pg){
+  window.location.replace('404.html?from='+encodeURIComponent('sportcoach.html#/'+key));
+  return;
+ }
+ root.innerHTML=shellHTML(r);
+ try{
+  $('#page').innerHTML=pg.html();
+  if(pg.mount)pg.mount();
+ }catch(err){
+  window.location.replace('500.html?msg='+encodeURIComponent(err&&err.message?err.message:'ERR_RENDER_PAGE'));
+  return;
+ }
  window.scrollTo(0,0);
  if(r.page==='student'||r.page==='teacher'){
   const t=TITLES[key]||[r.page,r.sub];
