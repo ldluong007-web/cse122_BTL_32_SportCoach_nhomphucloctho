@@ -253,10 +253,54 @@ select.sortsel{padding:10px 14px;border-radius:13px;border:1.5px solid var(--lin
 .vbody .vmeta{font-size:11.5px;color:var(--mut);display:flex;gap:10px;align-items:center}
 .vtools{position:absolute;right:9px;top:9px;display:flex;gap:6px;opacity:0;transition:opacity .2s}
 .vcard:hover .vtools{opacity:1}
-.vtool{width:31px;height:31px;border-radius:9px;display:grid;place-items:center;background:rgba(255,255,255,.94);border:1px solid var(--line);color:var(--mut);transition:all .15s;box-shadow:0 4px 10px rgba(0,0,0,.12)}
-.vtool:hover{color:var(--green);border-color:var(--green);transform:scale(1.1)}
+.vtool{width:31px;height:31px;border-radius:9px;display:grid;place-items:center;background:rgba(255,255,255,.94);border:1px solid var(--line);color:var(--mut);transition:color .15s,border-color .15s;box-shadow:0 4px 10px rgba(0,0,0,.12)}
+.vtool:hover{color:var(--green);border-color:var(--green)}
 .vtool.del:hover{color:var(--danger);border-color:var(--danger)}
 .vtool svg{width:15px;height:15px}
+
+/* ============ UNSLOP REDESIGN: FOCUS, THƯ VIỆN, NHẬT KÝ, TIẾN ĐỘ ============ */
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,[role="button"]:focus-visible{
+  outline:2.5px solid var(--green);outline-offset:2px;
+}
+.lib-count-pill{display:inline-flex;align-items:center;gap:6px;padding:4px 11px;border-radius:999px;background:#e8f3df;color:var(--green-deep);font-size:12px;font-weight:800;font-variant-numeric:tabular-nums}
+.lib-level-bar{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:-6px 0 16px}
+.lib-level-bar .lbl{font-size:11.5px;font-weight:800;color:var(--mut);margin-right:4px}
+.vcard{display:flex;flex-direction:column;border:1.5px solid var(--line);transition:border-color .18s,box-shadow .18s}
+.vcard:hover,.vcard:focus-visible{transform:none;border-color:var(--green);box-shadow:0 16px 32px -18px rgba(14,122,61,.35)}
+.vcard .vbody{flex:1;display:flex;flex-direction:column}
+.vcard .vmeta{margin-top:auto;padding-top:10px;border-top:1px dashed var(--line);justify-content:space-between;font-variant-numeric:tabular-nums}
+.vcard .vgo{font-weight:800;color:var(--green)}
+
+.diary-summary{display:grid;grid-template-columns:1.4fr repeat(3,1fr);gap:12px;padding:16px 18px;border-radius:18px;background:var(--surface);border:1.5px solid var(--line);box-shadow:var(--shadow);margin-bottom:20px;align-items:center}
+.ds-goal b{font-family:'Bungee';font-size:24px;color:var(--pine);line-height:1.1;display:block;font-variant-numeric:tabular-nums}
+.ds-goal span{font-size:12px;color:var(--mut);font-weight:600}
+.ds-bar{height:7px;border-radius:999px;background:#e6ecdc;overflow:hidden;margin-top:8px}
+.ds-bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--green-hi),var(--lime-deep))}
+.ds-item{padding-left:14px;border-left:1px solid var(--line)}
+.ds-item b{font-family:'Bungee';font-size:20px;color:var(--pine);display:block;line-height:1.15;font-variant-numeric:tabular-nums}
+.ds-item span{font-size:11.5px;color:var(--mut);font-weight:600}
+.preset-row{display:flex;gap:6px;margin-top:6px}
+.preset-btn{padding:4px 10px;border-radius:8px;border:1px solid var(--line);background:#f6f9f1;font-size:11.5px;font-weight:800;color:var(--green-deep);transition:background .15s,border-color .15s}
+.preset-btn:hover{border-color:var(--green);background:#e9f4e2}
+.feels{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.feels button{display:flex;align-items:center;justify-content:center;gap:6px;padding:9px 8px;border-radius:11px;border:1.5px solid var(--line);background:#fbfcf8;font-size:12.5px;font-weight:700;color:var(--ink)}
+.feels button.on{border-color:var(--green);background:#eef7e7;color:var(--green-deep)}
+.diary-hist-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.diary-hist-head input{padding:7px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--surface);font-size:12.5px;min-width:200px}
+
+.pb-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-bottom:18px}
+.pb-card{text-align:left;width:100%;background:var(--surface);border:1.5px solid var(--line);border-radius:16px;padding:14px 15px;box-shadow:var(--shadow);cursor:pointer;transition:border-color .16s,background .16s;position:relative}
+.pb-card:hover{border-color:var(--green)}
+.pb-card.active{border-color:var(--pine);background:#f5faf0;box-shadow:0 12px 24px -16px rgba(12,43,24,.35)}
+.pb-card .pbl{display:block;font-size:12px;font-weight:800;color:var(--mut);margin-bottom:6px}
+.pb-card b{font-family:'Bungee';font-size:21px;color:var(--pine);display:block;line-height:1.1;font-variant-numeric:tabular-nums}
+.pb-card .pbt{display:block;font-size:11.5px;font-weight:700;margin-top:5px;font-variant-numeric:tabular-nums}
+.pb-card .pbt.up{color:var(--ok)}
+.pb-card .pbt.down{color:var(--danger)}
+.pb-prog{height:5px;border-radius:999px;background:#e6ecdc;overflow:hidden;margin-top:9px}
+.pb-prog i{display:block;height:100%;border-radius:999px;background:var(--pbc,var(--green))}
+@media (max-width:1080px){.pb-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.diary-summary{grid-template-columns:1fr 1fr}.ds-item{border-left:none;padding-left:0}}
+@media (max-width:600px){.pb-grid,.diary-summary{grid-template-columns:1fr}}
 
 /* ============ NGĂN KÉO VÀ HỘP THOẠI ============ */
 .scrim{position:fixed;inset:0;z-index:90;background:rgba(12,26,17,.5);backdrop-filter:blur(4px);opacity:0;pointer-events:none;transition:opacity .25s}
@@ -1130,12 +1174,12 @@ function radarChart(cv,axes,aVals,bVals,opts){
 /* ================= UI STATE ================= */
 // Trạng thái điều khiển bộ lọc, trang đang xem và dữ liệu form trong phiên.
 const ui={
- lib:{q:'',cat:'all',sort:'new'},
+ lib:{q:'',cat:'all',level:'all',sort:'new'},
  grade:{sel:null,filter:'pending',q:'',subject:'all',className:'all',sort:'date-desc',dupOnly:false,scores:{posture:7,range:7,rhythm:7,finish:7},botMsgs:{}},
  studentWeek:'w13',
  selectedSubject:null,
  metric:'jump',
- diary:{intensity:3,feel:'good'},
+ diary:{intensity:3,feel:'good',q:''},
  expanded:null,
  drawerVideo:null,drawerWeek:null,
  sideCollapsed:(()=>{try{return localStorage.getItem('sportcoach_side_collapsed')==='1';}catch(e){return false;}})(),
@@ -1305,7 +1349,13 @@ function closeDrawer(silent){
 }
 function openModal(html){$('#modal').innerHTML=html;$('#modalWrap').classList.add('open');$('#modalWrap').setAttribute('aria-hidden','false');}
 function closeModal(silent){$('#modalWrap').classList.remove('open');$('#modalWrap').setAttribute('aria-hidden','true');}
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeDrawer();closeModal();const s=$('#side');if(s)s.classList.remove('open');const sc=$('#sideScrim');if(sc)sc.classList.remove('show');}});
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'){closeDrawer();closeModal();const s=$('#side');if(s)s.classList.remove('open');const sc=$('#sideScrim');if(sc)sc.classList.remove('show');return;}
+ if((e.key==='Enter'||e.key===' ')&&e.target&&e.target.matches('.vcard[data-action="open-video"]')){
+  e.preventDefault();
+  actions['open-video'](e.target);
+ }
+});
 
 /* ================= TRANG: ĐĂNG NHẬP ================= */
 PAGES.login={
@@ -1411,13 +1461,13 @@ function weekEditorHTML(w){
 /* ================= TRANG THƯ VIỆN (DÙNG CHUNG) ================= */
 // Giao diện và bộ lọc thư viện được chia sẻ cho giáo viên và học sinh.
 function libPageHTML(role){
- return '<div class="pagehead"><div><span class="kicker">'+(role==='teacher'?'Tư liệu giảng dạy':'Ôn tập động tác')+'</span><h2>THƯ VIỆN VIDEO ĐỘNG TÁC</h2><p class="sub">'+(role==='teacher'?'Mỗi video là một mô phỏng chuyển động chuẩn — thêm, sửa, xoá và gắn vào giáo án.':'Xem mô phỏng động tác chuẩn, tua chậm từng nhịp và luyện theo đúng biên độ.')+'</p></div>'
+ return '<div class="pagehead"><div><h2>THƯ VIỆN VIDEO ĐỘNG TÁC <span class="lib-count-pill" id="libCountPill">'+db.videos.length+' bài</span></h2><p class="sub">'+(role==='teacher'?'Mỗi video là một mô phỏng chuyển động chuẩn — thêm, sửa, xoá và gắn vào giáo án.':'Chọn động tác để xem mô phỏng chuẩn, tua chậm từng nhịp và luyện theo đúng biên độ.')+'</p></div>'
  +(role==='teacher'?'<button class="btn btn-p" data-action="new-video">'+I.plus+' Thêm video</button>':'')+'</div>'
  +'<div class="toolbar">'
  +'<div class="searchbox">'+I.search+'<input data-input="lib-q" placeholder="Tìm động tác… (vd: squat, bật nhảy)" value="'+esc(ui.lib.q)+'"></div>'
  +'<div class="filters" id="catFilters">'
- +'<button class="fchip'+(ui.lib.cat==='all'?' active':'')+'" data-action="lib-cat" data-cat="all">Tất cả</button>'
- +Object.keys(CATS).map(c=>'<button class="fchip'+(ui.lib.cat===c?' active':'')+'" data-action="lib-cat" data-cat="'+esc(c)+'">'+CATS[c].emoji+' '+esc(c)+'</button>').join('')
+ +'<button type="button" class="fchip'+(ui.lib.cat==='all'?' active':'')+'" data-action="lib-cat" data-cat="all">Tất cả</button>'
+ +Object.keys(CATS).map(c=>'<button type="button" class="fchip'+(ui.lib.cat===c?' active':'')+'" data-action="lib-cat" data-cat="'+esc(c)+'">'+CATS[c].emoji+' '+esc(c)+'</button>').join('')
  +'</div>'
  +'<select class="sortsel" data-input="lib-sort" aria-label="Sắp xếp">'
  +'<option value="new"'+(ui.lib.sort==='new'?' selected':'')+'>Mới nhất</option>'
@@ -1425,11 +1475,15 @@ function libPageHTML(role){
  +'<option value="dur"'+(ui.lib.sort==='dur'?' selected':'')+'>Thời lượng</option>'
  +'<option value="views"'+(ui.lib.sort==='views'?' selected':'')+'>Xem nhiều</option>'
  +'</select></div>'
- +'<div class="vgrid" id="vgrid"></div><div class="empty" id="vempty" style="display:none"><div class="big">🔍</div>Không tìm thấy động tác phù hợp — thử từ khoá khác xem.</div>';
+ +'<div class="lib-level-bar" id="lvlFilters"><span class="lbl">Mức độ:</span>'
+ +['all','Cơ bản','Trung bình','Nâng cao'].map(lv=>'<button type="button" class="fchip'+((ui.lib.level||'all')===lv?' active':'')+'" style="padding:5px 11px;font-size:12px" data-action="lib-lvl" data-lvl="'+esc(lv)+'">'+(lv==='all'?'Tất cả mức độ':esc(lv))+'</button>').join('')
+ +'</div>'
+ +'<div class="vgrid" id="vgrid"></div><div class="empty" id="vempty" style="display:none"><div class="big">🔍</div>Không tìm thấy động tác phù hợp — thử từ khoá hoặc mức độ khác xem.</div>';
 }
 function filteredVideos(){
  let arr=db.videos.slice();
  if(ui.lib.cat!=='all')arr=arr.filter(v=>v.cat===ui.lib.cat);
+ if(ui.lib.level&&ui.lib.level!=='all')arr=arr.filter(v=>v.level===ui.lib.level);
  if(ui.lib.q){const q=ui.lib.q.toLowerCase();arr=arr.filter(v=>v.title.toLowerCase().includes(q)||v.cat.toLowerCase().includes(q)||ANIMS[v.anim].label.toLowerCase().includes(q));}
  if(ui.lib.sort==='name')arr.sort((a,b)=>a.title.localeCompare(b.title,'vi'));
  else if(ui.lib.sort==='dur')arr.sort((a,b)=>a.dur-b.dur);
@@ -1440,21 +1494,23 @@ function filteredVideos(){
 function vgridHTML(role){
  return filteredVideos().map(v=>{
   const c=CATS[v.cat];
-  return '<div class="vcard" data-action="open-video" data-id="'+v.id+'" role="button" tabindex="0">'
+  return '<div class="vcard" data-action="open-video" data-id="'+v.id+'" role="button" tabindex="0" aria-label="Mở bài tập '+esc(v.title)+'">'
   +'<div class="vthumb"><canvas data-anim="'+v.anim+'" data-tempo="'+v.tempo+'"></canvas>'
   +'<span class="chip '+LEVELS[v.level]+' lvl">'+esc(v.level)+'</span><span class="dur">▶ '+v.dur+'s</span>'
-  +(role==='teacher'?'<span class="vtools"><button class="vtool" data-action="edit-video" data-id="'+v.id+'" title="Sửa">'+I.pencil+'</button><button class="vtool del" data-action="del-video" data-id="'+v.id+'" title="Xoá">'+I.trash+'</button></span>':'')
+  +(role==='teacher'?'<span class="vtools"><button type="button" class="vtool" data-action="edit-video" data-id="'+v.id+'" title="Sửa" aria-label="Sửa video">'+I.pencil+'</button><button type="button" class="vtool del" data-action="del-video" data-id="'+v.id+'" title="Xoá" aria-label="Xoá video">'+I.trash+'</button></span>':'')
   +'</div>'
   +'<div class="vbody"><span class="chip '+c.cls+'">'+c.emoji+' '+esc(v.cat)+'</span><h4>'+esc(v.title)+'</h4>'
-  +'<div class="vmeta"><span>👁 '+v.views+' lượt xem</span><span>⏱ '+v.tempo+'s/nhịp</span></div></div></div>';
+  +'<div class="vmeta"><span>⏱ '+v.tempo+'s/nhịp · 👁 '+v.views+'</span><span class="vgo">Xem &amp; Tập →</span></div></div></div>';
  }).join('');
 }
 function refreshGrid(){
  const role=db.session.role;
  const g=$('#vgrid');if(!g)return;
  if(hoverP){hoverP.destroy();hoverP=null;hoverCv=null;}
+ const list=filteredVideos();
  g.innerHTML=vgridHTML(role);
- $('#vempty').style.display=filteredVideos().length?'none':'block';
+ $('#vempty').style.display=list.length?'none':'block';
+ const cp=$('#libCountPill');if(cp)cp.textContent=list.length+' bài';
  mountThumbs(g);
 }
 function libMount(){refreshGrid();}
@@ -1811,39 +1867,44 @@ PAGES['student/home']={
 /* ================= TRANG NHẬT KÝ ================= */
 // Học sinh ghi buổi tập, cường độ, cảm nhận và xem lịch sử luyện tập.
 const FEELS={good:'😄',ok:'🙂',tired:'😮‍💨'};
+const FEEL_LABELS={good:'Khoẻ',ok:'Bình thường',tired:'Mỏi'};
 PAGES['student/diary']={
  html(){
   const wk=last7();const totalMin=wk.reduce((a,x)=>a+x.mins,0);
-  const entries=db.diary.slice().sort((a,b)=>b.date.localeCompare(a.date));
-  return '<div class="pagehead"><div><span class="kicker">Tự luyện mỗi ngày</span><h2>NHẬT KÝ LUYỆN TẬP</h2><p class="sub">Ghi lại mỗi buổi tập — phút luyện, cường độ và cảm nhận. Dữ liệu nuôi biểu đồ tiến độ của bạn.</p></div></div>'
-  +'<div class="mini-stat">'
-  +'<div class="ms"><b>'+totalMin+'</b><span>phút trong 7 ngày</span></div>'
-  +'<div class="ms"><b>'+db.diary.length+'</b><span>buổi tập đã ghi</span></div>'
-  +'<div class="ms"><b>'+streak()+' 🔥</b><span>chuỗi ngày liên tiếp</span></div>'
-  +'<div class="ms"><b>'+Math.round(totalMin/7)+'</b><span>phút / ngày trung bình</span></div>'
+  const goalPct=Math.min(100,Math.round(totalMin/150*100));
+  const dq=(ui.diary.q||'').trim().toLowerCase();
+  const allEntries=db.diary.slice().sort((a,b)=>b.date.localeCompare(a.date));
+  const entries=dq?allEntries.filter(e=>(e.activity+' '+(e.note||'')).toLowerCase().includes(dq)):allEntries;
+  return '<div class="pagehead"><div><h2>NHẬT KÝ LUYỆN TẬP</h2><p class="sub">Ghi nhanh mỗi buổi tập để theo dõi khối lượng tuần và nuôi biểu đồ tiến độ thể lực.</p></div></div>'
+  +'<div class="diary-summary">'
+  +'<div class="ds-goal"><b>'+totalMin+' / 150 phút</b><span>Mục tiêu tuần ('+goalPct+'%)</span><div class="ds-bar"><i style="width:'+goalPct+'%"></i></div></div>'
+  +'<div class="ds-item"><b>'+db.diary.length+'</b><span>Buổi tập đã ghi</span></div>'
+  +'<div class="ds-item"><b>'+streak()+' ngày</b><span>Chuỗi liên tiếp</span></div>'
+  +'<div class="ds-item"><b>'+Math.round(totalMin/7)+' phút</b><span>Trung bình / ngày</span></div>'
   +'</div>'
   +'<div class="diary-layout">'
   +'<div>'
   +'<div class="card listcard" style="margin-bottom:16px"><h3>✍️ Ghi buổi tập mới</h3>'
   +'<form data-form="diary">'
   +'<div class="frow"><div class="field"><label>Ngày tập</label><input type="date" name="date" value="'+todayISO()+'" max="'+todayISO()+'"></div>'
-  +'<div class="field"><label>Số phút</label><input type="number" name="minutes" min="1" max="300" value="25"></div></div>'
+  +'<div class="field"><label>Số phút</label><input type="number" id="diaryMinsInput" name="minutes" min="1" max="300" value="25">'
+  +'<div class="preset-row"><button type="button" class="preset-btn" data-action="diary-preset" data-m="15">15p</button><button type="button" class="preset-btn" data-action="diary-preset" data-m="30">30p</button><button type="button" class="preset-btn" data-action="diary-preset" data-m="45">45p</button></div></div></div>'
   +'<div class="field" id="dAct"><label>Nội dung tập *</label><input name="activity" placeholder="VD: Squat + bật nhảy theo tuần 13"><span class="err">Nhập nội dung buổi tập (≥ 3 ký tự).</span></div>'
   +'<div class="field"><label>Động tác chính (tuỳ chọn)</label><select name="videoId"><option value="">— Không gắn video —</option>'+db.videos.map(v=>'<option value="'+v.id+'">'+esc(v.title)+'</option>').join('')+'</select></div>'
   +'<div class="field"><label>Cường độ (1 nhẹ → 5 tối đa)</label><div class="seg" id="intSeg">'+[1,2,3,4,5].map(n=>'<button type="button" data-action="diary-int" data-v="'+n+'" class="'+(ui.diary.intensity===n?'on':'')+'">'+n+'</button>').join('')+'</div></div>'
-  +'<div class="field"><label>Cảm nhận cơ thể</label><div class="feels">'+Object.keys(FEELS).map(f=>'<button type="button" data-action="diary-feel" data-v="'+f+'" class="'+(ui.diary.feel===f?'on':'')+'" title="'+f+'">'+FEELS[f]+'</button>').join('')+'</div></div>'
+  +'<div class="field"><label>Cảm nhận cơ thể</label><div class="feels">'+Object.keys(FEELS).map(f=>'<button type="button" data-action="diary-feel" data-v="'+f+'" class="'+(ui.diary.feel===f?'on':'')+'"><span>'+FEELS[f]+'</span><span>'+FEEL_LABELS[f]+'</span></button>').join('')+'</div></div>'
   +'<div class="field"><label>Ghi chú</label><textarea name="note" placeholder="Động tác nào còn khó? Cảm giác sau buổi tập?"></textarea></div>'
   +'<button class="btn btn-p" type="submit" style="width:100%">📔 Lưu vào nhật ký</button>'
   +'</form></div>'
-  +'<div class="card chart-card"><h3>⏱ Phút luyện 7 ngày</h3><div class="csub">Ngày hôm nay được tô cam</div><div class="chart-box"><canvas id="diaryChart"></canvas></div></div>'
+  +'<div class="card chart-card"><h3>⏱ Phút luyện 7 ngày</h3><div class="csub">Cột cam là ngày hôm nay</div><div class="chart-box"><canvas id="diaryChart"></canvas></div></div>'
   +'</div>'
-  +'<div><div style="font-weight:800;font-size:13px;color:var(--mut);text-transform:uppercase;letter-spacing:.08em;margin-bottom:12px">Lịch sử buổi tập ('+entries.length+')</div>'
+  +'<div><div class="diary-hist-head"><h3 style="font-size:15px;font-weight:800;color:var(--pine)">Lịch sử buổi tập ('+entries.length+')</h3><input type="search" data-input="diary-q" value="'+esc(ui.diary.q||'')+'" placeholder="Lọc theo bài tập hoặc ghi chú…" aria-label="Lọc lịch sử buổi tập"></div>'
   +(entries.length?entries.map((e,idx)=>{const dp=dParts(e.date);const v=e.videoId?vid(e.videoId):null;
-    return '<div class="dentry" style="animation-delay:'+(idx*.04)+'s"><div class="ddate"><b>'+dp.day+'</b><span>'+dp.mon+'</span></div>'
+    return '<div class="dentry" style="animation-delay:'+(Math.min(idx,8)*.03)+'s"><div class="ddate"><b>'+dp.day+'</b><span>'+dp.mon+'</span></div>'
     +'<div class="dbody"><b>'+esc(e.activity)+'</b>'+(e.note?'<div class="dnote">'+esc(e.note)+'</div>':'')
-    +'<div class="dmeta"><span class="chip green">⏱ '+e.minutes+' phút</span><span class="chip '+(e.intensity>=4?'orange':e.intensity>=3?'gold':'cyan')+'">Cường độ '+e.intensity+'/5</span><span class="chip mut">'+FEELS[e.feel]+' '+(e.feel==='good'?'Khoẻ':e.feel==='ok'?'Bình thường':'Mỏi')+'</span>'+(v?'<span class="chip blue">🎬 '+esc(v.title)+'</span>':'')+'</div></div>'
-    +'<div class="dtools"><button class="vtool" data-action="edit-diary" data-id="'+e.id+'" title="Sửa">'+I.pencil+'</button><button class="vtool del" data-action="del-diary" data-id="'+e.id+'" title="Xoá">'+I.trash+'</button></div></div>';}).join('')
-   :'<div class="empty"><div class="big">📔</div>Chưa có buổi tập nào — ghi mục đầu tiên bên trái nhé!</div>')
+    +'<div class="dmeta"><span class="chip green">⏱ '+e.minutes+' phút</span><span class="chip '+(e.intensity>=4?'orange':e.intensity>=3?'gold':'cyan')+'">Cường độ '+e.intensity+'/5</span><span class="chip mut">'+FEELS[e.feel]+' '+FEEL_LABELS[e.feel]+'</span>'+(v?'<span class="chip blue">🎬 '+esc(v.title)+'</span>':'')+'</div></div>'
+    +'<div class="dtools"><button type="button" class="vtool" data-action="edit-diary" data-id="'+e.id+'" title="Sửa" aria-label="Sửa buổi tập">'+I.pencil+'</button><button type="button" class="vtool del" data-action="del-diary" data-id="'+e.id+'" title="Xoá" aria-label="Xoá buổi tập">'+I.trash+'</button></div></div>';}).join('')
+   :'<div class="empty"><div class="big">📔</div>'+(dq?'Không có buổi tập nào khớp từ khóa.':'Chưa có buổi tập nào — ghi mục đầu tiên bên trái nhé!')+'</div>')
   +'</div></div>';
  },
  mount(){
@@ -1862,16 +1923,21 @@ PAGES['student/progress']={
    const mm=METRICS[k];const cur=last[k],pv=prev[k];
    const diff=Math.round((cur-pv)*10)/10;
    const good=mm.better==='up'?diff>=0:diff<=0;
-   return '<div class="pb-card" style="--pbc:'+mm.color+'"><span class="pbl">'+mm.icon+' '+mm.label+'</span><b>'+cur+mm.unit+'</b><span class="pbt '+(good?'up':'down')+'">'+(diff===0?'→ giữ nguyên':(diff>0?'▲ +':'▼ ')+diff+mm.unit+' so với tuần trước')+'</span></div>';
+   const pct=mm.better==='up'?clamp(Math.round(cur/mm.goal*100),12,100):clamp(Math.round(mm.goal/Math.max(cur,0.1)*100),12,100);
+   const isAct=ui.metric===k;
+   return '<button type="button" class="pb-card'+(isAct?' active':'')+'" style="--pbc:'+mm.color+'" data-action="metric" data-k="'+k+'" aria-pressed="'+(isAct?'true':'false')+'">'
+   +'<span class="pbl">'+mm.icon+' '+mm.label+'</span><b>'+cur+mm.unit+'</b>'
+   +'<span class="pbt '+(good?'up':'down')+'">'+(diff===0?'→ giữ nguyên':(diff>0?'▲ +':'▼ ')+diff+mm.unit+' vs tuần trước')+'</span>'
+   +'<div class="pb-prog" title="Đạt '+pct+'% mục tiêu ('+mm.goal+mm.unit+')"><i style="width:'+pct+'%"></i></div>'
+   +'</button>';
   }).join('');
-  return '<div class="pagehead"><div><span class="kicker">Theo dõi dài hạn · '+db.fitness.length+' tuần gần nhất</span><h2>TIẾN ĐỘ THỂ LỰC</h2><p class="sub">5 chỉ số theo chuẩn kiểm tra GDTC — so với mục tiêu học kỳ và trung bình lớp 10A1.</p></div>'
+  return '<div class="pagehead"><div><h2>TIẾN ĐỘ THỂ LỰC</h2><p class="sub">Bấm vào từng thẻ chỉ số bên dưới để xem diễn biến qua '+db.fitness.length+' tuần và đối chiếu mục tiêu lớp 10A1.</p></div>'
   +'<button class="btn btn-p" data-action="add-measure">'+I.plus+' Ghi kết quả đo tuần '+esc(last.week)+'</button></div>'
   +'<div class="pb-grid">'+pb+'</div>'
   +'<div class="prog-grid">'
-  +'<div class="card chart-card"><h3>'+m.icon+' '+m.label+' qua các tuần</h3><div class="csub">Đường đứt cam là mục tiêu học kỳ ('+m.goal+m.unit+')</div>'
-  +'<div class="filters" style="margin-bottom:14px">'+Object.keys(METRICS).map(k=>'<button class="fchip'+(ui.metric===k?' active':'')+'" data-action="metric" data-k="'+k+'">'+METRICS[k].icon+' '+METRICS[k].label+'</button>').join('')+'</div>'
+  +'<div class="card chart-card"><div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:6px"><div><h3>'+m.icon+' '+m.label+' qua '+db.fitness.length+' tuần</h3><div class="csub">Đường đứt cam là mục tiêu học kỳ</div></div><span class="chip orange">🎯 Mục tiêu: '+m.goal+m.unit+'</span></div>'
   +'<div class="chart-box"><canvas id="lineCv"></canvas></div></div>'
-  +'<div class="card chart-card"><h3>🕸 So với trung bình lớp</h3><div class="csub">Điểm quy đổi 0–10 cho từng chỉ số (tuần '+esc(last.week)+')</div>'
+  +'<div class="card chart-card"><h3>🕸 So với trung bình lớp</h3><div class="csub">Điểm quy đổi 0–10 cho 5 chỉ số (tuần '+esc(last.week)+')</div>'
   +'<div class="chart-box"><canvas id="radarCv"></canvas></div>'
   +'<div class="legend"><span><i style="background:#0e7a3d"></i>Bạn</span><span><i style="background:#f4632e"></i>TB lớp 10A1</span></div></div>'
   +'</div>'
@@ -2488,6 +2554,7 @@ const actions={
  'undo'(){if(undoState){const fn=undoState;clearUndo();fn();persist();sOk();toast('↩ Đã hoàn tác.');}},
  /* Các thao tác của thư viện video */
  'lib-cat'(el){ui.lib.cat=el.dataset.cat;$$('#catFilters .fchip').forEach(c=>c.classList.toggle('active',c===el));refreshGrid();sTick();},
+ 'lib-lvl'(el){ui.lib.level=el.dataset.lvl;$$('#lvlFilters .fchip').forEach(c=>c.classList.toggle('active',c===el));refreshGrid();sTick();},
  'open-video'(el,e){
   if(e.target.closest('.vtool'))return;
   const v=vid(el.dataset.id);if(!v)return;
@@ -2627,6 +2694,7 @@ const actions={
  },
  /* Các thao tác thêm, sửa và xóa nhật ký */
  'diary-int'(el){ui.diary.intensity=+el.dataset.v;$$('#intSeg button').forEach(b=>b.classList.toggle('on',b===el));sTick();},
+ 'diary-preset'(el){const inp=$('#diaryMinsInput');if(inp){inp.value=el.dataset.m;inp.focus();}sTick();},
  'diary-feel'(el){ui.diary.feel=el.dataset.v;$$('.feels button').forEach(b=>b.classList.toggle('on',b===el));sTick();},
  'edit-diary'(el){const e=db.diary.find(x=>x.id===el.dataset.id);if(e){openModal(diaryEditHTML(e));sPop();}},
  'del-diary'(el){
@@ -2765,6 +2833,7 @@ function readRubricFromDOM(){const sc={};$$('#gradePanel input[data-input="rubri
 const inputs={
  'lib-q'(el){ui.lib.q=el.value;refreshGrid();},
  'lib-sort'(el){ui.lib.sort=el.value;refreshGrid();},
+ 'diary-q'(el){ui.diary.q=el.value;const pos=el.selectionStart;refresh();const ni=document.querySelector('input[data-input="diary-q"]');if(ni){ni.focus();ni.setSelectionRange(pos,pos);}},
  'grade-q'(el){ui.grade.q=el.value;const pos=el.selectionStart;refresh();const ni=document.querySelector('input[data-input="grade-q"]');if(ni){ni.focus();ni.setSelectionRange(pos,pos);}},
  'grade-subject'(el){ui.grade.subject=el.value;ui.grade.sel=null;refresh();sTick();},
  'grade-class'(el){ui.grade.className=el.value;ui.grade.sel=null;refresh();sTick();},
