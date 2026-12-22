@@ -28,7 +28,7 @@ const ANIMS={
  verticalJump:{frames:[BASE,SQ_DN,JUMP,BASE],tempo:1.2,label:'Bật nhảy'}
 };
 const easeIO=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
-function lerpPose(a,b,t){const o={};for(const k of PKEYS){o[k]=[a[k][0]+(b[k][0]-a[k][0])*t,a[k][1]+(b[k][1]-a[k][1])*t];}return o;}
+function lerpPose(a,b,t){if(!a||!b)return BASE;const o={};for(const k of PKEYS){o[k]=[a[k][0]+(b[k][0]-a[k][0])*t,a[k][1]+(b[k][1]-a[k][1])*t];}return o;}
 const players=new Set();
 class Player{
  constructor(cv,key,opts){

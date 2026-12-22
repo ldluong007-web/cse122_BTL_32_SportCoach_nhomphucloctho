@@ -189,8 +189,8 @@ h1,h2,.code-num,.bt{font-family:'Bungee','Be Vietnam Pro',sans-serif;font-weight
   font-size:13px;
   color:var(--ink);
 }
-.check-list li{display:flex;align-items:flex-start;gap:8px;line-height:1.45}
-.check-list li::before{content:"•";color:var(--green);font-weight:900}
+.check-list li{position:relative;padding-left:16px;line-height:1.5}
+.check-list li::before{content:"•";position:absolute;left:0;top:0;color:var(--green);font-weight:900}
 
 /* Search / Quick Jump */
 .quick-search{

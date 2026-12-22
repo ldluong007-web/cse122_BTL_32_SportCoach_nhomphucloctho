@@ -83,12 +83,18 @@ const actions={
  'goto-grade'(el){ui.grade.sel=el.dataset.id;ui.grade.filter='pending';location.hash='#/teacher/grading';},
  'save-grade'(el){
   const s=db.submissions.find(x=>x.id===el.dataset.id);if(!s)return;
-  const wasPending=s.status==='pending';
   const scores=s.status==='graded'?readRubricFromDOM():Object.assign({},ui.grade.scores);
   s.scores=scores;s.comment=$('#gComment').value.trim();s.status='graded';
+  const total=gradeTotal(scores);const gl=gradeLabel(total);
   persist();sOk();
-  logWebActivity('Chấm điểm kỹ thuật',s.student+' ('+gradeTotal(scores).toFixed(1)+'/10)','#/'+'teacher/grading');
-  toast('🏅 Đã chấm '+s.student+': '+gradeTotal(scores).toFixed(1)+'/10 — '+gradeLabel(gradeTotal(scores))[0]);
+  if(minioOnline){
+   fetch(MINIO_API+'/results/'+encodeURIComponent(s.id),{
+    method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({submission_id:s.id,student:s.student,class_name:s.className||'10A1',video_id:s.videoId,week_id:s.weekId,submission_key:s.minioKey||'',scores,total,grade_label:gl[0],comment:s.comment,teacher:db.users.teacher.name,is_duplicate:detectDuplicateSubmission(s,db.submissions).isDup})
+   }).catch(()=>{});
+  }
+  logWebActivity('Chấm điểm kỹ thuật',s.student+' ('+total.toFixed(1)+'/10)','#/'+'teacher/grading');
+  toast('🏅 Đã chấm '+s.student+': '+total.toFixed(1)+'/10 — '+gl[0]);
   refresh();
  },
  'ungrade'(el){const s=db.submissions.find(x=>x.id===el.dataset.id);if(!s)return;ui.grade.scores=Object.assign({},s.scores);s.status='pending';persist();sPop();toast('↩ Đã chuyển về chờ chấm.');refresh();},
@@ -151,7 +157,17 @@ const actions={
  'del-question'(el){
   if(!Array.isArray(db.questions))return;
   const idx=db.questions.findIndex(x=>x.id===el.dataset.id);if(idx<0)return;
-  db.questions.splice(idx,1);persist();sDel();toast('🗑️ Đã xóa câu hỏi.');refresh();
+  const removed=db.questions.splice(idx,1)[0];persist();sDel();refresh();
+  offerUndo('Đã xóa câu hỏi.',()=>{db.questions.splice(Math.min(idx,db.questions.length),0,removed);refresh();});
+ },
+ 'sup-tab'(el){ui.sup.tab=el.dataset.tab;refresh();sTick();},
+ 'sup-sel'(el){ui.sup.sel=el.dataset.id;refresh();sTick();},
+ 'coach-ask'(el){
+  const s=db.submissions.find(x=>x.id===el.dataset.id);if(!s)return;
+  const q=el.dataset.q||'';if(!ui.sup.coachMsgs[s.id])ui.sup.coachMsgs[s.id]=[];
+  ui.sup.coachMsgs[s.id].push({from:'user',text:q});
+  ui.sup.coachMsgs[s.id].push({from:'bot',text:replyCoachBot(s,q,db.submissions)});
+  refresh();sTick();
  },
  /* Các thao tác Giải đấu & Sự kiện thể thao */
  'tour-filter'(el){ui.tour.filter=el.dataset.f;refresh();sTick();},
@@ -253,12 +269,25 @@ const forms={
   $('#vSteps').classList.toggle('invalid',steps.length<2);if(steps.length<2)ok=false;
   if(!ok)return;
   const id=f.dataset.id;
+  const lectureFile=f.lectureFile&&f.lectureFile.files&&f.lectureFile.files[0];
   const data={title,cat:f.cat.value,level:f.level.value,anim:f.anim.value,dur:clamp(+f.dur.value||45,10,300),tempo:clamp(+f.tempo.value||1.1,.4,6),steps,desc:steps[0]};
-  if(id){const v=vid(id);Object.assign(v,data);toast('💾 Đã cập nhật «'+title+'»');}
-  else{db.videos.unshift(Object.assign({id:uid(),views:0,createdAt:todayISO()},data));toast('🎬 Đã thêm «'+title+'» vào thư viện');}
-  persist();sOk();closeModal();
-  if($('#vgrid'))refreshGrid();
-  if(ui.drawerVideo&&id&&$('#drawer').classList.contains('open')){const v=vid(id);if(v){openDrawer(videoDrawerHTML(v));mountPlayer('dv',v.anim,{tempo:v.tempo});}}
+  const finishSave=(extra)=>{
+   if(extra)Object.assign(data,extra);
+   if(id){const v=vid(id);Object.assign(v,data);toast('💾 Đã cập nhật «'+title+'»');}
+   else{db.videos.unshift(Object.assign({id:uid(),views:0,createdAt:todayISO()},data));toast('🎬 Đã thêm «'+title+'» vào thư viện');}
+   persist();sOk();closeModal();
+   if($('#vgrid'))refreshGrid();
+   if(ui.drawerVideo&&id&&$('#drawer').classList.contains('open')){const v=vid(id);if(v){openDrawer(videoDrawerHTML(v));mountPlayer('dv',v.anim,{tempo:v.tempo});}}
+  };
+  if(lectureFile&&minioOnline){
+   const fd=new FormData();
+   fd.append('file',lectureFile);fd.append('title',title);fd.append('category',f.cat.value);fd.append('level',f.level.value);fd.append('teacher',db.users.teacher.name);
+   fetch(MINIO_API+'/lectures/upload',{method:'POST',body:fd}).then(r=>r.ok?r.json():null).then(m=>{
+    finishSave(m?{minioKey:m.key,minioUrl:m.url,fileHash:m.sha256}:null);
+   }).catch(()=>finishSave(null));
+   return;
+  }
+  finishSave(null);
  },
  'week-new'(f){
   const label=f.label.value.trim()||'Tuần mới';
@@ -303,14 +332,24 @@ const forms={
   toast('📈 Đã ghi kết quả tuần '+rec.week+' — biểu đồ cập nhật!');
   refresh();
  },
- 'student-submit'(f){
+ async 'student-submit'(f){
   const file=f.videoFile&&f.videoFile.files&&f.videoFile.files[0];
   const fileName=file?file.name:'video_thuc_hanh_'+todayISO()+'.mp4';
   const v=vid(f.videoId.value);
+  let minioMeta=null;
+  if(file&&minioOnline){
+   try{
+    const fd=new FormData();
+    fd.append('file',file);fd.append('student',db.users.student.name);fd.append('class_name',db.users.student.className||'10A1');
+    fd.append('video_id',f.videoId.value);fd.append('week_id',f.weekId.value);fd.append('student_note',f.note.value.trim());
+    const res=await fetch(MINIO_API+'/submissions/upload',{method:'POST',body:fd});
+    if(res.ok)minioMeta=await res.json();
+   }catch(e){}
+  }
   db.submissions.unshift({
    id:uid(),
    student:db.users.student.name,
-   className:'10A1',
+   className:db.users.student.className||'10A1',
    videoId:f.videoId.value,
    weekId:f.weekId.value,
    date:todayISO(),
@@ -318,11 +357,14 @@ const forms={
    scores:null,
    comment:'',
    fileName,
+   fileHash:minioMeta?minioMeta.sha256:'',
+   minioKey:minioMeta?minioMeta.key:'',
+   minioUrl:minioMeta?minioMeta.url:'',
    studentNote:f.note.value.trim()
   });
   persist();sOk();
   logWebActivity('Nộp video kiểm tra',(v?v.title:'Bài tập')+' ('+fileName+')','#/'+'student/supervision');
-  toast('🎬 Đã nộp video «'+(v?v.title:'bài tập')+'» — giáo viên sẽ chấm sớm!');
+  toast(minioMeta&&minioMeta.isDuplicate?'⚠️ Đã nộp lên MinIO (phát hiện trùng video với bài trước).':'🎬 Đã nộp video «'+(v?v.title:'bài tập')+'»'+(minioMeta?' lên MinIO!':' — giáo viên sẽ chấm sớm!'));
   refresh();
  },
  'student-question'(f){
@@ -381,6 +423,14 @@ const forms={
   logWebActivity('Cập nhật giải thưởng',p.name+': '+(p.prize||'Cập nhật điểm')+' ('+t.title+')','#/teacher/tournaments');
   toast('🏅 Đã lưu kết quả cho '+p.name+'!');
   refresh();
+ },
+ 'coach-chat'(f){
+  const s=db.submissions.find(x=>x.id===f.dataset.id);if(!s)return;
+  const q=(f.msg.value||'').trim();if(!q)return;
+  if(!ui.sup.coachMsgs[s.id])ui.sup.coachMsgs[s.id]=[];
+  ui.sup.coachMsgs[s.id].push({from:'user',text:q});
+  ui.sup.coachMsgs[s.id].push({from:'bot',text:replyCoachBot(s,q,db.submissions)});
+  refresh();sTick();
  },
  'profile-info'(f){
   const role=db.session.role;if(!role||!db.users[role])return;
