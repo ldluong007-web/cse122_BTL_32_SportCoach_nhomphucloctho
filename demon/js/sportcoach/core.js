@@ -165,7 +165,31 @@ const api={
  wait:()=>new Promise(r=>setTimeout(r,120+Math.random()*260)),
  async load(){
   await this.wait();
-  try{const raw=localStorage.getItem(KEY);if(raw){const p=JSON.parse(raw);if(p&&p.v===1){const clsMap={s1:'10A1',s2:'10A2',s3:'10A1',s4:'10A3',s5:'10A2',s6:'10A1',s7:'10A3',s8:'10A1'};if(Array.isArray(p.submissions))p.submissions.forEach(s=>{if(!s.className)s.className=clsMap[s.id]||'10A1';});const sd=seed();if(!p.users)p.users=sd.users;['teacher','student'].forEach(r=>{p.users[r]=Object.assign({},sd.users[r],p.users[r]||{});});if(!Array.isArray(p.questions))p.questions=sd.questions;if(!Array.isArray(p.nationalEvents))p.nationalEvents=sd.nationalEvents;if(!Array.isArray(p.tournaments))p.tournaments=sd.tournaments;return p;}}}catch(e){}
+  try{
+   const raw=localStorage.getItem(KEY);
+   if(raw){
+    const p=JSON.parse(raw);
+    if(p&&p.v===1){
+     const sd=seed();
+     const merged=Object.assign({},sd,p);
+     merged.session=Object.assign({},sd.session,p.session||{});
+     merged.users=Object.assign({},sd.users,p.users||{});
+     ['teacher','student'].forEach(r=>{merged.users[r]=Object.assign({},sd.users[r],(p.users&&p.users[r])||{});});
+     if(!Array.isArray(merged.videos))merged.videos=sd.videos;
+     if(!Array.isArray(merged.weeks))merged.weeks=sd.weeks;
+     if(!Array.isArray(merged.submissions))merged.submissions=sd.submissions;
+     if(!Array.isArray(merged.diary))merged.diary=sd.diary;
+     if(!Array.isArray(merged.fitness))merged.fitness=sd.fitness;
+     if(!Array.isArray(merged.questions))merged.questions=sd.questions;
+     if(!Array.isArray(merged.nationalEvents))merged.nationalEvents=sd.nationalEvents;
+     if(!Array.isArray(merged.tournaments))merged.tournaments=sd.tournaments;
+     if(!merged.progress||typeof merged.progress!=='object')merged.progress={};
+     const clsMap={s1:'10A1',s2:'10A2',s3:'10A1',s4:'10A3',s5:'10A2',s6:'10A1',s7:'10A3',s8:'10A1'};
+     merged.submissions.forEach(s=>{if(!s.className)s.className=clsMap[s.id]||'10A1';});
+     return merged;
+    }
+   }
+  }catch(e){}
   return seed();
  },
  _saving:0,
@@ -184,7 +208,22 @@ function logWebActivity(action,detail,page){
  const uname=db.session.username||(role==='teacher'?'duc.gv@school.edu.vn':'thuha.10a1@school.edu.vn');
  SportCoachDB.logActivity({username:uname,name:u.name,role,action,detail:detail||'',page:page||location.hash||'#/'+role+'/home'});
 }
-function setSync(busy){const el=$('#sync');if(el){el.classList.toggle('busy',busy);el.querySelector('span:last-child').textContent=busy?'Đang đồng bộ…':'Đã đồng bộ';}}
+function setSync(busy){
+ const el=$('#sync');if(!el)return;
+ el.classList.toggle('busy',busy);
+ el.querySelector('span:last-child').textContent=busy?'Đang đồng bộ…':(minioOnline?'MinIO Online':'Lưu cục bộ');
+}
+const MINIO_API='http://localhost:8080/api';
+let minioOnline=false;
+async function checkMinIO(){
+ try{
+  const res=await fetch(MINIO_API+'/health',{signal:AbortSignal.timeout(1500)});
+  minioOnline=res.ok;
+ }catch(e){minioOnline=false;}
+ setSync(false);
+ return minioOnline;
+}
+checkMinIO();
 
 /* ================= ÂM THANH TƯƠNG TÁC ================= */
 // Tạo âm nhỏ khi người dùng nhấn nút, lưu điểm hoặc xóa dữ liệu.

@@ -233,6 +233,66 @@
 .hero-strip p{font-size:13px;color:#c4e2c9;max-width:560px}
 .hero-strip .hs-date{position:absolute;right:24px;top:22px;font-size:12px;font-weight:800;color:var(--lime);background:rgba(12,43,24,.5);padding:7px 14px;border-radius:999px;border:1px solid rgba(163,230,53,.35)}
 
+/* Chatbot HLV AI & Giám sát 3 cột */
+.bot-rep-pill{display:inline-flex;align-items:center;gap:6px;font-weight:800;font-size:12px;color:var(--pine);background:#e3f3d3;padding:4px 10px;border-radius:999px;align-self:flex-start}
+.bot-msgs{flex:1;min-height:160px;max-height:280px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;padding-right:3px}
+.bot-msg{padding:9px 11px;border-radius:12px;font-size:12.5px;line-height:1.45;white-space:pre-line}
+.bot-msg.bot{background:#f6f8f2;border:1px solid var(--line);color:var(--ink);align-self:stretch}
+.bot-msg.user{background:var(--pine);color:#eef4ec;align-self:flex-end;max-width:88%}
+.bot-chips{display:flex;flex-wrap:wrap;gap:6px}
+.bot-chip{font-size:11px;font-weight:700;padding:5px 9px;border-radius:999px;background:#eef4e6;border:1px solid #d2e2c2;color:var(--green-deep);transition:background .15s}
+.bot-chip:hover{background:#e1edd3}
+.bot-form{display:flex;gap:7px}
+.bot-form input{flex:1;min-width:0;padding:9px 11px;border-radius:11px;border:1.5px solid var(--line);background:#fbfcf8;font-size:12.5px}
+.bot-form input:focus{outline:none;border-color:var(--green)}
+.sup-stage{display:grid;grid-template-columns:1fr;gap:16px;align-items:start}
+.sup-hover-dock{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}
+.sup-hover-box{background:var(--surface);border:1.5px solid var(--line);border-radius:14px;box-shadow:var(--shadow);overflow:hidden;transition:border-color .18s,box-shadow .18s}
+.sup-hover-box.open{border-color:var(--green);box-shadow:0 18px 34px -20px rgba(14,122,61,.35)}
+.sup-hover-head{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;text-align:left;background:#fbfcf8;font-weight:800;font-size:13px;color:var(--pine)}
+.sup-hover-head .hint{font-size:10.5px;font-weight:700;color:var(--mut)}
+.sup-hover-body{display:none;padding:12px 14px 14px;border-top:1px dashed var(--line);background:var(--surface);max-height:340px;overflow-y:auto;animation:expandDown .18s ease}
+.sup-hover-box.open .sup-hover-body{display:block}
+.sup-file-box{padding:11px 13px;border:1.5px dashed var(--line);border-radius:12px;background:#f8faf4;font-size:12px}
+.sup-reply{margin-top:8px;padding:9px 11px;border-radius:10px;background:#f1f7ec;border-left:3.5px solid var(--green);font-size:12px;line-height:1.45}
+.sup-reply b{color:var(--green-deep);display:block;margin-bottom:2px;font-size:11.5px}
+.sup-tabs{display:inline-flex;gap:6px;padding:4px;border-radius:11px;background:#eaf0e2;border:1px solid var(--line);margin-bottom:12px}
+.sup-tab{padding:6px 12px;border-radius:8px;font-size:12px;font-weight:800;color:var(--mut);transition:background .15s,color .15s}
+.sup-tab.active{background:var(--surface);color:var(--pine);box-shadow:0 4px 10px -4px rgba(18,36,24,.2)}
+.sup-sub-item{background:#fbfcf8;border:1.5px solid var(--line);border-radius:13px;padding:12px 13px;margin-bottom:9px;transition:border-color .15s}
+.sup-sub-item.sel{border-color:var(--green);background:#f4faee}
+.coach-video-card,.coach-chat-card{display:flex;flex-direction:column;padding:0;overflow:hidden;border-radius:18px}
+.coach-card-head{display:flex;align-items:center;gap:10px;padding:10px 16px;background:linear-gradient(120deg,var(--pine),#1c4a2e);color:#eef4ec}
+.coach-card-head .coach-av{width:36px;height:36px;border-radius:11px;background:linear-gradient(135deg,var(--lime),var(--green-hi));color:var(--pine);display:grid;place-items:center;font-size:17px;flex:0 0 auto}
+.coach-card-head b{font-size:13.5px;display:block;line-height:1.3}
+.coach-card-head .cc-status{font-size:10.5px;color:#9fc3a8;display:flex;align-items:center;gap:5px;margin-top:2px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.coach-card-head .cc-dot{width:7px;height:7px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 3px rgba(163,230,53,.2);flex:0 0 auto}
+.coach-card-head .cc-chip{margin-left:auto;font-size:11px;font-weight:800;padding:4px 10px;border-radius:999px;background:rgba(163,230,53,.16);color:var(--lime);border:1px solid rgba(163,230,53,.35);flex:0 0 auto}
+.coach-video{padding:12px 14px}
+.coach-video video,.coach-video .player canvas{width:100%;max-height:190px;border-radius:12px}
+.coach-video video{background:#0c2b18}
+.coach-video .player canvas{height:190px}
+.coach-video-meta{display:flex;align-items:center;gap:7px;flex-wrap:wrap;padding:10px 2px 0;font-size:11.5px;color:var(--mut)}
+.coach-video-meta b{color:var(--pine);font-size:12px}
+.coach-bot{display:flex;flex-direction:column;padding:12px 16px 14px;gap:9px}
+.coach-bot .bot-msgs{max-height:170px}
+.sup-empty{grid-column:1 / -1}
+@media (max-width:960px){.sup-hover-dock{grid-template-columns:1fr}}
+@media (min-width:1360px){
+  .sup-stage{grid-template-columns:288px minmax(0,1fr) 332px}
+  .sup-hover-dock{grid-template-columns:1fr}
+  .sup-hover-head .hint{display:none}
+  .sup-hover-body{max-height:460px}
+  .sup-hover-dock .frow{grid-template-columns:1fr}
+  .coach-video-card,.coach-chat-card{position:sticky;top:calc(var(--top-h) + 18px)}
+  .coach-video video,.coach-video .player canvas{max-height:280px}
+  .coach-video .player canvas{height:280px}
+  .coach-chat-card{max-height:calc(100vh - var(--top-h) - 36px)}
+  .coach-chat-card .coach-bot{flex:1;min-height:0}
+  .coach-chat-card .bot-msgs{max-height:none}
+  .sup-empty{grid-column:2 / -1}
+}
+
 /* Điều chỉnh bố cục khi mở trên màn hình nhỏ */
 @media (max-width:1080px){
   .grade-layout,.diary-layout,.lesson-layout,.dash-grid,.prog-grid,.home-cards{grid-template-columns:1fr}

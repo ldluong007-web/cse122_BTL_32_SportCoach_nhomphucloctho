@@ -8,14 +8,14 @@ function enterDemo(role, customName, username) {
   try {
     const key = 'sportcoach_db_v1';
     const raw = localStorage.getItem(key);
-    if (raw) {
-      const db = JSON.parse(raw);
-      db.session = { role, username: username || '' };
-      if (customName && db.users && db.users[role]) {
-        db.users[role].name = customName;
-      }
-      localStorage.setItem(key, JSON.stringify(db));
+    const db = raw ? JSON.parse(raw) : { v: 1, users: {} };
+    db.session = { role, username: username || '' };
+    if (customName) {
+      if (!db.users) db.users = {};
+      if (!db.users[role]) db.users[role] = {};
+      db.users[role].name = customName;
     }
+    localStorage.setItem(key, JSON.stringify(db));
   } catch (e) {}
   window.location.href = 'sportcoach.html#/' + role + '/home';
 }
@@ -64,6 +64,12 @@ document.getElementById('loginForm').addEventListener('submit', e => {
       const users = JSON.parse(localStorage.getItem('sportcoach_users') || '[]');
       const found = users.find(u => u.email.toLowerCase() === email.toLowerCase());
       if (found) {
+        if (found.status === 'locked') {
+          passWrap.classList.add('invalid');
+          passWrap.querySelector('.err').textContent = 'Tài khoản đã bị khóa.';
+          if (window.SportCoachDB) SportCoachDB.logLogin({ username: found.email, name: found.name, role: found.role || role, page: 'login.html', status: 'failed' });
+          return;
+        }
         if (found.password !== pass) {
           passWrap.classList.add('invalid');
           passWrap.querySelector('.err').textContent = 'Mật khẩu không chính xác.';

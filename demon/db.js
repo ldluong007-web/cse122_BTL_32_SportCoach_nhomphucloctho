@@ -211,6 +211,7 @@
           role: a.role,
           unit: a.unit || '',
           password: a.password,
+          status: a.status || 'active',
           createdAt: a.createdAt
         }));
       localStorage.setItem(LEGACY_USERS_KEY, JSON.stringify(nonAdmins));
@@ -281,6 +282,7 @@
       acc.status = status;
       acc.updatedAt = new Date().toISOString();
       save(db);
+      syncLegacyUsers(db);
       return true;
     },
 

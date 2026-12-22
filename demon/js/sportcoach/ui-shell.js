@@ -3,7 +3,7 @@
 // Trạng thái điều khiển bộ lọc, trang đang xem và dữ liệu form trong phiên.
 const ui={
  lib:{q:'',cat:'all',sort:'new'},
- grade:{sel:null,filter:'pending',q:'',subject:'all',className:'all',date:'',scores:{posture:7,range:7,rhythm:7,finish:7}},
+ grade:{sel:null,filter:'pending',q:'',subject:'all',className:'all',date:'',scores:{posture:7,range:7,rhythm:7,finish:7},botMsgs:{}},
  studentWeek:'w13',
  selectedSubject:null,
  metric:'jump',
@@ -11,7 +11,8 @@ const ui={
  expanded:null,
  drawerVideo:null,drawerWeek:null,
  sideCollapsed:(()=>{try{return localStorage.getItem('sportcoach_side_collapsed')==='1';}catch(e){return false;}})(),
- tour:{filter:'all',sel:null}
+ tour:{filter:'all',sel:null},
+ sup:{tab:'subs',sel:null,coachMsgs:{}}
 };
 const METRICS={
  jump:{label:'Bật xa tại chỗ',unit:' cm',color:HUES[0],goal:200,better:'up',icon:'🦵'},
@@ -142,6 +143,7 @@ function shellHTML(r){
 }
 const PAGES={};
 function render(){
+ if(!db)return;
  cleanup();
  const r=route();
  if(r.page==='forbidden'){
@@ -157,8 +159,8 @@ function render(){
   window.location.replace('404.html?from='+encodeURIComponent('sportcoach.html#/'+key));
   return;
  }
- root.innerHTML=shellHTML(r);
  try{
+  root.innerHTML=shellHTML(r);
   $('#page').innerHTML=pg.html();
   if(pg.mount)pg.mount();
  }catch(err){
@@ -172,10 +174,19 @@ function render(){
  }
 }
 function refresh(){ // Chỉ dựng lại vùng nội dung, giữ nguyên thanh điều hướng và tiêu đề.
- const r=route();if(r.page==='login'){render();return;}
+ if(!db)return;
+ const r=route();
+ if(r.page==='forbidden'){window.location.replace('403.html?reason=role&target='+encodeURIComponent(r.target||''));return;}
+ if(r.page==='login'){render();return;}
  players.forEach(p=>p.destroy());players.clear();for(const k in playerMap)delete playerMap[k];charts.length=0;hideTip();
- const pg=PAGES[r.page+'/'+r.sub]||PAGES[r.page+'/home'];
- $('#page').innerHTML=pg.html();if(pg.mount)pg.mount();
+ const key=r.page+'/'+r.sub;
+ const pg=PAGES[key];
+ if(!pg){window.location.replace('404.html?from='+encodeURIComponent('sportcoach.html#/'+key));return;}
+ try{
+  $('#page').innerHTML=pg.html();if(pg.mount)pg.mount();
+ }catch(err){
+  window.location.replace('500.html?msg='+encodeURIComponent(err&&err.message?err.message:'ERR_REFRESH_PAGE'));return;
+ }
  // Cập nhật lại số lượng thông báo trên thanh điều hướng.
  const role=db.session.role;
  $$('.snav').forEach(a=>{const b=a.querySelector('.badge');const n=NAVS[role].find(x=>a.getAttribute('href')==='#/'+role+'/'+x.sub);if(n&&n.badge){const c=n.badge();if(b)b.textContent=c;}});

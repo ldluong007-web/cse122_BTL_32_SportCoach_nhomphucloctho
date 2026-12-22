@@ -218,15 +218,64 @@ const RUBRIC=[
  ['rhythm','Nhịp độ & phối hợp',20],
  ['finish','Độ chính xác kết thúc',20]
 ];
+function detectDuplicateSubmission(s,allSubs){
+ const reasons=[];
+ const fn=(s.fileName||'').trim().toLowerCase();
+ if(fn){
+  const sameFile=allSubs.filter(x=>x.id!==s.id&&(x.fileName||'').trim().toLowerCase()===fn);
+  if(sameFile.length){
+   const names=sameFile.map(x=>x.student+' ('+(x.className||'10A1')+')').join(', ');
+   reasons.push('Trùng tệp video «'+s.fileName+'» với: '+names);
+  }
+ }
+ if(s.fileHash){
+  const sameHash=allSubs.filter(x=>x.id!==s.id&&x.fileHash&&x.fileHash===s.fileHash);
+  if(sameHash.length){
+   const names=sameHash.map(x=>x.student+' ('+(x.className||'10A1')+')').join(', ');
+   reasons.push('Trùng mã SHA-256 trên MinIO với bài của: '+names);
+  }
+ }
+ const sameTask=allSubs.filter(x=>x.id!==s.id&&x.student===s.student&&x.videoId===s.videoId&&x.weekId===s.weekId);
+ if(sameTask.length)reasons.push('Nộp trùng động tác này '+(sameTask.length+1)+' lần trong cùng tuần.');
+ return {isDup:reasons.length>0,reasons};
+}
+function analyzeSubmission(s,allSubs){
+ const v=vid(s.videoId);
+ const dup=detectDuplicateSubmission(s,allSubs);
+ const dur=v?v.dur:24;
+ const tempo=v?v.tempo:1.8;
+ const reps=Math.max(1,Math.round(dur/tempo));
+ const FLAWS={
+  jumpingJacks:['Biên độ vung tay qua đầu ở 3 nhịp cuối chưa chạm hết tầm.','Nhịp tiếp đất đôi lúc hơi nặng gót, cần giữ nhịp 2-2 đều hơn.'],
+  squat:['Đùi xuống chưa đạt song song sàn ở một số lần lặp cuối.','Gối có xu hướng hơi chụm vào trong khi đẩy người đứng lên.'],
+  lunge:['Bước chân chưa đủ dài, thân trên hơi đổ về trước khi hạ gối.','Chưa giữ ổn định thăng bằng hông ở bên chân không thuận.'],
+  highKnees:['Đùi nâng chưa đạt 90° ngang hông khi tăng tốc nửa sau bài.','Tay đánh chưa đồng bộ với nhịp nâng gối ở giây cuối.'],
+  armCircles:['Vòng xoay vai chưa mở hết biên độ ra phía sau.','Tốc độ xoay hơi nhanh ở lượt đảo chiều.'],
+  pushUp:['Hông hơi võng nhẹ xuống sàn ở 2 lần chống đẩy cuối.','Khuỷu tay mở hơi rộng (>60°), cần khép gần thân hơn.'],
+  verticalJump:['Chưa khuỵu gối đủ sâu để lấy đà trước khi bật.','Tiếp đất chưa êm, cần khuỵu gối giảm chấn ngay khi chạm sàn.'],
+  torsoTwist:['Xoay thân trên hơi nhanh, chưa giữ căng nhẹ ở điểm cuối mỗi bên.','Hông còn xoay theo thân trên thay vì cố định hướng về trước.']
+ };
+ const issues=(v&&FLAWS[v.anim])?FLAWS[v.anim].slice():['Cần giữ ổn định tư thế chuẩn bị ở đầu mỗi hiệp.','Chú ý hoàn thành trọn vẹn biên độ động tác.'];
+ if(dup.isDup)issues.unshift('⚠️ Vi phạm quy định nộp bài: '+dup.reasons[0]);
+ const suggested=dup.isDup
+  ?{posture:5,range:5,rhythm:5,finish:4}
+  :(s.status==='graded'&&s.scores?Object.assign({},s.scores):{posture:8,range:7.5,rhythm:8,finish:7.5});
+ const draftComment=dup.isDup
+  ?'Cảnh báo sai quy định nộp bài ('+dup.reasons.join('; ')+'). Em cần tự quay và nộp lại video thực hành cá nhân mới.'
+  :'Hoàn thành khoảng '+reps+' lần thực hiện ('+dur+'s). Lưu ý khắc phục: '+issues.join(' ');
+ return {reps,dur,tempo,issues,dup,suggested,draftComment};
+}
 function gradePanelHTML(s){
  const v=vid(s.videoId);const w=week(s.weekId);
  const sc=s.status==='graded'?s.scores:ui.grade.scores;
  const total=gradeTotal(sc);const gl=gradeLabel(total);
+ const dup=detectDuplicateSubmission(s,db.submissions);
  return '<div style="display:flex;gap:14px;align-items:center;margin-bottom:16px;flex-wrap:wrap">'
  +'<span class="qav" style="width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#fff;background:linear-gradient(140deg,var(--blue),var(--cyan))">'+esc(initials(s.student))+'</span>'
  +'<div><b style="font-size:16px">'+esc(s.student)+'</b><div style="font-size:12.5px;color:var(--mut)">Lớp '+esc(s.className||'10A1')+' · Môn '+esc(v?v.cat:'—')+' · '+esc(v?v.title:'—')+' · '+esc(w?w.label:'')+' · up '+fmtDateVN(s.date)+'</div>'+(s.fileName?'<div style="font-size:12px;color:var(--green-deep);margin-top:3px">📎 Video nộp: <b>'+esc(s.fileName)+'</b></div>':'')+(s.studentNote?'<div style="font-size:12px;color:var(--mut);margin-top:2px">💬 Ghi chú HS: '+esc(s.studentNote)+'</div>':'')+'</div>'
  +'<span class="chip '+(s.status==='pending'?'warn':'ok')+'" style="margin-left:auto">'+(s.status==='pending'?'⏳ Chờ chấm':'✔ Đã chấm')+'</span></div>'
- +(v?playerHTML('gp'):'')
+ +(dup.isDup?'<div class="sup-reply" style="margin-bottom:14px;border-left-color:var(--danger);background:#fff1f2"><b>⚠️ Cảnh báo trùng lặp:</b>'+esc(dup.reasons.join(' · '))+'</div>':'')
+ +(s.minioUrl?'<div class="grade-video-wrap"><video src="'+esc(s.minioUrl)+'" controls preload="metadata" style="width:100%;max-height:240px;border-radius:14px;background:#0c2b18"></video></div>':(v?playerHTML('gp'):''))
  +'<div class="rubric">'
  +RUBRIC.map(r=>'<div class="rrow"><div class="rlab"><span>'+r[1]+' <span class="rweight">('+r[2]+'%)</span></span><span class="rval" data-rv="'+r[0]+'">'+sc[r[0]].toFixed(1)+'</span></div>'
   +'<input type="range" min="0" max="10" step="0.5" value="'+sc[r[0]]+'" data-input="rubric" data-k="'+r[0]+'" style="--fill:'+(sc[r[0]]*10)+'%"></div>').join('')
