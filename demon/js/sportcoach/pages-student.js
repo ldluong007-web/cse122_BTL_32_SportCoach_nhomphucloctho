@@ -284,10 +284,13 @@ PAGES['student/supervision']={
   +'<div class="ms"><b>'+myQs.length+'</b><span>câu hỏi gửi thầy</span></div>'
   +'</div>'
 
-  +'<div class="livecall-banner'+(loadLiveState().active?' on':'')+'">'
-  +'<div class="lc-info"><span class="live-dot"></span><span>'+(loadLiveState().active?'Giáo viên đang mở phòng Live ('+esc(loadLiveState().roomCode)+') — tham gia để tập &amp; nhận chỉnh sửa trực tiếp!':'Tập trực tiếp qua Video Live Call với Giáo viên (tương tác thời gian thực)')+'</span></div>'
-  +'<button type="button" class="btn btn-o btn-sm" data-action="live-open">📹 '+(loadLiveState().active?'Tham gia Live ngay':'Mở phòng Live Call')+'</button>'
-  +'</div>'
+  +(function(){
+   const ls=loadLiveState();
+   return '<div class="livecall-banner'+(ls.active?' on':'')+'">'
+    +'<div class="lc-info"><span class="live-dot"></span><span>'+(ls.active?'Giáo viên đang mở phòng Live (<b>'+esc(ls.roomCode)+'</b>) — nhập mã để vào tập trực tiếp!':'Nhập mã phòng do Giáo viên cung cấp để gọi Video Live trực tiếp:')+'</span></div>'
+    +'<form class="livecall-join-form" data-form="live-join"><input name="code" maxlength="10" placeholder="Mã phòng (VD: SC4829)" value="'+(ls.active?esc(ls.roomCode):'')+'" aria-label="Mã phòng Live" autocomplete="off"><button type="submit" class="btn btn-o btn-sm">📹 Tham gia bằng mã</button></form>'
+    +'</div>';
+  })()
 
   +'<div class="sup-stage">'
   +'<div class="sup-hover-dock">'
