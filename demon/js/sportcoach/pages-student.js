@@ -284,6 +284,11 @@ PAGES['student/supervision']={
   +'<div class="ms"><b>'+myQs.length+'</b><span>câu hỏi gửi thầy</span></div>'
   +'</div>'
 
+  +'<div class="livecall-banner'+(loadLiveState().active?' on':'')+'">'
+  +'<div class="lc-info"><span class="live-dot"></span><span>'+(loadLiveState().active?'Giáo viên đang mở phòng Live ('+esc(loadLiveState().roomCode)+') — tham gia để tập &amp; nhận chỉnh sửa trực tiếp!':'Tập trực tiếp qua Video Live Call với Giáo viên (tương tác thời gian thực)')+'</span></div>'
+  +'<button type="button" class="btn btn-o btn-sm" data-action="live-open">📹 '+(loadLiveState().active?'Tham gia Live ngay':'Mở phòng Live Call')+'</button>'
+  +'</div>'
+
   +'<div class="sup-stage">'
   +'<div class="sup-hover-dock">'
   +'<div class="sup-hover-box" data-sup-hover="submit">'

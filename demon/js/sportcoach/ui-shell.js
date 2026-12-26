@@ -196,8 +196,8 @@ function closeDrawer(silent){
  $('#drawer').classList.remove('open');$('#drawer').setAttribute('aria-hidden','true');$('#drawerScrim').classList.remove('open');
  if(!silent){Object.keys(playerMap).forEach(k=>{const root=document.querySelector('[data-player="'+k+'"]');if(root&&$('#drawer').contains(root)){playerMap[k].destroy();delete playerMap[k];}});}
 }
-function openModal(html){$('#modal').innerHTML=html;$('#modalWrap').classList.add('open');$('#modalWrap').setAttribute('aria-hidden','false');}
-function closeModal(silent){$('#modalWrap').classList.remove('open');$('#modalWrap').setAttribute('aria-hidden','true');}
+function openModal(html,cls){const m=$('#modal');m.className='modal'+(cls?' '+cls:'');m.innerHTML=html;$('#modalWrap').classList.add('open');$('#modalWrap').setAttribute('aria-hidden','false');}
+function closeModal(silent){if(typeof stopLiveMedia==='function')stopLiveMedia();$('#modal').className='modal';$('#modalWrap').classList.remove('open');$('#modalWrap').setAttribute('aria-hidden','true');}
 document.addEventListener('keydown',e=>{
  if(e.key==='Escape'){closeDrawer();closeModal();if(ui.ctxBot&&ui.ctxBot.open){ui.ctxBot.open=false;syncCtxBot();}const s=$('#side');if(s)s.classList.remove('open');const sc=$('#sideScrim');if(sc)sc.classList.remove('show');return;}
  if((e.key==='Enter'||e.key===' ')&&e.target&&e.target.matches('.vcard[data-action="open-video"]')){
