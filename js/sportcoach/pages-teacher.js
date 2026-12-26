@@ -349,8 +349,10 @@ PAGES['teacher/grading']={
   if(!g.sel||!list.find(s=>s.id===g.sel))g.sel=list.length?list[0].id:null;
   const sel=list.find(s=>s.id===g.sel);
   const hasFilter=!!(g.q||g.subject!=='all'||g.className!=='all'||g.dupOnly||sortMode!=='date-desc');
-  return '<div class="pagehead"><div><span class="kicker">Đánh giá học sinh · '+(g.className==='all'?'Tất cả lớp':'Lớp '+esc(g.className))+'</span><h2>CHẤM ĐIỂM KỸ THUẬT</h2><p class="sub">Danh sách bài nộp đơn giản hóa, cảnh báo trùng lặp video sai quy định và trợ lý AI hỗ trợ chấm điểm.</p></div>'
-  +'<div class="filters"><button class="fchip'+(g.filter==='pending'?' active':'')+'" data-action="grade-filter" data-f="pending">⏳ Chờ chấm ('+pendingCount()+')</button><button class="fchip'+(g.filter==='graded'?' active':'')+'" data-action="grade-filter" data-f="graded">✔ Đã chấm</button><button class="fchip'+(g.filter==='all'?' active':'')+'" data-action="grade-filter" data-f="all">Tất cả</button></div></div>'
+  return '<div class="pagehead"><div><span class="kicker">Đánh giá học sinh · '+(g.className==='all'?'Tất cả lớp':'Lớp '+esc(g.className))+'</span><h2>CHẤM ĐIỂM KỸ THUẬT</h2><p class="sub">Danh sách bài nộp đơn giản hóa, cảnh báo trùng lặp video sai quy định và trợ lý AI hỗ trợ chấm điểm hoặc gọi Live trực tiếp.</p></div>'
+  +'<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">'
+  +'<button type="button" class="btn btn-o" data-action="live-open">📹 Chấm Live trực tiếp</button>'
+  +'<div class="filters"><button class="fchip'+(g.filter==='pending'?' active':'')+'" data-action="grade-filter" data-f="pending">⏳ Chờ chấm ('+pendingCount()+')</button><button class="fchip'+(g.filter==='graded'?' active':'')+'" data-action="grade-filter" data-f="graded">✔ Đã chấm</button><button class="fchip'+(g.filter==='all'?' active':'')+'" data-action="grade-filter" data-f="all">Tất cả</button></div></div></div>'
   +'<div class="grade-layout">'
   +'<div><div class="searchbox" style="max-width:none;margin-bottom:8px">'+I.search+'<input data-input="grade-q" placeholder="Tìm tên HS, lớp, tên file…" value="'+esc(g.q)+'"></div>'
   +'<div class="grade-filters">'

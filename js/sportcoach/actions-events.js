@@ -299,6 +299,13 @@ const actions={
   persist();sOk();refresh();
  },
  /* Điều khiển phát, dừng và tua video mô phỏng */
+ 'live-open'(){openLiveCallModal();sPop();},
+ 'live-end'(){endLiveCall();},
+ 'live-mic'(){toggleLiveMic();sTick();},
+ 'live-cam'(){toggleLiveCam();sTick();},
+ 'live-retry-cam'(){connectLiveCamera();sTick();},
+ 'live-demo-cam'(){startSimulatedLiveCam();sPop();},
+ 'live-cue'(el){sendLiveCue(el.dataset.cue||'');sOk();},
  'p-play'(el){
   const p=playerMap[el.dataset.p];if(!p)return;
   p.playing=!p.playing;el.innerHTML=p.playing?I.pause:I.play;sTick();
@@ -652,6 +659,12 @@ const forms={
   f.reset();
   syncCtxBot();sTick();
  },
+ 'live-chat'(f){
+  const q=(f.msg.value||'').trim();if(!q)return;
+  sendLiveChat(q);
+  f.reset();
+  sTick();
+ },
  'tour-award'(f){
   const t=(db.tournaments||[]).find(x=>x.id===f.dataset.t);
   const p=t&&t.participants?t.participants[+f.dataset.i]:null;
@@ -714,6 +727,20 @@ document.addEventListener('click',e=>{
  if(!el)return;
  const fn=actions[el.dataset.action];
  if(fn)fn(el,e);
+});
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'){
+  if($('#modalWrap')&&$('#modalWrap').classList.contains('open')){closeModal();return;}
+  if($('#drawer')&&$('#drawer').classList.contains('open')){closeDrawer();return;}
+ }
+ if(e.key==='Enter'||e.key===' '){
+  const el=e.target.closest('[data-action][role="button"]');
+  if(el&&el.tagName!=='BUTTON'&&el.tagName!=='A'){
+   e.preventDefault();
+   const fn=actions[el.dataset.action];
+   if(fn)fn(el,e);
+  }
+ }
 });
 document.addEventListener('input',e=>{
  const el=e.target.closest('[data-input]');
@@ -895,6 +922,286 @@ function syncCtxBot(){
  box.innerHTML=msgs.map(m=>'<div class="bot-msg '+m.from+'">'+esc(m.text)+'</div>').join('');
  $('#ctxBotChips').innerHTML=info.chips.map(c=>'<button type="button" class="bot-chip" data-action="ctx-bot-ask" data-q="'+esc(c)+'">'+esc(c)+'</button>').join('');
  box.scrollTop=box.scrollHeight;
+}
+
+/* ================= PHÒNG LIVE CALL TRỰC TIẾP ================= */
+const LIVE_KEY='sportcoach_live_call_v1';
+const liveBC=(typeof BroadcastChannel!=='undefined')?new BroadcastChannel('sportcoach_live_call'):null;
+let liveStream=null,liveClockTimer=null,liveDemoRaf=null,liveMicOn=true,liveCamOn=true;
+
+function loadLiveState(){
+ try{
+  const raw=localStorage.getItem(LIVE_KEY);
+  if(raw){const s=JSON.parse(raw);if(s&&typeof s==='object')return s;}
+ }catch(e){}
+ return {active:false,roomCode:'SC-10A1-LIVE',teacherName:'Trần Minh Đức',studentName:'Nguyễn Thu Hà',startedAt:0,cue:'',cueAt:0,msgs:[]};
+}
+function saveLiveState(st){
+ try{localStorage.setItem(LIVE_KEY,JSON.stringify(st));}catch(e){}
+ if(liveBC)try{liveBC.postMessage({type:'sync',state:st});}catch(e){}
+}
+function stopLiveMedia(){
+ if(liveClockTimer){clearInterval(liveClockTimer);liveClockTimer=null;}
+ if(liveDemoRaf){cancelAnimationFrame(liveDemoRaf);liveDemoRaf=null;}
+ if(liveStream){liveStream.getTracks().forEach(t=>t.stop());liveStream=null;}
+}
+function updateLiveCamUI(){
+ const b=$('#lcCamBtn');
+ if(b){b.classList.toggle('off',!liveCamOn);b.textContent=liveCamOn?'📷 Cam bật':'🚫 Cam tắt';}
+}
+function updateLiveMicUI(label){
+ const b=$('#lcMicBtn');
+ if(b){b.classList.toggle('off',!liveMicOn);b.textContent=label||(liveMicOn?'🎤 Mic bật':'🔇 Mic tắt');}
+}
+function attachLiveStream(stream,isDemo){
+ if(liveDemoRaf&&!isDemo){cancelAnimationFrame(liveDemoRaf);liveDemoRaf=null;}
+ if(liveStream&&liveStream!==stream){liveStream.getTracks().forEach(t=>t.stop());}
+ liveStream=stream;
+ liveCamOn=true;
+ updateLiveCamUI();
+ const lv=$('#lcLocalVideo'),fb=$('#lcPipFallback');
+ if(lv){
+  lv.srcObject=stream;
+  lv.muted=true;
+  const p=lv.play();
+  if(p&&p.catch)p.catch(()=>{});
+ }
+ if(fb)fb.style.display='none';
+ if(!isDemo){
+  const vt=stream.getVideoTracks()[0];
+  if(vt&&vt.label)toast('📷 Đã kết nối: '+vt.label);
+ }
+}
+function showLiveCamFallback(title,detail){
+ const fb=$('#lcPipFallback');
+ if(!fb)return;
+ fb.style.cssText='position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:6px;text-align:center;background:rgba(15,23,42,.88)';
+ fb.innerHTML='<span style="font-size:11px;font-weight:800;line-height:1.2">📷 '+esc(title)+'</span>'
+  +'<small style="font-size:9.5px;opacity:.85;line-height:1.2">'+esc(detail)+'</small>'
+  +'<div style="display:flex;gap:4px;margin-top:2px;flex-wrap:wrap;justify-content:center">'
+  +'<button type="button" class="bot-chip" style="padding:2px 6px;font-size:9.5px" data-action="live-retry-cam">🔄 Thử lại</button>'
+  +'<button type="button" class="bot-chip" style="padding:2px 6px;font-size:9.5px" data-action="live-demo-cam">🎬 Cam mô phỏng</button>'
+  +'</div>';
+}
+function getUserMediaWithTimeout(constraints,ms){
+ let timedOut=false;
+ const req=navigator.mediaDevices.getUserMedia(constraints);
+ req.then(stream=>{
+  if(timedOut){
+   if(!liveStream&&$('#lcLocalVideo'))attachLiveStream(stream,false);
+   else if(liveStream&&liveStream!==stream)stream.getTracks().forEach(t=>t.stop());
+  }
+ }).catch(()=>{});
+ return Promise.race([
+  req,
+  new Promise((_,rej)=>setTimeout(()=>{timedOut=true;const e=new Error('Quá thời gian chờ Camera');e.name='TimeoutError';rej(e);},ms||15000))
+ ]);
+}
+function startSimulatedLiveCam(){
+ if(liveDemoRaf){cancelAnimationFrame(liveDemoRaf);liveDemoRaf=null;}
+ const cv=document.createElement('canvas');
+ cv.width=320;cv.height=240;
+ const ctx=cv.getContext('2d');
+ if(!ctx||typeof cv.captureStream!=='function'){
+  toast('Trình duyệt không hỗ trợ tạo luồng camera mô phỏng.');
+  return;
+ }
+ const t0=performance.now();
+ function drawFrame(now){
+  const t=(now-t0)/1000;
+  const g=ctx.createLinearGradient(0,0,0,240);
+  g.addColorStop(0,'#0f172a');g.addColorStop(1,'#1e293b');
+  ctx.fillStyle=g;ctx.fillRect(0,0,320,240);
+  ctx.strokeStyle='rgba(148,163,184,0.16)';ctx.lineWidth=1;
+  ctx.beginPath();ctx.moveTo(20,206);ctx.lineTo(300,206);ctx.stroke();
+  const squat=0.5-0.5*Math.cos(t*2.4);
+  const hipY=132+squat*26,shY=86+squat*22,kneeX=166+squat*14,kneeY=166+squat*8;
+  ctx.lineCap='round';ctx.lineJoin='round';
+  ctx.strokeStyle='#34d399';ctx.lineWidth=6;
+  ctx.beginPath();ctx.moveTo(154,shY);ctx.lineTo(156,hipY);ctx.stroke();
+  ctx.beginPath();ctx.moveTo(156,hipY);ctx.lineTo(kneeX,kneeY);ctx.lineTo(156,204);ctx.stroke();
+  ctx.beginPath();ctx.moveTo(154,shY+4);ctx.lineTo(186+squat*10,shY+8-squat*8);ctx.stroke();
+  ctx.fillStyle='#e2e8f0';ctx.beginPath();ctx.arc(156,shY-18,12,0,Math.PI*2);ctx.fill();
+  ctx.fillStyle='rgba(16,185,129,0.9)';ctx.fillRect(12,12,118,22);
+  ctx.fillStyle='#fff';ctx.font='bold 10px sans-serif';ctx.fillText('LIVE · CAM MÔ PHỎNG',18,27);
+  liveDemoRaf=requestAnimationFrame(drawFrame);
+ }
+ liveDemoRaf=requestAnimationFrame(drawFrame);
+ const stream=cv.captureStream(15);
+ liveMicOn=false;
+ updateLiveMicUI('🔇 Không có Mic');
+ attachLiveStream(stream,true);
+ toast('🎬 Đã bật Camera mô phỏng.');
+}
+async function connectLiveCamera(){
+ if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){
+  const reason=(typeof window!=='undefined'&&window.isSecureContext===false)?'Cần HTTPS hoặc localhost':'Trình duyệt chưa hỗ trợ';
+  liveCamOn=false;updateLiveCamUI();
+  showLiveCamFallback('Chưa bật được Cam',reason);
+  return;
+ }
+ showLiveCamFallback('Đang kết nối Cam…','Vui lòng cho phép quyền Camera');
+ try{
+  const stream=await getUserMediaWithTimeout({video:true,audio:true},15000);
+  liveMicOn=stream.getAudioTracks().length>0;
+  updateLiveMicUI();
+  attachLiveStream(stream,false);
+  return;
+ }catch(err){
+  try{
+   const vOnly=await getUserMediaWithTimeout({video:true,audio:false},10000);
+   liveMicOn=false;
+   updateLiveMicUI('🔇 Không có Mic');
+   attachLiveStream(vOnly,false);
+   toast('📷 Đã kết nối Camera (không có Micro).');
+   return;
+  }catch(e2){
+   const n=(e2&&e2.name)||(err&&err.name)||'';
+   let detail='Không kết nối được';
+   if(n==='NotAllowedError'||n==='PermissionDeniedError')detail='Chưa cấp quyền Camera';
+   else if(n==='NotFoundError'||n==='DevicesNotFoundError')detail='Không tìm thấy webcam';
+   else if(n==='NotReadableError'||n==='TrackStartError')detail='Camera đang bận ở app khác';
+   else if(n==='OverconstrainedError')detail='Cấu hình camera không khớp';
+   else if(n==='TimeoutError')detail='Hết thời gian chờ quyền Cam';
+   liveCamOn=false;updateLiveCamUI();
+   showLiveCamFallback('Cam chưa kết nối',detail);
+  }
+ }
+}
+function fmtCallSec(sec){
+ const s=Math.max(0,Math.floor(sec));
+ return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+}
+function liveModalHTML(){
+ const role=db.session.role||'student';
+ const isT=role==='teacher';
+ const st=loadLiveState();
+ const peerName=isT?(st.studentName||'Nguyễn Thu Hà'):(st.teacherName||'Trần Minh Đức');
+ const myName=db.users[role]?db.users[role].name:role;
+ const cues=['👍 Tư thế chuẩn','📐 Hạ thấp gối hơn','🫁 Nhịp thở đều','⚠️ Giữ thẳng lưng'];
+ return '<div class="modal-head"><h3>📹 Phòng Live Call Trực Tiếp · '+esc(st.roomCode)+'</h3><button class="xbtn" data-action="close-modal" aria-label="Đóng phòng Live">'+I.x+'</button></div>'
+ +'<div class="modal-body">'
+ +'<div class="livecall-grid">'
+ +'<div class="livecall-stage">'
+ +'<div class="livecall-remote" id="lcRemoteBox">'
+ +'<div class="livecall-standby"><div class="lc-av">'+esc(initials(peerName))+'</div><b style="font-size:16px;display:block">'+esc(peerName)+'</b><span style="font-size:12.5px;color:#94a3b8;display:block;margin-top:4px">'+(isT?'Đang kết nối luồng thực hành của học sinh…':'Đang kết nối với Giáo viên hướng dẫn…')+'</span></div>'
+ +'</div>'
+ +'<div class="livecall-top">'
+ +'<span class="livecall-badge"><span class="live-dot" style="background:#fff"></span>TRỰC TIẾP · <span id="lcTimer">00:00</span></span>'
+ +'<span class="chip mut" style="background:rgba(255,255,255,.14);color:#e2e8f0;border-color:rgba(255,255,255,.2)">'+esc(isT?'Chế độ Giáo viên':'Chế độ Học sinh')+'</span>'
+ +'</div>'
+ +'<div class="livecall-cue-toast" id="lcCueBanner"'+(st.cue?'':' hidden')+'>'+esc(st.cue||'')+'</div>'
+ +'<div class="livecall-pip" id="lcLocalPip"><video id="lcLocalVideo" autoplay muted playsinline></video><span id="lcPipFallback" style="position:absolute;text-align:center;padding:6px">📷 '+esc(initials(myName))+'<br><small style="font-weight:500;opacity:.8">Camera của bạn</small></span></div>'
+ +'<div class="livecall-ctrl">'
+ +'<button type="button" class="lc-btn'+(liveMicOn?'':' off')+'" id="lcMicBtn" data-action="live-mic">'+(liveMicOn?'🎤 Mic bật':'🔇 Mic tắt')+'</button>'
+ +'<button type="button" class="lc-btn'+(liveCamOn?'':' off')+'" id="lcCamBtn" data-action="live-cam">'+(liveCamOn?'📷 Cam bật':'🚫 Cam tắt')+'</button>'
+ +'<button type="button" class="lc-btn end" data-action="live-end">📵 '+(isT?'Kết thúc Live':'Rời phòng')+'</button>'
+ +'</div>'
+ +'</div>'
+ +'<div class="livecall-side">'
+ +'<div class="livecall-cues"><b>'+(isT?'⚡ Nhắc kỹ thuật nhanh cho Học sinh':'📌 Lưu ý trực tiếp từ Giáo viên')+'</b>'
+ +(isT
+   ?'<div class="bot-chips">'+cues.map(c=>'<button type="button" class="bot-chip" data-action="live-cue" data-cue="'+esc(c)+'">'+esc(c)+'</button>').join('')+'</div>'
+   :'<div style="font-size:12px;color:var(--mut);line-height:1.45">Giáo viên sẽ gửi nhắc nhở tư thế trực tiếp lên màn hình và chấm điểm ngay khi bạn thực hiện.</div>')
+ +'</div>'
+ +'<div class="livecall-chat"><b style="font-size:12px;color:var(--pine);margin-bottom:8px">💬 Trao đổi trong phiên Live</b>'
+ +'<div class="bot-msgs" id="lcChatMsgs">'+liveChatHTML(st)+'</div>'
+ +'<form class="bot-form" data-form="live-chat" style="margin-top:8px"><input name="msg" placeholder="Nhắn nhanh trong cuộc gọi…" autocomplete="off"><button class="btn btn-p btn-sm" type="submit">Gửi</button></form>'
+ +'</div>'
+ +'</div>'
+ +'</div></div>';
+}
+function liveChatHTML(st){
+ const msgs=st.msgs||[];
+ if(!msgs.length)return '<div class="bot-msg bot">Phòng Live đã sẵn sàng. Bật camera hoặc nhắn tin để tương tác trực tiếp!</div>';
+ const myRole=db.session.role;
+ return msgs.map(m=>'<div class="bot-msg '+(m.role===myRole?'user':'bot')+'"><b>'+esc(m.name)+':</b> '+esc(m.text)+'</div>').join('');
+}
+async function openLiveCallModal(){
+ const role=db.session.role||'student';
+ const st=loadLiveState();
+ if(!st.active){
+  st.active=true;
+  st.startedAt=Date.now();
+  st.roomCode='SC-10A1-LIVE';
+  if(role==='teacher'&&db.users.teacher)st.teacherName=db.users.teacher.name;
+  if(role==='student'&&db.users.student)st.studentName=db.users.student.name;
+  saveLiveState(st);
+ }
+ liveMicOn=true;liveCamOn=true;
+ openModal(liveModalHTML(),'live-modal');
+ logWebActivity('Tham gia Live Call',st.roomCode,'#/'+role+'/'+(role==='teacher'?'grading':'supervision'));
+ if(liveClockTimer)clearInterval(liveClockTimer);
+ liveClockTimer=setInterval(()=>{
+  const el=$('#lcTimer');
+  const cur=loadLiveState();
+  if(el&&cur.startedAt)el.textContent=fmtCallSec((Date.now()-cur.startedAt)/1000);
+ },1000);
+ await connectLiveCamera();
+}
+function endLiveCall(){
+ const role=db.session.role;
+ if(role==='teacher'){
+  const st=loadLiveState();
+  st.active=false;st.cue='';
+  saveLiveState(st);
+  toast('📵 Đã kết thúc phiên chấm Live trực tiếp.');
+ }else{
+  toast('👋 Đã rời phòng Live Call.');
+ }
+ closeModal();
+ refresh();
+}
+function toggleLiveMic(){
+ liveMicOn=!liveMicOn;
+ if(liveStream)liveStream.getAudioTracks().forEach(t=>{t.enabled=liveMicOn;});
+ const b=$('#lcMicBtn');
+ if(b){b.classList.toggle('off',!liveMicOn);b.textContent=liveMicOn?'🎤 Mic bật':'🔇 Mic tắt';}
+}
+function toggleLiveCam(){
+ if(!liveStream||!liveStream.getVideoTracks().length){
+  connectLiveCamera();
+  return;
+ }
+ liveCamOn=!liveCamOn;
+ liveStream.getVideoTracks().forEach(t=>{t.enabled=liveCamOn;});
+ updateLiveCamUI();
+ const fb=$('#lcPipFallback');
+ if(fb){
+  if(liveCamOn)fb.style.display='none';
+  else showLiveCamFallback('Camera đang tắt','Bấm Cam bật hoặc Cam mô phỏng');
+ }
+}
+function sendLiveCue(cue){
+ const st=loadLiveState();
+ st.cue='📌 Giáo viên: '+cue;
+ st.cueAt=Date.now();
+ st.msgs=st.msgs||[];
+ st.msgs.push({role:'teacher',name:db.users.teacher?db.users.teacher.name:'Giáo viên',text:cue});
+ saveLiveState(st);
+ syncLiveModalDOM(st);
+}
+function sendLiveChat(text){
+ const role=db.session.role||'student';
+ const st=loadLiveState();
+ st.msgs=st.msgs||[];
+ st.msgs.push({role,name:db.users[role]?db.users[role].name:role,text});
+ saveLiveState(st);
+ syncLiveModalDOM(st);
+}
+function syncLiveModalDOM(st){
+ const cb=$('#lcCueBanner');
+ if(cb){cb.hidden=!st.cue;cb.textContent=st.cue||'';}
+ const cm=$('#lcChatMsgs');
+ if(cm){cm.innerHTML=liveChatHTML(st);cm.scrollTop=cm.scrollHeight;}
+}
+if(liveBC){
+ liveBC.onmessage=ev=>{
+  if(ev.data&&ev.data.type==='sync'){
+   if($('#modalWrap').classList.contains('open')&&$('#lcChatMsgs'))syncLiveModalDOM(ev.data.state);
+   else if(route().sub==='supervision'||route().sub==='grading')refresh();
+  }
+ };
 }
 
 /* ================= KHỞI ĐỘNG ỨNG DỤNG ================= */

@@ -221,7 +221,11 @@ h1,h2,.code-num,.bt{font-family:'Bungee','Be Vietnam Pro',sans-serif;font-weight
 .btn{
   display:inline-flex;align-items:center;justify-content:center;gap:8px;
   padding:12px 18px;border-radius:12px;font-weight:800;font-size:13.5px;
-  cursor:pointer;border:none;transition:all .18s;
+  cursor:pointer;border:none;transition:transform .18s,filter .18s,border-color .18s,color .18s,background-color .18s;
+}
+:is(button,a,input):focus-visible{outline:2.5px solid var(--green);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms !important;transition-duration:.01ms !important}
 }
 .btn-p{
   background:linear-gradient(110deg,var(--green-hi),var(--green-deep));
