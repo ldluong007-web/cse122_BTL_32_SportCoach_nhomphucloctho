@@ -520,4 +520,11 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 .livecall-cues b{display:block;font-size:12px;color:var(--pine);margin-bottom:8px}
 .livecall-chat{flex:1;display:flex;flex-direction:column;background:#fbfcf8;border:1px solid var(--line);border-radius:14px;padding:11px 12px;min-height:190px}
 .livecall-chat .bot-msgs{min-height:120px;max-height:200px}
+.livecall-join-form{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.livecall-join-form input{padding:8px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--surface);font-size:12.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;width:185px;color:var(--pine)}
+.livecall-join-form input:focus{outline:none;border-color:var(--orange);box-shadow:0 0 0 3px rgba(244,99,46,.14)}
+.livecall-code-pill{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;background:rgba(163,230,53,.18);border:1px solid rgba(163,230,53,.45);color:var(--lime);font-size:12px;font-weight:800;letter-spacing:.06em;cursor:pointer}
+.livecall-code-pill:hover{background:rgba(163,230,53,.28)}
+.livecall-status{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.14);color:#e2e8f0;font-size:11px;font-weight:700;border:1px solid rgba(255,255,255,.2)}
+.livecall-status.ok{background:rgba(22,163,74,.28);border-color:#4ade80;color:#dcfce7}
 @media (max-width:860px){.livecall-grid{grid-template-columns:1fr}.livecall-stage{min-height:300px}.livecall-pip{width:152px;height:110px}}

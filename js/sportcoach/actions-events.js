@@ -305,6 +305,14 @@ const actions={
  'live-cam'(){toggleLiveCam();sTick();},
  'live-retry-cam'(){connectLiveCamera();sTick();},
  'live-demo-cam'(){startSimulatedLiveCam();sPop();},
+ 'live-copy-code'(){
+  const code=liveRoomCode||loadLiveState().roomCode||'';
+  if(!code)return;
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+   navigator.clipboard.writeText(code).then(()=>toast('📋 Đã sao chép mã phòng: '+code)).catch(()=>toast('🔑 Mã phòng: '+code));
+  }else toast('🔑 Mã phòng: '+code);
+  sTick();
+ },
  'live-cue'(el){sendLiveCue(el.dataset.cue||'');sOk();},
  'p-play'(el){
   const p=playerMap[el.dataset.p];if(!p)return;
@@ -659,7 +667,13 @@ const forms={
   f.reset();
   syncCtxBot();sTick();
  },
- 'live-chat'(f){
+ 'live-join'(f){
+ const code=(f.code.value||'').trim().toUpperCase().replace(/[^A-Z0-9-]/g,'');
+ if(code.length<3){toast('⚠️ Vui lòng nhập mã phòng hợp lệ (VD: SC4829).');if(f.code)f.code.focus();return;}
+ openLiveCallModal(code);
+ sPop();
+},
+'live-chat'(f){
   const q=(f.msg.value||'').trim();if(!q)return;
   sendLiveChat(q);
   f.reset();
@@ -928,6 +942,8 @@ function syncCtxBot(){
 const LIVE_KEY='sportcoach_live_call_v1';
 const liveBC=(typeof BroadcastChannel!=='undefined')?new BroadcastChannel('sportcoach_live_call'):null;
 let liveStream=null,liveClockTimer=null,liveDemoRaf=null,liveMicOn=true,liveCamOn=true;
+let livePeer=null,liveCall=null,liveDataConn=null,livePC=null,liveRoomBC=null,liveRoomCode='',liveIsHost=false,liveRemoteStream=null;
+function genRoomCode(){return 'SC'+Math.floor(1000+Math.random()*9000);}
 
 function loadLiveState(){
  try{
@@ -943,6 +959,12 @@ function saveLiveState(st){
 function stopLiveMedia(){
  if(liveClockTimer){clearInterval(liveClockTimer);liveClockTimer=null;}
  if(liveDemoRaf){cancelAnimationFrame(liveDemoRaf);liveDemoRaf=null;}
+ if(liveCall){try{liveCall.close();}catch(e){}liveCall=null;}
+ if(liveDataConn){try{liveDataConn.close();}catch(e){}liveDataConn=null;}
+ if(livePeer){try{livePeer.destroy();}catch(e){}livePeer=null;}
+ if(livePC){try{livePC.close();}catch(e){}livePC=null;}
+ if(liveRoomBC){try{liveRoomBC.close();}catch(e){}liveRoomBC=null;}
+ liveRemoteStream=null;
  if(liveStream){liveStream.getTracks().forEach(t=>t.stop());liveStream=null;}
 }
 function updateLiveCamUI(){
@@ -971,6 +993,7 @@ function attachLiveStream(stream,isDemo){
   const vt=stream.getVideoTracks()[0];
   if(vt&&vt.label)toast('📷 Đã kết nối: '+vt.label);
  }
+ syncLocalTracksToRTC(stream);
 }
 function showLiveCamFallback(title,detail){
  const fb=$('#lcPipFallback');
@@ -1072,23 +1095,232 @@ function fmtCallSec(sec){
  const s=Math.max(0,Math.floor(sec));
  return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
 }
+function setLiveConnStatus(text,ok){
+ const el=$('#lcConnBadge');
+ if(!el)return;
+ el.textContent=text;
+ el.classList.toggle('ok',!!ok);
+}
+function attachRemoteStream(stream,peerLabel){
+ if(!stream)return;
+ liveRemoteStream=stream;
+ const rv=$('#lcRemoteVideo'),sb=$('#lcRemoteStandby');
+ if(rv){
+  rv.srcObject=stream;
+  rv.style.display='block';
+  const p=rv.play();
+  if(p&&p.catch)p.catch(()=>{});
+ }
+ if(sb)sb.style.display='none';
+ setLiveConnStatus('🟢 Đã kết nối trực tiếp'+(peerLabel?' · '+peerLabel:''),true);
+}
+function resetRemoteStandby(title,sub){
+ liveRemoteStream=null;
+ const rv=$('#lcRemoteVideo'),sb=$('#lcRemoteStandby');
+ if(rv){rv.srcObject=null;rv.style.display='none';}
+ if(sb){
+  sb.style.display='block';
+  const b=sb.querySelector('b'),sp=sb.querySelector('span');
+  if(b&&title)b.textContent=title;
+  if(sp&&sub)sp.textContent=sub;
+ }
+ setLiveConnStatus('🟡 Đang chờ kết nối…',false);
+}
+function sendLivePayload(payload){
+ if(liveDataConn&&liveDataConn.open){try{liveDataConn.send(payload);}catch(e){}}
+ if(liveRoomBC){try{liveRoomBC.postMessage(payload);}catch(e){}}
+}
+function handleLivePayload(data){
+ if(!data||typeof data!=='object')return;
+ const st=loadLiveState();
+ if(data.type==='hello'){
+  if(data.role==='student'&&data.name)st.studentName=data.name;
+  if(data.role==='teacher'&&data.name)st.teacherName=data.name;
+  if(data.startedAt)st.startedAt=data.startedAt;
+  if(Array.isArray(data.msgs)&&data.msgs.length)st.msgs=data.msgs;
+  if(typeof data.cue==='string')st.cue=data.cue;
+  saveLiveState(st);
+  syncLiveModalDOM(st);
+  const sb=$('#lcRemoteStandby');
+  if(sb&&data.name){const b=sb.querySelector('b');if(b)b.textContent=data.name;}
+ }else if(data.type==='chat'){
+  st.msgs=st.msgs||[];
+  if(data.id&&st.msgs.some(m=>m.id===data.id))return;
+  st.msgs.push({id:data.id||'',role:data.role||'student',name:data.name||'Thành viên',text:data.text||''});
+  saveLiveState(st);
+  syncLiveModalDOM(st);
+ }else if(data.type==='cue'){
+  st.cue='📌 Giáo viên: '+(data.cue||'');
+  st.cueAt=Date.now();
+  st.msgs=st.msgs||[];
+  if(data.id&&st.msgs.some(m=>m.id===data.id))return;
+  st.msgs.push({id:data.id||'',role:'teacher',name:data.name||'Giáo viên',text:data.cue||''});
+  saveLiveState(st);
+  syncLiveModalDOM(st);
+ }else if(data.type==='end'){
+  resetRemoteStandby(liveIsHost?'Học sinh':'Giáo viên','Đã rời khỏi phòng Live');
+  toast('📵 Người kia đã kết thúc cuộc gọi.');
+ }
+}
+function createSilentBlankStream(){
+ try{
+  const cv=document.createElement('canvas');cv.width=16;cv.height=16;
+  const ctx=cv.getContext('2d');if(ctx){ctx.fillStyle='#0f172a';ctx.fillRect(0,0,16,16);}
+  return cv.captureStream?cv.captureStream(1):null;
+ }catch(e){return null;}
+}
+function setupLocalRTCPC(roomCode,isHost){
+ if(typeof RTCPeerConnection==='undefined')return null;
+ const pc=new RTCPeerConnection({iceServers:[{urls:'stun:stun.l.google.com:19302'}]});
+ if(liveStream)liveStream.getTracks().forEach(t=>pc.addTrack(t,liveStream));
+ pc.onicecandidate=ev=>{
+  if(ev.candidate&&liveRoomBC)liveRoomBC.postMessage({type:'rtc-ice',fromHost:isHost,candidate:ev.candidate.toJSON?ev.candidate.toJSON():ev.candidate});
+ };
+ pc.ontrack=ev=>{
+  const s=(ev.streams&&ev.streams[0])||new MediaStream([ev.track]);
+  attachRemoteStream(s);
+ };
+ pc.onconnectionstatechange=()=>{
+  if(pc.connectionState==='disconnected'||pc.connectionState==='failed'||pc.connectionState==='closed'){
+   if(!liveRemoteStream)resetRemoteStandby(isHost?'Học sinh':'Giáo viên','Mất kết nối P2P');
+  }
+ };
+ return pc;
+}
+function callHostPeer(roomCode,stream){
+ if(!livePeer||!livePeer.open)return;
+ const media=stream||createSilentBlankStream();
+ if(!media)return;
+ try{
+  if(liveCall){try{liveCall.close();}catch(e){}}
+  const call=livePeer.call('sportcoach-live-'+roomCode,media);
+  if(!call)return;
+  liveCall=call;
+  call.on('stream',rs=>attachRemoteStream(rs));
+  call.on('close',()=>{liveCall=null;resetRemoteStandby('Giáo viên','Cuộc gọi đã kết thúc');});
+ }catch(e){}
+}
+function syncLocalTracksToRTC(stream){
+ if(livePC&&stream){
+  const senders=livePC.getSenders();
+  stream.getTracks().forEach(t=>{
+   const match=senders.find(s=>s.track&&s.track.kind===t.kind);
+   if(match)match.replaceTrack(t).catch(()=>{});
+   else try{livePC.addTrack(t,stream);}catch(e){}
+  });
+ }
+ if(!liveIsHost&&livePeer&&livePeer.open&&liveRoomCode){
+  callHostPeer(liveRoomCode,stream);
+ }
+}
+function initLiveWebRTC(roomCode,isHost){
+ liveRoomCode=roomCode;liveIsHost=isHost;
+ const role=db.session.role||(isHost?'teacher':'student');
+ const myName=db.users[role]?db.users[role].name:role;
+ setLiveConnStatus(isHost?'🟡 Đang chờ học sinh nhập mã '+roomCode+'…':'🔄 Đang tìm phòng '+roomCode+'…',false);
+ if(typeof BroadcastChannel!=='undefined'){
+  liveRoomBC=new BroadcastChannel('sportcoach_rtc_'+roomCode);
+  liveRoomBC.onmessage=async ev=>{
+   const d=ev.data;if(!d||typeof d!=='object')return;
+   if(d.type==='rtc-join'&&isHost){
+    if(livePC){try{livePC.close();}catch(e){}}
+    livePC=setupLocalRTCPC(roomCode,true);
+    if(livePC){
+     const offer=await livePC.createOffer({offerToReceiveVideo:true,offerToReceiveAudio:true});
+     await livePC.setLocalDescription(offer);
+     liveRoomBC.postMessage({type:'rtc-offer',sdp:livePC.localDescription.toJSON?livePC.localDescription.toJSON():offer});
+    }
+    const st=loadLiveState();
+    liveRoomBC.postMessage({type:'hello',role:'teacher',name:myName,startedAt:st.startedAt,msgs:st.msgs,cue:st.cue});
+    return;
+   }
+   if(d.type==='rtc-offer'&&!isHost){
+    if(livePC){try{livePC.close();}catch(e){}}
+    livePC=setupLocalRTCPC(roomCode,false);
+    if(livePC){
+     await livePC.setRemoteDescription(new RTCSessionDescription(d.sdp));
+     const ans=await livePC.createAnswer();
+     await livePC.setLocalDescription(ans);
+     liveRoomBC.postMessage({type:'rtc-answer',sdp:livePC.localDescription.toJSON?livePC.localDescription.toJSON():ans});
+    }
+    return;
+   }
+   if(d.type==='rtc-answer'&&isHost&&livePC){
+    await livePC.setRemoteDescription(new RTCSessionDescription(d.sdp));
+    return;
+   }
+   if(d.type==='rtc-ice'&&d.fromHost!==isHost&&livePC&&d.candidate){
+    try{await livePC.addIceCandidate(new RTCIceCandidate(d.candidate));}catch(e){}
+    return;
+   }
+   handleLivePayload(d);
+  };
+  if(!isHost){
+   liveRoomBC.postMessage({type:'rtc-join',name:myName});
+   liveRoomBC.postMessage({type:'hello',role:'student',name:myName});
+  }
+ }
+ if(typeof Peer!=='undefined'){
+  try{
+   livePeer=isHost?new Peer('sportcoach-live-'+roomCode,{debug:0}):new Peer(undefined,{debug:0});
+   livePeer.on('open',()=>{
+    if(isHost){
+     setLiveConnStatus('🟡 Sẵn sàng · Mã phòng: '+roomCode,false);
+    }else{
+     const conn=livePeer.connect('sportcoach-live-'+roomCode,{reliable:true});
+     liveDataConn=conn;
+     conn.on('open',()=>{
+      conn.send({type:'hello',role:'student',name:myName});
+      setLiveConnStatus('🔄 Đã vào phòng '+roomCode+', đang kết nối video…',false);
+     });
+     conn.on('data',handleLivePayload);
+     callHostPeer(roomCode,liveStream);
+    }
+   });
+   if(isHost){
+    livePeer.on('connection',conn=>{
+     liveDataConn=conn;
+     const st=loadLiveState();
+     conn.on('open',()=>{
+      conn.send({type:'hello',role:'teacher',name:myName,startedAt:st.startedAt,msgs:st.msgs,cue:st.cue});
+     });
+     conn.on('data',handleLivePayload);
+    });
+    livePeer.on('call',call=>{
+     liveCall=call;
+     call.answer(liveStream||createSilentBlankStream()||undefined);
+     call.on('stream',rs=>attachRemoteStream(rs));
+     call.on('close',()=>{liveCall=null;resetRemoteStandby('Học sinh','Đã rời khỏi phòng Live');});
+    });
+   }
+   livePeer.on('error',err=>{
+    if(err&&err.type==='peer-unavailable'&&!isHost){
+     setLiveConnStatus('⚠️ Không thấy phòng '+roomCode+' trên mạng',false);
+     toast('⚠️ Không tìm thấy phòng '+roomCode+' (kiểm tra mã hoặc Giáo viên chưa mở phòng).');
+    }
+   });
+  }catch(e){}
+ }
+}
 function liveModalHTML(){
  const role=db.session.role||'student';
  const isT=role==='teacher';
  const st=loadLiveState();
- const peerName=isT?(st.studentName||'Nguyễn Thu Hà'):(st.teacherName||'Trần Minh Đức');
+ const code=liveRoomCode||st.roomCode||'SC4829';
+ const peerName=isT?(st.studentName||'Học sinh'):(st.teacherName||'Giáo viên');
  const myName=db.users[role]?db.users[role].name:role;
  const cues=['👍 Tư thế chuẩn','📐 Hạ thấp gối hơn','🫁 Nhịp thở đều','⚠️ Giữ thẳng lưng'];
- return '<div class="modal-head"><h3>📹 Phòng Live Call Trực Tiếp · '+esc(st.roomCode)+'</h3><button class="xbtn" data-action="close-modal" aria-label="Đóng phòng Live">'+I.x+'</button></div>'
+ return '<div class="modal-head"><h3>📹 Phòng Live Call Trực Tiếp</h3><div style="display:flex;align-items:center;gap:8px"><button type="button" class="livecall-code-pill" data-action="live-copy-code" title="Sao chép mã phòng">🔑 Mã: <b>'+esc(code)+'</b> · 📋 Copy</button><button class="xbtn" data-action="close-modal" aria-label="Đóng phòng Live">'+I.x+'</button></div></div>'
  +'<div class="modal-body">'
  +'<div class="livecall-grid">'
  +'<div class="livecall-stage">'
  +'<div class="livecall-remote" id="lcRemoteBox">'
- +'<div class="livecall-standby"><div class="lc-av">'+esc(initials(peerName))+'</div><b style="font-size:16px;display:block">'+esc(peerName)+'</b><span style="font-size:12.5px;color:#94a3b8;display:block;margin-top:4px">'+(isT?'Đang kết nối luồng thực hành của học sinh…':'Đang kết nối với Giáo viên hướng dẫn…')+'</span></div>'
+ +'<video id="lcRemoteVideo" autoplay playsinline style="display:none"></video>'
+ +'<div class="livecall-standby" id="lcRemoteStandby"><div class="lc-av">'+esc(initials(peerName))+'</div><b style="font-size:16px;display:block">'+esc(peerName)+'</b><span style="font-size:12.5px;color:#94a3b8;display:block;margin-top:4px">'+(isT?'Chia sẻ mã <b>'+esc(code)+'</b> để học sinh tham gia vào phòng':'Đang kết nối tới phòng '+esc(code)+' của Giáo viên…')+'</span></div>'
  +'</div>'
  +'<div class="livecall-top">'
  +'<span class="livecall-badge"><span class="live-dot" style="background:#fff"></span>TRỰC TIẾP · <span id="lcTimer">00:00</span></span>'
- +'<span class="chip mut" style="background:rgba(255,255,255,.14);color:#e2e8f0;border-color:rgba(255,255,255,.2)">'+esc(isT?'Chế độ Giáo viên':'Chế độ Học sinh')+'</span>'
+ +'<span class="livecall-status" id="lcConnBadge">'+(isT?'🟡 Đang chờ học sinh…':'🔄 Đang kết nối…')+'</span>'
  +'</div>'
  +'<div class="livecall-cue-toast" id="lcCueBanner"'+(st.cue?'':' hidden')+'>'+esc(st.cue||'')+'</div>'
  +'<div class="livecall-pip" id="lcLocalPip"><video id="lcLocalVideo" autoplay muted playsinline></video><span id="lcPipFallback" style="position:absolute;text-align:center;padding:6px">📷 '+esc(initials(myName))+'<br><small style="font-weight:500;opacity:.8">Camera của bạn</small></span></div>'
@@ -1113,24 +1345,31 @@ function liveModalHTML(){
 }
 function liveChatHTML(st){
  const msgs=st.msgs||[];
- if(!msgs.length)return '<div class="bot-msg bot">Phòng Live đã sẵn sàng. Bật camera hoặc nhắn tin để tương tác trực tiếp!</div>';
+ if(!msgs.length)return '<div class="bot-msg bot">Phòng Live đã sẵn sàng. Gửi mã phòng cho đối phương để bắt đầu kết nối trực tiếp!</div>';
  const myRole=db.session.role;
  return msgs.map(m=>'<div class="bot-msg '+(m.role===myRole?'user':'bot')+'"><b>'+esc(m.name)+':</b> '+esc(m.text)+'</div>').join('');
 }
-async function openLiveCallModal(){
+async function openLiveCallModal(joinCode){
  const role=db.session.role||'student';
+ const isT=role==='teacher';
  const st=loadLiveState();
- if(!st.active){
-  st.active=true;
-  st.startedAt=Date.now();
-  st.roomCode='SC-10A1-LIVE';
-  if(role==='teacher'&&db.users.teacher)st.teacherName=db.users.teacher.name;
-  if(role==='student'&&db.users.student)st.studentName=db.users.student.name;
+ if(isT){
+  if(!st.active||!st.roomCode||!/^SC\d{4}$/.test(st.roomCode)){
+   st.active=true;st.startedAt=Date.now();st.roomCode=genRoomCode();st.cue='';st.msgs=[];
+  }
+  if(db.users.teacher)st.teacherName=db.users.teacher.name;
+  saveLiveState(st);
+ }else{
+  const code=(joinCode||st.roomCode||'').trim().toUpperCase();
+  if(!code){toast('⚠️ Vui lòng nhập mã phòng do Giáo viên cung cấp.');return;}
+  st.roomCode=code;st.active=true;if(!st.startedAt)st.startedAt=Date.now();
+  if(db.users.student)st.studentName=db.users.student.name;
   saveLiveState(st);
  }
+ liveRoomCode=st.roomCode;liveIsHost=isT;
  liveMicOn=true;liveCamOn=true;
  openModal(liveModalHTML(),'live-modal');
- logWebActivity('Tham gia Live Call',st.roomCode,'#/'+role+'/'+(role==='teacher'?'grading':'supervision'));
+ logWebActivity(isT?'Tạo phòng Live':'Tham gia phòng Live',st.roomCode,'#/'+role+'/'+(isT?'grading':'supervision'));
  if(liveClockTimer)clearInterval(liveClockTimer);
  liveClockTimer=setInterval(()=>{
   const el=$('#lcTimer');
@@ -1138,16 +1377,18 @@ async function openLiveCallModal(){
   if(el&&cur.startedAt)el.textContent=fmtCallSec((Date.now()-cur.startedAt)/1000);
  },1000);
  await connectLiveCamera();
+ initLiveWebRTC(st.roomCode,isT);
 }
 function endLiveCall(){
  const role=db.session.role;
+ sendLivePayload({type:'end'});
  if(role==='teacher'){
   const st=loadLiveState();
   st.active=false;st.cue='';
   saveLiveState(st);
-  toast('📵 Đã kết thúc phiên chấm Live trực tiếp.');
+  toast('📵 Đã đóng phòng Live.');
  }else{
-  toast('👋 Đã rời phòng Live Call.');
+  toast('👋 Đã rời phòng Live.');
  }
  closeModal();
  refresh();
@@ -1174,20 +1415,26 @@ function toggleLiveCam(){
 }
 function sendLiveCue(cue){
  const st=loadLiveState();
+ const tName=db.users.teacher?db.users.teacher.name:'Giáo viên';
+ const id='m'+Date.now()+Math.random().toString(36).slice(2,6);
  st.cue='📌 Giáo viên: '+cue;
  st.cueAt=Date.now();
  st.msgs=st.msgs||[];
- st.msgs.push({role:'teacher',name:db.users.teacher?db.users.teacher.name:'Giáo viên',text:cue});
+ st.msgs.push({id,role:'teacher',name:tName,text:cue});
  saveLiveState(st);
  syncLiveModalDOM(st);
+ sendLivePayload({type:'cue',id,cue,name:tName});
 }
 function sendLiveChat(text){
  const role=db.session.role||'student';
+ const uName=db.users[role]?db.users[role].name:role;
+ const id='m'+Date.now()+Math.random().toString(36).slice(2,6);
  const st=loadLiveState();
  st.msgs=st.msgs||[];
- st.msgs.push({role,name:db.users[role]?db.users[role].name:role,text});
+ st.msgs.push({id,role,name:uName,text});
  saveLiveState(st);
  syncLiveModalDOM(st);
+ sendLivePayload({type:'chat',id,role,name:uName,text});
 }
 function syncLiveModalDOM(st){
  const cb=$('#lcCueBanner');
