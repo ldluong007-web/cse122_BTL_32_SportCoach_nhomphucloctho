@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SportCoach — 500 Lỗi hệ thống</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Bungee&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style/error/error.css">
+</head>
+<body data-error-page="500">
+
+<header class="err-nav">
+  <a href="index.html" class="brandline">
+    <span class="brandmark">🏅</span>
+    <div>
+      <div class="bt">SportCoach</div>
+      <div class="bs">Giáo dục thể chất</div>
+    </div>
+  </a>
+  <a href="index.html" class="nav-back">← Về Trang chủ</a>
+</header>
+
+<main class="err-main">
+  <section class="err-card" aria-labelledby="err500Title">
+    <aside class="err-visual">
+      <div>
+        <span class="status-pill danger">⚡ Sự cố xử lý</span>
+        <div class="code-wrap">
+          <div class="code-num danger">500</div>
+        </div>
+        <div class="scene-box">
+          <div class="scene-ico">🛠️</div>
+          <div>
+            <b>Hệ thống gặp trục trặc tạm thời</b>
+            <span>Đã xảy ra lỗi ngoài ý muốn trong quá trình tải dữ liệu hoặc hiển thị giao diện.</span>
+          </div>
+        </div>
+      </div>
+      <div class="meta-foot">
+        <span>Chi tiết ghi nhận:</span>
+        <code id="errDetail">ERR_UNEXPECTED_RUNTIME</code>
+        <span>Thời điểm: <span id="errTime"></span></span>
+      </div>
+    </aside>
+
+    <div class="err-body">
+      <h1 id="err500Title">Rất tiếc, hệ thống vừa gặp sự cố</h1>
+      <p class="err-desc">
+        Lỗi có thể xuất phát từ dữ liệu lưu tạm trên trình duyệt bị xung đột hoặc kết nối dịch vụ bị gián đoạn. Bạn có thể thử tải lại hoặc khôi phục dữ liệu mẫu an toàn.
+      </p>
+
+      <div class="info-box">
+        <div class="info-box-title">Các bước xử lý đề xuất</div>
+        <ul class="check-list">
+          <li>Nhấn <b>Tải lại trang</b> để khởi tạo lại phiên hiển thị.</li>
+          <li>Nếu lỗi lặp lại, chọn <b>Khôi phục dữ liệu mẫu</b> để làm sạch bộ nhớ tạm bị lỗi.</li>
+          <li>Gửi phản hồi kèm mã lỗi cho quản trị viên nếu sự cố vẫn tiếp diễn.</li>
+        </ul>
+      </div>
+
+      <div class="btn-row">
+        <button type="button" class="btn btn-p" id="btnReload">↻ Tải lại trang</button>
+        <button type="button" class="btn btn-danger" id="btnResetCache">🧹 Khôi phục dữ liệu mẫu</button>
+        <a href="index.html" class="btn btn-g">Về Trang chủ</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="err-foot">
+  🏅 SportCoach — Nhóm Phúc Lộc Thọ (BTL 32 · CSE122) · <a href="index.html#gop-y">Báo lỗi cho nhóm phát triển</a>
+</footer>
+
+<div class="toast-zone" id="toastZone"></div>
+<script src="js/error/error.js"></script>
+</body>
+</html>
