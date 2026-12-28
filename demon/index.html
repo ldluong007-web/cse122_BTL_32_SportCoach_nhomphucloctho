@@ -170,8 +170,25 @@ section.alt{background:#ebefe4;border-top:1px solid var(--line);border-bottom:1p
 #mon-hoc .sport-intro{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:20px 24px;margin-bottom:22px;box-shadow:var(--shadow);border-left:4px solid var(--green)}
 #mon-hoc .sport-intro p{font-size:14px;color:var(--mut)}
 #mon-hoc .sport-intro p + p{margin-top:6px}
+#mon-hoc .sport-controls{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;margin-bottom:22px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:14px}
+#mon-hoc .sport-toolbar{display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap}
+#mon-hoc .sport-search{flex:1 1 280px;max-width:440px;margin-bottom:0}
+#mon-hoc .sport-search-wrap{position:relative}
+#mon-hoc .sport-search-wrap::before{content:"🔎";position:absolute;left:12px;top:50%;transform:translateY(-50%);font-size:13px;opacity:.65;pointer-events:none}
+#mon-hoc .sport-search input{padding-left:36px;background:#fbfcf8}
+#mon-hoc .sport-toolbar-meta{display:flex;align-items:center;gap:12px;margin-left:auto;padding-bottom:6px;flex-wrap:wrap}
+#mon-hoc .sport-search-status{font-size:12.5px;font-weight:700;color:var(--pine)}
+#mon-hoc .sport-reset-btn{padding:7px 12px;border-radius:10px;font-size:12px;font-weight:700;color:var(--green-deep);background:#eef6ef;border:1px solid #cfe4d1;transition:background .18s,border-color .18s}
+#mon-hoc .sport-reset-btn:hover{background:#e1f0e3;border-color:var(--green)}
+#mon-hoc .sport-reset-btn[hidden]{display:none}
+#mon-hoc .sport-filter-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding-top:12px;border-top:1px dashed var(--line)}
+#mon-hoc .sport-filter-label{font-size:11.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);margin-right:4px}
+#mon-hoc .sport-filter-chip{padding:7px 14px;border-radius:999px;font-size:12.5px;font-weight:700;color:var(--mut);background:#f5f7f1;border:1.5px solid var(--line);transition:all .18s}
+#mon-hoc .sport-filter-chip:hover{border-color:var(--green);color:var(--pine)}
+#mon-hoc .sport-filter-chip.active{background:var(--pine);border-color:var(--pine);color:var(--lime)}
 #mon-hoc .sport-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
 #mon-hoc .sport-card{display:flex;flex-direction:column;align-items:stretch;gap:0;padding:16px;overflow:hidden}
+#mon-hoc .sport-card[hidden]{display:none}
 #mon-hoc .sport-media{position:relative;border-radius:12px;overflow:hidden;border:1px solid var(--line);margin-bottom:14px;aspect-ratio:16/7;display:flex;align-items:center;justify-content:center}
 #mon-hoc .sport-media svg{width:100%;height:100%;display:block}
 #mon-hoc .sport-media--dien-kinh{background:linear-gradient(135deg,#e7f6eb 0%,#cfead6 100%)}
@@ -194,12 +211,21 @@ section.alt{background:#ebefe4;border-top:1px solid var(--line);border-bottom:1p
 #mon-hoc .sport-card-foot .chip{margin-top:0}
 #mon-hoc .sport-detail-btn{padding:8px 14px;border-radius:11px;font-size:12.5px;font-weight:800;color:#fff;background:linear-gradient(110deg,var(--green-hi),var(--green-deep));border:1.5px solid transparent;transition:transform .18s,filter .18s;white-space:nowrap}
 #mon-hoc .sport-detail-btn:hover{transform:translateY(-1px);filter:brightness(1.06)}
+#mon-hoc .sport-empty{background:var(--surface);border:1.5px dashed #bfd0b6;border-radius:var(--r);padding:32px 22px;text-align:center;color:var(--mut)}
+#mon-hoc .sport-empty-icon{font-size:30px;margin-bottom:8px;display:block}
+#mon-hoc .sport-empty strong{display:block;color:var(--pine);font-size:16px;margin-bottom:4px}
+#mon-hoc .sport-empty p{font-size:13.5px;margin-bottom:14px}
+#mon-hoc .sport-empty[hidden]{display:none}
 @media (max-width:1024px){
   #mon-hoc .sport-grid{gap:16px}
   #mon-hoc .sport-card{padding:14px}
 }
 @media (max-width:760px){
   #mon-hoc .sport-intro{padding:16px 18px}
+  #mon-hoc .sport-controls{padding:14px}
+  #mon-hoc .sport-toolbar{flex-direction:column;align-items:stretch}
+  #mon-hoc .sport-search{flex:0 0 auto;max-width:none}
+  #mon-hoc .sport-toolbar-meta{margin-left:0;padding-bottom:0;justify-content:space-between}
   #mon-hoc .sport-grid{grid-template-columns:1fr}
 }
 
@@ -397,6 +423,29 @@ footer{background:var(--pine);color:#b9cdbd;padding:34px 0;border-top:1px solid 
       <p>Bốn môn dưới đây là những nội dung quen thuộc, có thể dùng để tham khảo khi xây dựng tiết học hoặc kế hoạch tự ôn tập.</p>
     </div>
 
+    <div class="sport-controls">
+      <div class="sport-toolbar">
+        <div class="field sport-search">
+          <label for="sportSearch">Tìm kiếm môn thể thao</label>
+          <div class="sport-search-wrap">
+            <input id="sportSearch" type="search" placeholder="Tìm theo tên, mô tả hoặc lợi ích..." autocomplete="off">
+          </div>
+        </div>
+        <div class="sport-toolbar-meta">
+          <p class="sport-search-status" id="sportSearchStatus" role="status" aria-live="polite">Hiển thị 4/4 môn</p>
+          <button type="button" class="sport-reset-btn" id="sportResetBtn" hidden>Đặt lại bộ lọc</button>
+        </div>
+      </div>
+
+      <div class="sport-filter-row" role="group" aria-label="Lọc theo danh mục môn thể thao">
+        <span class="sport-filter-label">Danh mục:</span>
+        <button type="button" class="sport-filter-chip active" data-category="all" aria-pressed="true">Tất cả (4)</button>
+        <button type="button" class="sport-filter-chip" data-category="ngoai-troi" aria-pressed="false">Ngoài trời (2)</button>
+        <button type="button" class="sport-filter-chip" data-category="duoi-nuoc" aria-pressed="false">Dưới nước (1)</button>
+        <button type="button" class="sport-filter-chip" data-category="trong-nha" aria-pressed="false">Trong nhà / Tự tập (1)</button>
+      </div>
+    </div>
+
     <div class="sport-grid" id="sportGrid">
       <article class="card sport-card sport-item" data-sport-id="dien-kinh" data-category="ngoai-troi" aria-labelledby="sportTitleDienKinh">
         <div class="sport-media sport-media--dien-kinh">
@@ -577,6 +626,13 @@ footer{background:var(--pine);color:#b9cdbd;padding:34px 0;border-top:1px solid 
           </div>
         </div>
       </article>
+    </div>
+
+    <div class="sport-empty" id="sportEmpty" hidden>
+      <span class="sport-empty-icon" aria-hidden="true">🔍</span>
+      <strong>Không tìm thấy môn phù hợp.</strong>
+      <p>Hãy thử từ khóa khác (ví dụ "bóng", "bơi", "tim mạch", "tại nhà") hoặc đặt lại bộ lọc danh mục.</p>
+      <button type="button" class="sport-reset-btn" id="sportEmptyResetBtn">Đặt lại bộ lọc</button>
     </div>
   </div>
 </section>
@@ -931,6 +987,93 @@ document.querySelectorAll('#moveTabs .ptab').forEach(tab => {
     document.getElementById('moveDesc').textContent = curMove.desc;
   });
 });
+
+(() => {
+  const section = document.getElementById('mon-hoc');
+  if (!section) return;
+
+  const sportSearchInput = document.getElementById('sportSearch');
+  const sportGrid = document.getElementById('sportGrid');
+  const sportItems = Array.from(sportGrid.querySelectorAll('.sport-item'));
+  const sportStatus = document.getElementById('sportSearchStatus');
+  const sportEmpty = document.getElementById('sportEmpty');
+  const sportResetBtn = document.getElementById('sportResetBtn');
+  const sportEmptyResetBtn = document.getElementById('sportEmptyResetBtn');
+  const filterChips = Array.from(section.querySelectorAll('.sport-filter-chip'));
+
+  let activeCategory = 'all';
+
+  const normalizeSportText = value => value
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/đ/g, 'd')
+    .replace(/Đ/g, 'D')
+    .replace(/\s+/g, ' ')
+    .toLowerCase()
+    .trim();
+
+  // Precompute normalized search text from name, description and benefits
+  const itemMeta = sportItems.map(item => {
+    const title = item.querySelector('h3')?.textContent || '';
+    const desc = item.querySelector('.sport-desc')?.textContent || '';
+    const benefits = Array.from(item.querySelectorAll('.sport-benefits li'))
+      .map(li => li.textContent)
+      .join(' ');
+    return {
+      el: item,
+      id: item.dataset.sportId,
+      category: item.dataset.category,
+      searchText: normalizeSportText(`${title} ${desc} ${benefits}`)
+    };
+  });
+
+  const applyFilters = () => {
+    const query = normalizeSportText(sportSearchInput.value);
+    let visible = 0;
+
+    itemMeta.forEach(({ el, category, searchText }) => {
+      const matchCat = activeCategory === 'all' || category === activeCategory;
+      const matchText = !query || searchText.includes(query);
+      const show = matchCat && matchText;
+      el.hidden = !show;
+      if (show) visible += 1;
+    });
+
+    sportStatus.textContent = `Hiển thị ${visible}/${itemMeta.length} môn`;
+    sportEmpty.hidden = visible !== 0;
+    sportResetBtn.hidden = activeCategory === 'all' && !query;
+  };
+
+  const resetFilters = () => {
+    activeCategory = 'all';
+    sportSearchInput.value = '';
+    filterChips.forEach(chip => {
+      const isAll = chip.dataset.category === 'all';
+      chip.classList.toggle('active', isAll);
+      chip.setAttribute('aria-pressed', String(isAll));
+    });
+    applyFilters();
+    sportSearchInput.focus();
+  };
+
+  filterChips.forEach(chip => {
+    chip.addEventListener('click', () => {
+      activeCategory = chip.dataset.category;
+      filterChips.forEach(btn => {
+        const active = btn === chip;
+        btn.classList.toggle('active', active);
+        btn.setAttribute('aria-pressed', String(active));
+      });
+      applyFilters();
+    });
+  });
+
+  sportSearchInput.addEventListener('input', applyFilters);
+  sportResetBtn.addEventListener('click', resetFilters);
+  sportEmptyResetBtn.addEventListener('click', resetFilters);
+
+  applyFilters();
+})();
 </script>
 </body>
 </html>
