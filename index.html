@@ -166,6 +166,43 @@ section.alt{background:#ebefe4;border-top:1px solid var(--line);border-bottom:1p
 .chip.orange{background:#fdeee6;color:var(--orange-deep);border:1px solid #f6cdb9}
 .chip.purple{background:#f1ebfd;color:#6d28d9;border:1px solid #dccbf7}
 
+/* Sport overview (V-01) */
+#mon-hoc .sport-intro{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:20px 24px;margin-bottom:22px;box-shadow:var(--shadow);border-left:4px solid var(--green)}
+#mon-hoc .sport-intro p{font-size:14px;color:var(--mut)}
+#mon-hoc .sport-intro p + p{margin-top:6px}
+#mon-hoc .sport-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+#mon-hoc .sport-card{display:flex;flex-direction:column;align-items:stretch;gap:0;padding:16px;overflow:hidden}
+#mon-hoc .sport-media{position:relative;border-radius:12px;overflow:hidden;border:1px solid var(--line);margin-bottom:14px;aspect-ratio:16/7;display:flex;align-items:center;justify-content:center}
+#mon-hoc .sport-media svg{width:100%;height:100%;display:block}
+#mon-hoc .sport-media--dien-kinh{background:linear-gradient(135deg,#e7f6eb 0%,#cfead6 100%)}
+#mon-hoc .sport-media--bong-da{background:linear-gradient(135deg,#e7f0fd 0%,#d1e2fa 100%)}
+#mon-hoc .sport-media--boi-loi{background:linear-gradient(135deg,#e3f6fc 0%,#c7eaf6 100%)}
+#mon-hoc .sport-media--the-duc-nhip-dieu{background:linear-gradient(135deg,#f3ecfe 0%,#e3d5fb 100%)}
+#mon-hoc .sport-badges{position:absolute;top:10px;left:10px;right:10px;display:flex;justify-content:space-between;align-items:center;gap:8px;pointer-events:none}
+#mon-hoc .sport-badge{font-size:10.5px;font-weight:800;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.92);color:var(--pine);border:1px solid rgba(18,36,24,.1);backdrop-filter:blur(4px)}
+#mon-hoc .sport-badge--level-ok{color:var(--green-deep)}
+#mon-hoc .sport-badge--level-warn{color:#9a5b00}
+#mon-hoc .sport-body{display:flex;flex-direction:column;flex:1;padding:0 4px 4px}
+#mon-hoc .sport-head-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px}
+#mon-hoc .sport-head-row h3{font-size:18px;font-weight:800;color:var(--pine);margin-bottom:0}
+#mon-hoc .sport-desc{font-size:13.5px;color:var(--mut);line-height:1.55}
+#mon-hoc .sport-benefits-label{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--green-deep);margin-top:12px;margin-bottom:4px}
+#mon-hoc .sport-benefits{list-style:none;padding-left:0;margin:0;color:var(--mut);display:flex;flex-direction:column;gap:4px}
+#mon-hoc .sport-benefits li{position:relative;padding-left:16px;font-size:13px;line-height:1.5}
+#mon-hoc .sport-benefits li::before{content:"•";position:absolute;left:2px;top:0;color:var(--green);font-weight:800}
+#mon-hoc .sport-card-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:auto;padding-top:14px;border-top:1px dashed var(--line)}
+#mon-hoc .sport-card-foot .chip{margin-top:0}
+#mon-hoc .sport-detail-btn{padding:8px 14px;border-radius:11px;font-size:12.5px;font-weight:800;color:#fff;background:linear-gradient(110deg,var(--green-hi),var(--green-deep));border:1.5px solid transparent;transition:transform .18s,filter .18s;white-space:nowrap}
+#mon-hoc .sport-detail-btn:hover{transform:translateY(-1px);filter:brightness(1.06)}
+@media (max-width:1024px){
+  #mon-hoc .sport-grid{gap:16px}
+  #mon-hoc .sport-card{padding:14px}
+}
+@media (max-width:760px){
+  #mon-hoc .sport-intro{padding:16px 18px}
+  #mon-hoc .sport-grid{grid-template-columns:1fr}
+}
+
 /* Pricing / Packages */
 .billing-toggle{display:inline-flex;gap:6px;padding:5px;border-radius:999px;background:var(--surface);border:1px solid var(--line);margin-top:16px}
 .btog{padding:7px 16px;border-radius:999px;font-size:12.5px;font-weight:800;color:var(--mut);transition:all .18s}
@@ -347,47 +384,199 @@ footer{background:var(--pine);color:#b9cdbd;padding:34px 0;border-top:1px solid 
 </section>
 
 <!-- MÔN THỂ CHẤT CÔNG KHAI (visitor-sport-overview) -->
-<section class="alt" id="mon-hoc">
+<section class="alt" id="mon-hoc" aria-labelledby="sportOverviewTitle">
   <div class="wrap">
     <div class="sec-head">
-      <span class="kicker">Chương trình giảng dạy</span>
-      <h2>Các môn Thể chất nổi bật</h2>
-      <p>Danh mục môn học tiêu chuẩn được thiết kế phù hợp cho học sinh THPT và THCS.</p>
+      <span class="kicker">Danh mục tham khảo</span>
+      <h2 id="sportOverviewTitle">Khám phá các môn Thể chất</h2>
+      <p>Tìm kiếm, lọc theo danh mục và xem thông tin chi tiết 4 môn thể chất quen thuộc trong chương trình học.</p>
     </div>
 
-    <div class="grid-2">
-      <div class="card sport-card">
-        <div class="sport-emoji">🏃</div>
-        <div>
-          <h3>Điền kinh</h3>
-          <p>Chạy cự ly ngắn, nâng cao đùi, bật xa tại chỗ và kỹ thuật tiếp đất an toàn.</p>
-          <span class="chip ok">Có video mô phỏng</span>
+    <div class="sport-intro">
+      <p>Giáo dục thể chất giúp học sinh phát triển thể lực, kỹ năng vận động, tư thế và thói quen rèn luyện an toàn.</p>
+      <p>Bốn môn dưới đây là những nội dung quen thuộc, có thể dùng để tham khảo khi xây dựng tiết học hoặc kế hoạch tự ôn tập.</p>
+    </div>
+
+    <div class="sport-grid" id="sportGrid">
+      <article class="card sport-card sport-item" data-sport-id="dien-kinh" data-category="ngoai-troi" aria-labelledby="sportTitleDienKinh">
+        <div class="sport-media sport-media--dien-kinh">
+          <svg viewBox="0 0 400 176" aria-hidden="true">
+            <path d="M-20 148 Q120 120 260 132 T420 108" fill="none" stroke="#0e7a3d" stroke-opacity="0.22" stroke-width="20"/>
+            <path d="M-20 148 Q120 120 260 132 T420 108" fill="none" stroke="#ffffff" stroke-opacity="0.7" stroke-width="2" stroke-dasharray="10 8"/>
+            <path d="M-20 122 Q120 94 260 106 T420 82" fill="none" stroke="#0e7a3d" stroke-opacity="0.16" stroke-width="14"/>
+            <circle cx="298" cy="54" r="24" fill="#a3e635" fill-opacity="0.45"/>
+            <g stroke="#0c2b18" stroke-linecap="round" stroke-linejoin="round" fill="none">
+              <circle cx="212" cy="48" r="10" fill="#0c2b18"/>
+              <path d="M206 60 L192 92" stroke-width="7"/>
+              <path d="M201 70 L226 64 L238 50" stroke-width="5.5" stroke="#0e7a3d"/>
+              <path d="M201 70 L178 78 L166 94" stroke-width="5.5" stroke="#0e7a3d"/>
+              <path d="M192 92 L222 104 L214 134" stroke-width="6.5"/>
+              <path d="M192 92 L166 112 L144 108" stroke-width="6.5"/>
+            </g>
+            <g stroke="#14934b" stroke-width="3" stroke-linecap="round" opacity="0.65">
+              <line x1="118" y1="74" x2="152" y2="74"/>
+              <line x1="106" y1="90" x2="146" y2="90"/>
+              <line x1="126" y1="106" x2="142" y2="106"/>
+            </g>
+            <line x1="302" y1="42" x2="302" y2="128" stroke="#0c2b18" stroke-width="3.5" stroke-linecap="round"/>
+            <path d="M302 44 H338 L328 56 L338 68 H302 Z" fill="#f4632e" stroke="#0c2b18" stroke-width="2" stroke-linejoin="round"/>
+          </svg>
+          <div class="sport-badges">
+            <span class="sport-badge">Ngoài trời</span>
+            <span class="sport-badge sport-badge--level-warn">Trung bình</span>
+          </div>
         </div>
-      </div>
-      <div class="card sport-card">
-        <div class="sport-emoji">⚽</div>
-        <div>
-          <h3>Bóng đá</h3>
-          <p>Dẫn bóng, chuyền bóng cơ bản, phối hợp nhóm và sơ đồ vị trí trên sân tập.</p>
-          <span class="chip blue">Có giáo án theo tuần</span>
+        <div class="sport-body">
+          <div class="sport-head-row">
+            <h3 id="sportTitleDienKinh">Điền kinh</h3>
+          </div>
+          <p class="sport-desc">Chạy cự ly ngắn, nâng cao đùi, bật xa tại chỗ và kỹ thuật tiếp đất an toàn.</p>
+          <div class="sport-benefits-label">Lợi ích nổi bật</div>
+          <ul class="sport-benefits">
+            <li>Tăng sức bền, tốc độ và sức khỏe tim mạch.</li>
+            <li>Cải thiện tư thế và khả năng giữ thăng bằng.</li>
+            <li>Rèn tính kỷ luật và kiên trì.</li>
+          </ul>
+          <div class="sport-card-foot">
+            <span class="chip ok">Có video mô phỏng</span>
+            <button type="button" class="sport-detail-btn" data-sport-open="dien-kinh" aria-haspopup="dialog" aria-controls="sportDetailModal">Xem chi tiết →</button>
+          </div>
         </div>
-      </div>
-      <div class="card sport-card">
-        <div class="sport-emoji">🏊</div>
-        <div>
-          <h3>Bơi lội</h3>
-          <p>Kỹ thuật thở nước, đạp chân ếch/sải và quy tắc an toàn dưới nước cho học sinh.</p>
-          <span class="chip orange">Kèm hướng dẫn an toàn</span>
+      </article>
+
+      <article class="card sport-card sport-item" data-sport-id="bong-da" data-category="ngoai-troi" aria-labelledby="sportTitleBongDa">
+        <div class="sport-media sport-media--bong-da">
+          <svg viewBox="0 0 400 176" aria-hidden="true">
+            <rect x="34" y="24" width="332" height="128" rx="14" fill="none" stroke="#1d6fe0" stroke-opacity="0.22" stroke-width="2.5"/>
+            <line x1="200" y1="24" x2="200" y2="152" stroke="#1d6fe0" stroke-opacity="0.22" stroke-width="2"/>
+            <circle cx="200" cy="88" r="34" fill="none" stroke="#1d6fe0" stroke-opacity="0.22" stroke-width="2"/>
+            <rect x="34" y="54" width="44" height="68" fill="none" stroke="#1d6fe0" stroke-opacity="0.18" stroke-width="2"/>
+            <rect x="322" y="54" width="44" height="68" fill="none" stroke="#1d6fe0" stroke-opacity="0.18" stroke-width="2"/>
+            <path d="M104 128 Q144 82 178 96" fill="none" stroke="#1d6fe0" stroke-opacity="0.45" stroke-width="2.5" stroke-dasharray="6 5" stroke-linecap="round"/>
+            <circle cx="104" cy="128" r="6" fill="#f4632e"/>
+            <circle cx="294" cy="52" r="10" fill="#a3e635" fill-opacity="0.6" stroke="#0c2b18" stroke-width="1.5"/>
+            <g transform="translate(200,88)">
+              <circle r="30" fill="#ffffff" stroke="#0c2b18" stroke-width="3"/>
+              <path d="M0 -13 L12 -4 L7 10 L-7 10 L-12 -4 Z" fill="#0c2b18"/>
+              <line x1="0" y1="-13" x2="0" y2="-29" stroke="#0c2b18" stroke-width="2.2"/>
+              <line x1="12" y1="-4" x2="27" y2="-10" stroke="#0c2b18" stroke-width="2.2"/>
+              <line x1="7" y1="10" x2="18" y2="24" stroke="#0c2b18" stroke-width="2.2"/>
+              <line x1="-7" y1="10" x2="-18" y2="24" stroke="#0c2b18" stroke-width="2.2"/>
+              <line x1="-12" y1="-4" x2="-27" y2="-10" stroke="#0c2b18" stroke-width="2.2"/>
+            </g>
+            <path d="M242 74 Q264 62 282 70" fill="none" stroke="#0e7a3d" stroke-width="2.5" stroke-linecap="round" opacity="0.55"/>
+          </svg>
+          <div class="sport-badges">
+            <span class="sport-badge">Ngoài trời</span>
+            <span class="sport-badge sport-badge--level-ok">Cơ bản</span>
+          </div>
         </div>
-      </div>
-      <div class="card sport-card">
-        <div class="sport-emoji">🤸</div>
-        <div>
-          <h3>Thể dục nhịp điệu & Thể lực</h3>
-          <p>Jumping Jacks, Squat, Lunge, chống đẩy và bài tập thả lỏng phục hồi cơ bắp.</p>
-          <span class="chip purple">Phù hợp tự tập tại nhà</span>
+        <div class="sport-body">
+          <div class="sport-head-row">
+            <h3 id="sportTitleBongDa">Bóng đá</h3>
+          </div>
+          <p class="sport-desc">Dẫn bóng, chuyền bóng cơ bản, phối hợp nhóm và sơ đồ vị trí trên sân tập.</p>
+          <div class="sport-benefits-label">Lợi ích nổi bật</div>
+          <ul class="sport-benefits">
+            <li>Phát triển thể lực toàn thân và phản xạ.</li>
+            <li>Rèn phối hợp đồng đội và giao tiếp.</li>
+            <li>Hình thành tinh thần thi đấu tích cực.</li>
+          </ul>
+          <div class="sport-card-foot">
+            <span class="chip blue">Có giáo án theo tuần</span>
+            <button type="button" class="sport-detail-btn" data-sport-open="bong-da" aria-haspopup="dialog" aria-controls="sportDetailModal">Xem chi tiết →</button>
+          </div>
         </div>
-      </div>
+      </article>
+
+      <article class="card sport-card sport-item" data-sport-id="boi-loi" data-category="duoi-nuoc" aria-labelledby="sportTitleBoiLoi">
+        <div class="sport-media sport-media--boi-loi">
+          <svg viewBox="0 0 400 176" aria-hidden="true">
+            <line x1="0" y1="62" x2="400" y2="62" stroke="#0ea5e9" stroke-opacity="0.16" stroke-width="2" stroke-dasharray="12 10"/>
+            <line x1="0" y1="144" x2="400" y2="144" stroke="#0ea5e9" stroke-opacity="0.22" stroke-width="2" stroke-dasharray="12 10"/>
+            <circle cx="316" cy="48" r="18" fill="#f5b301" fill-opacity="0.32"/>
+            <circle cx="152" cy="70" r="11" fill="#0c2b18"/>
+            <path d="M166 76 Q194 58 228 66 L262 76" fill="none" stroke="#0c2b18" stroke-width="6.5" stroke-linecap="round"/>
+            <path d="M180 74 Q198 46 230 56" fill="none" stroke="#0e7a3d" stroke-width="5.5" stroke-linecap="round"/>
+            <path d="M220 74 L244 90" fill="none" stroke="#0c2b18" stroke-width="5" stroke-linecap="round"/>
+            <circle cx="132" cy="54" r="3.5" fill="#0ea5e9"/>
+            <circle cx="122" cy="64" r="2.5" fill="#0ea5e9"/>
+            <circle cx="242" cy="44" r="3" fill="#0ea5e9" opacity="0.7"/>
+            <path d="M-10 92 Q25 76 60 92 T130 92 T200 92 T270 92 T340 92 T410 92" fill="none" stroke="#0ea5e9" stroke-width="4" stroke-linecap="round"/>
+            <path d="M-10 112 Q25 96 60 112 T130 112 T200 112 T270 112 T340 112 T410 112" fill="none" stroke="#1d6fe0" stroke-opacity="0.65" stroke-width="3.5" stroke-linecap="round"/>
+            <path d="M-10 132 Q25 116 60 132 T130 132 T200 132 T270 132 T340 132 T410 132" fill="none" stroke="#0e7a3d" stroke-opacity="0.3" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+          <div class="sport-badges">
+            <span class="sport-badge">Dưới nước</span>
+            <span class="sport-badge sport-badge--level-warn">Trung bình</span>
+          </div>
+        </div>
+        <div class="sport-body">
+          <div class="sport-head-row">
+            <h3 id="sportTitleBoiLoi">Bơi lội</h3>
+          </div>
+          <p class="sport-desc">Kỹ thuật thở nước, đạp chân ếch/sải và quy tắc an toàn dưới nước cho học sinh.</p>
+          <div class="sport-benefits-label">Lợi ích nổi bật</div>
+          <ul class="sport-benefits">
+            <li>Vận động toàn thân, tăng sức bền hô hấp.</li>
+            <li>Ít áp lực lên khớp, phù hợp nhiều thể trạng.</li>
+            <li>Trang bị kỹ năng an toàn dưới nước.</li>
+          </ul>
+          <div class="sport-card-foot">
+            <span class="chip orange">Kèm hướng dẫn an toàn</span>
+            <button type="button" class="sport-detail-btn" data-sport-open="boi-loi" aria-haspopup="dialog" aria-controls="sportDetailModal">Xem chi tiết →</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="card sport-card sport-item" data-sport-id="the-duc-nhip-dieu" data-category="trong-nha" aria-labelledby="sportTitleTheDucNhipDieu">
+        <div class="sport-media sport-media--the-duc-nhip-dieu">
+          <svg viewBox="0 0 400 176" aria-hidden="true">
+            <ellipse cx="200" cy="144" rx="112" ry="12" fill="#8b5cf6" fill-opacity="0.22"/>
+            <path d="M98 118 Q138 38 200 38 T302 118" fill="none" stroke="#8b5cf6" stroke-opacity="0.26" stroke-width="2.5" stroke-dasharray="7 6"/>
+            <circle cx="96" cy="54" r="14" fill="#a3e635" fill-opacity="0.45"/>
+            <g fill="#8b5cf6" opacity="0.55">
+              <rect x="292" y="84" width="6" height="26" rx="3"/>
+              <rect x="304" y="68" width="6" height="42" rx="3"/>
+              <rect x="316" y="78" width="6" height="32" rx="3"/>
+              <rect x="328" y="92" width="6" height="18" rx="3"/>
+            </g>
+            <g stroke="#0c2b18" stroke-linecap="round" stroke-linejoin="round" fill="none">
+              <circle cx="200" cy="48" r="10.5" fill="#0c2b18"/>
+              <line x1="200" y1="60" x2="200" y2="98" stroke-width="7"/>
+              <path d="M200 68 L176 48 L160 28" stroke-width="5.5" stroke="#8b5cf6"/>
+              <path d="M200 68 L224 48 L240 28" stroke-width="5.5" stroke="#8b5cf6"/>
+              <path d="M200 98 L180 120 L168 142" stroke-width="6.5"/>
+              <path d="M200 98 L220 120 L232 142" stroke-width="6.5"/>
+            </g>
+            <circle cx="200" cy="98" r="4" fill="#f4632e"/>
+            <g fill="#0e7a3d" opacity="0.6">
+              <circle cx="130" cy="90" r="4"/>
+              <circle cx="268" cy="54" r="4.5"/>
+            </g>
+          </svg>
+          <div class="sport-badges">
+            <span class="sport-badge">Trong nhà / Tự tập</span>
+            <span class="sport-badge sport-badge--level-ok">Cơ bản</span>
+          </div>
+        </div>
+        <div class="sport-body">
+          <div class="sport-head-row">
+            <h3 id="sportTitleTheDucNhipDieu">Thể dục nhịp điệu</h3>
+          </div>
+          <p class="sport-desc">Jumping Jacks, Squat, Lunge, chống đẩy và bài tập thả lỏng phục hồi cơ bắp.</p>
+          <div class="sport-benefits-label">Lợi ích nổi bật</div>
+          <ul class="sport-benefits">
+            <li>Tăng độ dẻo dai, thăng bằng và cảm nhận nhịp điệu.</li>
+            <li>Cải thiện tư thế, giảm căng thẳng.</li>
+            <li>Dễ duy trì tự tập tại nhà.</li>
+          </ul>
+          <div class="sport-card-foot">
+            <span class="chip purple">Phù hợp tự tập tại nhà</span>
+            <button type="button" class="sport-detail-btn" data-sport-open="the-duc-nhip-dieu" aria-haspopup="dialog" aria-controls="sportDetailModal">Xem chi tiết →</button>
+          </div>
+        </div>
+      </article>
     </div>
   </div>
 </section>
