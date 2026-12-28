@@ -8,6 +8,7 @@
 
 /* ---------- 1. Design Tokens ---------- */
 :root {
+  color-scheme: light;
   /* Brand & Accent */
   --green: #0e7a3d;
   --green-hi: #14934b;
