@@ -782,12 +782,343 @@
       }
     });
   }
+
+  /* ---------- A-03: Quản lý môn thể thao ---------- */
+  function initSportConfig() {
+    if (document.body.dataset.page !== "admin-sport-config") return;
+
+    const table = $("#sportManagementTable");
+    const form = $("#sportForm");
+
+    if (!table || !form) return;
+
+    const tbody = $("tbody", table);
+    const searchInput = $("#sportSearch");
+    const statusFilter = $("#sportStatusFilter");
+    const totalElement = $("#sportTotal");
+    const visibleElement = $("#sportVisibleCount");
+    const nameInput = $("#sportName");
+    const descriptionInput = $("#sportDescription");
+    const lessonsInput = $("#sportLessons");
+    const statusInput = $("#sportStatus");
+    const characterCount = $("#sportCharacterCount");
+    const formTitle = $("#sportFormTitle");
+
+    if (!tbody) return;
+
+    let selectedRow = null;
+
+    const getRows = () => Array.from(tbody.querySelectorAll("tr"));
+
+    const getRowStatus = (row) => {
+      const chip = $("td:nth-child(4) .chip", row);
+      return chip ? chip.textContent.trim() : "";
+    };
+
+    const getRowName = (row) => {
+      const cell = $(".sport-name", row);
+      return cell ? cell.textContent.trim() : "";
+    };
+
+    function updateCount() {
+      const rows = getRows();
+      const visibleRows = rows.filter((row) => !row.hidden);
+      const totalRows = rows.length;
+
+      if (totalElement) {
+        totalElement.textContent = `${totalRows} môn thể thao`;
+      }
+
+      if (visibleElement) {
+        visibleElement.textContent =
+          `Hiển thị ${visibleRows.length} / ${totalRows} môn thể thao`;
+      }
+    }
+
+    function filterSports() {
+      const keyword = searchInput.value.trim().toLocaleLowerCase("vi");
+      const selectedStatus = statusFilter.value;
+
+      getRows().forEach((row) => {
+        const name = getRowName(row).toLocaleLowerCase("vi");
+        const description = row.cells[1].textContent.toLocaleLowerCase("vi");
+        const status = getRowStatus(row);
+
+        const matchesKeyword =
+          name.includes(keyword) || description.includes(keyword);
+
+        const matchesStatus =
+          !selectedStatus || status === selectedStatus;
+
+        row.hidden = !(matchesKeyword && matchesStatus);
+      });
+
+      updateCount();
+    }
+
+    function resetForm() {
+      selectedRow = null;
+
+      nameInput.value = "";
+      descriptionInput.value = "";
+      lessonsInput.value = "";
+      statusInput.selectedIndex = 0;
+
+      const defaultIcon = form.querySelector(
+        'input[name="sportIcon"][value="ball"]'
+      );
+
+      if (defaultIcon) {
+        defaultIcon.checked = true;
+      }
+
+      formTitle.textContent = "Thêm môn thể thao";
+      characterCount.textContent = "0/160";
+    }
+
+    function updateRowStatus(row, status) {
+      const statusCell = row.cells[3];
+      const chip = statusCell.querySelector(".chip");
+      const name = getRowName(row);
+      const toggleButton = $('[data-action="toggle-sport"]', row);
+
+      chip.textContent = status;
+      chip.classList.remove("chip-ok", "chip-warn");
+      chip.classList.add(
+        status === "Đang hoạt động" ? "chip-ok" : "chip-warn"
+      );
+
+      toggleButton.setAttribute(
+        "aria-label",
+        `${status === "Đang hoạt động" ? "Ẩn" : "Hiện"} ${name}`
+      );
+
+      filterSports();
+    }
+
+    function createCell(text, className) {
+      const cell = document.createElement("td");
+      cell.textContent = text;
+
+      if (className) {
+        cell.className = className;
+      }
+
+      return cell;
+    }
+
+    function createActionButton(action, label, symbol) {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "icon-btn";
+      button.dataset.action = action;
+      button.setAttribute("aria-label", label);
+      button.textContent = symbol;
+      return button;
+    }
+
+    function createSportRow(data) {
+      const row = document.createElement("tr");
+      row.dataset.icon = data.icon;
+
+      const nameCell = createCell(data.name, "sport-name");
+      const descriptionCell = createCell(data.description);
+      const lessonsCell = createCell(data.lessons || "–");
+      const statusCell = document.createElement("td");
+
+      const chip = document.createElement("span");
+      chip.className =
+        data.status === "Đang hoạt động" ? "chip chip-ok" : "chip chip-warn";
+      chip.textContent = data.status;
+      statusCell.append(chip);
+
+      const actionsCell = document.createElement("td");
+      actionsCell.className = "sport-actions";
+
+      actionsCell.append(
+        createActionButton("edit-sport", `Sửa ${data.name}`, "✎"),
+        createActionButton(
+          "toggle-sport",
+          `${data.status === "Đang hoạt động" ? "Ẩn" : "Hiện"} ${data.name}`,
+          "◉"
+        )
+      );
+
+      row.append(
+        nameCell,
+        descriptionCell,
+        lessonsCell,
+        statusCell,
+        actionsCell
+      );
+
+      return row;
+    }
+
+    function loadSport(row) {
+      selectedRow = row;
+
+      nameInput.value = row.cells[0].textContent.trim();
+      descriptionInput.value = row.cells[1].textContent.trim();
+      lessonsInput.value =
+        row.cells[2].textContent.trim() === "–"
+          ? ""
+          : row.cells[2].textContent.trim();
+
+      statusInput.value = getRowStatus(row);
+
+      const icon = row.dataset.icon || "ball";
+      const iconInput = form.querySelector(
+        `input[name="sportIcon"][value="${icon}"]`
+      );
+
+      if (iconInput) iconInput.checked = true;
+
+      formTitle.textContent = "Chỉnh sửa môn thể thao";
+      characterCount.textContent = `${descriptionInput.value.length}/160`;
+
+      form.scrollIntoView({ behavior: "smooth", block: "center" });
+      nameInput.focus({ preventScroll: true });
+    }
+
+    searchInput.addEventListener("input", filterSports);
+    statusFilter.addEventListener("change", filterSports);
+
+    $('[data-action="filter-sports"]')?.addEventListener(
+      "click",
+      filterSports
+    );
+
+    $('[data-action="add-sport"]')?.addEventListener("click", () => {
+      resetForm();
+      form.scrollIntoView({ behavior: "smooth", block: "center" });
+      nameInput.focus({ preventScroll: true });
+    });
+
+    tbody.addEventListener("click", (event) => {
+      const button = event.target.closest("button[data-action]");
+      if (!button) return;
+
+      const row = button.closest("tr");
+      if (!row) return;
+
+      if (button.dataset.action === "edit-sport") {
+        loadSport(row);
+      }
+
+      if (button.dataset.action === "toggle-sport") {
+        const nextStatus =
+          getRowStatus(row) === "Đang hoạt động"
+            ? "Tạm ẩn"
+            : "Đang hoạt động";
+
+        updateRowStatus(row, nextStatus);
+
+        showToast(
+          `${getRowName(row)} đã chuyển sang trạng thái "${nextStatus}".`,
+          "success"
+        );
+      }
+    });
+
+    descriptionInput.addEventListener("input", () => {
+      characterCount.textContent =
+        `${descriptionInput.value.length}/160`;
+    });
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+
+      const name = nameInput.value.trim();
+      const description = descriptionInput.value.trim();
+      const lessons = lessonsInput.value.trim();
+
+      if (
+        !name ||
+        !description ||
+        lessons === "" ||
+        !Number.isInteger(Number(lessons)) ||
+        Number(lessons) < 0
+      ) {
+        showToast("Vui lòng nhập đầy đủ thông tin hợp lệ.", "error");
+        return;
+      }
+
+      const duplicate = getRows().some((row) => {
+        if (row === selectedRow) return false;
+
+        return getRowName(row).toLocaleLowerCase("vi") ===
+          name.toLocaleLowerCase("vi");
+      });
+
+      if (duplicate) {
+        showToast("Môn thể thao này đã tồn tại.", "error");
+        nameInput.focus();
+        return;
+      }
+
+      const iconInput = form.querySelector(
+        'input[name="sportIcon"]:checked'
+      );
+
+      const data = {
+        name,
+        description,
+        lessons: String(Number(lessons)),
+        status: statusInput.value,
+        icon: iconInput ? iconInput.value : "ball"
+      };
+
+      if (selectedRow) {
+        selectedRow.cells[0].textContent = data.name;
+        selectedRow.cells[1].textContent = data.description;
+        selectedRow.cells[2].textContent = data.lessons;
+        selectedRow.dataset.icon = data.icon;
+
+        updateRowStatus(selectedRow, data.status);
+        selectedRow.cells[4].querySelector(
+          '[data-action="edit-sport"]'
+        ).setAttribute("aria-label", `Sửa ${data.name}`);
+
+        selectedRow.cells[4].querySelector(
+          '[data-action="toggle-sport"]'
+        ).setAttribute(
+          "aria-label",
+          `${data.status === "Đang hoạt động" ? "Ẩn" : "Hiện"} ${data.name}`
+        );
+
+        showToast("Đã cập nhật môn thể thao.", "success");
+      } else {
+        tbody.append(createSportRow(data));
+        showToast("Đã thêm môn thể thao mới.", "success");
+      }
+
+      resetForm();
+      filterSports();
+    });
+
+    form.addEventListener("reset", (event) => {
+      event.preventDefault();
+      resetForm();
+      showToast("Đã hủy thao tác.", "info");
+    });
+
+    $('[data-action="view-all-sports"]')?.addEventListener("click", () => {
+      showToast(
+        "Bản xem trước hiện có 7 môn theo thiết kế. Dữ liệu các môn còn lại chưa được cung cấp.",
+        "info"
+      );
+    });
+
+    filterSports();
+  }
   /* ---------- Khởi chạy ---------- */
   function boot() {
     initSidebar();
     initPendingLinks();
     initSearch();
     initUserManagement();
+    initSportConfig();
     initStateControls();
     initGrowthTooltip();
     initDonutTooltip();
