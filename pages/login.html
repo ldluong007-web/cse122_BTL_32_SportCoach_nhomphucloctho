@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="SportCoach SH-02 — Đăng nhập hệ thống Giáo dục Thể chất.">
+  <title>SportCoach — Đăng nhập (SH-02)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Bungee&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body data-page="login">
+  <a class="skip-link" href="#loginCard">Bỏ qua điều hướng và đi đến biểu mẫu đăng nhập</a>
+
+  <div class="auth-shell">
+    <!-- Panel thương hiệu bên trái (theo ui-shared-01.svg) -->
+    <aside class="auth-left" aria-label="Giới thiệu SportCoach">
+      <div class="auth-brand-group">
+        <a class="auth-brand" href="index.html" data-pending-page="Trang chủ (SH-01)" aria-disabled="true" title="Trang index.html chưa triển khai">
+          <span class="auth-brand-mark" aria-hidden="true">SC</span>
+          <span>
+            <span class="auth-brand-title">SportCoach</span>
+            <span class="auth-brand-sub">Giáo dục thể chất</span>
+          </span>
+        </a>
+      </div>
+
+      <div class="auth-hero">
+        <h1>Học thể chất,<br><span class="auth-hl">tiến bộ mỗi ngày.</span></h1>
+        <p class="auth-lead">
+          Giáo án, bài học và tiến độ tập luyện được đồng bộ cho mọi vai trò.
+        </p>
+
+        <ul class="auth-perks">
+          <li class="auth-perk">
+            <span class="auth-perk-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12"/>
+              </svg>
+            </span>
+            <span>Lộ trình cá nhân hóa theo tuần</span>
+          </li>
+          <li class="auth-perk">
+            <span class="auth-perk-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12"/>
+              </svg>
+            </span>
+            <span>Theo dõi tiến độ và đánh giá kỹ năng</span>
+          </li>
+          <li class="auth-perk">
+            <span class="auth-perk-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12"/>
+              </svg>
+            </span>
+            <span>Kết nối học sinh với giáo viên bộ môn</span>
+          </li>
+        </ul>
+
+        <div class="auth-stats" aria-label="Số liệu giới thiệu minh họa">
+          <div class="auth-stat">
+            <strong>12</strong>
+            <span>môn thể thao</span>
+          </div>
+          <div class="auth-stat">
+            <strong>240+</strong>
+            <span>bài học</span>
+          </div>
+          <div class="auth-stat">
+            <strong>1.2k</strong>
+            <span>học sinh</span>
+          </div>
+        </div>
+      </div>
+
+      <a class="auth-back" href="index.html" data-pending-page="Trang chủ (SH-01)" aria-disabled="true" title="Trang index.html chưa triển khai">
+        ← Quay lại Trang chủ
+      </a>
+    </aside>
+
+    <!-- Panel biểu mẫu đăng nhập bên phải -->
+    <div class="auth-right">
+      <div class="auth-topbar">
+        <span>Chưa có tài khoản?</span>
+        <a class="auth-link" href="register.html" data-pending-page="Đăng ký (SH-03)" aria-disabled="true" title="Trang register.html chưa triển khai">
+          Đăng ký ngay
+        </a>
+      </div>
+
+      <main class="auth-card" id="loginCard" tabindex="-1">
+        <nav class="auth-tabs" aria-label="Chuyển đổi đăng nhập và đăng ký">
+          <a class="auth-tab active" href="login.html" aria-current="page">Đăng nhập</a>
+          <a class="auth-tab" href="register.html" data-pending-page="Đăng ký (SH-03)" aria-disabled="true" title="Trang register.html chưa triển khai">Tạo tài khoản</a>
+        </nav>
+
+        <span class="auth-kicker">Đăng nhập</span>
+        <h2 class="auth-title">Chào mừng trở lại</h2>
+        <p class="auth-subtitle">Đăng nhập để tiếp tục theo dõi giáo án và bài học.</p>
+
+        <form class="auth-form" id="loginForm" novalidate>
+          <div class="auth-field" id="loginEmailField">
+            <label class="auth-label" for="loginEmail">Email *</label>
+            <div class="auth-input-wrap">
+              <svg class="auth-input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="5" width="18" height="14" rx="2.5"/>
+                <polyline points="3 7 12 13 21 7"/>
+              </svg>
+              <input
+                class="auth-input has-icon"
+                id="loginEmail"
+                name="email"
+                type="email"
+                autocomplete="email"
+                placeholder="minhanh@school.edu.vn"
+                aria-describedby="loginEmailErr"
+                required
+              >
+            </div>
+            <span class="auth-error" id="loginEmailErr" role="alert">Vui lòng nhập địa chỉ email hợp lệ.</span>
+          </div>
+
+          <div class="auth-field" id="loginPassField">
+            <div class="auth-label-row">
+              <label class="auth-label" for="loginPassword">Mật khẩu *</label>
+              <a class="auth-link" href="forgot-password.html" data-pending-page="Quên mật khẩu (SH-04)" aria-disabled="true" title="Trang forgot-password.html chưa triển khai" style="font-size:11.5px">
+                Quên mật khẩu?
+              </a>
+            </div>
+            <div class="auth-input-wrap">
+              <svg class="auth-input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="5" y="11" width="14" height="10" rx="2"/>
+                <path d="M8 11V7.5a4 4 0 0 1 8 0V11"/>
+              </svg>
+              <input
+                class="auth-input has-icon has-toggle"
+                id="loginPassword"
+                name="password"
+                type="password"
+                autocomplete="current-password"
+                placeholder="Nhập mật khẩu (tối thiểu 6 ký tự)"
+                aria-describedby="loginPassErr"
+                required
+              >
+              <button
+                type="button"
+                class="auth-pw-toggle"
+                id="loginPwToggle"
+                aria-label="Hiện mật khẩu"
+                aria-pressed="false"
+                aria-controls="loginPassword"
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M2 12s3.8-6.5 10-6.5S22 12 22 12s-3.8 6.5-10 6.5S2 12 2 12z"/>
+                  <circle cx="12" cy="12" r="2.8"/>
+                </svg>
+              </button>
+            </div>
+            <span class="auth-error" id="loginPassErr" role="alert">Mật khẩu phải có ít nhất 6 ký tự.</span>
+          </div>
+
+          <label class="auth-check" for="rememberLogin">
+            <input id="rememberLogin" name="remember" type="checkbox">
+            <span>Ghi nhớ đăng nhập</span>
+          </label>
+
+          <div class="auth-status-box warn is-hidden" id="loginStatusBox" role="status" aria-live="polite">
+            <span class="auth-status-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="9"/>
+                <line x1="12" y1="8" x2="12" y2="12"/>
+                <circle cx="12" cy="16" r="0.6" fill="currentColor"/>
+              </svg>
+            </span>
+            <div>
+              <strong id="loginStatusTitle">Chưa thể xác thực tài khoản</strong>
+              <p id="loginStatusDesc">Hệ thống chưa kết nối máy chủ xác thực (sẽ tích hợp qua API ở giai đoạn tiếp theo).</p>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary auth-submit" id="loginSubmitBtn">
+            Đăng nhập →
+          </button>
+        </form>
+
+        <div class="auth-footer">
+          Chưa có tài khoản?
+          <a class="auth-link" href="register.html" data-pending-page="Đăng ký (SH-03)" aria-disabled="true" title="Trang register.html chưa triển khai">
+            Đăng ký ngay
+          </a>
+        </div>
+
+        <div class="auth-callout">
+          <span class="auth-callout-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3l7 3v5c0 4.5-3 7.8-7 9.5-4-1.7-7-5-7-9.5V6z"/>
+              <polyline points="9.5 12 11.3 13.8 14.8 10.2"/>
+            </svg>
+          </span>
+          <div>
+            <strong>Đăng nhập an toàn</strong>
+            <span>Mật khẩu không được lưu trên trình duyệt; dữ liệu đồng bộ khi kết nối tài khoản nhà trường.</span>
+          </div>
+        </div>
+      </main>
+
+      <footer class="auth-legal">
+        © 2026 SportCoach ·
+        <a class="auth-link-muted" href="index.html" data-pending-page="Điều khoản sử dụng" aria-disabled="true">Điều khoản</a> ·
+        <a class="auth-link-muted" href="index.html" data-pending-page="Chính sách bảo mật" aria-disabled="true">Bảo mật</a>
+      </footer>
+    </div>
+  </div>
+
+  <div class="toast-region" id="toastRegion" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="../js/main.js"></script>
+</body>
+</html>
