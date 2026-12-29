@@ -410,7 +410,7 @@ function gradePanelHTML(s,dupInfo){
 function gradeBotHTML(s,allSubs){
  const a=analyzeSubmission(s,allSubs);
  const msgs=ensureBotThread(s,a);
- return '<div class="bot-head"><div class="bot-av">🤖</div><div><b style="font-size:14px;color:var(--pine);display:block">Trợ lý AI hỗ trợ chấm điểm</b><span style="font-size:11.5px;color:var(--mut)">Phân tích bài của '+esc(s.student)+'</span></div></div>'
+ return '<div class="bot-head"><div class="bot-av">🤖</div><div style="flex:1;min-width:0"><b style="font-size:14px;color:var(--pine);display:block">Trợ lý AI hỗ trợ chấm điểm</b><span style="font-size:11.5px;color:var(--mut)">Phân tích bài của '+esc(s.student)+'</span></div></div>'
  +'<div class="bot-summary">'
  +'<span class="bot-rep-pill">🔁 Thực hiện trong video: ~'+a.reps+' lần ('+a.dur+'s)</span>'
  +'<div style="font-weight:800;font-size:11.5px;color:var(--orange-deep)">Các điểm chưa tốt còn mắc phải:</div>'

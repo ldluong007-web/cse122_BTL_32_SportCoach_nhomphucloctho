@@ -7,9 +7,11 @@ import json
 import os
 import re
 from typing import Any
+import urllib.error
+import urllib.request
 
 from dotenv import load_dotenv
-from fastapi import FastAPI, File, Form, HTTPException, Query, UploadFile
+from fastapi import FastAPI, File, Form, Header, HTTPException, Query, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 from minio import Minio
 from minio.error import S3Error
@@ -444,3 +446,80 @@ def run_retention_cleanup(
         "deleted_count": len(expired),
         "items": expired,
     }
+
+
+class AIChatRequest(BaseModel):
+    message: str = Field(..., min_length=1, max_length=4000)
+    system: str = Field(default="Bạn là trợ lý giáo dục thể chất SportCoach, trả lời ngắn gọn bằng tiếng Việt.")
+    history: list[dict[str, str]] = Field(default_factory=list)
+    provider: str | None = None
+    model: str | None = None
+
+
+@app.post("/api/ai/chat")
+def ai_chat(req: AIChatRequest) -> dict[str, Any]:
+    """Proxy chatbot requests using the Admin-configured server-side API key from .env."""
+    provider = (req.provider or os.getenv("AI_PROVIDER", "gemini")).strip().lower()
+    gemini_key = os.getenv("GEMINI_API_KEY", "").strip()
+    openai_key = os.getenv("OPENAI_API_KEY", "").strip()
+
+    if provider == "gemini" and gemini_key:
+        model = (req.model or os.getenv("GEMINI_MODEL", "gemini-2.5-flash")).strip()
+        contents = []
+        for h in req.history[-8:]:
+            role = "model" if h.get("role") == "assistant" else "user"
+            txt = (h.get("text") or "").strip()
+            if txt:
+                contents.append({"role": role, "parts": [{"text": txt}]})
+        contents.append({"role": "user", "parts": [{"text": req.message}]})
+        payload = {
+            "systemInstruction": {"parts": [{"text": req.system}]},
+            "contents": contents,
+            "generationConfig": {"temperature": 0.6, "maxOutputTokens": 600},
+        }
+        endpoints = [
+            f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={gemini_key}",
+            f"https://aiplatform.googleapis.com/v1/publishers/google/models/{model}:generateContent?key={gemini_key}",
+        ]
+        last_exc: Exception | None = None
+        for url in endpoints:
+            http_req = urllib.request.Request(
+                url,
+                data=json.dumps(payload).encode("utf-8"),
+                headers={"Content-Type": "application/json"},
+                method="POST",
+            )
+            try:
+                with urllib.request.urlopen(http_req, timeout=25) as resp:
+                    data = json.loads(resp.read().decode("utf-8"))
+                reply = data["candidates"][0]["content"]["parts"][0]["text"].strip()
+                return {"reply": reply, "provider": "gemini", "model": model}
+            except Exception as exc:
+                last_exc = exc
+        raise HTTPException(status_code=502, detail=f"Gemini API error: {last_exc}") from last_exc
+
+    if openai_key:
+        base_url = os.getenv("OPENAI_BASE_URL", "https://api.openai.com/v1").rstrip("/")
+        model = (req.model or os.getenv("OPENAI_MODEL", "gpt-4o-mini")).strip()
+        messages = [{"role": "system", "content": req.system}]
+        for h in req.history[-8:]:
+            role = "assistant" if h.get("role") == "assistant" else "user"
+            txt = (h.get("text") or "").strip()
+            if txt:
+                messages.append({"role": role, "content": txt})
+        messages.append({"role": "user", "content": req.message})
+        http_req = urllib.request.Request(
+            f"{base_url}/chat/completions",
+            data=json.dumps({"model": model, "messages": messages, "temperature": 0.6, "max_tokens": 600}).encode("utf-8"),
+            headers={"Content-Type": "application/json", "Authorization": f"Bearer {openai_key}"},
+            method="POST",
+        )
+        try:
+            with urllib.request.urlopen(http_req, timeout=25) as resp:
+                data = json.loads(resp.read().decode("utf-8"))
+            reply = data["choices"][0]["message"]["content"].strip()
+            return {"reply": reply, "provider": "openai", "model": model}
+        except Exception as exc:
+            raise HTTPException(status_code=502, detail=f"OpenAI API error: {exc}") from exc
+
+    raise HTTPException(status_code=503, detail="Chưa cấu hình GEMINI_API_KEY hoặc OPENAI_API_KEY trên server.")
