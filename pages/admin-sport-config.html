@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="SportCoach A-03 — Quản lý và cấu hình danh mục môn thể thao (dữ liệu minh họa).">
+  <title>SportCoach — Quản lý môn thể thao (A-03)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Bungee&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body data-page="admin-sport-config">
+  <a class="skip-link" href="#mainContent">Bỏ qua điều hướng và đi đến nội dung chính</a>
+
+  <div class="app-shell">
+    <div class="side-scrim" id="sideScrim" aria-hidden="true"></div>
+
+    <!-- SIDEBAR QUẢN TRỊ VIÊN -->
+    <aside class="sidebar" id="sidebar" aria-label="Điều hướng quản trị viên">
+      <div class="sidebar-brand">
+        <span class="brand-tile" aria-hidden="true">SC</span>
+        <span class="brand-name">SportCoach</span>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Menu chính">
+        <div class="nav-section-label">Quản trị viên</div>
+
+        <a class="nav-link" href="admin-dashboard.html">
+          <span>Tổng quan</span>
+        </a>
+
+        <a class="nav-link" href="admin-user-management.html">
+          <span>Quản lý tài khoản</span>
+        </a>
+
+        <a class="nav-link active" href="admin-sport-config.html" aria-current="page">
+          <span>Quản lý môn thể thao</span>
+        </a>
+
+        <a class="nav-link" href="settings.html" data-pending-page="Cài đặt (SH-06)" aria-disabled="true">
+          <span>Cài đặt</span>
+          <span class="nav-tag-soon">Chưa có</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-divider" aria-hidden="true"></div>
+
+      <section class="sidebar-status-card" aria-label="Trạng thái vận hành minh họa">
+        <div class="sidebar-status-head">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span>Hệ thống ổn định</span>
+        </div>
+        <p>
+          <strong>99,98% thời gian hoạt động</strong> trong 30 ngày gần nhất.<br>
+          Bảo trì định kỳ 20:00 CN.<br>
+          <span style="opacity:0.7;font-size:9.5px">(Số liệu minh họa)</span>
+        </p>
+      </section>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-user">
+          <span class="avatar" aria-hidden="true">TT</span>
+          <div class="sidebar-user-meta">
+            <strong>Thu Trang</strong>
+            <span>Quản trị viên (minh họa)</span>
+          </div>
+          <button type="button" class="icon-btn-dark" data-action="logout-notice" aria-label="Đăng xuất (chưa kết nối xác thực)" title="Đăng xuất">
+            <span aria-hidden="true">↪</span>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- KHU VỰC CHÍNH -->
+    <div class="main-wrap">
+      <header class="topbar">
+        <button type="button" class="menu-toggle" id="menuToggle" aria-label="Mở menu điều hướng" aria-controls="sidebar" aria-expanded="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7"/>
+            <line x1="4" y1="12" x2="20" y2="12"/>
+            <line x1="4" y1="17" x2="20" y2="17"/>
+          </svg>
+        </button>
+
+        <div class="topbar-search" role="search">
+          <label for="accountGlobalSearch" class="sr-only">Tìm tài khoản, môn thể thao</label>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="6.5"/>
+            <line x1="16" y1="16" x2="20.5" y2="20.5"/>
+          </svg>
+          <input id="accountGlobalSearch" type="search" placeholder="Tìm tài khoản, môn thể thao..." autocomplete="off">
+        </div>
+
+        <div class="topbar-spacer"></div>
+
+        <div class="topbar-actions">
+          <button type="button" class="notify-btn" data-pending-page="Thông báo (SH-07)" aria-label="Thông báo (chưa triển khai)" title="Thông báo (chưa triển khai)">
+            <span aria-hidden="true">♧</span>
+            <span class="notify-dot" aria-hidden="true"></span>
+          </button>
+
+          <span class="topbar-divider" aria-hidden="true"></span>
+
+          <div class="topbar-user">
+            <span class="avatar avatar-online" aria-hidden="true">TT</span>
+            <span class="topbar-user-name">Thu Trang</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- NỘI DUNG A-03 -->
+      <main class="page-content sport-config-content" id="mainContent" tabindex="-1">
+  <!-- TIÊU ĐỀ TRANG -->
+  <div class="page-header">
+    <div>
+      <h1>Quản lý môn thể thao</h1>
+      <p class="page-subtitle">
+        <span class="demo-badge">Dữ liệu minh họa</span>
+        <span>Cập nhật danh mục môn, mô tả và số bài học.</span>
+      </p>
+    </div>
+
+    <button type="button" class="btn btn-primary" data-action="add-sport">
+      + Thêm môn thể thao
+    </button>
+  </div>
+
+  <!-- BỘ LỌC MÔN THỂ THAO -->
+  <section class="card sport-filter-card" aria-label="Bộ lọc môn thể thao">
+    <div class="sport-filter">
+      <label class="sr-only" for="sportSearch">Tìm môn thể thao</label>
+      <input
+        id="sportSearch"
+        type="search"
+        placeholder="Tìm môn thể thao..."
+        autocomplete="off"
+      >
+
+      <label class="sr-only" for="sportStatusFilter">Lọc theo trạng thái</label>
+      <select id="sportStatusFilter">
+        <option value="">Mọi trạng thái</option>
+        <option value="Đang hoạt động">Đang hoạt động</option>
+        <option value="Tạm ẩn">Tạm ẩn</option>
+      </select>
+
+      <button type="button" class="btn btn-primary" data-action="filter-sports">
+        Lọc
+      </button>
+    </div>
+
+    <div class="sport-filter-total" id="sportTotal">7 môn thể thao</div>
+  </section>
+
+  <!-- DANH SÁCH MÔN THỂ THAO -->
+  <section class="card sport-table-card" aria-label="Danh sách môn thể thao">
+    <div class="table-scroll">
+      <table
+        class="data-table"
+        id="sportManagementTable"
+        aria-label="Bảng quản lý môn thể thao"
+      >
+        <thead>
+          <tr>
+            <th scope="col">TÊN MÔN</th>
+            <th scope="col">MÔ TẢ</th>
+            <th scope="col">SỐ BÀI HỌC</th>
+            <th scope="col">TRẠNG THÁI</th>
+            <th scope="col">THAO TÁC</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr>
+            <td class="sport-name">Bóng đá</td>
+            <td>Kỹ thuật chuyền, sút, chiến thuật</td>
+            <td>12</td>
+            <td><span class="chip chip-ok">Đang hoạt động</span></td>
+            <td class="sport-actions">
+              <button type="button" class="icon-btn" aria-label="Sửa Bóng đá" data-action="edit-sport">✎</button>
+              <button type="button" class="icon-btn" aria-label="Ẩn Bóng đá" data-action="toggle-sport">◉</button>
+            </td>
+          </tr>
+
+          <tr>
+            <td class="sport-name">Bóng chuyền</td>
+            <td>Đệm bóng, chuyền hai, phát bóng</td>
+            <td>8</td>
+            <td><span class="chip chip-ok">Đang hoạt động</span></td>
+            <td class="sport-actions">
+              <button type="button" class="icon-btn" aria-label="Sửa Bóng chuyền" data-action="edit-sport">✎</button>
+              <button type="button" class="icon-btn" aria-label="Ẩn Bóng chuyền" data-action="toggle-sport">◉</button>
+            </td>
+          </tr>
+
+          <tr>
+            <td class="sport-name">Cầu lông</td>
+            <td>Cầm vợt, di chuyển, đập cầu</td>
+            <td>8</td>
+            <td><span class="chip chip-ok">Đang hoạt động</span></td>
+            <td class="sport-actions">
+              <button type="button" class="icon-btn" aria-label="Sửa Cầu lông" data-action="edit-sport">✎</button>
+              <button type="button" class="icon-btn" aria-label="Ẩn Cầu lông" data-action="toggle-sport">◉</button>
+            </td>
+          </tr>
+
+          <tr>
+            <td class="sport-name">Bóng rổ</td>
+            <td>Dẫn bóng, ném rổ, phối hợp</td>
+            <td>7</td>
+            <td><span class="chip chip-ok">Đang hoạt động</span></td>
+            <td class="sport-actions">
+              <button type="button" class="icon-btn" aria-label="Sửa Bóng rổ" data-action="edit-sport">✎</button>
+              <button type="button" class="icon-btn" aria-label="Ẩn Bóng rổ" data-action="toggle-sport">◉</button>
+            </td>
+          </tr>
+
+          <tr>
+            <td class="sport-name">Điền kinh</td>
+            <td>Chạy bền, nước rút, nhảy xa</td>
+            <td>9</td>
+            <td><span class="chip chip-ok">Đang hoạt động</span></td>
+            <td class="sport-actions">
+              <button type="button" class="icon-btn" aria-label="Sửa Điền kinh" data-action="edit-sport">✎</button>
+              <button type="button" class="icon-btn" aria-label="Ẩn Điền kinh" data-action="toggle-sport">◉</button>
+            </td>
+          </tr>
+
+          <tr>
+            <td class="sport-name">Bơi lội</td>
+            <td>Bơi ếch, bơi sải, kỹ thuật thở</td>
+            <td>10</td>
+            <td><span class="chip chip-ok">Đang hoạt động</span></td>
+            <td class="sport-actions">
+              <button type="button" class="icon-btn" aria-label="Sửa Bơi lội" data-action="edit-sport">✎</button>
+              <button type="button" class="icon-btn" aria-label="Ẩn Bơi lội" data-action="toggle-sport">◉</button>
+            </td>
+          </tr>
+
+          <tr>
+            <td class="sport-name">Bóng bàn</td>
+            <td>Phát bóng, giật bóng, chiến thuật</td>
+            <td>–</td>
+            <td><span class="chip chip-warn">Tạm ẩn</span></td>
+            <td class="sport-actions">
+              <button type="button" class="icon-btn" aria-label="Sửa Bóng bàn" data-action="edit-sport">✎</button>
+              <button type="button" class="icon-btn" aria-label="Hiện Bóng bàn" data-action="toggle-sport">◉</button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="sport-pagination">
+      <span id="sportVisibleCount">Hiển thị 7 / 7 môn thể thao</span>
+      <button type="button" class="sport-view-all" data-action="view-all-sports">
+        Xem tất cả →
+      </button>
+    </div>
+  </section>
+
+  <!-- BIỂU MẪU THÊM / CHỈNH SỬA MÔN THỂ THAO -->
+  <aside class="card sport-edit-card" aria-labelledby="sportFormTitle">
+    <div class="card-head">
+      <div>
+        <h2 class="card-title" id="sportFormTitle">Thêm môn thể thao</h2>
+        <p class="card-sub">Nhập thông tin môn và chọn biểu tượng.</p>
+      </div>
+    </div>
+
+    <form id="sportForm">
+      <div class="form-group">
+        <label for="sportName">TÊN MÔN</label>
+        <input
+          id="sportName"
+          name="sportName"
+          type="text"
+          placeholder="Nhập tên môn thể thao"
+          maxlength="80"
+          required
+        >
+      </div>
+
+      <div class="form-group">
+        <label for="sportDescription">MÔ TẢ</label>
+        <textarea
+          id="sportDescription"
+          name="description"
+          placeholder="Nhập mô tả môn thể thao"
+          maxlength="160"
+          required
+        ></textarea>
+        <div class="sport-character-count" id="sportCharacterCount">0/160</div>
+      </div>
+
+      <div class="form-group">
+        <label for="sportLessons">SỐ BÀI HỌC</label>
+        <input
+          id="sportLessons"
+          name="lessons"
+          type="number"
+          min="0"
+          step="1"
+          placeholder="Nhập số bài học"
+          required
+        >
+      </div>
+
+      <div class="form-group">
+        <label for="sportStatus">TRẠNG THÁI</label>
+        <select id="sportStatus" name="status">
+          <option value="Đang hoạt động">Đang hoạt động</option>
+          <option value="Tạm ẩn">Tạm ẩn</option>
+        </select>
+      </div>
+
+      <fieldset class="sport-icon-field">
+        <legend>BIỂU TƯỢNG</legend>
+
+        <div class="sport-icon-options">
+          <label class="sport-icon-option">
+            <input type="radio" name="sportIcon" value="ball" checked>
+            <span title="Bóng" aria-hidden="true">⚽</span>
+            <span class="sr-only">Bóng</span>
+          </label>
+
+          <label class="sport-icon-option">
+            <input type="radio" name="sportIcon" value="racket">
+            <span title="Vợt" aria-hidden="true">🏸</span>
+            <span class="sr-only">Vợt</span>
+          </label>
+
+          <label class="sport-icon-option">
+            <input type="radio" name="sportIcon" value="water">
+            <span title="Nước" aria-hidden="true">🌊</span>
+            <span class="sr-only">Nước</span>
+          </label>
+
+          <label class="sport-icon-option">
+            <input type="radio" name="sportIcon" value="flag">
+            <span title="Cờ" aria-hidden="true">🏁</span>
+            <span class="sr-only">Cờ</span>
+          </label>
+        </div>
+      </fieldset>
+
+      <div class="sport-form-actions">
+        <button type="submit" class="btn btn-primary">
+          Lưu môn thể thao
+        </button>
+        <button type="reset" class="btn btn-outline">
+          Hủy
+        </button>
+      </div>
+
+      <p class="sport-form-note">
+        Môn thể thao sẽ hiển thị theo trạng thái đã chọn sau khi lưu.
+      </p>
+    </form>
+  </aside>
+</main>
+
+      <footer class="demo-footer">
+        <span>SportCoach · Màn hình A-03 · Toàn bộ môn thể thao và số liệu là dữ liệu minh họa.</span>
+      </footer>
+    </div>
+  </div>
+
+  <div class="toast-region" id="toastRegion" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="../js/main.js"></script>
+</body>
+</html>
