@@ -183,7 +183,7 @@ const actions={
   offerUndo('Đã xóa câu hỏi.',()=>{db.questions.splice(Math.min(idx,db.questions.length),0,removed);refresh();});
  },
  'sup-tab'(el){ui.sup.tab=el.dataset.tab;refresh();sTick();},
- 'sup-sel'(el){ui.sup.sel=el.dataset.id;refresh();sTick();},
+ 'sup-sel'(el){ui.sup.sel=el.dataset.id;ui.sup.tab='review';refresh();sTick();},
  'coach-ask'(el){
   const s=db.submissions.find(x=>x.id===el.dataset.id);if(!s)return;
   sendCoachBotMsg(s,el.dataset.q||'');
@@ -349,6 +349,51 @@ const actions={
  'ctx-bot-ask'(el){
   const r=route();const key=r.page+'/'+r.sub;const q=el.dataset.q||'';if(!q)return;
   sendCtxBotMsg(key,q);
+ },
+ 'p3d-angles'(el){
+  const reg=pose3dRegistry[el.dataset.id];if(!reg)return;
+  const on=reg.toggleAngles();
+  el.classList.toggle('active',on);
+  sTick();
+ },
+ 'p3d-cam'(el){
+  const reg=pose3dRegistry[el.dataset.id];if(!reg)return;
+  reg.setView(el.dataset.view||'front');
+  const grp=el.parentElement;
+  if(grp)grp.querySelectorAll('.ma-cam-btn').forEach(b=>b.classList.toggle('active',b===el));
+  sTick();
+ },
+ 'p3d-layer'(el){
+  const reg=pose3dRegistry[el.dataset.id];if(!reg)return;
+  reg.setLayer(el.dataset.layer||'muscle');
+  const bar=el.parentElement;
+  if(bar)bar.querySelectorAll('.ma-layer-btn').forEach(b=>b.classList.toggle('active',b===el));
+  sTick();
+ },
+ 'p3d-seek'(el){
+  const reg=pose3dRegistry[el.dataset.id];if(!reg)return;
+  reg.seekTo(+el.dataset.time||0,el.dataset.joint||'');
+  sTick();
+ },
+ 'p3d-next-err'(el){
+  const s=db.submissions.find(x=>x.id===el.dataset.id);if(!s||!s.annotations3D||!s.annotations3D.length){toast('Chưa có lỗi nào được ghim trên 3D.');return;}
+  const reg=pose3dRegistry[s.id];if(!reg)return;
+  const cur=reg.getCurrentTime();
+  const sorted=s.annotations3D.slice().sort((a,b)=>a.time-b.time);
+  const next=sorted.find(p=>p.time>cur+0.15)||sorted[0];
+  reg.seekTo(next.time,next.joint);
+  toast('⏭️ '+next.time.toFixed(1)+'s · '+next.label);
+  sPop();
+ },
+ 'p3d-del-pin'(el){
+  const s=db.submissions.find(x=>x.id===el.dataset.id);if(!s||!Array.isArray(s.annotations3D))return;
+  s.annotations3D=s.annotations3D.filter(p=>p.id!==el.dataset.pin);
+  persist();sTick();toast('🗑️ Đã xoá ghim 3D.');refresh();
+ },
+ 'p3d-analyze'(el){
+  const s=db.submissions.find(x=>x.id===el.dataset.id);if(!s)return;
+  const vEl=$('#gradeSubVideo')||$('#supSubVideo');
+  runRealMediaPipePose(s,vEl);
  }
 };
 function readRubricFromDOM(){const sc={};$$('#gradePanel input[data-input="rubric"]').forEach(r=>sc[r.dataset.k]=+r.value);return sc;}
@@ -537,6 +582,7 @@ const forms={
    localDataUrl,
    studentNote:f.note.value.trim()
   });
+  ui.sup.sel=subId;ui.sup.tab='review';
   persist();sOk();
   logWebActivity('Nộp video kiểm tra',(v?v.title:'Bài tập')+' ('+fileName+')','#/'+'student/supervision');
   toast(minioMeta&&minioMeta.isDuplicate?'⚠️ Đã nộp lên MinIO (phát hiện trùng video với bài trước).':'🎬 Đã nộp video «'+(v?v.title:'bài tập')+'»'+(minioMeta?' lên MinIO!':' — giáo viên sẽ chấm sớm!'));
@@ -677,6 +723,18 @@ const forms={
   sendLiveChat(q);
   f.reset();
   sTick();
+ },
+ 'p3d-add-pin'(f){
+  const s=db.submissions.find(x=>x.id===f.dataset.id);if(!s)return;
+  const txt=(f.text.value||'').trim();
+  if(!txt){toast('⚠️ Vui lòng nhập chỉ dẫn sửa lỗi.');if(f.text)f.text.focus();return;}
+  const reg=pose3dRegistry[s.id];
+  const t=reg?+reg.getCurrentTime().toFixed(1):0;
+  const joint=f.joint.value||'rKnee';
+  const label=pose3dJointLabel(joint);
+  s.annotations3D=s.annotations3D||[];
+  s.annotations3D.push({id:'p3_'+uid(),time:t,joint,label,severity:'err',author:'teacher',text:'👨‍🏫 Giáo viên ('+t.toFixed(1)+'s): '+txt});
+  persist();sOk();toast('📌 Đã ghim chỉ dẫn lên khớp '+label+' ('+t.toFixed(1)+'s)');refresh();
  },
  'tour-award'(f){
   const t=(db.tournaments||[]).find(x=>x.id===f.dataset.t);
