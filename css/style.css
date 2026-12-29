@@ -1388,3 +1388,317 @@ ol {
     transition-duration: 0.01ms !important;
   }
 }
+
+
+/* ========================================
+   A-02: QUẢN LÝ TÀI KHOẢN
+======================================== */
+
+body[data-page="admin-user-management"] .page-content {
+  display: grid;
+  grid-template-columns: minmax(0, 2.2fr) minmax(300px, 1fr);
+  align-items: start;
+  gap: 20px 24px;
+}
+
+body[data-page="admin-user-management"] .page-header,
+body[data-page="admin-user-management"] .kpi-grid,
+body[data-page="admin-user-management"] .account-filter-card {
+  grid-column: 1 / -1;
+}
+
+body[data-page="admin-user-management"] .page-header {
+  align-items: center;
+}
+
+body[data-page="admin-user-management"] .kpi-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin: 0;
+}
+
+/* Bộ lọc */
+
+body[data-page="admin-user-management"] .account-filter-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px;
+}
+
+body[data-page="admin-user-management"] .account-filter {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  gap: 10px;
+  min-width: 0;
+}
+
+body[data-page="admin-user-management"] .account-filter input,
+body[data-page="admin-user-management"] .account-filter select {
+  min-width: 0;
+  min-height: 42px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: 12px;
+}
+
+body[data-page="admin-user-management"] .account-filter input {
+  flex: 1.5;
+}
+
+body[data-page="admin-user-management"] .account-filter select {
+  flex: 1;
+}
+
+body[data-page="admin-user-management"] .account-filter input:focus,
+body[data-page="admin-user-management"] .account-filter select:focus {
+  outline: 2px solid var(--green);
+  outline-offset: 2px;
+}
+
+body[data-page="admin-user-management"] .account-filter .btn {
+  min-height: 42px;
+  flex-shrink: 0;
+}
+
+body[data-page="admin-user-management"] .account-filter-total {
+  flex-shrink: 0;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+/* Bảng tài khoản */
+
+body[data-page="admin-user-management"] .account-table-card {
+  min-width: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+body[data-page="admin-user-management"] .account-table-card .table-scroll {
+  width: 100%;
+  overflow-x: auto;
+}
+
+body[data-page="admin-user-management"] .account-table-card .data-table {
+  width: 100%;
+  min-width: 700px;
+  border-collapse: collapse;
+}
+
+body[data-page="admin-user-management"] .account-table-card .data-table th,
+body[data-page="admin-user-management"] .account-table-card .data-table td {
+  padding: 13px 12px;
+  white-space: nowrap;
+  vertical-align: middle;
+}
+
+body[data-page="admin-user-management"] .account-table-card .data-table th {
+  font-size: 10px;
+}
+
+body[data-page="admin-user-management"] .account-table-card .data-table td {
+  font-size: 11px;
+}
+
+body[data-page="admin-user-management"] .cell-name {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+body[data-page="admin-user-management"] .cell-email {
+  color: var(--muted);
+  font-size: 10px;
+}
+
+body[data-page="admin-user-management"] .account-actions {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+body[data-page="admin-user-management"] .icon-btn {
+  display: inline-grid;
+  place-items: center;
+  width: 29px;
+  height: 29px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: var(--surface);
+  color: var(--muted);
+  font: inherit;
+  font-size: 15px;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+body[data-page="admin-user-management"] .icon-btn:hover {
+  border-color: var(--green);
+  background: #edf7ef;
+  color: var(--green-deep);
+}
+
+body[data-page="admin-user-management"] .icon-btn:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 2px;
+}
+
+/* Phân trang */
+
+body[data-page="admin-user-management"] .account-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 15px 18px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 11px;
+}
+
+body[data-page="admin-user-management"] .account-pagination nav {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+body[data-page="admin-user-management"] .account-pagination button {
+  display: grid;
+  place-items: center;
+  min-width: 29px;
+  height: 29px;
+  padding: 0 7px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+body[data-page="admin-user-management"] .account-pagination button.active {
+  border-color: var(--green);
+  background: var(--green);
+  color: #fff;
+}
+
+body[data-page="admin-user-management"] .account-pagination button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* Form chỉnh sửa */
+
+body[data-page="admin-user-management"] .account-edit-card {
+  min-width: 0;
+  padding: 20px;
+}
+
+body[data-page="admin-user-management"] .account-edit-card .card-head {
+  margin-bottom: 20px;
+}
+
+body[data-page="admin-user-management"] .account-edit-card .card-title {
+  font-size: 16px;
+}
+
+body[data-page="admin-user-management"] .account-edit-card .card-sub {
+  margin-top: 5px;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+body[data-page="admin-user-management"] .account-edit-card form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+body[data-page="admin-user-management"] .form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+body[data-page="admin-user-management"] .form-group label {
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+body[data-page="admin-user-management"] .form-group input,
+body[data-page="admin-user-management"] .form-group select {
+  width: 100%;
+  min-height: 42px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: 12px;
+}
+
+body[data-page="admin-user-management"] .form-group input:focus,
+body[data-page="admin-user-management"] .form-group select:focus {
+  outline: 2px solid var(--green);
+  outline-offset: 2px;
+}
+
+body[data-page="admin-user-management"] .account-note {
+  padding: 12px;
+  border: 1px solid #dcebdc;
+  border-radius: 9px;
+  background: #f2f8f1;
+  color: var(--green-deep);
+  font-size: 10px;
+  line-height: 1.7;
+}
+
+body[data-page="admin-user-management"] .account-note p + p {
+  margin-top: 5px;
+}
+
+body[data-page="admin-user-management"] .account-form-actions {
+  display: flex;
+  gap: 9px;
+}
+
+body[data-page="admin-user-management"] .account-form-actions .btn {
+  flex: 1;
+  min-height: 40px;
+  justify-content: center;
+  font-size: 11px;
+}
+
+body[data-page="admin-user-management"] .account-resend-link {
+  align-self: flex-start;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--green);
+  font: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: left;
+}
+
+body[data-page="admin-user-management"] .account-resend-link:hover {
+  text-decoration: underline;
+}
+
+body[data-page="admin-user-management"] .account-resend-link:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 3px;
+}

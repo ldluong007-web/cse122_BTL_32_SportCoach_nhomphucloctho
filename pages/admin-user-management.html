@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="SportCoach A-02 — Quản lý tài khoản người dùng (dữ liệu minh họa).">
+  <title>SportCoach — Quản lý tài khoản (A-02)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Bungee&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body data-page="admin-user-management">
+  <a class="skip-link" href="#mainContent">Bỏ qua điều hướng và đi đến nội dung chính</a>
+
+  <div class="app-shell">
+    <div class="side-scrim" id="sideScrim" aria-hidden="true"></div>
+
+    <!-- SIDEBAR QUẢN TRỊ VIÊN -->
+    <aside class="sidebar" id="sidebar" aria-label="Điều hướng quản trị viên">
+      <div class="sidebar-brand">
+        <span class="brand-tile" aria-hidden="true">SC</span>
+        <span class="brand-name">SportCoach</span>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Menu chính">
+        <div class="nav-section-label">Quản trị viên</div>
+
+        <a class="nav-link" href="admin-dashboard.html">
+          <span>Tổng quan</span>
+        </a>
+
+        <a class="nav-link active" href="admin-user-management.html" aria-current="page">
+          <span>Quản lý tài khoản</span>
+        </a>
+
+        <a class="nav-link" href="admin-sport-config.html" data-pending-page="Quản lý môn thể thao (A-03)" aria-disabled="true">
+          <span>Quản lý môn thể thao</span>
+          <span class="nav-tag-soon">Chưa có</span>
+        </a>
+
+        <a class="nav-link" href="settings.html" data-pending-page="Cài đặt (SH-06)" aria-disabled="true">
+          <span>Cài đặt</span>
+          <span class="nav-tag-soon">Chưa có</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-divider" aria-hidden="true"></div>
+
+      <section class="sidebar-status-card" aria-label="Trạng thái vận hành minh họa">
+        <div class="sidebar-status-head">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span>Hệ thống ổn định</span>
+        </div>
+        <p>
+          <strong>99,98% thời gian hoạt động</strong> trong 30 ngày gần nhất.<br>
+          Bảo trì định kỳ 20:00 CN.<br>
+          <span style="opacity:0.7;font-size:9.5px">(Số liệu minh họa)</span>
+        </p>
+      </section>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-user">
+          <span class="avatar" aria-hidden="true">TT</span>
+          <div class="sidebar-user-meta">
+            <strong>Thu Trang</strong>
+            <span>Quản trị viên (minh họa)</span>
+          </div>
+          <button type="button" class="icon-btn-dark" data-action="logout-notice" aria-label="Đăng xuất (chưa kết nối xác thực)" title="Đăng xuất">
+            <span aria-hidden="true">↪</span>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- KHU VỰC CHÍNH -->
+    <div class="main-wrap">
+      <header class="topbar">
+        <button type="button" class="menu-toggle" id="menuToggle" aria-label="Mở menu điều hướng" aria-controls="sidebar" aria-expanded="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7"/>
+            <line x1="4" y1="12" x2="20" y2="12"/>
+            <line x1="4" y1="17" x2="20" y2="17"/>
+          </svg>
+        </button>
+
+        <div class="topbar-search" role="search">
+          <label for="accountGlobalSearch" class="sr-only">Tìm tài khoản, môn thể thao</label>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="6.5"/>
+            <line x1="16" y1="16" x2="20.5" y2="20.5"/>
+          </svg>
+          <input id="accountGlobalSearch" type="search" placeholder="Tìm tài khoản, môn thể thao..." autocomplete="off">
+        </div>
+
+        <div class="topbar-spacer"></div>
+
+        <div class="topbar-actions">
+          <button type="button" class="notify-btn" data-pending-page="Thông báo (SH-07)" aria-label="Thông báo (chưa triển khai)" title="Thông báo (chưa triển khai)">
+            <span aria-hidden="true">♧</span>
+            <span class="notify-dot" aria-hidden="true"></span>
+          </button>
+
+          <span class="topbar-divider" aria-hidden="true"></span>
+
+          <div class="topbar-user">
+            <span class="avatar avatar-online" aria-hidden="true">TT</span>
+            <span class="topbar-user-name">Thu Trang</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- NỘI DUNG A-02 -->
+      <main class="page-content" id="mainContent" tabindex="-1">
+        <div class="page-header">
+          <div>
+            <h1>Quản lý tài khoản</h1>
+            <p class="page-subtitle">
+              <span class="demo-badge">Dữ liệu minh họa</span>
+              <span>Quản lý thông tin, vai trò và trạng thái tài khoản.</span>
+            </p>
+          </div>
+          <button type="button" class="btn btn-primary" data-action="add-account">
+            + Thêm tài khoản
+          </button>
+        </div>
+
+        <!-- THỐNG KÊ TÀI KHOẢN -->
+        <section class="kpi-grid" aria-label="Thống kê tài khoản minh họa">
+          <article class="kpi-card">
+            <div class="kpi-label">Tổng tài khoản</div>
+            <div class="kpi-value">1.248</div>
+            <div class="kpi-meta">Tất cả vai trò</div>
+          </article>
+
+          <article class="kpi-card">
+            <div class="kpi-label">Đang hoạt động</div>
+            <div class="kpi-value">1.186</div>
+            <div class="kpi-meta">Tài khoản hoạt động</div>
+          </article>
+
+          <article class="kpi-card">
+            <div class="kpi-label">Tạm khóa</div>
+            <div class="kpi-value">42</div>
+            <div class="kpi-meta">Tài khoản bị tạm khóa</div>
+          </article>
+        </section>
+
+        <!-- BỘ LỌC TÀI KHOẢN -->
+        <section class="card account-filter-card" aria-label="Bộ lọc tài khoản">
+          <div class="account-filter">
+            <label class="sr-only" for="accountSearch">Tìm theo tên hoặc email</label>
+            <input id="accountSearch" type="search" placeholder="Tìm theo tên hoặc email...">
+
+            <label class="sr-only" for="roleFilter">Lọc theo vai trò</label>
+            <select id="roleFilter">
+              <option value="">Mọi vai trò</option>
+              <option value="Học sinh">Học sinh</option>
+              <option value="Giáo viên">Giáo viên</option>
+            </select>
+
+            <label class="sr-only" for="statusFilter">Lọc theo trạng thái</label>
+            <select id="statusFilter">
+              <option value="">Mọi trạng thái</option>
+              <option value="Hoạt động">Hoạt động</option>
+              <option value="Tạm khóa">Tạm khóa</option>
+              <option value="Chờ xác minh">Chờ xác minh</option>
+            </select>
+
+            <button type="button" class="btn btn-primary" data-action="filter-accounts">Lọc</button>
+          </div>
+          <div class="account-filter-total">1.248 tài khoản</div>
+        </section>
+
+        <!-- BẢNG TÀI KHOẢN -->
+        <section class="card account-table-card" aria-label="Danh sách tài khoản">
+          <div class="table-scroll">
+            <table class="data-table" id="userManagementTable">
+              <thead>
+                <tr>
+                  <th scope="col">HỌ TÊN</th>
+                  <th scope="col">EMAIL</th>
+                  <th scope="col">VAI TRÒ</th>
+                  <th scope="col">NGÀY TẠO</th>
+                  <th scope="col">TRẠNG THÁI</th>
+                  <th scope="col">THAO TÁC</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="cell-name">Nguyễn Minh Anh</td>
+                  <td class="cell-email">minhanh@school.edu.vn</td>
+                  <td>Học sinh</td>
+                  <td>12/09/2026</td>
+                  <td><span class="chip chip-ok">Hoạt động</span></td>
+                  <td class="account-actions">
+                    <button type="button" class="icon-btn" aria-label="Xem Nguyễn Minh Anh" data-action="view-account">◉</button>
+                    <button type="button" class="icon-btn" aria-label="Sửa Nguyễn Minh Anh" data-action="edit-account">✎</button>
+                    <button type="button" class="icon-btn" aria-label="Khóa Nguyễn Minh Anh" data-action="toggle-account">▣</button>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="cell-name">Trần Quốc Bảo</td>
+                  <td class="cell-email">baotq@school.edu.vn</td>
+                  <td>Học sinh</td>
+                  <td>12/09/2026</td>
+                  <td><span class="chip chip-ok">Hoạt động</span></td>
+                  <td class="account-actions">
+                    <button type="button" class="icon-btn" aria-label="Xem Trần Quốc Bảo" data-action="view-account">◉</button>
+                    <button type="button" class="icon-btn" aria-label="Sửa Trần Quốc Bảo" data-action="edit-account">✎</button>
+                    <button type="button" class="icon-btn" aria-label="Khóa Trần Quốc Bảo" data-action="toggle-account">▣</button>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="cell-name">Hoàng Nam</td>
+                  <td class="cell-email">hoangnam@school.edu.vn</td>
+                  <td>Giáo viên</td>
+                  <td>05/09/2026</td>
+                  <td><span class="chip chip-ok">Hoạt động</span></td>
+                  <td class="account-actions">
+                    <button type="button" class="icon-btn" aria-label="Xem Hoàng Nam" data-action="view-account">◉</button>
+                    <button type="button" class="icon-btn" aria-label="Sửa Hoàng Nam" data-action="edit-account">✎</button>
+                    <button type="button" class="icon-btn" aria-label="Khóa Hoàng Nam" data-action="toggle-account">▣</button>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="cell-name">Lê Thu Hà</td>
+                  <td class="cell-email">thuhale@school.edu.vn</td>
+                  <td>Giáo viên</td>
+                  <td>05/09/2026</td>
+                  <td><span class="chip chip-ok">Hoạt động</span></td>
+                  <td class="account-actions">
+                    <button type="button" class="icon-btn" aria-label="Xem Lê Thu Hà" data-action="view-account">◉</button>
+                    <button type="button" class="icon-btn" aria-label="Sửa Lê Thu Hà" data-action="edit-account">✎</button>
+                    <button type="button" class="icon-btn" aria-label="Khóa Lê Thu Hà" data-action="toggle-account">▣</button>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="cell-name">Phạm Gia Hân</td>
+                  <td class="cell-email">giahan@school.edu.vn</td>
+                  <td>Học sinh</td>
+                  <td>01/10/2026</td>
+                  <td><span class="chip chip-warn">Tạm khóa</span></td>
+                  <td class="account-actions">
+                    <button type="button" class="icon-btn" aria-label="Xem Phạm Gia Hân" data-action="view-account">◉</button>
+                    <button type="button" class="icon-btn" aria-label="Sửa Phạm Gia Hân" data-action="edit-account">✎</button>
+                    <button type="button" class="icon-btn" aria-label="Mở khóa Phạm Gia Hân" data-action="toggle-account">▣</button>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="cell-name">Vũ Đức Long</td>
+                  <td class="cell-email">longvd@school.edu.vn</td>
+                  <td>Học sinh</td>
+                  <td>18/10/2026</td>
+                  <td><span class="chip chip-ok">Hoạt động</span></td>
+                  <td class="account-actions">
+                    <button type="button" class="icon-btn" aria-label="Xem Vũ Đức Long" data-action="view-account">◉</button>
+                    <button type="button" class="icon-btn" aria-label="Sửa Vũ Đức Long" data-action="edit-account">✎</button>
+                    <button type="button" class="icon-btn" aria-label="Khóa Vũ Đức Long" data-action="toggle-account">▣</button>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="cell-name">Đỗ Khánh Linh</td>
+                  <td class="cell-email">khanhlinh@school.edu.vn</td>
+                  <td>Học sinh</td>
+                  <td>26/11/2026</td>
+                  <td><span class="chip chip-warn">Chờ xác minh</span></td>
+                  <td class="account-actions">
+                    <button type="button" class="icon-btn" aria-label="Xem Đỗ Khánh Linh" data-action="view-account">◉</button>
+                    <button type="button" class="icon-btn" aria-label="Sửa Đỗ Khánh Linh" data-action="edit-account">✎</button>
+                    <button type="button" class="icon-btn" aria-label="Khóa Đỗ Khánh Linh" data-action="toggle-account">▣</button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="account-pagination">
+            <span>Hiển thị 1–7 / 1.248 tài khoản</span>
+            <nav aria-label="Phân trang tài khoản">
+              <button type="button" disabled aria-label="Trang trước">‹</button>
+              <button type="button" class="active" aria-current="page">1</button>
+              <button type="button">2</button>
+              <button type="button">3</button>
+              <span>...</span>
+              <button type="button">›</button>
+            </nav>
+          </div>
+        </section>
+
+        <!-- FORM CHỈNH SỬA TÀI KHOẢN -->
+        <aside class="card account-edit-card" aria-labelledby="editAccountTitle">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title" id="editAccountTitle">Chỉnh sửa tài khoản</h2>
+              <p class="card-sub">Cập nhật thông tin và quyền truy cập.</p>
+            </div>
+          </div>
+
+          <form id="accountEditForm">
+            <div class="form-group">
+              <label for="editFullName">HỌ VÀ TÊN</label>
+              <input id="editFullName" name="fullName" type="text" value="Nguyễn Minh Anh">
+            </div>
+
+            <div class="form-group">
+              <label for="editEmail">EMAIL</label>
+              <input id="editEmail" name="email" type="email" value="minhanh@school.edu.vn">
+            </div>
+
+            <div class="form-group">
+              <label for="editRole">VAI TRÒ</label>
+              <select id="editRole" name="role">
+                <option selected>Học sinh</option>
+                <option>Giáo viên</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="editStatus">TRẠNG THÁI</label>
+              <select id="editStatus" name="status">
+                <option selected>Hoạt động</option>
+                <option>Tạm khóa</option>
+                <option>Chờ xác minh</option>
+              </select>
+            </div>
+
+            <div class="account-note">
+              <p>Tài khoản đã xác minh qua email.</p>
+              <p>Mật khẩu tạm sẽ được gửi khi lưu.</p>
+            </div>
+
+            <div class="account-form-actions">
+              <button type="submit" class="btn btn-primary">Lưu thay đổi</button>
+              <button type="reset" class="btn btn-outline">Hủy</button>
+            </div>
+
+            <button type="button" class="account-resend-link" data-action="resend-verification">
+              Gửi lại email xác minh
+            </button>
+          </form>
+        </aside>
+      </main>
+
+      <footer class="demo-footer">
+        <span>SportCoach · Màn hình A-02 · Toàn bộ tài khoản và số liệu là dữ liệu minh họa.</span>
+      </footer>
+    </div>
+  </div>
+
+  <div class="toast-region" id="toastRegion" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="../js/main.js"></script>
+</body>
+</html>
