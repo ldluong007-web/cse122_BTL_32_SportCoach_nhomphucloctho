@@ -85,13 +85,7 @@ const actions={
  },
  'bot-ask'(el){
   const s=db.submissions.find(x=>x.id===el.dataset.id);if(!s)return;
-  const q=el.dataset.q||'';
-  const a=analyzeSubmission(s,db.submissions);
-  const thread=ensureBotThread(s,a);
-  thread.push({from:'user',text:q});
-  thread.push({from:'bot',text:replyGradingBot(s,q,db.submissions)});
-  refresh();sTick();
-  const bm=$('#botMsgs');if(bm)bm.scrollTop=bm.scrollHeight;
+  sendGradingBotMsg(s,el.dataset.q||'');
  },
  'bot-apply-scores'(el){
   const s=db.submissions.find(x=>x.id===el.dataset.id);if(!s)return;
@@ -192,10 +186,7 @@ const actions={
  'sup-sel'(el){ui.sup.sel=el.dataset.id;refresh();sTick();},
  'coach-ask'(el){
   const s=db.submissions.find(x=>x.id===el.dataset.id);if(!s)return;
-  const q=el.dataset.q||'';if(!ui.sup.coachMsgs[s.id])ui.sup.coachMsgs[s.id]=[];
-  ui.sup.coachMsgs[s.id].push({from:'user',text:q});
-  ui.sup.coachMsgs[s.id].push({from:'bot',text:replyCoachBot(s,q,db.submissions)});
-  refresh();sTick();
+  sendCoachBotMsg(s,el.dataset.q||'');
  },
  /* Các thao tác Giải đấu & Sự kiện thể thao */
  'tour-filter'(el){ui.tour.filter=el.dataset.f;ui.tour.natOffset=0;ui.tour.natElapsed=0;refresh();sTick();},
@@ -357,10 +348,7 @@ const actions={
  },
  'ctx-bot-ask'(el){
   const r=route();const key=r.page+'/'+r.sub;const q=el.dataset.q||'';if(!q)return;
-  if(!ui.ctxBot.msgs[key])ui.ctxBot.msgs[key]=[];
-  ui.ctxBot.msgs[key].push({from:'user',text:q});
-  ui.ctxBot.msgs[key].push({from:'bot',text:replyCtxBot(key,q)});
-  syncCtxBot();sTick();
+  sendCtxBotMsg(key,q);
  }
 };
 function readRubricFromDOM(){const sc={};$$('#gradePanel input[data-input="rubric"]').forEach(r=>sc[r.dataset.k]=+r.value);return sc;}
@@ -503,7 +491,7 @@ const forms={
   const file=f.videoFile&&f.videoFile.files&&f.videoFile.files[0];
   const fileName=file?file.name:'video_thuc_hanh_'+todayISO()+'.mp4';
   const v=vid(f.videoId.value);
-  let minioMeta=null;
+  let minioMeta=null,localDataUrl='',clientHash='';
   if(file&&minioOnline){
    try{
     const fd=new FormData();
@@ -513,8 +501,27 @@ const forms={
     if(res.ok)minioMeta=await res.json();
    }catch(e){}
   }
+  if(file&&!minioMeta){
+   try{
+    const buf=await file.arrayBuffer();
+    if(crypto&&crypto.subtle){
+     const dig=await crypto.subtle.digest('SHA-256',buf);
+     clientHash=Array.from(new Uint8Array(dig)).map(b=>b.toString(16).padStart(2,'0')).join('');
+    }
+   }catch(e){}
+   if(file.size<=2600000){
+    try{
+     localDataUrl=await new Promise((res,rej)=>{const rd=new FileReader();rd.onload=()=>res(rd.result||'');rd.onerror=rej;rd.readAsDataURL(file);});
+    }catch(e){}
+   }
+  }
+  const subId=uid();
+  if(file&&typeof URL!=='undefined'&&URL.createObjectURL){
+   window.__localSubUrls=window.__localSubUrls||{};
+   window.__localSubUrls[subId]=URL.createObjectURL(file);
+  }
   db.submissions.unshift({
-   id:uid(),
+   id:subId,
    student:db.users.student.name,
    className:db.users.student.className||'10A1',
    videoId:f.videoId.value,
@@ -524,9 +531,10 @@ const forms={
    scores:null,
    comment:'',
    fileName,
-   fileHash:minioMeta?minioMeta.sha256:'',
+   fileHash:(minioMeta&&minioMeta.sha256)||clientHash||'',
    minioKey:minioMeta?minioMeta.key:'',
    minioUrl:minioMeta?minioMeta.url:'',
+   localDataUrl,
    studentNote:f.note.value.trim()
   });
   persist();sOk();
@@ -643,29 +651,20 @@ const forms={
  'bot-chat'(f){
   const s=db.submissions.find(x=>x.id===f.dataset.id);if(!s)return;
   const q=(f.msg.value||'').trim();if(!q)return;
-  const a=analyzeSubmission(s,db.submissions);
-  const thread=ensureBotThread(s,a);
-  thread.push({from:'user',text:q});
-  thread.push({from:'bot',text:replyGradingBot(s,q,db.submissions)});
-  refresh();sTick();
-  const bm=$('#botMsgs');if(bm)bm.scrollTop=bm.scrollHeight;
+  f.reset();
+  sendGradingBotMsg(s,q);
  },
  'coach-chat'(f){
   const s=db.submissions.find(x=>x.id===f.dataset.id);if(!s)return;
   const q=(f.msg.value||'').trim();if(!q)return;
-  if(!ui.sup.coachMsgs[s.id])ui.sup.coachMsgs[s.id]=[];
-  ui.sup.coachMsgs[s.id].push({from:'user',text:q});
-  ui.sup.coachMsgs[s.id].push({from:'bot',text:replyCoachBot(s,q,db.submissions)});
-  refresh();sTick();
+  f.reset();
+  sendCoachBotMsg(s,q);
  },
  'ctx-bot-chat'(f){
   const r=route();const key=r.page+'/'+r.sub;
   const q=(f.msg.value||'').trim();if(!q)return;
-  if(!ui.ctxBot.msgs[key])ui.ctxBot.msgs[key]=[];
-  ui.ctxBot.msgs[key].push({from:'user',text:q});
-  ui.ctxBot.msgs[key].push({from:'bot',text:replyCtxBot(key,q)});
   f.reset();
-  syncCtxBot();sTick();
+  sendCtxBotMsg(key,q);
  },
  'live-join'(f){
  const code=(f.code.value||'').trim().toUpperCase().replace(/[^A-Z0-9-]/g,'');
@@ -794,6 +793,126 @@ window.addEventListener('resize',()=>{
   mountThumbs();
  },160);
 });
+
+/* ================= CHATBOT SỬ DỤNG API DO ADMIN CẤP QUYỀN ================= */
+const ADMIN_AI_CFG_KEY='sportcoach_admin_ai_cfg_v1';
+function getAdminAIConfig(){
+ const def=(typeof window!=='undefined'&&window.SPORTCOACH_AI_DEFAULT)?window.SPORTCOACH_AI_DEFAULT:{};
+ const base=Object.assign({provider:'gemini',apiKey:'',model:'gemini-2.5-flash',baseUrl:''},def);
+ try{
+  const raw=localStorage.getItem(ADMIN_AI_CFG_KEY);
+  if(raw){
+   const c=JSON.parse(raw);
+   if(c&&typeof c==='object'){
+    if(!c.apiKey&&base.apiKey)c.apiKey=base.apiKey;
+    return Object.assign(base,c);
+   }
+  }
+ }catch(e){}
+ return base;
+}
+async function callGeminiLikeChat(cfg,{system,message,history}){
+ if(cfg.provider==='openai'){
+  const base=(cfg.baseUrl||'https://api.openai.com/v1').replace(/\/$/,'');
+  const model=cfg.model||'gpt-4o-mini';
+  const msgs=[{role:'system',content:system}];
+  (history||[]).slice(-10).forEach(h=>{if(h.text&&!h.pending)msgs.push({role:h.from==='user'?'user':'assistant',content:h.text});});
+  msgs.push({role:'user',content:message});
+  const res=await fetch(base+'/chat/completions',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+cfg.apiKey},body:JSON.stringify({model,messages:msgs,temperature:0.7,max_tokens:800})});
+  const data=await res.json();
+  if(!res.ok)throw new Error((data.error&&data.error.message)||('HTTP '+res.status));
+  return data.choices[0].message.content.trim();
+ }
+ const model=cfg.model||'gemini-2.5-flash';
+ const contents=[];
+ (history||[]).slice(-10).forEach(h=>{if(h.text&&!h.pending)contents.push({role:h.from==='user'?'user':'model',parts:[{text:h.text}]});});
+ contents.push({role:'user',parts:[{text:message}]});
+ const payload=JSON.stringify({systemInstruction:{parts:[{text:system}]},contents,generationConfig:{temperature:0.7,maxOutputTokens:800}});
+ const endpoints=[
+  'https://generativelanguage.googleapis.com/v1beta/models/'+encodeURIComponent(model)+':generateContent?key='+encodeURIComponent(cfg.apiKey),
+  'https://aiplatform.googleapis.com/v1/publishers/google/models/'+encodeURIComponent(model)+':generateContent?key='+encodeURIComponent(cfg.apiKey)
+ ];
+ let lastErr=null;
+ for(const url of endpoints){
+  try{
+   const res=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:payload});
+   const data=await res.json();
+   if(res.ok&&data&&data.candidates&&data.candidates[0]){
+    return data.candidates[0].content.parts[0].text.trim();
+   }
+   lastErr=new Error((data.error&&data.error.message)||('HTTP '+res.status));
+  }catch(e){lastErr=e;}
+ }
+ throw lastErr||new Error('Không kết nối được API AI');
+}
+async function askChatbotWithAdminAPI({message,system,history,fallbackFn}){
+ const cfg=getAdminAIConfig();
+ if(cfg.apiKey){
+  try{return await callGeminiLikeChat(cfg,{system,message,history});}
+  catch(err){
+   return fallbackFn()+'\n\n⏳ (API AI do Admin cấu hình đang chưa sẵn sàng: '+(err&&err.message?err.message.split('.')[0]:'lỗi kết nối')+')';
+  }
+ }
+ if(minioOnline){
+  try{
+   const res=await fetch(MINIO_API+'/ai/chat',{
+    method:'POST',
+    headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({message,system,history:(history||[]).slice(-10).filter(h=>!h.pending).map(h=>({role:h.from==='user'?'user':'assistant',text:h.text}))})
+   });
+   if(res.ok){const d=await res.json();if(d&&d.reply)return d.reply;}
+  }catch(e){}
+ }
+ return fallbackFn();
+}
+function buildCtxSystemPrompt(key){
+ const role=db.session.role||'student';
+ const last=db.fitness&&db.fitness.length?db.fitness[db.fitness.length-1]:null;
+ const wk=last7();const mins=wk.reduce((a,x)=>a+x.mins,0);
+ return 'Bạn là trợ lý AI SportCoach thông minh, trò chuyện tự nhiên và hữu ích như Gemini bằng tiếng Việt. '
+  +'Vai trò người dùng: '+(role==='teacher'?'Giáo viên':'Học sinh')+', đang ở trang: '+key+'. '
+  +(role==='student'&&last?'Chỉ số thể lực hiện tại: Chạy 100m '+last.run100+'s, Bật xa '+last.jump+'cm, Tập 7 ngày '+mins+'/150 phút, Chuỗi '+streak()+' ngày.':'Số bài chờ chấm: '+pendingCount()+', Tổng video thư viện: '+db.videos.length+'.')
+  +' Trả lời tự nhiên theo đúng câu hỏi của người dùng, nhớ ngữ cảnh các câu trước đó.';
+}
+async function sendCtxBotMsg(key,q){
+ if(!ui.ctxBot.msgs[key])ui.ctxBot.msgs[key]=[];
+ const hist=ui.ctxBot.msgs[key].slice(-10);
+ ui.ctxBot.msgs[key].push({from:'user',text:q});
+ const pending={from:'bot',text:'⏳ Đang trả lời…',pending:true};
+ ui.ctxBot.msgs[key].push(pending);
+ syncCtxBot();sTick();
+ pending.text=await askChatbotWithAdminAPI({message:q,system:buildCtxSystemPrompt(key),history:hist,fallbackFn:()=>replyCtxBot(key,q)});
+ delete pending.pending;
+ syncCtxBot();sOk();
+}
+async function sendGradingBotMsg(s,q){
+ const a=analyzeSubmission(s,db.submissions);
+ const thread=ensureBotThread(s,a);
+ const hist=thread.slice(-10);
+ thread.push({from:'user',text:q});
+ const pending={from:'bot',text:'⏳ Đang phân tích…',pending:true};
+ thread.push(pending);
+ refresh();sTick();
+ const bm=$('#botMsgs');if(bm)bm.scrollTop=bm.scrollHeight;
+ const sys='Bạn là Trợ lý AI hỗ trợ giáo viên chấm bài Giáo dục Thể chất (Rubric: Tư thế 30%, Biên độ 30%, Nhịp 20%, An toàn 20%), trả lời tự nhiên như Gemini bằng tiếng Việt. '
+  +'Học sinh: '+s.student+' (Lớp '+s.cls+'), Bài tập: '+s.videoTitle+', Điểm AI gợi ý: '+JSON.stringify(a.suggested)+'.';
+ pending.text=await askChatbotWithAdminAPI({message:q,system:sys,history:hist,fallbackFn:()=>replyGradingBot(s,q,db.submissions)});
+ delete pending.pending;
+ refresh();sOk();
+ const bm2=$('#botMsgs');if(bm2)bm2.scrollTop=bm2.scrollHeight;
+}
+async function sendCoachBotMsg(s,q){
+ if(!ui.sup.coachMsgs[s.id])ui.sup.coachMsgs[s.id]=[];
+ const hist=ui.sup.coachMsgs[s.id].slice(-10);
+ ui.sup.coachMsgs[s.id].push({from:'user',text:q});
+ const pending={from:'bot',text:'⏳ Đang phân tích bài tập…',pending:true};
+ ui.sup.coachMsgs[s.id].push(pending);
+ refresh();sTick();
+ const sys='Bạn là AI Huấn luyện viên thể dục cá nhân thân thiện, trả lời tự nhiên như Gemini bằng tiếng Việt cho học sinh '+s.student+'. Bài nộp: '+s.videoTitle+', Ghi chú: '+(s.note||'Không có')+'.';
+ pending.text=await askChatbotWithAdminAPI({message:q,system:sys,history:hist,fallbackFn:()=>replyCoachBot(s,q,db.submissions)});
+ delete pending.pending;
+ refresh();sOk();
+}
 
 /* ================= CHATBOT THEO TỪNG PHẦN ================= */
 function ctxBotSectionInfo(key){

@@ -88,6 +88,7 @@ function render() {
     sports: 'Cấu hình Môn thể chất & Tiết học',
     tournaments: 'Giám sát Giải đấu & Dữ liệu sự kiện',
     storage: 'Quản lý Tài nguyên đã tải lên & MinIO',
+    ai: 'Trợ lý AI & Cấu hình API (Chỉ Admin)',
     database: 'Database Tài khoản & Nhật ký hoạt động',
     feedback: 'Góp ý từ Khách'
   };
@@ -487,6 +488,8 @@ function render() {
     });
   } else if (currentTab === 'storage') {
     renderStorageTab(page);
+  } else if (currentTab === 'ai') {
+    renderAITab(page, data, feedbacks);
   }
 }
 
@@ -858,6 +861,196 @@ function openAddSportModal() {
     saveAdminData(d);
     closeModal();
     toast('✔ Đã thêm môn thể chất mới.');
+    render();
+  });
+}
+
+// === ADMIN-ONLY AI API & CHATBOT ===
+const ADMIN_AI_KEY = 'sportcoach_admin_ai_cfg_v1';
+const adminAiMsgs = [
+  { role: 'assistant', text: 'Xin chào Quản trị viên! Chỉ riêng tài khoản Admin mới có quyền gọi API AI. Bạn có thể hỏi nhanh về tình trạng tài khoản, môn học, bài nộp hoặc kiểm tra kết nối API ở bên trái.' }
+];
+
+function loadAdminAIConfig() {
+  const def = (typeof window !== 'undefined' && window.SPORTCOACH_AI_DEFAULT) ? window.SPORTCOACH_AI_DEFAULT : {};
+  const base = Object.assign({ provider: 'gemini', apiKey: '', model: 'gemini-2.5-flash', baseUrl: '' }, def);
+  try {
+    const raw = localStorage.getItem(ADMIN_AI_KEY);
+    if (raw) {
+      const c = JSON.parse(raw);
+      if (c && typeof c === 'object') {
+        if (!c.apiKey && base.apiKey) c.apiKey = base.apiKey;
+        return Object.assign(base, c);
+      }
+    }
+  } catch (e) {}
+  return base;
+}
+
+function saveAdminAIConfig(cfg) {
+  try { localStorage.setItem(ADMIN_AI_KEY, JSON.stringify(cfg)); } catch (e) {}
+}
+
+async function callAdminAI(cfg, { system, message, history }) {
+  if (cfg.provider === 'openai') {
+    const base = (cfg.baseUrl || 'https://api.openai.com/v1').replace(/\/$/, '');
+    const model = cfg.model || 'gpt-4o-mini';
+    const msgs = [{ role: 'system', content: system }];
+    (history || []).slice(-6).forEach(h => { if (h.text) msgs.push({ role: h.role === 'user' ? 'user' : 'assistant', content: h.text }); });
+    msgs.push({ role: 'user', content: message });
+    const res = await fetch(base + '/chat/completions', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + cfg.apiKey },
+      body: JSON.stringify({ model, messages: msgs, temperature: 0.6, max_tokens: 600 })
+    });
+    const data = await res.json();
+    if (!res.ok) throw new Error((data.error && data.error.message) || ('HTTP ' + res.status));
+    return data.choices[0].message.content.trim();
+  }
+  const model = cfg.model || 'gemini-2.5-flash';
+  const contents = [];
+  (history || []).slice(-6).forEach(h => { if (h.text) contents.push({ role: h.role === 'user' ? 'user' : 'model', parts: [{ text: h.text }] }); });
+  contents.push({ role: 'user', parts: [{ text: message }] });
+  const payload = JSON.stringify({ systemInstruction: { parts: [{ text: system }] }, contents, generationConfig: { temperature: 0.6, maxOutputTokens: 600 } });
+  const endpoints = [
+    'https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(model) + ':generateContent?key=' + encodeURIComponent(cfg.apiKey),
+    'https://aiplatform.googleapis.com/v1/publishers/google/models/' + encodeURIComponent(model) + ':generateContent?key=' + encodeURIComponent(cfg.apiKey)
+  ];
+  let lastErr = null;
+  for (const url of endpoints) {
+    try {
+      const res = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: payload });
+      const data = await res.json();
+      if (res.ok && data && data.candidates && data.candidates[0]) {
+        return data.candidates[0].content.parts[0].text.trim();
+      }
+      lastErr = new Error((data.error && data.error.message) || ('HTTP ' + res.status));
+    } catch (e) { lastErr = e; }
+  }
+  throw lastErr || new Error('Không gọi được Gemini API');
+}
+
+function renderAITab(page, data, feedbacks) {
+  const cfg = loadAdminAIConfig();
+  const sysSummary = `Bạn là Trợ lý AI nội bộ dành riêng cho Quản trị viên (Admin) hệ thống SportCoach. Dữ liệu hiện tại: ${data.users.length} tài khoản (${data.users.filter(u => u.role === 'teacher').length} GV, ${data.users.filter(u => u.role === 'student').length} HS), ${data.sports.length} môn thể chất, ${feedbacks.length} góp ý từ Khách. Trả lời ngắn gọn bằng tiếng Việt.`;
+
+  page.innerHTML = `
+    <div class="pagehead">
+      <div>
+        <h2>🤖 Trợ lý AI &amp; API Quản trị viên</h2>
+        <p class="sub">Quyền gọi API AI chỉ được cấp cho <b>Admin</b>. Tài khoản Giáo viên và Học sinh chỉ dùng phản hồi ngoại tuyến, không có quyền truy cập API Key.</p>
+      </div>
+      <span class="chip c-green">🛡️ Chỉ Admin có quyền API</span>
+    </div>
+    <div class="grid-2">
+      <div class="card">
+        <h3 style="margin-bottom:12px;color:var(--pine)">🔑 Cấu hình API Key (Admin-only)</h3>
+        <form id="adminAiCfgForm">
+          <div class="field">
+            <label for="aAiProvider">Nhà cung cấp AI</label>
+            <select id="aAiProvider">
+              <option value="gemini" ${cfg.provider === 'gemini' ? 'selected' : ''}>Google Gemini / Vertex AI</option>
+              <option value="openai" ${cfg.provider === 'openai' ? 'selected' : ''}>OpenAI / Tương thích OpenAI</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="aAiModel">Model</label>
+            <input id="aAiModel" value="${esc(cfg.model || 'gemini-2.5-flash')}" placeholder="gemini-2.5-flash">
+          </div>
+          <div class="field">
+            <label for="aAiKey">API Key</label>
+            <input id="aAiKey" type="password" value="${esc(cfg.apiKey || '')}" placeholder="Dán API Key (AQ... / AIza... / sk-...)" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="aAiBase">Base URL (tuỳ chọn cho OpenAI-compatible)</label>
+            <input id="aAiBase" value="${esc(cfg.baseUrl || '')}" placeholder="https://api.openai.com/v1">
+          </div>
+          <div id="adminAiStatus" style="font-size:12.5px;font-weight:700;color:var(--pine);margin-bottom:12px">
+            ${cfg.apiKey ? '🔑 Đã nạp API Key Admin (' + esc(cfg.provider) + ').' : '⚠️ Chưa có API Key Admin.'}
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button type="submit" class="btn btn-p btn-sm">💾 Lưu &amp; Kiểm tra API</button>
+            <button type="button" class="btn btn-g btn-sm" id="adminAiClearBtn">🗑️ Xoá Key</button>
+          </div>
+        </form>
+      </div>
+      <div class="card" style="display:flex;flex-direction:column;gap:10px">
+        <h3 style="color:var(--pine)">💬 Chatbot Quản trị viên (Admin AI)</h3>
+        <div id="adminAiMsgs" style="flex:1;min-height:240px;max-height:360px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;padding:10px;background:#f8faf4;border:1px solid var(--line);border-radius:12px">
+          ${adminAiMsgs.map(m => `<div style="align-self:${m.role === 'user' ? 'flex-end' : 'flex-start'};max-width:86%;padding:9px 12px;border-radius:12px;font-size:13px;line-height:1.45;white-space:pre-wrap;background:${m.role === 'user' ? 'var(--pine)' : '#fff'};color:${m.role === 'user' ? '#fff' : 'var(--ink)'};border:1px solid var(--line)">${esc(m.text)}</div>`).join('')}
+        </div>
+        <form id="adminAiChatForm" style="display:flex;gap:8px">
+          <input id="adminAiInput" style="flex:1;padding:10px 12px;border-radius:10px;border:1.5px solid var(--line)" placeholder="Hỏi trợ lý AI quản trị hệ thống…" autocomplete="off">
+          <button type="submit" class="btn btn-p btn-sm">Gửi</button>
+        </form>
+      </div>
+    </div>
+  `;
+
+  const msgsBox = document.getElementById('adminAiMsgs');
+  if (msgsBox) msgsBox.scrollTop = msgsBox.scrollHeight;
+
+  document.getElementById('adminAiClearBtn').addEventListener('click', () => {
+    saveAdminAIConfig({ provider: 'gemini', apiKey: '', model: 'gemini-2.5-flash', baseUrl: '' });
+    toast('🗑️ Đã xoá API Key của Admin.');
+    render();
+  });
+
+  document.getElementById('adminAiCfgForm').addEventListener('submit', async e => {
+    e.preventDefault();
+    const next = {
+      provider: document.getElementById('aAiProvider').value,
+      model: document.getElementById('aAiModel').value.trim() || 'gemini-2.5-flash',
+      apiKey: document.getElementById('aAiKey').value.trim(),
+      baseUrl: document.getElementById('aAiBase').value.trim()
+    };
+    saveAdminAIConfig(next);
+    const st = document.getElementById('adminAiStatus');
+    if (!next.apiKey) {
+      if (st) st.textContent = '⚠️ Chưa nhập API Key.';
+      return;
+    }
+    if (st) st.textContent = '⏳ Đang kiểm tra kết nối API AI…';
+    try {
+      const reply = await callAdminAI(next, { system: sysSummary, message: 'Xin chào, xác nhận kết nối Admin AI thành công trong 1 câu ngắn.', history: [] });
+      if (st) st.textContent = '✅ Kết nối thành công: ' + reply;
+      toast('✅ API AI Admin hoạt động!');
+    } catch (err) {
+      if (st) st.textContent = '❌ Lỗi API: ' + (err && err.message ? err.message : 'Không gọi được API');
+      toast('⚠️ Kiểm tra lại API Key hoặc quyền Google Cloud.');
+    }
+  });
+
+  document.getElementById('adminAiChatForm').addEventListener('submit', async e => {
+    e.preventDefault();
+    const inp = document.getElementById('adminAiInput');
+    const q = (inp.value || '').trim();
+    if (!q) return;
+    inp.value = '';
+    adminAiMsgs.push({ role: 'user', text: q });
+    const pending = { role: 'assistant', text: '⏳ Đang phân tích…' };
+    adminAiMsgs.push(pending);
+    render();
+    const cur = loadAdminAIConfig();
+    try {
+      if (cur.apiKey) {
+        pending.text = await callAdminAI(cur, { system: sysSummary, message: q, history: adminAiMsgs.slice(0, -2) });
+      } else {
+        const res = await fetch(MINIO_API + '/ai/chat', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'X-SportCoach-Role': 'admin' },
+          body: JSON.stringify({ message: q, system: sysSummary, history: adminAiMsgs.slice(0, -2) })
+        });
+        if (res.ok) {
+          const d = await res.json();
+          pending.text = d.reply || 'Không có phản hồi.';
+        } else {
+          pending.text = '⚠️ Chưa có API Key Admin hoặc server chưa cấu hình.';
+        }
+      }
+    } catch (err) {
+      pending.text = '❌ Lỗi gọi API AI: ' + (err && err.message ? err.message : 'Không kết nối được');
+    }
     render();
   });
 }
