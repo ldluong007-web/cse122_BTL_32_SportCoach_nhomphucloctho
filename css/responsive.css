@@ -351,3 +351,143 @@
     width: 100%;
   }
 }
+
+/* ==========================================================================
+   Auth Layout Responsive (SH-02, SH-03, SH-04)
+   Breakpoints theo design/ui-design/design-system.svg (mục 12):
+     - <= 900px: chuyển 1 cột, bo góc trên cho panel phải
+     - <= 520px: thu gọn padding, các hàng form 2 cột dồn về 1 cột
+   ========================================================================== */
+
+@media (max-width: 1120px) {
+  .auth-left {
+    padding: 40px 36px;
+  }
+
+  .auth-left::before {
+    right: -180px;
+    width: 260px;
+    height: 260px;
+    opacity: 0.65;
+  }
+}
+
+@media (max-width: 900px) {
+  .auth-shell {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr;
+  }
+
+  .auth-left {
+    padding: 32px 24px 28px;
+    gap: 22px;
+  }
+
+  .auth-left::before,
+  .auth-left::after {
+    display: none;
+  }
+
+  .auth-hero {
+    max-width: 100%;
+    margin: 0;
+  }
+
+  .auth-stats {
+    margin-top: 22px;
+    padding-top: 18px;
+    gap: 22px;
+  }
+
+  .auth-right {
+    border-radius: 24px 24px 0 0;
+    padding: 28px 20px 32px;
+  }
+}
+
+@media (max-width: 520px) {
+  .auth-left {
+    padding: 24px 18px 22px;
+  }
+
+  .auth-hero h1 {
+    font-size: 24px;
+  }
+
+  .auth-stats {
+    gap: 16px;
+  }
+
+  .auth-lead {
+    font-size: 13px;
+    margin-bottom: 18px;
+  }
+
+  .auth-right {
+    padding: 22px 14px 28px;
+  }
+
+  .auth-card {
+    padding: 22px 18px;
+  }
+
+  .auth-title {
+    font-size: 21px;
+  }
+
+  .auth-row,
+  .auth-role-grid,
+  .auth-btn-row {
+    grid-template-columns: 1fr;
+  }
+
+  .auth-topbar {
+    justify-content: center;
+  }
+}
+
+/* ==========================================================================
+   Error Pages Responsive (SH-08 Lỗi 403, SH-09 Lỗi 404)
+   Breakpoint: <= 560px
+   ========================================================================== */
+
+@media (max-width: 560px) {
+  .error-header {
+    height: 60px;
+    padding: 0 16px;
+  }
+
+  .error-brand-name {
+    font-size: 15.5px;
+  }
+
+  .error-main {
+    padding: 24px 14px;
+  }
+
+  .error-card {
+    padding: 32px 20px 26px;
+    border-radius: 20px;
+  }
+
+  .error-icon-wrap {
+    width: 74px;
+    height: 74px;
+  }
+
+  .error-icon-wrap svg {
+    width: 34px;
+    height: 34px;
+  }
+
+  .error-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .error-actions .btn,
+  .error-pill {
+    width: 100%;
+    min-width: 0;
+  }
+}
