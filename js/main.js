@@ -123,6 +123,44 @@
     });
   }
 
+  /* ---------- Xử lý nút quay lại trang trước an toàn (SH-08, SH-09) ---------- */
+  function handleHistoryBack(backBtn) {
+    let canGoBack = false;
+    if (window.history.length > 1 && document.referrer) {
+      try {
+        const refUrl = new URL(document.referrer);
+        const curUrl = new URL(window.location.href);
+        const sameOrigin = curUrl.protocol === "file:"
+          ? refUrl.protocol === "file:"
+          : refUrl.origin === curUrl.origin;
+        canGoBack = sameOrigin && refUrl.href !== curUrl.href;
+      } catch (e) {
+        canGoBack = false;
+      }
+    }
+
+    if (canGoBack) {
+      window.history.back();
+      return;
+    }
+
+    const fallback = (backBtn.getAttribute("data-fallback") || "").trim();
+    if (!fallback || /^javascript:/i.test(fallback)) {
+      showToast("Không có lịch sử trang trước phù hợp để quay lại.", "warn");
+      return;
+    }
+
+    const pendingFallback = Array.from(document.querySelectorAll("a[data-pending-page][href]"))
+      .find((link) => link.getAttribute("href") === fallback);
+    if (pendingFallback) {
+      const label = pendingFallback.getAttribute("data-pending-page") || fallback;
+      showToast("Không có lịch sử trước đó; trang dự phòng " + label + " chưa được triển khai.", "warn");
+      return;
+    }
+
+    window.location.assign(fallback);
+  }
+
   /* ---------- Xử lý an toàn liên kết trang chưa triển khai ---------- */
   function initPendingLinks() {
     document.addEventListener("click", (event) => {
@@ -131,6 +169,13 @@
         : null;
 
       if (!clickedElement) return;
+
+      const backBtn = clickedElement.closest('[data-action="history-back"]');
+      if (backBtn) {
+        event.preventDefault();
+        handleHistoryBack(backBtn);
+        return;
+      }
 
       const target = clickedElement.closest("[data-pending-page]");
       if (target) {
