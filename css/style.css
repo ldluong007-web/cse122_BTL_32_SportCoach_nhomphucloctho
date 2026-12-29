@@ -1702,3 +1702,232 @@ body[data-page="admin-user-management"] .account-resend-link:focus-visible {
   outline: 2px solid var(--green);
   outline-offset: 3px;
 }
+
+/* ========================================
+   A-03: QUẢN LÝ MÔN THỂ THAO
+======================================== */
+
+body[data-page="admin-sport-config"] .sport-config-content {
+  display: grid;
+  grid-template-columns: minmax(0, 2.2fr) minmax(300px, 1fr);
+  gap: 20px 24px;
+  align-items: start;
+}
+
+body[data-page="admin-sport-config"] .page-header,
+body[data-page="admin-sport-config"] .sport-filter-card {
+  grid-column: 1 / -1;
+}
+
+body[data-page="admin-sport-config"] .sport-filter-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 18px;
+}
+
+body[data-page="admin-sport-config"] .sport-filter {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1;
+}
+
+body[data-page="admin-sport-config"] .sport-filter input,
+body[data-page="admin-sport-config"] .sport-filter select {
+  height: 40px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: 12px;
+}
+
+body[data-page="admin-sport-config"] .sport-filter input {
+  flex: 1;
+  min-width: 160px;
+}
+
+body[data-page="admin-sport-config"] .sport-filter select {
+  min-width: 150px;
+}
+
+body[data-page="admin-sport-config"] .sport-filter-total {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+body[data-page="admin-sport-config"] .sport-table-card {
+  min-width: 0;
+  padding: 20px;
+}
+
+body[data-page="admin-sport-config"] .sport-table-card .data-table {
+  min-width: 650px;
+}
+
+body[data-page="admin-sport-config"] .sport-table-card .data-table th {
+  white-space: nowrap;
+}
+
+body[data-page="admin-sport-config"] .sport-name {
+  color: var(--ink);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+body[data-page="admin-sport-config"] .sport-actions {
+  white-space: nowrap;
+}
+
+body[data-page="admin-sport-config"] .sport-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 11px;
+}
+
+body[data-page="admin-sport-config"] .sport-view-all {
+  padding: 5px 8px;
+  border: 0;
+  background: transparent;
+  color: var(--green);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+body[data-page="admin-sport-config"] .sport-view-all:hover {
+  text-decoration: underline;
+}
+
+body[data-page="admin-sport-config"] .sport-edit-card {
+  padding: 20px;
+}
+
+body[data-page="admin-sport-config"] .sport-edit-card .form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin-bottom: 16px;
+}
+
+body[data-page="admin-sport-config"] .sport-edit-card .form-group > label,
+body[data-page="admin-sport-config"] .sport-icon-field legend {
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+}
+
+body[data-page="admin-sport-config"] .sport-edit-card input:not([type="radio"]),
+body[data-page="admin-sport-config"] .sport-edit-card textarea,
+body[data-page="admin-sport-config"] .sport-edit-card select {
+  width: 100%;
+  min-height: 40px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: 12px;
+}
+
+body[data-page="admin-sport-config"] .sport-edit-card textarea {
+  min-height: 82px;
+  resize: vertical;
+}
+
+body[data-page="admin-sport-config"] .sport-edit-card input:focus,
+body[data-page="admin-sport-config"] .sport-edit-card textarea:focus,
+body[data-page="admin-sport-config"] .sport-edit-card select:focus,
+body[data-page="admin-sport-config"] .sport-filter input:focus,
+body[data-page="admin-sport-config"] .sport-filter select:focus {
+  outline: 2px solid rgba(20, 147, 75, 0.2);
+  border-color: var(--green);
+}
+
+body[data-page="admin-sport-config"] .sport-character-count {
+  color: var(--muted);
+  font-size: 10px;
+  text-align: right;
+}
+
+body[data-page="admin-sport-config"] .sport-icon-field {
+  margin: 0 0 18px;
+  padding: 0;
+  border: 0;
+}
+
+body[data-page="admin-sport-config"] .sport-icon-field legend {
+  margin-bottom: 10px;
+}
+
+body[data-page="admin-sport-config"] .sport-icon-options {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+body[data-page="admin-sport-config"] .sport-icon-option {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 48px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  cursor: pointer;
+}
+
+body[data-page="admin-sport-config"] .sport-icon-option input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+body[data-page="admin-sport-config"] .sport-icon-option span {
+  font-size: 22px;
+}
+
+body[data-page="admin-sport-config"] .sport-icon-option:has(input:checked) {
+  border-color: var(--green);
+  background: rgba(20, 147, 75, 0.08);
+  box-shadow: 0 0 0 2px rgba(20, 147, 75, 0.1);
+}
+
+body[data-page="admin-sport-config"] .sport-icon-option:has(input:focus-visible) {
+  outline: 2px solid var(--green);
+  outline-offset: 3px;
+}
+
+body[data-page="admin-sport-config"] .sport-form-actions {
+  display: flex;
+  gap: 10px;
+}
+
+body[data-page="admin-sport-config"] .sport-form-actions .btn {
+  flex: 1;
+}
+
+body[data-page="admin-sport-config"] .sport-form-note {
+  margin-top: 14px;
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.5;
+}
