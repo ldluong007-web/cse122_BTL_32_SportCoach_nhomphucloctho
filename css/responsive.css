@@ -292,3 +292,62 @@
     width: 100%;
   }
 }
+
+/* ========================================
+   A-03: RESPONSIVE - QUẢN LÝ MÔN THỂ THAO
+======================================== */
+
+@media (max-width: 1080px) {
+  body[data-page="admin-sport-config"] .sport-config-content {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  body[data-page="admin-sport-config"] .sport-table-card,
+  body[data-page="admin-sport-config"] .sport-edit-card {
+    grid-column: 1;
+  }
+}
+
+@media (max-width: 600px) {
+  body[data-page="admin-sport-config"] .sport-filter-card {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  body[data-page="admin-sport-config"] .sport-filter {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  body[data-page="admin-sport-config"] .sport-filter input,
+  body[data-page="admin-sport-config"] .sport-filter select,
+  body[data-page="admin-sport-config"] .sport-filter .btn {
+    width: 100%;
+  }
+
+  body[data-page="admin-sport-config"] .sport-filter-total {
+    white-space: normal;
+  }
+
+  body[data-page="admin-sport-config"] .sport-table-card {
+    padding: 14px;
+    overflow-x: auto;
+  }
+
+  body[data-page="admin-sport-config"] .sport-pagination {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  body[data-page="admin-sport-config"] .sport-edit-card {
+    padding: 16px;
+  }
+
+  body[data-page="admin-sport-config"] .sport-form-actions {
+    flex-direction: column;
+  }
+
+  body[data-page="admin-sport-config"] .sport-form-actions .btn {
+    width: 100%;
+  }
+}
