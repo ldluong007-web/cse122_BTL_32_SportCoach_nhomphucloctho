@@ -1169,10 +1169,131 @@
 
     filterSports();
   }
+
+  /* ---------- SH-02: Trang Đăng nhập (pages/login.html) ---------- */
+  function initLoginPage() {
+    const form = $("#loginForm");
+    if (!form) return;
+
+    const emailInput = $("#loginEmail");
+    const emailField = $("#loginEmailField");
+    const emailErr = $("#loginEmailErr");
+    const passInput = $("#loginPassword");
+    const passField = $("#loginPassField");
+    const passErr = $("#loginPassErr");
+    const pwToggle = $("#loginPwToggle");
+    const rememberInput = $("#rememberLogin");
+    const submitBtn = $("#loginSubmitBtn");
+    const statusBox = $("#loginStatusBox");
+    const statusTitle = $("#loginStatusTitle");
+    const statusDesc = $("#loginStatusDesc");
+
+    const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    let hasSubmitted = false;
+
+    function validateEmail() {
+      const val = (emailInput.value || "").trim();
+      let msg = "";
+
+    if (!val) {
+      msg = "Vui lòng nhập địa chỉ email.";
+    } else if (!EMAIL_REGEX.test(val)) {
+      msg = "Địa chỉ email chưa đúng định dạng (vd: ten@school.edu.vn).";
+    }
+
+    emailField.classList.toggle("invalid", Boolean(msg));
+    emailInput.setAttribute("aria-invalid", String(Boolean(msg)));
+
+    if (emailErr) {
+      emailErr.textContent = msg;
+    }
+
+    return !msg;
+  }
+
+    function validatePassword() {
+      const val = passInput.value || "";
+      let msg = "";
+
+      if (!val) {
+        msg = "Vui lòng nhập mật khẩu.";
+      } else if (val.length < 6) {
+        msg = "Mật khẩu phải có ít nhất 6 ký tự.";
+      }
+
+      passField.classList.toggle("invalid", Boolean(msg));
+      passInput.setAttribute("aria-invalid", String(Boolean(msg)));
+
+      if (passErr) {
+        passErr.textContent = msg;
+      }
+
+      return !msg;
+    }
+
+    function setLoading(isLoading) {
+      submitBtn.disabled = isLoading;
+      emailInput.disabled = isLoading;
+      passInput.disabled = isLoading;
+      if (pwToggle) pwToggle.disabled = isLoading;
+      if (rememberInput) rememberInput.disabled = isLoading;
+      form.setAttribute("aria-busy", String(isLoading));
+      submitBtn.textContent = isLoading ? "Đang kiểm tra…" : "Đăng nhập →";
+    }
+
+    if (pwToggle) {
+      pwToggle.addEventListener("click", () => {
+        const show = passInput.type === "password";
+        passInput.type = show ? "text" : "password";
+        pwToggle.setAttribute("aria-pressed", String(show));
+        pwToggle.setAttribute("aria-label", show ? "Ẩn mật khẩu" : "Hiện mật khẩu");
+      });
+    }
+
+    emailInput.addEventListener("input", () => {
+      if (hasSubmitted) validateEmail();
+      if (statusBox) statusBox.classList.add("is-hidden");
+    });
+
+    passInput.addEventListener("input", () => {
+      if (hasSubmitted) validatePassword();
+      if (statusBox) statusBox.classList.add("is-hidden");
+    });
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      hasSubmitted = true;
+
+      const emailOk = validateEmail();
+      const passOk = validatePassword();
+
+      if (!emailOk || !passOk) {
+        if (statusBox) statusBox.classList.add("is-hidden");
+        (!emailOk ? emailInput : passInput).focus();
+        return;
+      }
+
+      setLoading(true);
+      if (statusBox) statusBox.classList.add("is-hidden");
+
+      window.setTimeout(() => {
+        setLoading(false);
+        if (statusBox && statusTitle && statusDesc) {
+          statusTitle.textContent = "Chưa có kết nối xác thực máy chủ";
+          statusDesc.textContent =
+            "Biểu mẫu hợp lệ, nhưng chức năng xác thực đăng nhập chưa được kết nối backend (js/api.js). Hệ thống không lưu mật khẩu trên trình duyệt.";
+          statusBox.classList.remove("is-hidden");
+        }
+        showToast("Chưa kết nối dịch vụ xác thực — chưa thể đăng nhập thực tế.", "warn");
+      }, 450);
+    });
+  }
+
   /* ---------- Khởi chạy ---------- */
   function boot() {
     initSidebar();
     initPendingLinks();
+    initLoginPage();
     initSearch();
     initUserManagement();
     initSportConfig();
