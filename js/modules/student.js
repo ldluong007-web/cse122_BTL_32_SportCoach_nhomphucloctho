@@ -8,6 +8,7 @@
 
   const DB_KEY = 'sportcoach_db_v1';
   const READ_KEY_PREFIX = 'sportcoach_student_notice_read_v1:';
+  const PUBLISHED_KEY_PREFIX = 'sportcoach_student_published_weeks_v1:';
   const root = document.getElementById('studentDashboard');
 
   if (!root) return;
@@ -118,6 +119,57 @@
     };
   };
 
+  // Phát hiện giáo án vừa được xuất bản
+const getNewlyPublishedWeeks = (studentName, publishedWeeks) => {
+  const key = PUBLISHED_KEY_PREFIX + studentName;
+
+  const currentIds = publishedWeeks.map((week) => String(week.id));
+
+  let previousIds;
+
+  try {
+    const raw = localStorage.getItem(key);
+
+    // Lần đầu mở Dashboard: ghi nhận dữ liệu hiện có,
+    // không thông báo nhầm các giáo án cũ là giáo án mới.
+    if (raw === null) {
+      localStorage.setItem(key, JSON.stringify(currentIds));
+      return [];
+    }
+
+    const parsed = JSON.parse(raw);
+
+    if (!Array.isArray(parsed)) {
+      localStorage.setItem(key, JSON.stringify(currentIds));
+      return [];
+    }
+
+    previousIds = parsed.map(String);
+  } catch (error) {
+    console.warn(
+      '[S-01] Không đọc được danh sách giáo án đã ghi nhận:',
+      error
+    );
+    return [];
+  }
+
+  const previousSet = new Set(previousIds);
+
+  const newWeeks = publishedWeeks.filter(
+    (week) => !previousSet.has(String(week.id))
+  );
+
+  try {
+    localStorage.setItem(key, JSON.stringify(currentIds));
+  } catch (error) {
+    console.warn(
+      '[S-01] Không lưu được danh sách giáo án đã ghi nhận:',
+      error
+    );
+  }
+
+  return newWeeks;
+};
   // Tạo danh sách thông báo
   const makeNotifications = (db, studentName, publishedWeeks) => {
     const notices = [];
@@ -164,23 +216,25 @@
         });
       });
 
-    // Thông báo giáo án đã xuất bản gần nhất
-    // Không tự suy đoán thời điểm xuất bản nếu dữ liệu không có.
-    const latestWeek = publishedWeeks[publishedWeeks.length - 1];
+    // Thông báo những giáo án thực sự mới được xuất bản
+const newWeeks = getNewlyPublishedWeeks(
+  studentName,
+  publishedWeeks
+);
 
-    if (latestWeek) {
-      notices.push({
-        id: `week:${latestWeek.id}`,
-        type: 'week',
-        icon: '📚',
-        title: 'Giáo án đang được cung cấp',
-        detail:
-          `${latestWeek.label || 'Giáo án'}` +
-          `${latestWeek.theme ? ` · ${latestWeek.theme}` : ''}`,
-        date: '',
-        route: '../demon/index.html#/student/home'
-      });
-    }
+newWeeks.forEach((newWeek) => {
+  notices.push({
+    id: `week:${newWeek.id}`,
+    type: 'week',
+    icon: '📚',
+    title: 'Giáo án mới đã được xuất bản',
+    detail:
+      `${newWeek.label || 'Giáo án'}` +
+      `${newWeek.theme ? ` · ${newWeek.theme}` : ''}`,
+    date: '',
+    route: '../demon/index.html#/student/home'
+  });
+});
 
     return notices.sort((a, b) => {
       if (!a.date && !b.date) return 0;
@@ -658,7 +712,7 @@
             <div class="section-head">
 
               <h2 id="progressTitle">
-                📈 Tiến độ tổng quan
+                📈 Tiến độ tất cả giáo án đã xuất bản
               </h2>
 
               <a
@@ -853,8 +907,9 @@
               <span
                 class="profile-chip"
                 aria-live="polite"
+                data-unread-count
               >
-                ${unreadCount} chưa đọc
+              ${unreadCount} chưa đọc
               </span>
 
             </div>
@@ -883,20 +938,46 @@
 
       </div>
     `;
-
-    // Đánh dấu thông báo là đã đọc khi người dùng nhấn vào
+            
+        // Đánh dấu thông báo là đã đọc khi người dùng nhấn vào
     root.querySelectorAll('[data-notice-id]').forEach((link) => {
       link.addEventListener('click', () => {
         const id = link.getAttribute('data-notice-id');
 
+        if (!id) return;
+
         const current = getReadIds(studentName);
 
-        current.add(id);
+        if (current.has(id)) return;
 
+        current.add(id);
         saveReadIds(studentName, current);
+
+        link.classList.remove('unread');
+
+        link.setAttribute(
+          'aria-label',
+          `${link.querySelector('.notice-copy b')?.textContent || 'Thông báo'}, đã đọc`
+        );
+        const mark = link.querySelector('.notice-mark');
+
+        if (mark) {
+          mark.textContent = '✓';
+        }
+
+        link.querySelector('.notice-new')?.remove();
+
+        // Cập nhật số thông báo chưa đọc
+        const unreadBadge = root.querySelector('[data-unread-count]');
+
+        if (unreadBadge) {
+          const match = unreadBadge.textContent.match(/\d+/);
+          const unread = match ? Number(match[0]) : 0;
+
+          unreadBadge.textContent = `${Math.max(0, unread - 1)} chưa đọc`;
+        }
       });
     });
-
     // Đánh dấu tất cả thông báo đã đọc
     const markAllButton = root.querySelector(
       '[data-action="mark-all-read"]'
