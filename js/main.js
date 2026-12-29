@@ -479,11 +479,315 @@
     });
   }
 
+  /* ---------- Quản lý tài khoản A-02 ---------- */
+
+  function initUserManagement() {
+    const page = document.body;
+
+    // Chỉ chạy trên trang quản lý tài khoản.
+    if (page.dataset.page !== "admin-user-management") return;
+
+    const table = $("#userManagementTable");
+    const searchInput = $("#accountSearch");
+    const globalSearch = $("#accountGlobalSearch");
+    const roleFilter = $("#roleFilter");
+    const statusFilter = $("#statusFilter");
+    const filterButton = $('[data-action="filter-accounts"]');
+
+    if (!table || !searchInput || !roleFilter || !statusFilter) return;
+
+    const rows = $$("tbody tr", table);
+
+    function filterAccounts() {
+      const keyword = searchInput.value.trim().toLowerCase();
+      const selectedRole = roleFilter.value;
+      const selectedStatus = statusFilter.value;
+
+      let visibleCount = 0;
+
+      rows.forEach((row) => {
+        const name = $(".cell-name", row)?.textContent.trim().toLowerCase() || "";
+        const email = $(".cell-email", row)?.textContent.trim().toLowerCase() || "";
+        const role = row.cells[2]?.textContent.trim() || "";
+        const status = row.cells[4]?.textContent.trim() || "";
+
+        const matchesKeyword =
+          !keyword || name.includes(keyword) || email.includes(keyword);
+
+        const matchesRole =
+          !selectedRole || selectedRole === "all" || role === selectedRole;
+
+        const matchesStatus =
+          !selectedStatus || selectedStatus === "all" || status === selectedStatus;
+
+        const isVisible = matchesKeyword && matchesRole && matchesStatus;
+
+        row.hidden = !isVisible;
+
+        if (isVisible) visibleCount++;
+      });
+
+      const totalLabel = $(".account-filter-total");
+
+      if (totalLabel) {
+        totalLabel.textContent = `${formatNumberVI(visibleCount)} tài khoản`;
+      }
+    }
+
+    searchInput.addEventListener("input", filterAccounts);
+    roleFilter.addEventListener("change", filterAccounts);
+    statusFilter.addEventListener("change", filterAccounts);
+
+    filterButton?.addEventListener("click", filterAccounts);
+
+    // Đồng bộ ô tìm kiếm trên thanh tiêu đề với ô tìm kiếm bảng.
+    globalSearch?.addEventListener("input", () => {
+      searchInput.value = globalSearch.value;
+      filterAccounts();
+    });
+
+    // Gửi lại email xác minh (mô phỏng).
+    const resendButton = $('[data-action="resend-verification"]');
+
+    resendButton?.addEventListener("click", () => {
+      showToast(
+        "Đã mô phỏng thao tác gửi lại email xác minh. Chưa gửi email thật.",
+        "info"
+      );
+    });
+
+    // Khởi tạo danh sách.
+
+    // Các trường trong bảng chỉnh sửa tài khoản.
+    const editForm = $("#accountEditForm");
+    const editFullName = $("#editFullName");
+    const editEmail = $("#editEmail");
+    const editRole = $("#editRole");
+    const editStatus = $("#editStatus");
+
+    let selectedRow = null;
+    let isAdding = false;
+
+    // Điền thông tin tài khoản vào biểu mẫu bên phải.
+    function loadAccount(row) {
+      if (!editForm || !row) return;
+
+      selectedRow = row;
+      isAdding = false;
+
+      editFullName.value = $(".cell-name", row)?.textContent.trim() || "";
+      editEmail.value = $(".cell-email", row)?.textContent.trim() || "";
+
+      const roleText = row.cells[2]?.textContent.trim() || "";
+      const statusText = row.cells[4]?.textContent.trim() || "";
+
+      const roleOption = Array.from(editRole.options).find(
+        (option) => option.textContent.trim() === roleText
+      );
+
+      const statusOption = Array.from(editStatus.options).find(
+        (option) => option.textContent.trim() === statusText
+      );
+
+      if (roleOption) editRole.value = roleOption.value;
+      if (statusOption) editStatus.value = statusOption.value;
+    }
+
+    // Xử lý nút xem và chỉnh sửa trong bảng.
+    table.addEventListener("click", (event) => {
+      const button = event.target.closest("button[data-action]");
+      if (!button) return;
+
+      const row = button.closest("tr");
+      if (!row) return;
+
+      const action = button.dataset.action;
+
+      if (action === "view-account") {
+        loadAccount(row);
+        showToast("Đã hiển thị thông tin tài khoản.", "success");
+      }
+
+      if (action === "edit-account") {
+        loadAccount(row);
+        editFullName?.focus();
+        showToast("Bạn có thể chỉnh sửa thông tin tài khoản.", "success");
+      }
+
+      if (action === "toggle-account") {
+        const statusCell = row.cells[4];
+        const statusChip = $("span.chip", statusCell);
+
+        if (!statusChip) return;
+
+        const isLocked = statusChip.textContent.trim() === "Tạm khóa";
+
+        if (isLocked) {
+          statusChip.textContent = "Hoạt động";
+          statusChip.className = "chip chip-ok";
+          button.setAttribute("aria-label", "Khóa tài khoản");
+          button.textContent = "▣";
+          showToast("Đã mở khóa tài khoản trong dữ liệu demo.", "success");
+        } else {
+          statusChip.textContent = "Tạm khóa";
+          statusChip.className = "chip chip-warn";
+          button.setAttribute("aria-label", "Mở khóa tài khoản");
+          button.textContent = "▣";
+          showToast("Đã khóa tài khoản trong dữ liệu demo.", "success");
+        }
+
+        filterAccounts();
+      }
+    });
+
+    // Mở biểu mẫu để thêm tài khoản mới.
+    const addButton = $('[data-action="add-account"]');
+
+    addButton?.addEventListener("click", () => {
+      isAdding = true;
+      selectedRow = null;
+
+      if (editFullName) editFullName.value = "";
+      if (editEmail) editEmail.value = "";
+
+      if (editRole) editRole.selectedIndex = 0;
+      if (editStatus) editStatus.selectedIndex = 0;
+
+      editFullName?.focus();
+
+      showToast("Vui lòng nhập thông tin tài khoản mới.", "info");
+    });
+
+
+    // Lưu thông tin tài khoản vào bảng demo.
+    editForm?.addEventListener("submit", (event) => {
+      event.preventDefault();
+
+      const fullName = editFullName.value.trim();
+      const email = editEmail.value.trim();
+
+      if (!fullName || !email) {
+        showToast("Vui lòng nhập đầy đủ họ tên và email.", "warning");
+        return;
+      }
+
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        showToast("Địa chỉ email chưa hợp lệ.", "warning");
+        return;
+      }
+
+      const emailExists = rows.some((row) => {
+        if (row === selectedRow) return false;
+
+        return (
+          $(".cell-email", row)?.textContent.trim().toLowerCase() ===
+          email.toLowerCase()
+        );
+      });
+
+      if (emailExists) {
+        showToast("Email này đã tồn tại trong danh sách.", "warning");
+        return;
+      }
+
+      const roleText = editRole.selectedOptions[0]?.textContent.trim() || "";
+      const statusText = editStatus.selectedOptions[0]?.textContent.trim() || "";
+
+      if (isAdding) {
+        const newRow = document.createElement("tr");
+
+        newRow.innerHTML = `
+          <td class="cell-name"></td>
+          <td class="cell-email"></td>
+          <td></td>
+          <td></td>
+          <td><span class="chip"></span></td>
+          <td class="account-actions">
+            <button type="button" class="icon-btn" aria-label="Xem tài khoản" data-action="view-account">◉</button>
+            <button type="button" class="icon-btn" aria-label="Sửa tài khoản" data-action="edit-account">✎</button>
+            <button type="button" class="icon-btn" aria-label="Khóa tài khoản" data-action="toggle-account">▣</button>
+          </td>
+        `;
+
+        $(".cell-name", newRow).textContent = fullName;
+        $(".cell-email", newRow).textContent = email;
+        newRow.cells[2].textContent = roleText;
+        newRow.cells[3].textContent = new Date().toLocaleDateString("vi-VN");
+
+        const newChip = $("span.chip", newRow.cells[4]);
+        newChip.textContent = statusText;
+        newChip.className =
+          statusText === "Hoạt động"
+            ? "chip chip-ok"
+            : statusText === "Tạm khóa"
+              ? "chip chip-warn"
+              : "chip chip-neutral";
+
+        table.querySelector("tbody")?.appendChild(newRow);
+        rows.push(newRow);
+
+        selectedRow = newRow;
+        isAdding = false;
+
+        showToast("Đã thêm tài khoản mới vào dữ liệu demo.", "success");
+      } else {
+        if (!selectedRow) {
+          showToast("Vui lòng chọn tài khoản cần chỉnh sửa.", "warning");
+          return;
+        }
+
+        $(".cell-name", selectedRow).textContent = fullName;
+        $(".cell-email", selectedRow).textContent = email;
+        selectedRow.cells[2].textContent = roleText;
+
+        const statusChip = $("span.chip", selectedRow.cells[4]);
+
+        if (statusChip) {
+          statusChip.textContent = statusText;
+          statusChip.className =
+            statusText === "Hoạt động"
+              ? "chip chip-ok"
+              : statusText === "Tạm khóa"
+                ? "chip chip-warn"
+                : "chip chip-neutral";
+        }
+
+        showToast("Đã cập nhật tài khoản trong dữ liệu demo.", "success");
+      }
+
+      filterAccounts();
+    });
+
+    // Hủy chỉnh sửa và khôi phục thông tin đang chọn.
+
+    // Hủy thao tác thêm mới hoặc chỉnh sửa.
+    editForm?.addEventListener("reset", (event) => {
+      event.preventDefault();
+
+      if (isAdding) {
+        isAdding = false;
+        selectedRow = null;
+        editFullName.value = "";
+        editEmail.value = "";
+        editRole.selectedIndex = 0;
+        editStatus.selectedIndex = 0;
+
+        showToast("Đã hủy thêm tài khoản.", "info");
+        return;
+      }
+
+      if (selectedRow) {
+        loadAccount(selectedRow);
+        showToast("Đã khôi phục thông tin tài khoản.", "info");
+      }
+    });
+  }
   /* ---------- Khởi chạy ---------- */
   function boot() {
     initSidebar();
     initPendingLinks();
     initSearch();
+    initUserManagement();
     initStateControls();
     initGrowthTooltip();
     initDonutTooltip();
