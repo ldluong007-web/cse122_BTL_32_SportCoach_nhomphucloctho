@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="SportCoach SH-08 — Thông báo lỗi 403: Bạn không có quyền truy cập trang này.">
+  <title>SportCoach — Không có quyền truy cập (403)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Bungee&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body data-page="error-403">
+  <a class="skip-link" href="#mainContent">Bỏ qua điều hướng và đi đến nội dung chính</a>
+
+  <div class="error-shell">
+    <header class="error-header">
+      <a class="error-brand" href="index.html" data-pending-page="Trang chủ (SH-01)" aria-disabled="true" title="Trang index.html chưa triển khai">
+        <span class="error-brand-mark" aria-hidden="true">SC</span>
+        <span class="error-brand-name">SportCoach</span>
+      </a>
+
+      <a class="error-header-link" href="index.html" data-pending-page="Trang chủ (SH-01)" aria-disabled="true" title="Trang index.html chưa triển khai">
+        Về trang chủ →
+      </a>
+    </header>
+
+    <main class="error-main" id="mainContent" tabindex="-1">
+      <article class="error-card is-forbidden" role="alert" aria-labelledby="errorTitle" aria-describedby="errorDesc">
+        <div class="error-icon-wrap" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="5" y="11" width="14" height="10" rx="2"/>
+            <path d="M8 11V7a4 4 0 0 1 8 0v4"/>
+            <circle cx="12" cy="15.5" r="1.2" fill="currentColor" stroke="none"/>
+            <line x1="12" y1="16.7" x2="12" y2="18.5"/>
+          </svg>
+        </div>
+
+        <p class="error-code" aria-label="Mã trạng thái 403">403</p>
+        <h1 class="error-title" id="errorTitle">Không có quyền truy cập</h1>
+        <p class="error-desc" id="errorDesc">
+          Bạn không có quyền truy cập trang này. Vui lòng quay lại hoặc liên hệ quản trị viên nhà trường.
+        </p>
+
+        <div class="error-actions">
+          <button
+            type="button"
+            class="btn btn-outline"
+            data-action="history-back"
+            data-fallback="index.html"
+            data-pending-page="Quay lại trang trước (cần bổ sung xử lý history.back trong js/main.js)"
+          >
+            Quay lại trang trước
+          </button>
+
+          <a class="btn btn-primary" href="index.html" data-pending-page="Trang chủ (SH-01)" aria-disabled="true" title="Trang index.html chưa triển khai">
+            Về trang chủ
+          </a>
+        </div>
+
+        <div class="error-divider" aria-hidden="true"></div>
+
+        <div class="error-meta">
+          <p>Mã lỗi: <code>403_FORBIDDEN</code></p>
+          <p>Nếu bạn cho rằng đây là lỗi, vui lòng liên hệ nhà trường.</p>
+        </div>
+
+        <button type="button" class="error-pill" data-pending-page="Trung tâm hỗ trợ" aria-disabled="true" title="Chức năng Trung tâm hỗ trợ chưa triển khai">
+          Trung tâm hỗ trợ
+        </button>
+      </article>
+    </main>
+
+    <footer class="error-footer">
+      © 2026 SportCoach · Hệ thống giáo dục thể chất
+    </footer>
+  </div>
+
+  <div class="toast-region" id="toastRegion" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="../js/main.js"></script>
+</body>
+</html>
