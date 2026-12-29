@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Khám phá môn thể thao — SportCoach (V-01)</title>
+<meta name="description" content="Trang công khai cho vai trò Khách: khám phá, tìm kiếm, lọc và xem chi tiết 4 môn Giáo dục thể chất trong SportCoach.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Bungee&display=swap" rel="stylesheet">
+<style>
+/* Token theo design/ui-design/design-system.svg (cục bộ cho V-01, không sửa css/style.css của SV3) */
+:root{
+  --green:#0e7a3d; --green-hi:#14934b; --green-deep:#0a5c2e;
+  --pine:#0c2b18; --pine-2:#123a22;
+  --lime:#a3e635; --lime-deep:#65a30d;
+  --blue:#1d6fe0; --blue-deep:#1554ad;
+  --orange:#f4632e; --orange-deep:#c94a1c;
+  --gold:#f5b301; --purple:#8b5cf6; --cyan:#0ea5e9;
+  --ok:#16a34a; --warn:#f59e0b; --danger:#e11d48;
+  --paper:#f3f4ee; --surface:#ffffff; --ink:#182420; --mut:#5c6b62; --line:#e2e6da;
+  --shadow:0 14px 34px -18px rgba(18,36,24,.35);
+  --r:16px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scrollbar-color:var(--green) #e9ece2;scrollbar-width:thin}
+body{font-family:'Be Vietnam Pro',system-ui,-apple-system,sans-serif;background:var(--paper);color:var(--ink);font-size:15px;line-height:1.6;min-height:100vh;display:flex;flex-direction:column}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+input,select,textarea{font-family:inherit;font-size:14px;color:var(--ink)}
+a{color:inherit;text-decoration:none}
+svg{display:block}
+::selection{background:var(--lime);color:var(--pine)}
+h1,h2{font-family:'Bungee','Be Vietnam Pro',sans-serif;font-weight:400;letter-spacing:.01em}
+
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px;width:100%}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.skip-link{position:absolute;left:-9999px;top:12px;z-index:200;background:var(--pine);color:var(--lime);padding:10px 16px;border-radius:10px;font-weight:800;font-size:13px}
+.skip-link:focus{left:12px;outline:3px solid var(--lime);outline-offset:2px}
+
+:is(a,button,input,select,[tabindex]):focus-visible{outline:3px solid rgba(14,122,61,.38);outline-offset:2px}
+
+/* ============ NAVBAR ============ */
+.nav{position:sticky;top:0;z-index:80;background:rgba(243,244,238,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav-inner{height:70px;display:flex;align-items:center;gap:20px;justify-content:space-between}
+.brandline{display:flex;align-items:center;gap:12px;flex:0 0 auto}
+.brandmark{width:44px;height:44px;border-radius:13px;background:linear-gradient(140deg,var(--lime),var(--green-hi));display:grid;place-items:center;box-shadow:0 8px 20px -8px rgba(163,230,53,.65);color:var(--pine)}
+.brandmark svg{width:24px;height:24px}
+.brandline .bt{font-family:'Bungee','Be Vietnam Pro',sans-serif;font-size:18px;line-height:1.1;color:var(--pine)}
+.brandline .bs{font-size:10px;color:var(--green);letter-spacing:.14em;text-transform:uppercase;font-weight:800}
+.nav-links{display:flex;align-items:center;gap:6px}
+.nav-links a{padding:8px 13px;border-radius:10px;font-weight:700;font-size:13.5px;color:var(--mut);transition:background .18s,color .18s}
+.nav-links a:hover{background:#e7ece0;color:var(--pine)}
+.nav-links a[aria-current="page"]{background:#e5f5e9;color:var(--green-deep)}
+.nav-actions{display:flex;align-items:center;gap:10px;flex:0 0 auto}
+.guest-pill{font-size:11.5px;font-weight:800;padding:5px 11px;border-radius:999px;background:#e5f5e9;color:var(--green-deep);border:1px solid #bfe5c8;display:inline-flex;align-items:center;gap:6px}
+.guest-pill .dot{width:7px;height:7px;border-radius:50%;background:var(--ok)}
+.hambtn{display:none;width:40px;height:40px;border-radius:11px;border:1px solid var(--line);background:var(--surface);place-items:center;color:var(--pine)}
+.hambtn svg{width:20px;height:20px}
+
+/* ============ BUTTONS & CHIPS ============ */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 20px;border-radius:13px;font-weight:800;font-size:13.5px;transition:transform .18s,filter .18s,border-color .18s,color .18s;border:1.5px solid transparent;white-space:nowrap}
+.btn-p{background:linear-gradient(110deg,var(--green-hi),var(--green-deep));color:#fff;box-shadow:0 8px 20px -8px rgba(14,122,61,.65)}
+.btn-p:hover{transform:translateY(-2px);filter:brightness(1.06)}
+.btn-g{background:var(--surface);border-color:var(--line);color:var(--ink)}
+.btn-g:hover{border-color:var(--green);color:var(--green);transform:translateY(-2px)}
+.btn-sm{padding:8px 14px;font-size:12.5px;border-radius:11px}
+
+.chip{display:inline-flex;align-items:center;font-size:11px;font-weight:800;padding:4px 10px;border-radius:999px}
+.chip.ok{background:#e5f5e9;color:var(--green-deep);border:1px solid #bfe5c8}
+.chip.warn{background:#fff8ec;color:#9a5b00;border:1px solid #f4d9a6}
+.chip.blue{background:#e7eefc;color:var(--blue-deep);border:1px solid #c3d4f3}
+.chip.orange{background:#fdeee6;color:var(--orange-deep);border:1px solid #f6cdb9}
+.chip.purple{background:#f1ebfd;color:#6d28d9;border:1px solid #dccbf7}
+
+/* ============ PAGE HEADER ============ */
+main{flex:1}
+.page-hero{background:linear-gradient(155deg,#e9f2e4 0%,var(--paper) 68%);border-bottom:1px solid var(--line);padding:36px 0 32px}
+.breadcrumb{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:600;color:var(--mut);margin-bottom:16px}
+.breadcrumb a:hover{color:var(--green-deep);text-decoration:underline}
+.page-hero-row{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.kicker{font-size:11px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--green);display:block;margin-bottom:8px}
+.page-hero h1{font-size:clamp(22px,3.2vw,34px);line-height:1.22;color:var(--pine);margin-bottom:10px}
+.page-hero .lead{color:var(--mut);font-size:15px;max-width:650px}
+.hero-meta-cards{display:flex;gap:12px;flex-wrap:wrap}
+.meta-stat{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 18px;box-shadow:var(--shadow);min-width:128px}
+.meta-stat b{font-family:'Bungee','Be Vietnam Pro',sans-serif;font-weight:400;font-size:20px;color:var(--pine);display:block;line-height:1.15}
+.meta-stat span{font-size:11.5px;font-weight:700;color:var(--mut)}
+.source-note{display:inline-flex;align-items:center;gap:7px;margin-top:16px;padding:5px 12px;border-radius:999px;font-size:11.5px;font-weight:700;color:var(--mut);background:rgba(255,255,255,.78);border:1px dashed #c8d5c0}
+.source-note::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--green)}
+
+/* ============ V-01 SECTION ============ */
+.sport-section{padding:34px 0 64px}
+.sport-intro{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px 22px;margin-bottom:22px;box-shadow:var(--shadow);border-left:4px solid var(--green)}
+.sport-intro p{font-size:14px;color:var(--mut)}
+.sport-intro p + p{margin-top:6px}
+
+.sport-controls{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;margin-bottom:24px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:14px}
+.sport-controls[hidden]{display:none}
+.sport-toolbar{display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap}
+.field{display:flex;flex-direction:column;gap:6px}
+.field label{font-size:11.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--mut)}
+.field input,.field select{width:100%;padding:11px 14px;border-radius:12px;border:1.5px solid var(--line);background:#fbfcf8;transition:border-color .18s,box-shadow .18s}
+.field input:focus,.field select:focus{outline:none;border-color:var(--green);box-shadow:0 0 0 3px rgba(14,122,61,.14)}
+.sport-search{flex:1 1 280px;max-width:440px}
+.sport-search-wrap{position:relative}
+.sport-search-icon{position:absolute;left:13px;top:50%;transform:translateY(-50%);width:17px;height:17px;color:var(--mut);pointer-events:none}
+.sport-search input{padding-left:40px}
+.sport-level{flex:0 1 190px;min-width:160px}
+.sport-toolbar-meta{display:flex;align-items:center;gap:12px;margin-left:auto;padding-bottom:7px;flex-wrap:wrap}
+.sport-search-status{font-size:12.5px;font-weight:800;color:var(--pine)}
+.sport-reset-btn{padding:8px 13px;border-radius:10px;font-size:12px;font-weight:800;color:var(--green-deep);background:#eef6ef;border:1px solid #cfe4d1;transition:background .18s,border-color .18s}
+.sport-reset-btn:hover{background:#e1f0e3;border-color:var(--green)}
+.sport-reset-btn[hidden]{display:none}
+
+.sport-filter-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding-top:12px;border-top:1px dashed var(--line)}
+.sport-filter-label{font-size:11.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);margin-right:4px}
+.sport-filter-chip{padding:7px 14px;border-radius:999px;font-size:12.5px;font-weight:700;color:var(--mut);background:#f5f7f1;border:1.5px solid var(--line);transition:border-color .18s,color .18s,background .18s}
+.sport-filter-chip:hover{border-color:var(--green);color:var(--pine)}
+.sport-filter-chip.active{background:var(--pine);border-color:var(--pine);color:var(--lime)}
+
+/* ============ CARDS ============ */
+.sport-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.sport-grid[hidden]{display:none}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);transition:transform .22s,border-color .22s}
+.card:hover{transform:translateY(-3px);border-color:#c6d4be}
+.sport-card{display:flex;flex-direction:column;height:100%;padding:16px;overflow:hidden}
+.sport-media{position:relative;border-radius:12px;overflow:hidden;border:1px solid var(--line);margin-bottom:14px;aspect-ratio:16/7;display:flex;align-items:center;justify-content:center;background:#eef5e8}
+.sport-media svg{width:100%;height:100%;display:block}
+.sport-media--dien-kinh{background:linear-gradient(135deg,#e7f6eb 0%,#cfead6 100%)}
+.sport-media--bong-da{background:linear-gradient(135deg,#e7f0fd 0%,#d1e2fa 100%)}
+.sport-media--boi-loi{background:linear-gradient(135deg,#e3f6fc 0%,#c7eaf6 100%)}
+.sport-media--the-duc-nhip-dieu{background:linear-gradient(135deg,#f3ecfe 0%,#e3d5fb 100%)}
+.sport-badges{position:absolute;top:10px;left:10px;right:10px;display:flex;justify-content:space-between;align-items:center;gap:8px;pointer-events:none}
+.sport-badge{font-size:10.5px;font-weight:800;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.94);color:var(--pine);border:1px solid rgba(18,36,24,.1);backdrop-filter:blur(4px)}
+.sport-badge--level-ok{color:var(--green-deep)}
+.sport-badge--level-warn{color:#9a5b00}
+.sport-body{display:flex;flex-direction:column;flex:1;padding:0 4px 4px}
+.sport-head-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px}
+.sport-head-row h3{font-size:18px;font-weight:800;color:var(--pine)}
+.sport-desc{font-size:13.5px;color:var(--mut);line-height:1.55}
+.sport-benefits-label{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--green-deep);margin-top:14px;margin-bottom:6px}
+.sport-benefits{list-style:none;padding:0;margin:0 0 16px;color:var(--mut);display:flex;flex-direction:column;gap:5px}
+.sport-benefits li{position:relative;padding-left:16px;font-size:13px;line-height:1.5}
+.sport-benefits li::before{content:"•";position:absolute;left:2px;top:0;color:var(--green);font-weight:800}
+.sport-card-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:auto;padding-top:14px;border-top:1px dashed var(--line)}
+.sport-detail-btn{padding:8px 14px;border-radius:11px;font-size:12.5px;font-weight:800;color:#fff;background:linear-gradient(110deg,var(--green-hi),var(--green-deep));border:1.5px solid transparent;transition:transform .18s,filter .18s;white-space:nowrap}
+.sport-detail-btn:hover{transform:translateY(-1px);filter:brightness(1.06)}
+
+/* ============ STATES: LOADING / EMPTY / ERROR ============ */
+.state-panel{background:var(--surface);border:1.5px dashed #bfd0b6;border-radius:var(--r);padding:34px 24px;text-align:center;color:var(--mut);box-shadow:var(--shadow)}
+.state-panel[hidden]{display:none}
+.state-panel--error{border-color:#f3b5c4;background:#fff7f9;color:#881337}
+.state-icon{width:46px;height:46px;border-radius:14px;margin:0 auto 12px;display:grid;place-items:center;background:#eef6ef;color:var(--green-deep)}
+.state-panel--error .state-icon{background:#fde6ec;color:var(--danger)}
+.state-icon svg{width:24px;height:24px}
+.state-panel strong{display:block;color:var(--pine);font-size:16px;margin-bottom:6px}
+.state-panel--error strong{color:#881337}
+.state-panel p{font-size:13.5px;max-width:480px;margin:0 auto 16px}
+
+.loading-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.loading-grid[hidden]{display:none}
+.skeleton-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px;display:flex;flex-direction:column;gap:12px}
+.skel{background:linear-gradient(90deg,#eaeee3 25%,#f4f6f0 50%,#eaeee3 75%);background-size:200% 100%;animation:shimmer 1.3s ease-in-out infinite;border-radius:10px}
+.skel-media{height:126px}
+.skel-title{height:20px;width:44%}
+.skel-line{height:13px;width:92%}
+.skel-line.short{width:68%}
+@keyframes shimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
+
+/* ============ DEDICATED V-01 MODAL ============ */
+.sport-modal-wrap{position:fixed;inset:0;z-index:110;display:grid;place-items:center;padding:18px;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .2s,visibility 0s linear .2s}
+.sport-modal-wrap.open{opacity:1;visibility:visible;pointer-events:auto;transition:opacity .2s,visibility 0s}
+.sport-modal-scrim{position:absolute;inset:0;background:rgba(12,26,17,.58);backdrop-filter:blur(4px)}
+.sport-modal{position:relative;width:min(700px,100%);max-height:calc(100vh - 36px);background:var(--surface);border-radius:20px;border:1px solid var(--line);box-shadow:0 36px 70px -20px rgba(0,0,0,.5);display:flex;flex-direction:column;overflow:hidden;transform:translateY(10px) scale(.98);transition:transform .2s}
+.sport-modal-wrap.open .sport-modal{transform:translateY(0) scale(1)}
+.sport-modal-banner{position:relative;height:176px;flex:0 0 auto;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:center;overflow:hidden;background:#eef5e8}
+.sport-modal-banner svg{width:100%;height:100%;display:block}
+.sport-modal-close{position:absolute;top:12px;right:12px;width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.94);color:var(--pine);border:1px solid rgba(18,36,24,.14);display:grid;place-items:center;font-size:20px;font-weight:800;line-height:1;box-shadow:0 6px 16px -8px rgba(0,0,0,.35);transition:transform .16s,background .16s}
+.sport-modal-close:hover{background:#fff;transform:scale(1.06)}
+.sport-modal-body{padding:20px 24px 18px;overflow-y:auto;display:flex;flex-direction:column;gap:14px}
+.sport-modal-tags{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.sport-modal-title{font-family:'Bungee','Be Vietnam Pro',sans-serif;font-weight:400;font-size:clamp(20px,2.8vw,26px);line-height:1.2;color:var(--pine)}
+.sport-modal-meta{font-size:12.5px;font-weight:700;color:var(--green-deep)}
+.sport-modal-meta[hidden]{display:none}
+.sport-modal-desc{font-size:14px;color:var(--mut);line-height:1.65}
+.sport-modal-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.sport-modal-box{background:#f7f9f3;border:1px solid var(--line);border-radius:12px;padding:13px 15px}
+.sport-modal-box[hidden]{display:none}
+.sport-modal-box h4{font-size:11.5px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--green-deep);margin-bottom:8px}
+.sport-modal-box ul{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:5px}
+.sport-modal-box li{font-size:13px;color:var(--ink);line-height:1.5;padding-left:16px;position:relative}
+.sport-modal-box li::before{content:"✔";position:absolute;left:0;top:0;font-size:11px;color:var(--ok);font-weight:800}
+.sport-modal-box p{font-size:13px;color:var(--ink);line-height:1.55}
+.sport-modal-box--safety{background:#fff8ec;border-color:#f4d9a6}
+.sport-modal-box--safety h4{color:#9a5b00}
+.sport-modal-foot{display:flex;justify-content:flex-end;align-items:center;gap:10px;padding:14px 24px;border-top:1px solid var(--line);background:#fbfcf8;flex:0 0 auto}
+
+/* ============ FOOTER ============ */
+footer{background:var(--pine);color:#b9cdbd;padding:30px 0;border-top:1px solid rgba(163,230,53,.2)}
+.foot-inner{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap;font-size:13px}
+.foot-links{display:flex;gap:18px;flex-wrap:wrap}
+.foot-links a:hover{color:var(--lime)}
+
+/* ============ RESPONSIVE ============ */
+@media (max-width:1024px){
+  .sport-grid,.loading-grid{gap:16px}
+  .sport-card{padding:14px}
+}
+@media (max-width:760px){
+  .wrap{padding:0 16px}
+  .nav-links{display:none;position:absolute;top:70px;left:0;right:0;background:var(--surface);border-bottom:1px solid var(--line);padding:12px 16px;flex-direction:column;align-items:stretch;gap:4px;box-shadow:0 16px 32px -20px rgba(18,36,24,.35)}
+  .nav-links.open{display:flex}
+  .hambtn{display:grid}
+  .guest-pill{display:none}
+  .page-hero{padding:26px 0 24px}
+  .sport-section{padding:24px 0 48px}
+  .sport-intro{padding:15px 17px}
+  .sport-controls{padding:14px}
+  .sport-toolbar{flex-direction:column;align-items:stretch}
+  .sport-search,.sport-level{flex:0 0 auto;max-width:none;min-width:0}
+  .sport-toolbar-meta{margin-left:0;padding-bottom:0;justify-content:space-between}
+  .sport-grid,.loading-grid{grid-template-columns:1fr}
+  .sport-modal-wrap{padding:12px}
+  .sport-modal{max-height:calc(100vh - 24px)}
+  .sport-modal-banner{height:140px}
+  .sport-modal-body{padding:16px}
+  .sport-modal-grid{grid-template-columns:1fr}
+  .sport-modal-foot{padding:12px 16px}
+}
+@media (max-width:480px){
+  .nav-actions .btn-g{display:none}
+  .meta-stat{flex:1 1 120px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
+}
+</style>
+</head>
+<body>
+<a href="#mainContent" class="skip-link">Chuyển tới nội dung chính</a>
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a href="../demon/index.html" class="brandline">
+      <span class="brandmark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="14" r="6"/>
+          <path d="M8.5 3.5L12 8.5l3.5-5"/>
+        </svg>
+      </span>
+      <div>
+        <div class="bt">SportCoach</div>
+        <div class="bs">Giáo dục thể chất</div>
+      </div>
+    </a>
+
+    <nav class="nav-links" id="navLinks" aria-label="Điều hướng chính">
+      <a href="../demon/index.html">Trang chủ</a>
+      <a href="visitor-sport-overview.html" aria-current="page">Môn thể thao</a>
+      <a href="../demon/index.html#xem-thu">Xem thử động tác</a>
+      <a href="../demon/index.html#gop-y">Góp ý</a>
+    </nav>
+
+    <div class="nav-actions">
+      <span class="guest-pill" title="Bạn đang xem với vai trò Khách"><span class="dot"></span>Chế độ Khách</span>
+      <a href="../demon/login.html" class="btn btn-g btn-sm">Đăng nhập</a>
+      <a href="../demon/register.html" class="btn btn-p btn-sm">Tạo tài khoản</a>
+      <button type="button" class="hambtn" id="hamBtn" aria-label="Mở menu điều hướng" aria-expanded="false" aria-controls="navLinks">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+          <line x1="4" y1="7" x2="20" y2="7"/>
+          <line x1="4" y1="12" x2="20" y2="12"/>
+          <line x1="4" y1="17" x2="20" y2="17"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="mainContent">
+  <section class="page-hero" aria-labelledby="sportPageTitle">
+    <div class="wrap">
+      <nav class="breadcrumb" aria-label="Đường dẫn">
+        <a href="../demon/index.html">Trang chủ</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">Khám phá môn thể thao (V-01)</span>
+      </nav>
+
+      <div class="page-hero-row">
+        <div>
+          <span class="kicker">Danh mục tham khảo · Vai trò Khách</span>
+          <h1 id="sportPageTitle">Khám phá môn thể thao</h1>
+          <p class="lead">Tìm kiếm, lọc theo nhóm môn hoặc cấp độ và xem thông tin chi tiết 4 môn Giáo dục thể chất quen thuộc trong chương trình học.</p>
+          <span class="source-note" id="sportDataSourceNote">Đang kiểm tra nguồn dữ liệu...</span>
+        </div>
+
+        <div class="hero-meta-cards" aria-label="Thống kê nhanh">
+          <div class="meta-stat">
+            <b id="sportStatTotal">—</b>
+            <span>Tổng số môn</span>
+          </div>
+          <div class="meta-stat">
+            <b id="sportStatGroups">—</b>
+            <span>Nhóm vận động</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sport-section" id="sportOverviewApp" aria-label="Danh sách môn thể thao">
+    <div class="wrap">
+      <div class="sport-intro">
+        <p>Giáo dục thể chất giúp học sinh phát triển thể lực, kỹ năng vận động, tư thế và thói quen rèn luyện an toàn.</p>
+        <p>Bốn môn dưới đây là những nội dung thống nhất theo đề cương SportCoach, phục vụ tham khảo khi xây dựng tiết học hoặc kế hoạch tự ôn tập.</p>
+      </div>
+
+      <!-- Thanh tìm kiếm & bộ lọc -->
+      <div class="sport-controls" id="sportControls" hidden>
+        <div class="sport-toolbar">
+          <div class="field sport-search">
+            <label for="sportSearch">Tìm kiếm môn thể thao</label>
+            <div class="sport-search-wrap">
+              <svg class="sport-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="7"/>
+                <line x1="20" y1="20" x2="16.2" y2="16.2"/>
+              </svg>
+              <input id="sportSearch" type="search" placeholder="Tìm theo tên, mô tả, lợi ích (có dấu hoặc không dấu)..." autocomplete="off">
+            </div>
+          </div>
+
+          <div class="field sport-level">
+            <label for="sportLevelFilter">Cấp độ</label>
+            <select id="sportLevelFilter">
+              <option value="all">Mọi cấp độ</option>
+            </select>
+          </div>
+
+          <div class="sport-toolbar-meta">
+            <p class="sport-search-status" id="sportSearchStatus" role="status" aria-live="polite">Hiển thị 0/0 môn</p>
+            <button type="button" class="sport-reset-btn" id="sportResetBtn" hidden>Đặt lại bộ lọc</button>
+          </div>
+        </div>
+
+        <div class="sport-filter-row" id="sportCategoryFilters" role="group" aria-label="Lọc theo nhóm môn thể thao"></div>
+      </div>
+
+      <!-- Trạng thái đang tải -->
+      <div class="loading-grid" id="sportLoading" role="status" aria-live="polite" aria-label="Đang tải danh sách môn thể thao">
+        <div class="skeleton-card"><div class="skel skel-media"></div><div class="skel skel-title"></div><div class="skel skel-line"></div><div class="skel skel-line short"></div></div>
+        <div class="skeleton-card"><div class="skel skel-media"></div><div class="skel skel-title"></div><div class="skel skel-line"></div><div class="skel skel-line short"></div></div>
+        <div class="skeleton-card"><div class="skel skel-media"></div><div class="skel skel-title"></div><div class="skel skel-line"></div><div class="skel skel-line short"></div></div>
+        <div class="skeleton-card"><div class="skel skel-media"></div><div class="skel skel-title"></div><div class="skel skel-line"></div><div class="skel skel-line short"></div></div>
+      </div>
+
+      <!-- Trạng thái lỗi tải dữ liệu -->
+      <div class="state-panel state-panel--error" id="sportError" role="alert" hidden>
+        <div class="state-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9"/>
+            <line x1="12" y1="8" x2="12" y2="12.5"/>
+            <circle cx="12" cy="16" r="0.6" fill="currentColor"/>
+          </svg>
+        </div>
+        <strong>Không thể tải danh sách môn thể thao.</strong>
+        <p id="sportErrorMsg">Đã xảy ra sự cố khi đọc dữ liệu. Vui lòng thử lại.</p>
+        <button type="button" class="btn btn-p btn-sm" id="sportRetryBtn">Thử lại</button>
+      </div>
+
+      <!-- Trạng thái nguồn dữ liệu rỗng -->
+      <div class="state-panel" id="sportDataEmpty" hidden>
+        <div class="state-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="5" width="18" height="14" rx="2"/>
+            <path d="M3 13h6l2 2h2l2-2h6"/>
+          </svg>
+        </div>
+        <strong>Chưa có dữ liệu môn thể thao.</strong>
+        <p>Danh mục hiện đang trống. Khi dữ liệu từ Mock API được cập nhật, các môn học sẽ xuất hiện tại đây.</p>
+      </div>
+
+      <!-- Lưới 4 thẻ môn thể thao -->
+      <div class="sport-grid" id="sportGrid" aria-busy="false" hidden></div>
+
+      <!-- Trạng thái không có kết quả sau khi lọc/tìm kiếm -->
+      <div class="state-panel" id="sportEmpty" hidden>
+        <div class="state-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="7"/>
+            <line x1="20" y1="20" x2="16.2" y2="16.2"/>
+          </svg>
+        </div>
+        <strong>Không tìm thấy môn phù hợp.</strong>
+        <p>Hãy thử từ khóa khác (ví dụ "dien kinh", "bóng", "bơi", "tại nhà") hoặc đặt lại bộ lọc danh mục và cấp độ.</p>
+        <button type="button" class="sport-reset-btn" id="sportEmptyResetBtn">Đặt lại bộ lọc</button>
+      </div>
+    </div>
+
+    <!-- Modal chi tiết riêng của V-01 -->
+    <div class="sport-modal-wrap" id="sportDetailModal" role="dialog" aria-modal="true" aria-labelledby="sportModalTitle" aria-hidden="true">
+      <div class="sport-modal-scrim" id="sportModalScrim"></div>
+      <div class="sport-modal" tabindex="-1">
+        <div class="sport-modal-banner" id="sportModalBanner">
+          <button type="button" class="sport-modal-close" id="sportModalClose" aria-label="Đóng cửa sổ chi tiết">×</button>
+        </div>
+        <div class="sport-modal-body">
+          <div class="sport-modal-tags" id="sportModalTags"></div>
+          <h2 class="sport-modal-title" id="sportModalTitle"></h2>
+          <div class="sport-modal-meta" id="sportModalMeta"></div>
+          <p class="sport-modal-desc" id="sportModalDesc"></p>
+          <div class="sport-modal-grid">
+            <div class="sport-modal-box" id="sportModalBenefitsBox">
+              <h4>Lợi ích chính</h4>
+              <ul id="sportModalBenefits"></ul>
+            </div>
+            <div class="sport-modal-box" id="sportModalHighlightsBox">
+              <h4>Nội dung kỹ thuật tiêu biểu</h4>
+              <ul id="sportModalHighlights"></ul>
+            </div>
+            <div class="sport-modal-box" id="sportModalEquipmentBox">
+              <h4>Dụng cụ cần thiết</h4>
+              <p id="sportModalEquipment"></p>
+            </div>
+            <div class="sport-modal-box sport-modal-box--safety" id="sportModalSafetyBox">
+              <h4>Lưu ý an toàn</h4>
+              <p id="sportModalSafety"></p>
+            </div>
+          </div>
+        </div>
+        <div class="sport-modal-foot">
+          <button type="button" class="btn btn-g btn-sm" id="sportModalCloseFoot">Đóng</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot-inner">
+    <div><strong style="color:#fff">SportCoach</strong> — Nhóm Phúc Lộc Thọ (BTL 32 · CSE122)</div>
+    <div class="foot-links">
+      <a href="../demon/index.html">Trang chủ</a>
+      <a href="visitor-sport-overview.html">Môn thể thao</a>
+      <a href="../demon/index.html#xem-thu">Xem thử động tác</a>
+      <a href="../demon/index.html#gop-y">Góp ý</a>
+      <a href="../demon/login.html">Đăng nhập</a>
+    </div>
+  </div>
+</footer>
+
+<script src="../js/modules/visitor.js" defer></script>
+</body>
+</html>
