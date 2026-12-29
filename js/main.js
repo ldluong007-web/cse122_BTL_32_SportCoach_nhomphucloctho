@@ -126,7 +126,13 @@
   /* ---------- Xử lý an toàn liên kết trang chưa triển khai ---------- */
   function initPendingLinks() {
     document.addEventListener("click", (event) => {
-      const target = event.target.closest("[data-pending-page]");
+      const clickedElement = event.target instanceof Element
+        ? event.target
+        : null;
+
+      if (!clickedElement) return;
+
+      const target = clickedElement.closest("[data-pending-page]");
       if (target) {
         event.preventDefault();
         const label = target.getAttribute("data-pending-page") || "Trang này";
@@ -134,7 +140,7 @@
         return;
       }
 
-      const logoutBtn = event.target.closest('[data-action="logout-notice"]');
+      const logoutBtn = clickedElement.closest('[data-action="logout-notice"]');
       if (logoutBtn) {
         event.preventDefault();
         showToast("Chức năng đăng xuất sẽ được kết nối khi hoàn thiện luồng xác thực (Mốc 3).");
@@ -452,14 +458,20 @@
 
   function initStateControls() {
     document.addEventListener("click", (event) => {
-      const stateBtn = event.target.closest('[data-action="set-state"]');
+      const clickedElement = event.target instanceof Element
+        ? event.target
+        : null;
+
+      if (!clickedElement) return;
+
+      const stateBtn = clickedElement.closest('[data-action="set-state"]');
       if (stateBtn) {
         const next = stateBtn.getAttribute("data-state");
         setState(next);
         return;
       }
 
-      const retryBtn = event.target.closest('[data-action="retry-load"]');
+      const retryBtn = clickedElement.closest('[data-action="retry-load"]');
       if (retryBtn) {
         setState("loading");
         window.setTimeout(() => {
