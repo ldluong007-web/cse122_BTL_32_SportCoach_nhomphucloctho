@@ -216,6 +216,32 @@ section.alt{background:#ebefe4;border-top:1px solid var(--line);border-bottom:1p
 #mon-hoc .sport-empty strong{display:block;color:var(--pine);font-size:16px;margin-bottom:4px}
 #mon-hoc .sport-empty p{font-size:13.5px;margin-bottom:14px}
 #mon-hoc .sport-empty[hidden]{display:none}
+/* V-01 dedicated detail modal */
+#mon-hoc .sport-modal-wrap{position:fixed;inset:0;z-index:110;display:grid;place-items:center;padding:18px;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .2s,visibility 0s linear .2s}
+#mon-hoc .sport-modal-wrap.open{opacity:1;visibility:visible;pointer-events:auto;transition:opacity .2s,visibility 0s}
+#mon-hoc .sport-modal-scrim{position:absolute;inset:0;background:rgba(12,26,17,.58);backdrop-filter:blur(4px)}
+#mon-hoc .sport-modal{position:relative;width:min(680px,100%);max-height:calc(100vh - 36px);background:var(--surface);border-radius:20px;border:1px solid var(--line);box-shadow:0 36px 70px -20px rgba(0,0,0,.5);display:flex;flex-direction:column;overflow:hidden;transform:translateY(10px) scale(.98);transition:transform .2s}
+#mon-hoc .sport-modal-wrap.open .sport-modal{transform:translateY(0) scale(1)}
+#mon-hoc .sport-modal-banner{position:relative;height:170px;flex:0 0 auto;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:center;overflow:hidden}
+#mon-hoc .sport-modal-banner svg{width:100%;height:100%;display:block}
+#mon-hoc .sport-modal-close{position:absolute;top:12px;right:12px;width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.94);color:var(--pine);border:1px solid rgba(18,36,24,.14);display:grid;place-items:center;font-size:18px;font-weight:800;line-height:1;box-shadow:0 6px 16px -8px rgba(0,0,0,.35);transition:transform .16s,background .16s}
+#mon-hoc .sport-modal-close:hover{background:#fff;transform:scale(1.06)}
+#mon-hoc .sport-modal-body{padding:20px 24px 18px;overflow-y:auto;display:flex;flex-direction:column;gap:14px}
+#mon-hoc .sport-modal-tags{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#mon-hoc .sport-modal-tags .chip{margin-top:0}
+#mon-hoc .sport-modal-title{font-family:'Bungee','Be Vietnam Pro',sans-serif;font-weight:400;font-size:clamp(20px,2.8vw,26px);line-height:1.2;color:var(--pine)}
+#mon-hoc .sport-modal-meta{font-size:12.5px;font-weight:700;color:var(--green-deep)}
+#mon-hoc .sport-modal-desc{font-size:14px;color:var(--mut);line-height:1.65}
+#mon-hoc .sport-modal-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#mon-hoc .sport-modal-box{background:#f7f9f3;border:1px solid var(--line);border-radius:12px;padding:13px 15px}
+#mon-hoc .sport-modal-box h4{font-size:11.5px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--green-deep);margin-bottom:8px}
+#mon-hoc .sport-modal-box ul{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:5px}
+#mon-hoc .sport-modal-box li{font-size:13px;color:var(--ink);line-height:1.5;padding-left:15px;position:relative}
+#mon-hoc .sport-modal-box li::before{content:"✔";position:absolute;left:0;top:0;font-size:11px;color:var(--ok);font-weight:800}
+#mon-hoc .sport-modal-box p{font-size:13px;color:var(--ink);line-height:1.55}
+#mon-hoc .sport-modal-box--safety{background:#fff8ec;border-color:#f4d9a6}
+#mon-hoc .sport-modal-box--safety h4{color:#9a5b00}
+#mon-hoc .sport-modal-foot{display:flex;justify-content:flex-end;align-items:center;gap:10px;padding:14px 24px;border-top:1px solid var(--line);background:#fbfcf8;flex:0 0 auto}
 @media (max-width:1024px){
   #mon-hoc .sport-grid{gap:16px}
   #mon-hoc .sport-card{padding:14px}
@@ -227,6 +253,12 @@ section.alt{background:#ebefe4;border-top:1px solid var(--line);border-bottom:1p
   #mon-hoc .sport-search{flex:0 0 auto;max-width:none}
   #mon-hoc .sport-toolbar-meta{margin-left:0;padding-bottom:0;justify-content:space-between}
   #mon-hoc .sport-grid{grid-template-columns:1fr}
+  #mon-hoc .sport-modal-wrap{padding:12px}
+  #mon-hoc .sport-modal{max-height:calc(100vh - 24px)}
+  #mon-hoc .sport-modal-banner{height:140px}
+  #mon-hoc .sport-modal-body{padding:16px}
+  #mon-hoc .sport-modal-grid{grid-template-columns:1fr}
+  #mon-hoc .sport-modal-foot{padding:12px 16px}
 }
 
 /* Pricing / Packages */
@@ -635,6 +667,43 @@ footer{background:var(--pine);color:#b9cdbd;padding:34px 0;border-top:1px solid 
       <button type="button" class="sport-reset-btn" id="sportEmptyResetBtn">Đặt lại bộ lọc</button>
     </div>
   </div>
+
+  <!-- MODAL CHI TIẾT MÔN THỂ THAO (riêng cho V-01) -->
+  <div class="sport-modal-wrap" id="sportDetailModal" role="dialog" aria-modal="true" aria-labelledby="sportModalTitle" aria-hidden="true">
+    <div class="sport-modal-scrim" id="sportModalScrim"></div>
+    <div class="sport-modal" tabindex="-1">
+      <div class="sport-modal-banner" id="sportModalBanner">
+        <button type="button" class="sport-modal-close" id="sportModalClose" aria-label="Đóng cửa sổ chi tiết">×</button>
+      </div>
+      <div class="sport-modal-body">
+        <div class="sport-modal-tags" id="sportModalTags"></div>
+        <h3 class="sport-modal-title" id="sportModalTitle"></h3>
+        <div class="sport-modal-meta" id="sportModalMeta"></div>
+        <p class="sport-modal-desc" id="sportModalDesc"></p>
+        <div class="sport-modal-grid">
+          <div class="sport-modal-box">
+            <h4>Lợi ích chính</h4>
+            <ul id="sportModalBenefits"></ul>
+          </div>
+          <div class="sport-modal-box">
+            <h4>Nội dung kỹ thuật tiêu biểu</h4>
+            <ul id="sportModalHighlights"></ul>
+          </div>
+          <div class="sport-modal-box">
+            <h4>Dụng cụ gợi ý</h4>
+            <p id="sportModalEquipment"></p>
+          </div>
+          <div class="sport-modal-box sport-modal-box--safety">
+            <h4>Lưu ý an toàn</h4>
+            <p id="sportModalSafety"></p>
+          </div>
+        </div>
+      </div>
+      <div class="sport-modal-foot">
+        <button type="button" class="btn btn-g btn-sm" id="sportModalCloseFoot">Đóng</button>
+      </div>
+    </div>
+  </div>
 </section>
 
 <!-- CÁC GÓI SỬ DỤNG -->
@@ -992,6 +1061,85 @@ document.querySelectorAll('#moveTabs .ptab').forEach(tab => {
   const section = document.getElementById('mon-hoc');
   if (!section) return;
 
+  const V01_SPORTS = {
+    'dien-kinh': {
+      name: 'Điền kinh',
+      category: 'ngoai-troi',
+      categoryLabel: 'Ngoài trời',
+      level: 'Trung bình',
+      levelClass: 'orange',
+      chipText: 'Có video mô phỏng',
+      chipClass: 'ok',
+      mediaClass: 'sport-media--dien-kinh',
+      duration: 'Thời lượng tham khảo: 35–45 phút/buổi · 4 tuần',
+      fullDesc: 'Điền kinh là nhóm nội dung nền tảng giúp phát triển sức nhanh, sức bền và khả năng phối hợp vận động. Khi luyện tập đúng tư thế và nhịp thở, học sinh cải thiện hiệu quả chuyển động và hạn chế chấn thương.',
+      highlights: [
+        'Kỹ thuật xuất phát và chạy bước ngắn đúng tư thế.',
+        'Động tác nâng cao đùi, đánh tay nhịp nhàng giữ thẳng lưng.',
+        'Bật xa tại chỗ và tiếp đất êm giảm chấn.'
+      ],
+      equipment: 'Giày thể thao bám sân, đồng hồ bấm giờ, cọc mốc hoặc phấn kẻ vạch chạy.',
+      safety: 'Khởi động kỹ khớp cổ chân, gối và hông tối thiểu 8–10 phút; tiếp đất bằng nửa trước bàn chân và thả lỏng sau buổi tập.'
+    },
+    'bong-da': {
+      name: 'Bóng đá',
+      category: 'ngoai-troi',
+      categoryLabel: 'Ngoài trời',
+      level: 'Cơ bản',
+      levelClass: 'ok',
+      chipText: 'Có giáo án theo tuần',
+      chipClass: 'blue',
+      mediaClass: 'sport-media--bong-da',
+      duration: 'Thời lượng tham khảo: 45 phút/buổi · 4 tuần',
+      fullDesc: 'Bóng đá kết hợp rèn luyện thể lực với kỹ năng xử lý bóng và tư duy phối hợp tập thể. Học sinh được làm quen từ các động tác kiểm soát bóng cơ bản đến chuyền bóng nhóm nhỏ trên sân tập.',
+      highlights: [
+        'Dẫn bóng bằng lòng trong và mu bàn chân có kiểm soát.',
+        'Chuyền bóng ngắn chính xác trong cự ly 5–10 m.',
+        'Di chuyển không bóng và giữ cự ly đội hình cơ bản.'
+      ],
+      equipment: 'Bóng đá tiêu chuẩn học đường, cọc mốc (cone), áo phân đội và giày thể thao phù hợp mặt sân.',
+      safety: 'Kiểm tra mặt sân khô ráo, không trơn trượt; tránh vào bóng nguy hiểm và luôn tuân thủ quy tắc an toàn khi va chạm.'
+    },
+    'boi-loi': {
+      name: 'Bơi lội',
+      category: 'duoi-nuoc',
+      categoryLabel: 'Dưới nước',
+      level: 'Trung bình',
+      levelClass: 'orange',
+      chipText: 'Kèm hướng dẫn an toàn',
+      chipClass: 'orange',
+      mediaClass: 'sport-media--boi-loi',
+      duration: 'Thời lượng tham khảo: 40–45 phút/buổi · 4 tuần',
+      fullDesc: 'Bơi lội là môn vận động toàn thân giúp tăng dung tích phổi và cải thiện sức bền mà ít gây áp lực lên khớp. Bên cạnh kỹ thuật động tác, học sinh được trang bị nguyên tắc an toàn trong môi trường nước.',
+      highlights: [
+        'Làm quen nước, nín thở và thở ra đều dưới mặt nước.',
+        'Kỹ thuật đạp chân ếch và chân sải kết hợp phao tập.',
+        'Phối hợp nhịp tay – chân – thở cơ bản ổn định.'
+      ],
+      equipment: 'Kính bơi, mũ bơi, phao tập tay/lưng và trang phục bơi phù hợp.',
+      safety: 'Chỉ tập khi có giáo viên hoặc người giám sát; khởi động kỹ trên bờ, không ăn no trước khi xuống nước và tuân thủ độ sâu quy định.'
+    },
+    'the-duc-nhip-dieu': {
+      name: 'Thể dục nhịp điệu',
+      category: 'trong-nha',
+      categoryLabel: 'Trong nhà / Tự tập',
+      level: 'Cơ bản',
+      levelClass: 'ok',
+      chipText: 'Phù hợp tự tập tại nhà',
+      chipClass: 'purple',
+      mediaClass: 'sport-media--the-duc-nhip-dieu',
+      duration: 'Thời lượng tham khảo: 20–30 phút/buổi · 3–4 tuần',
+      fullDesc: 'Thể dục nhịp điệu gồm chuỗi động tác đơn giản kết hợp nhịp đếm đều đặn, không cần dụng cụ phức tạp. Đây là lựa chọn linh hoạt giúp học sinh rèn thể lực nền và dễ dàng duy trì tự tập tại nhà.',
+      highlights: [
+        'Khởi động toàn thân với Jumping Jacks theo nhịp đều.',
+        'Nhóm bài sức mạnh cơ bản: Squat, Lunge và chống đẩy.',
+        'Thả lỏng, giãn cơ và hít thở điều hòa phục hồi.'
+      ],
+      equipment: 'Thảm tập cá nhân (tùy chọn), trang phục thoáng mát và bình nước.',
+      safety: 'Giữ lưng thẳng, kiểm soát biên độ động tác; tập vừa sức, không khóa khớp đột ngột và bổ sung nước sau buổi tập.'
+    }
+  };
+
   const sportSearchInput = document.getElementById('sportSearch');
   const sportGrid = document.getElementById('sportGrid');
   const sportItems = Array.from(sportGrid.querySelectorAll('.sport-item'));
@@ -1001,7 +1149,24 @@ document.querySelectorAll('#moveTabs .ptab').forEach(tab => {
   const sportEmptyResetBtn = document.getElementById('sportEmptyResetBtn');
   const filterChips = Array.from(section.querySelectorAll('.sport-filter-chip'));
 
+  const modalWrap = document.getElementById('sportDetailModal');
+  const modalDialog = modalWrap.querySelector('.sport-modal');
+  const modalScrim = document.getElementById('sportModalScrim');
+  const modalBanner = document.getElementById('sportModalBanner');
+  const modalCloseBtn = document.getElementById('sportModalClose');
+  const modalCloseFoot = document.getElementById('sportModalCloseFoot');
+  const modalTags = document.getElementById('sportModalTags');
+  const modalTitle = document.getElementById('sportModalTitle');
+  const modalMeta = document.getElementById('sportModalMeta');
+  const modalDesc = document.getElementById('sportModalDesc');
+  const modalBenefits = document.getElementById('sportModalBenefits');
+  const modalHighlights = document.getElementById('sportModalHighlights');
+  const modalEquipment = document.getElementById('sportModalEquipment');
+  const modalSafety = document.getElementById('sportModalSafety');
+
   let activeCategory = 'all';
+  let lastTriggerBtn = null;
+  let prevBodyOverflow = '';
 
   const normalizeSportText = value => value
     .normalize('NFD')
@@ -1071,6 +1236,110 @@ document.querySelectorAll('#moveTabs .ptab').forEach(tab => {
   sportSearchInput.addEventListener('input', applyFilters);
   sportResetBtn.addEventListener('click', resetFilters);
   sportEmptyResetBtn.addEventListener('click', resetFilters);
+
+  const renderList = (ulEl, items) => {
+    ulEl.replaceChildren();
+    items.forEach(text => {
+      const li = document.createElement('li');
+      li.textContent = text;
+      ulEl.appendChild(li);
+    });
+  };
+
+  const makeChip = (text, cls) => {
+    const span = document.createElement('span');
+    span.className = 'chip ' + cls;
+    span.textContent = text;
+    return span;
+  };
+
+  const openSportModal = (sportId, triggerEl) => {
+    const data = V01_SPORTS[sportId];
+    const cardEl = sportGrid.querySelector(`[data-sport-id="${sportId}"]`);
+    if (!data || !cardEl) return;
+
+    lastTriggerBtn = triggerEl || null;
+
+    // Clone the inline SVG illustration from the card into the modal banner
+    modalBanner.className = 'sport-modal-banner ' + data.mediaClass;
+    const oldSvg = modalBanner.querySelector('svg');
+    if (oldSvg) oldSvg.remove();
+    const cardSvg = cardEl.querySelector('.sport-media svg');
+    if (cardSvg) {
+      modalBanner.insertBefore(cardSvg.cloneNode(true), modalCloseBtn);
+    }
+
+    modalTags.replaceChildren();
+    modalTags.appendChild(makeChip(data.categoryLabel, 'blue'));
+    modalTags.appendChild(makeChip('Cấp độ: ' + data.level, data.levelClass));
+    modalTags.appendChild(makeChip(data.chipText, data.chipClass));
+
+    modalTitle.textContent = data.name;
+    modalMeta.textContent = data.duration;
+    modalDesc.textContent = data.fullDesc;
+
+    const cardBenefits = Array.from(cardEl.querySelectorAll('.sport-benefits li'))
+      .map(li => li.textContent);
+    renderList(modalBenefits, cardBenefits);
+    renderList(modalHighlights, data.highlights);
+    modalEquipment.textContent = data.equipment;
+    modalSafety.textContent = data.safety;
+
+    prevBodyOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    modalWrap.classList.add('open');
+    modalWrap.setAttribute('aria-hidden', 'false');
+    modalCloseBtn.focus();
+  };
+
+  const closeSportModal = () => {
+    if (!modalWrap.classList.contains('open')) return;
+    modalWrap.classList.remove('open');
+    modalWrap.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = prevBodyOverflow;
+    if (lastTriggerBtn && typeof lastTriggerBtn.focus === 'function') {
+      lastTriggerBtn.focus();
+    }
+    lastTriggerBtn = null;
+  };
+
+  sportGrid.addEventListener('click', e => {
+    const btn = e.target.closest('[data-sport-open]');
+    if (!btn) return;
+    openSportModal(btn.dataset.sportOpen, btn);
+  });
+
+  modalCloseBtn.addEventListener('click', closeSportModal);
+  modalCloseFoot.addEventListener('click', closeSportModal);
+  modalScrim.addEventListener('click', closeSportModal);
+
+  document.addEventListener('keydown', e => {
+    if (!modalWrap.classList.contains('open')) return;
+    if (e.key === 'Escape') {
+      e.preventDefault();
+      closeSportModal();
+      return;
+    }
+    if (e.key === 'Tab') {
+      const focusable = Array.from(
+        modalDialog.querySelectorAll('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])')
+      ).filter(el => !el.disabled && el.offsetParent !== null);
+      if (focusable.length === 0) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      const active = document.activeElement;
+      const outsideOrDialog = !modalDialog.contains(active) || active === modalDialog;
+      if (e.shiftKey) {
+        if (outsideOrDialog || active === first) {
+          e.preventDefault();
+          last.focus();
+        }
+      } else if (outsideOrDialog || active === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    }
+  });
 
   applyFilters();
 })();
