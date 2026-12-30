@@ -1289,11 +1289,260 @@
     });
   }
 
+  /* ---------- SH-03: Trang Đăng ký (pages/register.html) ---------- */
+  function initRegisterPage() {
+    const form = $("#registerForm");
+    if (!form) return;
+
+    const nameInput = $("#registerName");
+    const nameField = $("#registerNameField");
+    const nameErr = $("#registerNameErr");
+
+    const emailInput = $("#registerEmail");
+    const emailField = $("#registerEmailField");
+    const emailErr = $("#registerEmailErr");
+
+    const passwordInput = $("#registerPassword");
+    const passwordField = $("#registerPasswordField");
+    const passwordErr = $("#registerPasswordErr");
+    const passwordToggle = $("#registerPasswordToggle");
+
+    const confirmInput = $("#registerConfirm");
+    const confirmField = $("#registerConfirmField");
+    const confirmErr = $("#registerConfirmErr");
+    const confirmToggle = $("#registerConfirmToggle");
+
+    const termsInput = $("#registerTerms");
+    const termsField = $("#registerTermsField");
+    const termsErr = $("#registerTermsErr");
+
+    const statusBox = $("#registerStatusBox");
+
+    const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    let hasSubmitted = false;
+
+    function setFieldError(field, input, errorElement, message) {
+      field.classList.toggle("invalid", Boolean(message));
+      input.setAttribute("aria-invalid", String(Boolean(message)));
+
+      if (errorElement) {
+        errorElement.textContent = message;
+      }
+
+      return !message;
+    }
+
+    function validateName() {
+      const value = nameInput.value.trim();
+      let message = "";
+
+      if (!value) {
+        message = "Vui lòng nhập họ tên.";
+      } else if (value.length < 2) {
+        message = "Họ tên cần có ít nhất 2 ký tự.";
+      }
+
+      return setFieldError(
+        nameField,
+        nameInput,
+        nameErr,
+        message
+      );
+    }
+
+    function validateEmail() {
+      const value = emailInput.value.trim();
+      let message = "";
+
+      if (!value) {
+        message = "Vui lòng nhập địa chỉ email.";
+      } else if (!EMAIL_REGEX.test(value)) {
+        message = "Vui lòng nhập địa chỉ email hợp lệ.";
+      }
+
+      return setFieldError(
+        emailField,
+        emailInput,
+        emailErr,
+        message
+      );
+    }
+
+    function validatePassword() {
+      const value = passwordInput.value;
+      let message = "";
+
+      if (!value) {
+        message = "Vui lòng nhập mật khẩu.";
+      } else if (value.length < 8) {
+        message = "Mật khẩu phải có ít nhất 8 ký tự.";
+      }
+
+      return setFieldError(
+        passwordField,
+        passwordInput,
+        passwordErr,
+        message
+      );
+    }
+
+    function validateConfirm() {
+      const value = confirmInput.value;
+      let message = "";
+
+      if (!value) {
+        message = "Vui lòng xác nhận mật khẩu.";
+      } else if (value !== passwordInput.value) {
+        message = "Mật khẩu xác nhận không khớp.";
+      }
+
+      return setFieldError(
+        confirmField,
+        confirmInput,
+        confirmErr,
+        message
+      );
+    }
+
+    function validateTerms() {
+      const message = termsInput.checked
+        ? ""
+        : "Vui lòng đồng ý với điều khoản và chính sách bảo mật.";
+
+      termsField.classList.toggle("invalid", Boolean(message));
+      termsInput.setAttribute("aria-invalid", String(Boolean(message)));
+
+      if (termsErr) {
+        termsErr.textContent = message;
+      }
+
+      return !message;
+    }
+
+    function togglePassword(input, button, hiddenLabel, visibleLabel) {
+      if (!button) return;
+
+      button.addEventListener("click", () => {
+        const show = input.type === "password";
+
+        input.type = show ? "text" : "password";
+        button.setAttribute("aria-pressed", String(show));
+        button.setAttribute(
+          "aria-label",
+          show ? visibleLabel : hiddenLabel
+        );
+      });
+    }
+
+    togglePassword(
+      passwordInput,
+      passwordToggle,
+      "Hiện mật khẩu",
+      "Ẩn mật khẩu"
+    );
+
+    togglePassword(
+      confirmInput,
+      confirmToggle,
+      "Hiện mật khẩu xác nhận",
+      "Ẩn mật khẩu xác nhận"
+    );
+
+    function hideStatus() {
+      if (statusBox) {
+        statusBox.classList.add("is-hidden");
+      }
+    }
+
+    nameInput.addEventListener("input", () => {
+      if (hasSubmitted) validateName();
+      hideStatus();
+    });
+
+    emailInput.addEventListener("input", () => {
+      if (hasSubmitted) validateEmail();
+      hideStatus();
+    });
+
+    passwordInput.addEventListener("input", () => {
+      if (hasSubmitted) {
+        validatePassword();
+
+        if (confirmInput.value) {
+          validateConfirm();
+        }
+      }
+
+      hideStatus();
+    });
+
+    confirmInput.addEventListener("input", () => {
+      if (hasSubmitted) validateConfirm();
+      hideStatus();
+    });
+
+    termsInput.addEventListener("change", () => {
+      if (hasSubmitted) validateTerms();
+      hideStatus();
+    });
+
+    form.addEventListener("change", (event) => {
+      if (event.target.name === "role") {
+        hideStatus();
+      }
+    });
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      hasSubmitted = true;
+
+      const nameOk = validateName();
+      const emailOk = validateEmail();
+      const passwordOk = validatePassword();
+      const confirmOk = validateConfirm();
+      const termsOk = validateTerms();
+
+      if (
+        !nameOk ||
+        !emailOk ||
+        !passwordOk ||
+        !confirmOk ||
+        !termsOk
+      ) {
+        hideStatus();
+
+        if (!nameOk) {
+          nameInput.focus();
+        } else if (!emailOk) {
+          emailInput.focus();
+        } else if (!passwordOk) {
+          passwordInput.focus();
+        } else if (!confirmOk) {
+          confirmInput.focus();
+        } else {
+          termsInput.focus();
+        }
+
+        return;
+      }
+
+      if (statusBox) {
+        statusBox.classList.remove("is-hidden");
+      }
+
+      showToast(
+        "Biểu mẫu hợp lệ, nhưng chức năng đăng ký chưa kết nối backend.",
+        "warn"
+      );
+    });
+  }
+
   /* ---------- Khởi chạy ---------- */
   function boot() {
     initSidebar();
     initPendingLinks();
     initLoginPage();
+    initRegisterPage();
     initSearch();
     initUserManagement();
     initSportConfig();
