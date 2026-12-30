@@ -625,12 +625,32 @@
     let selectedRow = null;
     let isAdding = false;
 
+    const editTitle = $("#editAccountTitle");
+    const editSubtitle = $("#editAccountSubtitle");
+    const submitButton = $("#accountSubmitButton");
+    const resendVerificationButton = $("#resendVerificationButton");
+
+    function updateAccountFormMode() {
+      if (isAdding) {
+        if (editTitle) editTitle.textContent = "Thêm tài khoản";
+        if (editSubtitle) editSubtitle.textContent = "Nhập thông tin để tạo tài khoản mới.";
+        if (submitButton) submitButton.textContent = "Tạo tài khoản";
+        if (resendVerificationButton) resendVerificationButton.hidden = true;
+      } else {
+        if (editTitle) editTitle.textContent = "Chỉnh sửa tài khoản";
+        if (editSubtitle) editSubtitle.textContent = "Cập nhật thông tin và quyền truy cập.";
+        if (submitButton) submitButton.textContent = "Lưu thay đổi";
+        if (resendVerificationButton) resendVerificationButton.hidden = false;
+      }
+    }
+
     // Điền thông tin tài khoản vào biểu mẫu bên phải.
     function loadAccount(row) {
       if (!editForm || !row) return;
 
       selectedRow = row;
       isAdding = false;
+      updateAccountFormMode();
 
       editFullName.value = $(".cell-name", row)?.textContent.trim() || "";
       editEmail.value = $(".cell-email", row)?.textContent.trim() || "";
@@ -702,6 +722,7 @@
 
     addButton?.addEventListener("click", () => {
       isAdding = true;
+      updateAccountFormMode();
       selectedRow = null;
 
       if (editFullName) editFullName.value = "";
@@ -785,6 +806,7 @@
 
         selectedRow = newRow;
         isAdding = false;
+        updateAccountFormMode();
 
         showToast("Đã thêm tài khoản mới vào dữ liệu demo.", "success");
       } else {
@@ -823,6 +845,7 @@
 
       if (isAdding) {
         isAdding = false;
+        updateAccountFormMode();
         selectedRow = null;
         editFullName.value = "";
         editEmail.value = "";
