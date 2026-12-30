@@ -183,7 +183,7 @@ const actions={
   offerUndo('Đã xóa câu hỏi.',()=>{db.questions.splice(Math.min(idx,db.questions.length),0,removed);refresh();});
  },
  'sup-tab'(el){ui.sup.tab=el.dataset.tab;refresh();sTick();},
- 'sup-sel'(el){ui.sup.sel=el.dataset.id;refresh();sTick();},
+ 'sup-sel'(el){ui.sup.sel=el.dataset.id;ui.sup.tab='review';refresh();sTick();},
  'coach-ask'(el){
   const s=db.submissions.find(x=>x.id===el.dataset.id);if(!s)return;
   sendCoachBotMsg(s,el.dataset.q||'');
@@ -349,6 +349,33 @@ const actions={
  'ctx-bot-ask'(el){
   const r=route();const key=r.page+'/'+r.sub;const q=el.dataset.q||'';if(!q)return;
   sendCtxBotMsg(key,q);
+ },
+ 'pai-seek'(el){
+  const vEl=$('#gradeSubVideo')||$('#supSubVideo');
+  const t=+el.dataset.time||0;
+  if(vEl&&isFinite(t)){vEl.currentTime=Math.min(t,vEl.duration||t);vEl.pause();}
+  toast('⏭️ Đã tua video tới '+t.toFixed(1)+'s');
+  sTick();
+ },
+ 'pai-next-err'(el){
+  const s=db.submissions.find(x=>x.id===el.dataset.id);if(!s||!s.aiSuggestions||!s.aiSuggestions.length){toast('Chưa có gợi ý lỗi nào.');return;}
+  const vEl=$('#gradeSubVideo')||$('#supSubVideo');
+  const cur=(vEl&&isFinite(vEl.currentTime))?vEl.currentTime:-1;
+  const sorted=s.aiSuggestions.slice().sort((a,b)=>a.time-b.time);
+  const next=sorted.find(p=>p.time>cur+0.15)||sorted[0];
+  if(vEl&&isFinite(next.time)){vEl.currentTime=Math.min(next.time,vEl.duration||next.time);vEl.pause();}
+  toast('⏭️ '+next.time.toFixed(1)+'s · '+next.label);
+  sPop();
+ },
+ 'pai-del-tip'(el){
+  const s=db.submissions.find(x=>x.id===el.dataset.id);if(!s||!Array.isArray(s.aiSuggestions))return;
+  s.aiSuggestions=s.aiSuggestions.filter(p=>p.id!==el.dataset.tip);
+  persist();sTick();toast('🗑️ Đã xoá gợi ý.');refresh();
+ },
+ 'pai-analyze'(el){
+  const s=db.submissions.find(x=>x.id===el.dataset.id);if(!s)return;
+  const vEl=$('#gradeSubVideo')||$('#supSubVideo');
+  runVideoPoseRecognition(s,vEl);
  }
 };
 function readRubricFromDOM(){const sc={};$$('#gradePanel input[data-input="rubric"]').forEach(r=>sc[r.dataset.k]=+r.value);return sc;}
@@ -537,6 +564,7 @@ const forms={
    localDataUrl,
    studentNote:f.note.value.trim()
   });
+  ui.sup.sel=subId;ui.sup.tab='review';
   persist();sOk();
   logWebActivity('Nộp video kiểm tra',(v?v.title:'Bài tập')+' ('+fileName+')','#/'+'student/supervision');
   toast(minioMeta&&minioMeta.isDuplicate?'⚠️ Đã nộp lên MinIO (phát hiện trùng video với bài trước).':'🎬 Đã nộp video «'+(v?v.title:'bài tập')+'»'+(minioMeta?' lên MinIO!':' — giáo viên sẽ chấm sớm!'));
@@ -677,6 +705,18 @@ const forms={
   sendLiveChat(q);
   f.reset();
   sTick();
+ },
+ 'pai-add-tip'(f){
+  const s=db.submissions.find(x=>x.id===f.dataset.id);if(!s)return;
+  const txt=(f.text.value||'').trim();
+  if(!txt){toast('⚠️ Vui lòng nhập gợi ý sửa lỗi.');if(f.text)f.text.focus();return;}
+  const vEl=$('#gradeSubVideo')||$('#supSubVideo');
+  const t=(vEl&&isFinite(vEl.currentTime))?+vEl.currentTime.toFixed(1):0;
+  const joint=f.joint.value||'rKnee';
+  const label=paiJointLabel(joint);
+  s.aiSuggestions=s.aiSuggestions||[];
+  s.aiSuggestions.push({id:'pai_'+uid(),time:t,joint,label,author:'teacher',text:'👨‍🏫 Giáo viên ('+t.toFixed(1)+'s): '+txt});
+  persist();sOk();toast('📌 Đã thêm gợi ý cho '+label+' ('+t.toFixed(1)+'s)');refresh();
  },
  'tour-award'(f){
   const t=(db.tournaments||[]).find(x=>x.id===f.dataset.t);
