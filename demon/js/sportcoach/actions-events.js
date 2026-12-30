@@ -294,6 +294,7 @@ const actions={
  'live-end'(){endLiveCall();},
  'live-mic'(){toggleLiveMic();sTick();},
  'live-cam'(){toggleLiveCam();sTick();},
+ 'live-ai-toggle'(){if(typeof toggleLivePoseAI==='function')toggleLivePoseAI();sTick();},
  'live-retry-cam'(){connectLiveCamera();sTick();},
  'live-demo-cam'(){startSimulatedLiveCam();sPop();},
  'live-copy-code'(){
@@ -400,6 +401,7 @@ const inputs={
  'p-seek'(el){const p=playerMap[el.dataset.p];if(p){p.seekFrac(+el.value/1000);el.style.setProperty('--fill',(el.value/10)+'%');}},
  'p-speed'(el){const p=playerMap[el.dataset.p];if(p)p.speed=+el.value;},
  'student-week'(el){ui.studentWeek=el.value;ui.expanded=null;refresh();sTick();},
+ 'live-ai-ex'(el){if(typeof setLivePoseExercise==='function')setLivePoseExercise(el.value);sTick();},
  'sub-video-file'(el){
   const f=el.files&&el.files[0];
   const meta=$('#subFileMeta');
@@ -1116,6 +1118,7 @@ function saveLiveState(st){
  if(liveBC)try{liveBC.postMessage({type:'sync',state:st});}catch(e){}
 }
 function stopLiveMedia(){
+ if(typeof stopLivePoseAI==='function')stopLivePoseAI();
  if(liveClockTimer){clearInterval(liveClockTimer);liveClockTimer=null;}
  if(liveDemoRaf){cancelAnimationFrame(liveDemoRaf);liveDemoRaf=null;}
  if(liveCall){try{liveCall.close();}catch(e){}liveCall=null;}
@@ -1477,20 +1480,24 @@ function liveModalHTML(){
  +'<video id="lcRemoteVideo" autoplay playsinline style="display:none"></video>'
  +'<div class="livecall-standby" id="lcRemoteStandby"><div class="lc-av">'+esc(initials(peerName))+'</div><b style="font-size:16px;display:block">'+esc(peerName)+'</b><span style="font-size:12.5px;color:#94a3b8;display:block;margin-top:4px">'+(isT?'Chia sẻ mã <b>'+esc(code)+'</b> để học sinh tham gia vào phòng':'Đang kết nối tới phòng '+esc(code)+' của Giáo viên…')+'</span></div>'
  +'</div>'
+ +'<canvas id="lcPoseCanvas" class="livecall-pose-cv" aria-hidden="true"></canvas>'
  +'<div class="livecall-top">'
  +'<span class="livecall-badge"><span class="live-dot" style="background:#fff"></span>TRỰC TIẾP · <span id="lcTimer">00:00</span></span>'
  +'<span class="livecall-status" id="lcConnBadge">'+(isT?'🟡 Đang chờ học sinh…':'🔄 Đang kết nối…')+'</span>'
  +'</div>'
+ +'<div class="livecall-ai-hud" id="lcAiHud" hidden></div>'
  +'<div class="livecall-cue-toast" id="lcCueBanner"'+(st.cue?'':' hidden')+'>'+esc(st.cue||'')+'</div>'
  +'<div class="livecall-pip" id="lcLocalPip"><video id="lcLocalVideo" autoplay muted playsinline></video><span id="lcPipFallback" style="position:absolute;text-align:center;padding:6px">📷 '+esc(initials(myName))+'<br><small style="font-weight:500;opacity:.8">Camera của bạn</small></span></div>'
  +'<div class="livecall-ctrl">'
  +'<button type="button" class="lc-btn'+(liveMicOn?'':' off')+'" id="lcMicBtn" data-action="live-mic">'+(liveMicOn?'🎤 Mic bật':'🔇 Mic tắt')+'</button>'
  +'<button type="button" class="lc-btn'+(liveCamOn?'':' off')+'" id="lcCamBtn" data-action="live-cam">'+(liveCamOn?'📷 Cam bật':'🚫 Cam tắt')+'</button>'
+ +'<button type="button" class="lc-btn" id="lcAiBtn" data-action="live-ai-toggle">🤖 AI Nhận diện</button>'
  +'<button type="button" class="lc-btn end" data-action="live-end">📵 '+(isT?'Kết thúc Live':'Rời phòng')+'</button>'
  +'</div>'
  +'</div>'
  +'<div class="livecall-side">'
  +'<div class="livecall-cues"><b>'+(isT?'⚡ Nhắc kỹ thuật nhanh cho Học sinh':'📌 Lưu ý trực tiếp từ Giáo viên')+'</b>'
+ +'<div style="display:flex;align-items:center;gap:6px;margin-bottom:8px"><span style="font-size:11.5px;font-weight:700;color:var(--mut)">Bài tập AI:</span><select id="lcAiExSel" data-input="live-ai-ex" style="flex:1;padding:5px 8px;border-radius:8px;border:1px solid var(--line);font-size:12px;font-weight:700"><option value="squat">Squat</option><option value="jumpingJacks">Jumping Jacks</option><option value="pushUp">Push-up (Chống đẩy)</option></select></div>'
  +(isT
    ?'<div class="bot-chips">'+cues.map(c=>'<button type="button" class="bot-chip" data-action="live-cue" data-cue="'+esc(c)+'">'+esc(c)+'</button>').join('')+'</div>'
    :'<div style="font-size:12px;color:var(--mut);line-height:1.45">Giáo viên sẽ gửi nhắc nhở tư thế trực tiếp lên màn hình và chấm điểm ngay khi bạn thực hiện.</div>')
