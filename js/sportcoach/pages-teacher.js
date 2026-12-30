@@ -395,7 +395,8 @@ function gradePanelHTML(s,dupInfo){
  +'<div><b style="font-size:15.5px">'+esc(s.student)+'</b><div style="font-size:12px;color:var(--mut)">Lớp '+esc(s.className||'10A1')+' · '+esc(v?v.title:'—')+' · '+esc(w?w.label:'')+' · '+fmtDateVN(s.date)+'</div>'+(s.fileName?'<div style="font-size:11.5px;color:var(--green-deep);margin-top:2px">📎 Tệp: <b>'+esc(s.fileName)+'</b></div>':'')+(s.studentNote?'<div style="font-size:11.5px;color:var(--mut);margin-top:2px">💬 '+esc(s.studentNote)+'</div>':'')+'</div>'
  +'<span class="chip '+(s.status==='pending'?'warn':'ok')+'" style="margin-left:auto">'+(s.status==='pending'?'⏳ Chờ chấm':'✔ Đã chấm')+'</span></div>'
  +(dup.isDup?'<div class="dup-alert"><div><b>⚠️ Phát hiện trùng lặp video (Sai quy định nộp bài)</b><div>'+esc(dup.reasons.join(' · '))+'</div></div><button type="button" class="btn btn-d btn-sm" data-action="bot-apply-comment" data-id="'+s.id+'">Chèn cảnh báo vào nhận xét</button></div>':'')
- +(s.minioUrl?'<div class="grade-video-wrap"><video src="'+esc(s.minioUrl)+'" controls preload="metadata" style="width:100%;max-height:240px;border-radius:14px;background:#0c2b18"></video></div>':(v?'<div class="grade-video-wrap">'+playerHTML('gp')+'</div>':''))
+ +(function(){const src=s.minioUrl||(window.__localSubUrls&&window.__localSubUrls[s.id])||s.localDataUrl||'';return src?'<div class="grade-video-wrap"><video id="gradeSubVideo" src="'+esc(src)+'" controls playsinline preload="metadata" style="width:100%;max-height:240px;border-radius:14px;background:#0c2b18"></video></div>':(v?'<div class="grade-video-wrap">'+playerHTML('gp')+'</div>':'');})()
+ +(typeof poseAiCardHTML==='function'?poseAiCardHTML(s,'teacher'):'')
  +'<div class="rubric">'
  +RUBRIC.map(r=>'<div class="rrow"><div class="rlab"><span>'+r[1]+' <span class="rweight">('+r[2]+'%)</span></span><span class="rval" data-rv="'+r[0]+'">'+sc[r[0]].toFixed(1)+'</span></div>'
   +'<input type="range" min="0" max="10" step="0.5" value="'+sc[r[0]]+'" data-input="rubric" data-k="'+r[0]+'" style="--fill:'+(sc[r[0]]*10)+'%"></div>').join('')
@@ -427,7 +428,10 @@ function gradeBotHTML(s,allSubs){
  +'</div>'
  +'<form class="bot-form" data-form="bot-chat" data-id="'+s.id+'"><input name="msg" placeholder="Hỏi trợ lý về bài nộp này…" autocomplete="off"><button class="btn btn-p btn-sm" type="submit">Gửi</button></form>';
 }
-function mountGradePlayer(s){const v=vid(s.videoId);if(v)mountPlayer('gp',v.anim,{tempo:v.tempo,autoplay:true});}
+function mountGradePlayer(s){
+ const v=vid(s.videoId);
+ if(v&&!$('#gradeSubVideo'))mountPlayer('gp',v.anim,{tempo:v.tempo,autoplay:true});
+}
 function updateGradeTotal(){
  const t=gradeTotal(ui.grade.scores);const gl=gradeLabel(t);
  const tn=$('#gTotal');if(tn)tn.textContent=t.toFixed(1);
