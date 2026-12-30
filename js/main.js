@@ -1537,12 +1537,116 @@
     });
   }
 
+  /* ---------- SH-04: Trang Quên mật khẩu ---------- */
+  function initForgotPasswordPage() {
+    const form = $("#forgotPasswordForm");
+    if (!form) return;
+
+    const emailInput = $("#forgotEmail");
+    const emailField = $("#forgotEmailField");
+    const emailErr = $("#forgotEmailErr");
+    const submitBtn = $("#forgotSubmitBtn");
+    const statusBox = $("#forgotStatusBox");
+    const resendHint = $("#forgotResendHint");
+
+    const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    let hasSubmitted = false;
+    let countdownTimer = null;
+    let remainingSeconds = 0;
+
+    function validateEmail() {
+      const value = emailInput.value.trim();
+      let message = "";
+
+      if (!value) {
+        message = "Vui lòng nhập địa chỉ email.";
+      } else if (!EMAIL_REGEX.test(value)) {
+        message = "Vui lòng nhập địa chỉ email hợp lệ.";
+      }
+
+      emailField.classList.toggle("invalid", Boolean(message));
+      emailInput.setAttribute("aria-invalid", String(Boolean(message)));
+      emailErr.textContent = message;
+
+      return !message;
+    }
+
+    function hideStatus() {
+      statusBox.classList.add("is-hidden");
+    }
+
+    function startCountdown() {
+      if (countdownTimer) {
+        window.clearInterval(countdownTimer);
+      }
+
+      remainingSeconds = 60;
+      submitBtn.disabled = true;
+      emailInput.disabled = true;
+
+      function updateCountdown() {
+        resendHint.textContent =
+          `Bạn có thể gửi lại yêu cầu sau ${remainingSeconds} giây.`;
+
+        if (remainingSeconds <= 0) {
+          window.clearInterval(countdownTimer);
+          countdownTimer = null;
+
+          submitBtn.disabled = false;
+          emailInput.disabled = false;
+          resendHint.textContent =
+            "Bạn có thể gửi lại yêu cầu nếu cần.";
+          return;
+        }
+
+        remainingSeconds -= 1;
+      }
+
+      updateCountdown();
+      countdownTimer = window.setInterval(updateCountdown, 1000);
+    }
+
+    emailInput.addEventListener("input", () => {
+      if (hasSubmitted) {
+        validateEmail();
+      }
+
+      hideStatus();
+    });
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      hasSubmitted = true;
+
+      if (!validateEmail()) {
+        hideStatus();
+        emailInput.focus();
+        return;
+      }
+
+      if (remainingSeconds > 0) {
+        return;
+      }
+
+      statusBox.classList.remove("is-hidden");
+
+      showToast(
+        "Đã ghi nhận yêu cầu demo. Chức năng gửi email chưa kết nối backend.",
+        "warn"
+      );
+
+      startCountdown();
+    });
+  }
+
   /* ---------- Khởi chạy ---------- */
   function boot() {
     initSidebar();
     initPendingLinks();
     initLoginPage();
     initRegisterPage();
+    initForgotPasswordPage();
     initSearch();
     initUserManagement();
     initSportConfig();
