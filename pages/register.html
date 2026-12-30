@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="SportCoach SH-03 — Đăng ký tài khoản hệ thống Giáo dục Thể chất.">
+  <title>SportCoach — Đăng ký (SH-03)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Bungee&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body data-page="register">
+  <a class="skip-link" href="#registerCard">Bỏ qua điều hướng và đi đến biểu mẫu đăng ký</a>
+
+  <div class="auth-shell">
+    <!-- Panel thương hiệu bên trái -->
+    <aside class="auth-left" aria-label="Giới thiệu SportCoach">
+      <div class="auth-brand-group">
+        <a class="auth-brand" href="index.html"
+          data-pending-page="Trang chủ (SH-01)"
+          aria-disabled="true"
+          title="Trang index.html chưa triển khai">
+          <span class="auth-brand-mark" aria-hidden="true">SC</span>
+          <span>
+            <span class="auth-brand-title">SportCoach</span>
+            <span class="auth-brand-sub">Giáo dục thể chất</span>
+          </span>
+        </a>
+      </div>
+
+      <div class="auth-hero">
+        <h1>Học thể chất,<br><span class="auth-hl">tiến bộ mỗi ngày.</span></h1>
+        <p class="auth-lead">
+          Giáo án, bài học và tiến độ tập luyện được đồng bộ cho mọi vai trò.
+        </p>
+
+        <ul class="auth-perks">
+          <li class="auth-perk">
+            <span class="auth-perk-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12"/>
+              </svg>
+            </span>
+            <span>Lộ trình cá nhân hóa theo tuần</span>
+          </li>
+          <li class="auth-perk">
+            <span class="auth-perk-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12"/>
+              </svg>
+            </span>
+            <span>Theo dõi tiến độ và đánh giá kỹ năng</span>
+          </li>
+          <li class="auth-perk">
+            <span class="auth-perk-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12"/>
+              </svg>
+            </span>
+            <span>Kết nối học sinh với giáo viên bộ môn</span>
+          </li>
+        </ul>
+
+        <div class="auth-stats" aria-label="Số liệu giới thiệu minh họa">
+          <div class="auth-stat">
+            <strong>12</strong>
+            <span>môn thể thao</span>
+          </div>
+          <div class="auth-stat">
+            <strong>240+</strong>
+            <span>bài học</span>
+          </div>
+          <div class="auth-stat">
+            <strong>1.2k</strong>
+            <span>học sinh</span>
+          </div>
+        </div>
+      </div>
+
+      <a class="auth-back" href="index.html"
+        data-pending-page="Trang chủ (SH-01)"
+        aria-disabled="true"
+        title="Trang index.html chưa triển khai">
+        ← Quay lại Trang chủ
+      </a>
+    </aside>
+
+    <!-- Panel biểu mẫu đăng ký -->
+    <div class="auth-right">
+      <div class="auth-topbar">
+        <span>Đã có tài khoản?</span>
+        <a class="auth-link" href="login.html">Đăng nhập</a>
+      </div>
+
+      <main class="auth-card register-card" id="registerCard" tabindex="-1">
+        <span class="auth-kicker">Đăng ký</span>
+        <h1 class="auth-title">Tạo tài khoản</h1>
+        <p class="auth-subtitle">
+          Bắt đầu hành trình học thể chất của bạn.
+        </p>
+
+        <form class="auth-form" id="registerForm" novalidate>
+          <div class="auth-field" id="registerNameField">
+            <label class="auth-label" for="registerName">Họ tên</label>
+            <input
+              class="auth-input"
+              id="registerName"
+              name="fullName"
+              type="text"
+              autocomplete="name"
+              placeholder="Nguyễn Minh Anh"
+              aria-describedby="registerNameErr"
+              required
+            >
+            <span class="auth-error" id="registerNameErr" role="alert">
+              Vui lòng nhập họ tên.
+            </span>
+          </div>
+
+          <div class="auth-field" id="registerEmailField">
+            <label class="auth-label" for="registerEmail">Email</label>
+            <input
+              class="auth-input"
+              id="registerEmail"
+              name="email"
+              type="email"
+              autocomplete="email"
+              placeholder="minhanh@school.edu.vn"
+              aria-describedby="registerEmailErr"
+              required
+            >
+            <span class="auth-error" id="registerEmailErr" role="alert">
+              Vui lòng nhập địa chỉ email hợp lệ.
+            </span>
+          </div>
+
+          <div class="auth-field" id="registerPasswordField">
+            <label class="auth-label" for="registerPassword">Mật khẩu</label>
+            <div class="auth-input-wrap">
+              <input
+                class="auth-input has-toggle"
+                id="registerPassword"
+                name="password"
+                type="password"
+                autocomplete="new-password"
+                placeholder="Tối thiểu 8 ký tự"
+                aria-describedby="registerPasswordHint registerPasswordErr"
+                required
+              >
+              <button
+                type="button"
+                class="auth-pw-toggle"
+                id="registerPasswordToggle"
+                aria-label="Hiện mật khẩu"
+                aria-pressed="false"
+                aria-controls="registerPassword"
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M2 12s3.8-6.5 10-6.5S22 12 22 12s-3.8 6.5-10 6.5S2 12 2 12z"/>
+                  <circle cx="12" cy="12" r="2.8"/>
+                </svg>
+              </button>
+            </div>
+            <span class="auth-hint" id="registerPasswordHint">Tối thiểu 8 ký tự.</span>
+            <span class="auth-error" id="registerPasswordErr" role="alert">
+              Mật khẩu phải có ít nhất 8 ký tự.
+            </span>
+          </div>
+
+          <div class="auth-field" id="registerConfirmField">
+            <label class="auth-label" for="registerConfirm">
+              Xác nhận mật khẩu
+            </label>
+            <div class="auth-input-wrap">
+              <input
+                class="auth-input has-toggle"
+                id="registerConfirm"
+                name="confirmPassword"
+                type="password"
+                autocomplete="new-password"
+                placeholder="Nhập lại mật khẩu"
+                aria-describedby="registerConfirmErr"
+                required
+              >
+              <button
+                type="button"
+                class="auth-pw-toggle"
+                id="registerConfirmToggle"
+                aria-label="Hiện mật khẩu xác nhận"
+                aria-pressed="false"
+                aria-controls="registerConfirm"
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M2 12s3.8-6.5 10-6.5S22 12 22 12s-3.8 6.5-10 6.5S2 12 2 12z"/>
+                  <circle cx="12" cy="12" r="2.8"/>
+                </svg>
+              </button>
+            </div>
+            <span class="auth-error" id="registerConfirmErr" role="alert">
+              Mật khẩu xác nhận không khớp.
+            </span>
+          </div>
+
+          <fieldset class="auth-field register-role-field" id="registerRoleField">
+            <legend class="auth-label">Vai trò</legend>
+            <div class="auth-role-grid register-role-grid">
+              <label class="auth-role-option">
+                <input
+                  type="radio"
+                  name="role"
+                  value="student"
+                  checked
+                >
+                <span>Học sinh</span>
+              </label>
+
+              <label class="auth-role-option">
+                <input
+                  type="radio"
+                  name="role"
+                  value="teacher"
+                >
+                <span>Giảng viên</span>
+              </label>
+            </div>
+            <span class="auth-hint">
+              Tài khoản quản trị do nhà trường cấp.
+            </span>
+          </fieldset>
+
+          <div class="auth-field" id="registerTermsField">
+            <label class="auth-check" for="registerTerms">
+              <input
+                id="registerTerms"
+                name="terms"
+                type="checkbox"
+                aria-describedby="registerTermsErr"
+                required
+              >
+              <span>
+                Tôi đồng ý với
+                <a class="auth-link" href="terms.html"
+                  data-pending-page="Điều khoản sử dụng"
+                  aria-disabled="true">Điều khoản sử dụng</a>
+                và
+                <a class="auth-link" href="privacy.html"
+                  data-pending-page="Chính sách bảo mật"
+                  aria-disabled="true">Chính sách bảo mật</a>.
+              </span>
+            </label>
+            <span class="auth-error" id="registerTermsErr" role="alert">
+              Vui lòng đồng ý với điều khoản và chính sách bảo mật.
+            </span>
+          </div>
+
+          <div class="auth-status-box warn is-hidden"
+            id="registerStatusBox"
+            role="status"
+            aria-live="polite">
+            <span class="auth-status-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="9"/>
+                <line x1="12" y1="8" x2="12" y2="12"/>
+                <circle cx="12" cy="16" r="0.6" fill="currentColor"/>
+              </svg>
+            </span>
+            <div>
+              <strong id="registerStatusTitle">Chưa thể tạo tài khoản</strong>
+              <p id="registerStatusDesc">
+                Hệ thống chưa kết nối máy chủ đăng ký. Vui lòng thử lại khi chức năng được tích hợp.
+              </p>
+            </div>
+          </div>
+
+          <button
+            type="submit"
+            class="btn btn-primary auth-submit"
+            id="registerSubmitBtn">
+            Tạo tài khoản
+          </button>
+        </form>
+
+        <div class="auth-footer">
+          Đã có tài khoản?
+          <a class="auth-link" href="login.html">Đăng nhập</a>
+        </div>
+
+        <p class="auth-hint register-verification-note">
+          Tài khoản sẽ được xác minh bởi nhà trường.
+        </p>
+      </main>
+
+      <footer class="auth-legal">
+        © 2026 SportCoach ·
+        <a class="auth-link-muted" href="terms.html"
+          data-pending-page="Điều khoản sử dụng"
+          aria-disabled="true">Điều khoản</a>
+        ·
+        <a class="auth-link-muted" href="privacy.html"
+          data-pending-page="Chính sách bảo mật"
+          aria-disabled="true">Bảo mật</a>
+      </footer>
+    </div>
+  </div>
+
+  <div class="toast-region" id="toastRegion" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="../js/main.js"></script>
+</body>
+</html>
