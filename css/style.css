@@ -2881,3 +2881,239 @@ body[data-page="admin-sport-config"] .sport-form-note {
   color: var(--muted);
   border-top: 1px solid var(--line);
 }
+
+/* =========================================================
+   A-04: QUẢN LÝ GIẢI ĐẤU
+   Chỉ áp dụng cho trang admin-tournament-management
+   ========================================================= */
+
+body[data-page="admin-tournament-management"] .tournament-content {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+body[data-page="admin-tournament-management"] .tournament-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+body[data-page="admin-tournament-management"] .tournament-stat-card {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  padding: 22px;
+}
+
+body[data-page="admin-tournament-management"] .tournament-stat-label {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+body[data-page="admin-tournament-management"] .tournament-stat-card strong {
+  color: var(--pine);
+  font-size: 30px;
+  line-height: 1.2;
+  font-weight: 800;
+}
+
+body[data-page="admin-tournament-management"] .tournament-stat-card > span:last-child {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+body[data-page="admin-tournament-management"] .tournament-filter-card,
+body[data-page="admin-tournament-management"] .tournament-table-card,
+body[data-page="admin-tournament-management"] .tournament-edit-card {
+  padding: 22px;
+}
+
+body[data-page="admin-tournament-management"] .tournament-filter {
+  display: grid;
+  grid-template-columns: minmax(180px, 1.5fr) repeat(2, minmax(160px, 1fr)) auto;
+  gap: 12px;
+  align-items: center;
+}
+
+body[data-page="admin-tournament-management"] .tournament-filter input,
+body[data-page="admin-tournament-management"] .tournament-filter select,
+body[data-page="admin-tournament-management"] .tournament-form-grid input,
+body[data-page="admin-tournament-management"] .tournament-form-grid select {
+  width: 100%;
+  min-width: 0;
+  min-height: 42px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  background: #fff;
+  color: var(--text);
+  font: inherit;
+  font-size: 13px;
+}
+
+body[data-page="admin-tournament-management"] .tournament-filter input:focus,
+body[data-page="admin-tournament-management"] .tournament-filter select:focus,
+body[data-page="admin-tournament-management"] .tournament-form-grid input:focus,
+body[data-page="admin-tournament-management"] .tournament-form-grid select:focus {
+  outline: 2px solid rgb(14 122 61 / 15%);
+  border-color: var(--green);
+}
+
+body[data-page="admin-tournament-management"] .tournament-filter-total {
+  margin-top: 14px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+body[data-page="admin-tournament-management"] .tournament-table-card .table-scroll {
+  overflow-x: auto;
+}
+
+body[data-page="admin-tournament-management"] #tournamentManagementTable {
+  width: 100%;
+  min-width: 850px;
+  border-collapse: collapse;
+}
+
+body[data-page="admin-tournament-management"] #tournamentManagementTable th {
+  padding: 14px 12px;
+  background: var(--paper);
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 800;
+  text-align: left;
+  white-space: nowrap;
+}
+
+body[data-page="admin-tournament-management"] #tournamentManagementTable td {
+  padding: 15px 12px;
+  border-bottom: 1px solid var(--line);
+  color: var(--text);
+  font-size: 12px;
+  vertical-align: middle;
+}
+
+body[data-page="admin-tournament-management"] #tournamentManagementTable tbody tr:hover {
+  background: #f8faf7;
+}
+
+body[data-page="admin-tournament-management"] .tournament-pagination {
+  display: flex;
+  justify-content: flex-end;
+  padding-top: 16px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+body[data-page="admin-tournament-management"] .tournament-edit-card .card-head {
+  margin-bottom: 20px;
+}
+
+body[data-page="admin-tournament-management"] .tournament-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+body[data-page="admin-tournament-management"] .tournament-form-grid .form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+body[data-page="admin-tournament-management"] .tournament-form-grid label {
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 800;
+}
+
+body[data-page="admin-tournament-management"] .tournament-cancel-option {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: 20px;
+  color: var(--text);
+  font-size: 13px;
+  cursor: pointer;
+}
+
+body[data-page="admin-tournament-management"] .tournament-cancel-option input {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--green);
+}
+
+body[data-page="admin-tournament-management"] .tournament-form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+body[data-page="admin-tournament-management"] .tournament-form-note {
+  margin-top: 16px;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+body[data-page="admin-tournament-management"] .tournament-status {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 9px;
+  border-radius: 20px;
+  font-size: 10px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+body[data-page="admin-tournament-management"] .tournament-status--upcoming {
+  background: #fff4d8;
+  color: #916000;
+}
+
+body[data-page="admin-tournament-management"] .tournament-status--ongoing {
+  background: #e3f5e9;
+  color: #176b38;
+}
+
+body[data-page="admin-tournament-management"] .tournament-status--finished {
+  background: #edf0f2;
+  color: #58636d;
+}
+
+body[data-page="admin-tournament-management"] .tournament-status--cancelled {
+  background: #fde9e7;
+  color: #a3342c;
+}
+
+body[data-page="admin-tournament-management"] .tournament-row-actions {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+body[data-page="admin-tournament-management"] .tournament-row-actions button {
+  min-height: 30px;
+  padding: 5px 9px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: #fff;
+  color: var(--text);
+  font: inherit;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+body[data-page="admin-tournament-management"] .tournament-row-actions button:hover {
+  border-color: var(--green);
+  color: var(--green);
+}
+
+body[data-page="admin-tournament-management"] .tournament-row-actions button[data-action="delete-tournament"]:hover {
+  border-color: #d94a43;
+  color: #c03932;
+}
