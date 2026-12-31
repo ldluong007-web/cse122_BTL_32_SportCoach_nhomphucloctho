@@ -554,6 +554,26 @@
     if (!table || !searchInput || !roleFilter || !statusFilter) return;
 
     const rows = $$("tbody tr", table);
+    const ACCOUNT_STORAGE_KEY = "sportcoach_admin_accounts";
+
+    function saveAccounts() {
+      const accounts = rows.map((row) => ({
+        fullName: $(".cell-name", row)?.textContent.trim() || "",
+        email: $(".cell-email", row)?.textContent.trim() || "",
+        role: row.cells[2]?.textContent.trim() || "",
+        createdAt: row.cells[3]?.textContent.trim() || "",
+        status: $("span.chip", row.cells[4])?.textContent.trim() || ""
+      }));
+
+      try {
+        localStorage.setItem(
+          ACCOUNT_STORAGE_KEY,
+          JSON.stringify(accounts)
+        );
+      } catch (error) {
+        showToast("Không thể lưu dữ liệu tài khoản trên trình duyệt.", "error");
+      }
+    }
 
     function filterAccounts() {
       const keyword = searchInput.value.trim().toLowerCase();
@@ -591,6 +611,104 @@
       }
     }
 
+    function restoreAccounts() {
+      try {
+        const savedData = localStorage.getItem(ACCOUNT_STORAGE_KEY);
+
+        // Chưa có dữ liệu đã lưu thì giữ nguyên danh sách ban đầu.
+        if (!savedData) return;
+
+        const accounts = JSON.parse(savedData);
+
+        if (
+          !Array.isArray(accounts) ||
+          !accounts.every((account) =>
+            account &&
+            typeof account.fullName === "string" &&
+            account.fullName.trim() &&
+            typeof account.email === "string" &&
+            /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(account.email) &&
+            typeof account.role === "string" &&
+            typeof account.createdAt === "string" &&
+            ["Hoạt động", "Tạm khóa"].includes(account.status)
+          )
+        ) {
+          throw new Error("Dữ liệu tài khoản không hợp lệ.");
+        }
+
+        const tbody = $("tbody", table);
+        if (!tbody) return;
+
+        tbody.replaceChildren();
+        rows.length = 0;
+
+        accounts.forEach((account) => {
+          const row = document.createElement("tr");
+
+          const nameCell = document.createElement("td");
+          nameCell.className = "cell-name";
+          nameCell.textContent = account.fullName || "";
+
+          const emailCell = document.createElement("td");
+          emailCell.className = "cell-email";
+          emailCell.textContent = account.email || "";
+
+          row.append(
+            nameCell,
+            emailCell,
+            document.createElement("td"),
+            document.createElement("td")
+          );
+
+          row.cells[2].textContent = account.role || "";
+          row.cells[3].textContent = account.createdAt || "";
+
+          const statusCell = document.createElement("td");
+          const chip = document.createElement("span");
+          chip.className =
+            account.status === "Hoạt động"
+              ? "chip chip-ok"
+              : account.status === "Tạm khóa"
+                ? "chip chip-warn"
+                : "chip chip-neutral";
+
+          chip.textContent = account.status || "";
+          statusCell.appendChild(chip);
+          row.appendChild(statusCell);
+
+          const actionsCell = document.createElement("td");
+          actionsCell.className = "account-actions";
+
+          [
+            ["view-account", "Xem tài khoản", "◉"],
+            ["edit-account", "Sửa tài khoản", "✎"],
+            [
+              "toggle-account",
+              account.status === "Tạm khóa" ? "Mở khóa tài khoản" : "Khóa tài khoản",
+              "▣"
+            ]
+          ].forEach(([action, label, symbol]) => {
+            const button = document.createElement("button");
+            button.type = "button";
+            button.className = "icon-btn";
+            button.dataset.action = action;
+            button.setAttribute("aria-label", label);
+            button.textContent = symbol;
+            actionsCell.appendChild(button);
+          });
+
+          row.appendChild(actionsCell);
+          tbody.appendChild(row);
+          rows.push(row);
+        });
+
+        filterAccounts();
+      } catch (error) {
+        showToast("Không thể khôi phục danh sách tài khoản đã lưu.", "error");
+      }
+    }
+
+    restoreAccounts();
     searchInput.addEventListener("input", filterAccounts);
     roleFilter.addEventListener("change", filterAccounts);
     statusFilter.addEventListener("change", filterAccounts);
@@ -672,6 +790,8 @@
 
     // Xử lý nút xem và chỉnh sửa trong bảng.
     table.addEventListener("click", (event) => {
+      if (!(event.target instanceof Element)) return;
+
       const button = event.target.closest("button[data-action]");
       if (!button) return;
 
@@ -698,21 +818,34 @@
         if (!statusChip) return;
 
         const isLocked = statusChip.textContent.trim() === "Tạm khóa";
+        const nextStatus = isLocked ? "Hoạt động" : "Tạm khóa";
 
-        if (isLocked) {
-          statusChip.textContent = "Hoạt động";
-          statusChip.className = "chip chip-ok";
-          button.setAttribute("aria-label", "Khóa tài khoản");
-          button.textContent = "▣";
-          showToast("Đã mở khóa tài khoản trong dữ liệu demo.", "success");
-        } else {
-          statusChip.textContent = "Tạm khóa";
-          statusChip.className = "chip chip-warn";
-          button.setAttribute("aria-label", "Mở khóa tài khoản");
-          button.textContent = "▣";
-          showToast("Đã khóa tài khoản trong dữ liệu demo.", "success");
-        }
+        statusChip.textContent = nextStatus;
+        statusChip.className =
+          nextStatus === "Hoạt động"
+            ? "chip chip-ok"
+            : "chip chip-warn";
 
+        button.setAttribute(
+          "aria-label",
+          nextStatus === "Hoạt động"
+            ? "Khóa tài khoản"
+            : "Mở khóa tài khoản"
+        );
+
+        button.setAttribute(
+          "aria-pressed",
+          String(nextStatus === "Tạm khóa")
+        );
+
+        showToast(
+          nextStatus === "Hoạt động"
+            ? "Đã mở khóa tài khoản."
+            : "Đã khóa tài khoản.",
+          "success"
+        );
+
+        saveAccounts();
         filterAccounts();
       }
     });
@@ -808,6 +941,7 @@
         isAdding = false;
         updateAccountFormMode();
 
+        saveAccounts();
         showToast("Đã thêm tài khoản mới vào dữ liệu demo.", "success");
       } else {
         if (!selectedRow) {
@@ -831,6 +965,7 @@
                 : "chip chip-neutral";
         }
 
+        saveAccounts();
         showToast("Đã cập nhật tài khoản trong dữ liệu demo.", "success");
       }
 
