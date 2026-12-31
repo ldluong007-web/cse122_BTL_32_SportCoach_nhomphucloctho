@@ -630,7 +630,7 @@
             /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(account.email) &&
             typeof account.role === "string" &&
             typeof account.createdAt === "string" &&
-            ["Hoạt động", "Tạm khóa"].includes(account.status)
+            ["Hoạt động", "Tạm khóa", "Chờ xác minh"].includes(account.status)
           )
         ) {
           throw new Error("Dữ liệu tài khoản không hợp lệ.");
