@@ -1741,7 +1741,6 @@
 
       remainingSeconds = 60;
       submitBtn.disabled = true;
-      emailInput.disabled = true;
 
       function updateCountdown() {
         resendHint.textContent =
@@ -1752,7 +1751,6 @@
           countdownTimer = null;
 
           submitBtn.disabled = false;
-          emailInput.disabled = false;
           resendHint.textContent =
             "Bạn có thể gửi lại yêu cầu nếu cần.";
           return;
