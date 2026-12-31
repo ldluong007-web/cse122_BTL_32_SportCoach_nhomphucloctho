@@ -1878,8 +1878,31 @@
     });
   }
 
+  /* ---------- A-01: Cập nhật tổng số môn thể thao ---------- */
+function updateDashboardSportTotal() {
+  const totalElement = $("#dashboardSportTotal");
+
+  if (!totalElement) return;
+
+  try {
+    const savedSports = localStorage.getItem("sportcoach_admin_sports");
+
+    // Chưa có dữ liệu lưu thì giữ số mặc định trong HTML.
+    if (!savedSports) return;
+
+    const sports = JSON.parse(savedSports);
+
+    if (!Array.isArray(sports)) return;
+
+    totalElement.textContent = sports.length;
+  } catch (error) {
+    console.warn("Không thể cập nhật tổng số môn thể thao.", error);
+  }
+}
+
   /* ---------- Khởi chạy ---------- */
   function boot() {
+    updateDashboardSportTotal();
     initSidebar();
     initPendingLinks();
     initLoginPage();
