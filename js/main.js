@@ -188,7 +188,18 @@
       const logoutBtn = clickedElement.closest('[data-action="logout-notice"]');
       if (logoutBtn) {
         event.preventDefault();
-        showToast("Chức năng đăng xuất sẽ được kết nối khi hoàn thiện luồng xác thực (Mốc 3).");
+
+        const confirmed = window.confirm(
+          "Bạn có chắc chắn muốn đăng xuất khỏi SportCoach không?"
+        );
+
+        if (!confirmed) return;
+
+        showToast("Đã xác nhận đăng xuất. Hệ thống sẽ chuyển về trang đăng nhập.");
+
+        window.setTimeout(() => {
+          window.location.assign("login.html");
+        }, 300);
       }
     });
   }
