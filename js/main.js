@@ -1340,7 +1340,6 @@
     const passField = $("#loginPassField");
     const passErr = $("#loginPassErr");
     const pwToggle = $("#loginPwToggle");
-    const rememberInput = $("#rememberLogin");
     const submitBtn = $("#loginSubmitBtn");
     const statusBox = $("#loginStatusBox");
     const statusTitle = $("#loginStatusTitle");
@@ -1394,7 +1393,6 @@
       emailInput.disabled = isLoading;
       passInput.disabled = isLoading;
       if (pwToggle) pwToggle.disabled = isLoading;
-      if (rememberInput) rememberInput.disabled = isLoading;
       form.setAttribute("aria-busy", String(isLoading));
       submitBtn.textContent = isLoading ? "Đang kiểm tra…" : "Đăng nhập →";
     }
