@@ -491,3 +491,70 @@
     min-width: 0;
   }
 }
+
+/* =========================================================
+   A-04: RESPONSIVE QUẢN LÝ GIẢI ĐẤU
+   ========================================================= */
+
+@media (max-width: 1080px) {
+  body[data-page="admin-tournament-management"] .tournament-filter {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  body[data-page="admin-tournament-management"] .tournament-filter .btn {
+    width: fit-content;
+  }
+}
+
+@media (max-width: 920px) {
+  body[data-page="admin-tournament-management"] .tournament-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  body[data-page="admin-tournament-management"] .tournament-stats .tournament-stat-card:last-child {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 600px) {
+  body[data-page="admin-tournament-management"] .tournament-content {
+    gap: 16px;
+  }
+
+  body[data-page="admin-tournament-management"] .tournament-stats {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  body[data-page="admin-tournament-management"] .tournament-stats .tournament-stat-card:last-child {
+    grid-column: auto;
+  }
+
+  body[data-page="admin-tournament-management"] .tournament-stat-card,
+  body[data-page="admin-tournament-management"] .tournament-filter-card,
+  body[data-page="admin-tournament-management"] .tournament-table-card,
+  body[data-page="admin-tournament-management"] .tournament-edit-card {
+    padding: 16px;
+  }
+
+  body[data-page="admin-tournament-management"] .tournament-filter {
+    grid-template-columns: 1fr;
+  }
+
+  body[data-page="admin-tournament-management"] .tournament-filter .btn {
+    width: 100%;
+  }
+
+  body[data-page="admin-tournament-management"] .tournament-form-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  body[data-page="admin-tournament-management"] .tournament-form-actions {
+    flex-direction: column;
+  }
+
+  body[data-page="admin-tournament-management"] .tournament-form-actions .btn {
+    width: 100%;
+  }
+}
