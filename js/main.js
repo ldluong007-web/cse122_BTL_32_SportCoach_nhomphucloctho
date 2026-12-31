@@ -388,8 +388,8 @@
       const dx = event.clientX - rect.left - cx;
       const dy = event.clientY - rect.top - cy;
       const dist = Math.hypot(dx, dy);
-      const outer = Math.min(rect.width, rect.height) / 2 - 2;
-      const inner = outer - 26;
+      const outer = Math.min(rect.width, rect.height) / 2 - 4;
+      const inner = outer - 20;
 
       if (dist < inner || dist > outer) {
         hideTooltip();
