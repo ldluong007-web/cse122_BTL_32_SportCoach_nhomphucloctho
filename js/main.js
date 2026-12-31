@@ -1025,6 +1025,87 @@
 
     const getRows = () => Array.from(tbody.querySelectorAll("tr"));
 
+    const SPORT_STORAGE_KEY = "sportcoach_admin_sports";
+
+    function saveSports() {
+      const sports = getRows().map((row) => ({
+        name: getRowName(row),
+        description: row.cells[1].textContent.trim(),
+        lessons: row.cells[2].textContent.trim(),
+        status: getRowStatus(row),
+        icon: row.dataset.icon || "ball"
+      }));
+
+      try {
+        localStorage.setItem(SPORT_STORAGE_KEY, JSON.stringify(sports));
+      } catch (error) {
+        showToast("Không thể lưu dữ liệu môn thể thao.", "error");
+      }
+    }
+    function restoreSports() {
+      try {
+        const savedSports = localStorage.getItem(SPORT_STORAGE_KEY);
+
+        if (!savedSports) return;
+
+        const sports = JSON.parse(savedSports);
+
+        if (!Array.isArray(sports)) return;
+
+        const restoredNames = new Set();
+        const restoredSports = [];
+
+        sports.forEach((sport) => {
+          if (
+            !sport ||
+            typeof sport.name !== "string" ||
+            !sport.name.trim() ||
+            typeof sport.description !== "string" ||
+            !sport.description.trim() ||
+            !["Đang hoạt động", "Tạm ẩn"].includes(sport.status)
+          ) {
+            return;
+          }
+
+          const normalizedName = sport.name.trim().toLocaleLowerCase("vi");
+
+          if (restoredNames.has(normalizedName)) return;
+
+          const lessons = String(sport.lessons ?? "").trim();
+
+          const validLessons =
+            lessons === "–" ||
+            (/^\d+$/.test(lessons) && Number(lessons) >= 0);
+
+          if (!validLessons) return;
+
+          restoredNames.add(normalizedName);
+
+          const icon = ["ball", "racket", "water", "flag"].includes(sport.icon)
+            ? sport.icon
+            : "ball";
+
+          restoredSports.push({
+            name: sport.name.trim(),
+            description: sport.description.trim(),
+            lessons: lessons || "–",
+            status: sport.status,
+            icon
+          });
+        });
+
+        if (restoredSports.length === 0) return;
+
+        tbody.replaceChildren();
+
+        restoredSports.forEach((sport) => {
+          tbody.append(createSportRow(sport));
+        });
+      } catch (error) {
+        showToast("Không thể khôi phục dữ liệu môn thể thao.", "error");
+      }
+    }
+
     const getRowStatus = (row) => {
       const chip = $("td:nth-child(4) .chip", row);
       return chip ? chip.textContent.trim() : "";
@@ -1228,6 +1309,7 @@
             : "Đang hoạt động";
 
         updateRowStatus(row, nextStatus);
+        saveSports();
 
         showToast(
           `${getRowName(row)} đã chuyển sang trạng thái "${nextStatus}".`,
@@ -1309,6 +1391,7 @@
       }
 
       resetForm();
+      saveSports();
       filterSports();
     });
 
@@ -1325,6 +1408,7 @@
       );
     });
 
+    restoreSports();
     filterSports();
   }
 
