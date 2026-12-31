@@ -1412,6 +1412,495 @@
     filterSports();
   }
 
+  /* ---------- A-04: Quản lý giải đấu ---------- */
+  function initTournamentManagement() {
+    if (document.body.dataset.page !== "admin-tournament-management") return;
+
+    const table = $("#tournamentManagementTable");
+    const tbody = $("#tournamentTableBody");
+    const form = $("#tournamentForm");
+
+    if (!table || !tbody || !form) return;
+
+    const STORAGE_KEY = "sportcoach_admin_tournaments";
+    const SPORT_STORAGE_KEY = "sportcoach_admin_sports";
+
+    const nameInput = $("#tournamentName");
+    const sportInput = $("#tournamentSport");
+    const startInput = $("#tournamentStartDate");
+    const endInput = $("#tournamentEndDate");
+    const venueInput = $("#tournamentVenue");
+    const teamsInput = $("#tournamentTeams");
+    const cancelledInput = $("#tournamentCancelled");
+    const idInput = $("#tournamentId");
+    const formTitle = $("#tournamentFormTitle");
+
+    const searchInput = $("#tournamentSearch");
+    const sportFilter = $("#tournamentSportFilter");
+    const statusFilter = $("#tournamentStatusFilter");
+
+    const totalElement = $("#tournamentTotal");
+    const upcomingElement = $("#tournamentUpcoming");
+    const ongoingElement = $("#tournamentOngoing");
+    const filterTotal = $("#tournamentFilterTotal");
+    const visibleCount = $("#tournamentVisibleCount");
+
+    let tournaments = [];
+    let activeSports = [];
+
+    function todayISO() {
+      const now = new Date();
+      const year = now.getFullYear();
+      const month = String(now.getMonth() + 1).padStart(2, "0");
+      const day = String(now.getDate()).padStart(2, "0");
+      return `${year}-${month}-${day}`;
+    }
+
+    function createId() {
+      return `tournament-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
+    }
+
+    function getStatus(item) {
+      if (item.cancelled) return "Đã hủy";
+
+      const today = todayISO();
+
+      if (today < item.startDate) return "Sắp diễn ra";
+      if (today > item.endDate) return "Đã kết thúc";
+
+      return "Đang diễn ra";
+    }
+
+    function getStatusClass(status) {
+      const classes = {
+        "Sắp diễn ra": "tournament-status--upcoming",
+        "Đang diễn ra": "tournament-status--ongoing",
+        "Đã kết thúc": "tournament-status--finished",
+        "Đã hủy": "tournament-status--cancelled"
+      };
+
+      return classes[status] || "tournament-status--finished";
+    }
+
+    function formatDate(date) {
+      if (!date) return "";
+      const [year, month, day] = date.split("-");
+      return `${day}/${month}/${year}`;
+    }
+
+    function loadSports() {
+      try {
+        const saved = localStorage.getItem(SPORT_STORAGE_KEY);
+        const sports = saved ? JSON.parse(saved) : [];
+
+        activeSports = Array.isArray(sports)
+          ? sports.filter((sport) =>
+              sport &&
+              typeof sport.name === "string" &&
+              sport.name.trim() &&
+              sport.status === "Đang hoạt động"
+            )
+          : [];
+      } catch (error) {
+        activeSports = [];
+        showToast("Không thể đọc danh sách môn thể thao.", "error");
+      }
+    }
+
+    function populateSportOptions() {
+      loadSports();
+
+      sportInput.innerHTML = "";
+      const placeholder = document.createElement("option");
+      placeholder.value = "";
+      placeholder.textContent = "Chọn môn thể thao";
+      sportInput.append(placeholder);
+
+      activeSports.forEach((sport) => {
+        const option = document.createElement("option");
+        option.value = sport.name.trim();
+        option.textContent = sport.name.trim();
+        sportInput.append(option);
+      });
+
+      const currentSport = tournaments.find(
+        (item) => item.id === idInput.value
+      )?.sport;
+
+      if (
+        currentSport &&
+        !activeSports.some((sport) => sport.name.trim() === currentSport)
+      ) {
+        const option = document.createElement("option");
+        option.value = currentSport;
+        option.textContent = `${currentSport} (môn đã ẩn)`;
+        sportInput.append(option);
+      }
+
+      const filterValues = new Set([
+        ...activeSports.map((sport) => sport.name.trim()),
+        ...tournaments.map((item) => item.sport)
+      ]);
+
+      const selectedFilter = sportFilter.value;
+      sportFilter.innerHTML = "";
+
+      const allOption = document.createElement("option");
+      allOption.value = "";
+      allOption.textContent = "Tất cả môn thể thao";
+      sportFilter.append(allOption);
+
+      [...filterValues].sort((a, b) => a.localeCompare(b, "vi")).forEach((name) => {
+        const option = document.createElement("option");
+        option.value = name;
+        option.textContent = name;
+        sportFilter.append(option);
+      });
+
+      sportFilter.value = filterValues.has(selectedFilter) ? selectedFilter : "";
+    }
+
+    function saveTournaments() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(tournaments));
+        return true;
+      } catch (error) {
+        showToast("Không thể lưu dữ liệu giải đấu.", "error");
+        return false;
+      }
+    }
+
+    function loadTournaments() {
+      const samples = [
+        {
+          id: "sample-football",
+          name: "Giải bóng đá mùa xuân",
+          sport: "Bóng đá",
+          startDate: "2027-01-01",
+          endDate: "2027-01-10",
+          venue: "Sân vận động trường",
+          teams: 8,
+          cancelled: false
+        },
+        {
+          id: "sample-badminton",
+          name: "Giải cầu lông học sinh",
+          sport: "Cầu lông",
+          startDate: "2026-12-20",
+          endDate: "2027-01-05",
+          venue: "Nhà thi đấu A",
+          teams: 16,
+          cancelled: false
+        },
+        {
+          id: "sample-volleyball",
+          name: "Hội thao bóng chuyền",
+          sport: "Bóng chuyền",
+          startDate: "2026-11-01",
+          endDate: "2026-11-05",
+          venue: "Sân trường",
+          teams: 6,
+          cancelled: false
+        }
+      ];
+
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+
+        if (!saved) {
+          tournaments = samples;
+          saveTournaments();
+          return;
+        }
+
+        const parsed = JSON.parse(saved);
+
+        if (!Array.isArray(parsed)) throw new Error("Invalid data");
+
+        tournaments = parsed.filter((item) =>
+          item &&
+          typeof item.id === "string" &&
+          typeof item.name === "string" &&
+          typeof item.sport === "string" &&
+          /^\d{4}-\d{2}-\d{2}$/.test(item.startDate) &&
+          /^\d{4}-\d{2}-\d{2}$/.test(item.endDate) &&
+          item.endDate >= item.startDate &&
+          typeof item.venue === "string" &&
+          Number.isInteger(Number(item.teams)) &&
+          Number(item.teams) >= 2 &&
+          Number(item.teams) <= 128
+        ).map((item) => ({
+          ...item,
+          teams: Number(item.teams),
+          cancelled: item.cancelled === true
+        }));
+      } catch (error) {
+        tournaments = samples;
+        saveTournaments();
+        showToast("Dữ liệu giải đấu không hợp lệ, đã khôi phục dữ liệu mẫu.", "info");
+      }
+    }
+
+    function createCell(value, className) {
+      const cell = document.createElement("td");
+      cell.textContent = value;
+
+      if (className) cell.className = className;
+
+      return cell;
+    }
+
+    function createTournamentRow(item) {
+      const row = document.createElement("tr");
+      row.dataset.id = item.id;
+
+      row.append(createCell(item.name, "tournament-name"));
+      row.append(createCell(item.sport));
+      row.append(
+        createCell(
+          `${formatDate(item.startDate)} – ${formatDate(item.endDate)}`
+        )
+      );
+      row.append(createCell(item.venue));
+      row.append(createCell(String(item.teams)));
+
+      const statusCell = document.createElement("td");
+      const status = getStatus(item);
+      const badge = document.createElement("span");
+
+      badge.className = `tournament-status ${getStatusClass(status)}`;
+      badge.textContent = status;
+      statusCell.append(badge);
+      row.append(statusCell);
+
+      const actionCell = document.createElement("td");
+      const actions = document.createElement("div");
+      actions.className = "tournament-row-actions";
+
+      const editButton = document.createElement("button");
+      editButton.type = "button";
+      editButton.dataset.action = "edit-tournament";
+      editButton.textContent = "Sửa";
+      editButton.setAttribute("aria-label", `Sửa ${item.name}`);
+
+      const deleteButton = document.createElement("button");
+      deleteButton.type = "button";
+      deleteButton.dataset.action = "delete-tournament";
+      deleteButton.textContent = "Xóa";
+      deleteButton.setAttribute("aria-label", `Xóa ${item.name}`);
+
+      actions.append(editButton, deleteButton);
+      actionCell.append(actions);
+      row.append(actionCell);
+
+      return row;
+    }
+
+    function render() {
+      tbody.innerHTML = "";
+
+      const keyword = searchInput.value.trim().toLocaleLowerCase("vi");
+      const selectedSport = sportFilter.value;
+      const selectedStatus = statusFilter.value;
+
+      const filtered = tournaments.filter((item) => {
+        const matchesName = item.name.toLocaleLowerCase("vi").includes(keyword);
+        const matchesSport = !selectedSport || item.sport === selectedSport;
+        const matchesStatus = !selectedStatus || getStatus(item) === selectedStatus;
+
+        return matchesName && matchesSport && matchesStatus;
+      });
+
+      filtered.forEach((item) => tbody.append(createTournamentRow(item)));
+
+      totalElement.textContent = tournaments.length;
+      upcomingElement.textContent = tournaments.filter(
+        (item) => getStatus(item) === "Sắp diễn ra"
+      ).length;
+      ongoingElement.textContent = tournaments.filter(
+        (item) => getStatus(item) === "Đang diễn ra"
+      ).length;
+
+      filterTotal.textContent = `${filtered.length} giải đấu`;
+      visibleCount.textContent =
+        `Hiển thị ${filtered.length} / ${tournaments.length} giải đấu`;
+    }
+
+    let isResetting = false;
+
+    function resetForm() {
+      isResetting = true;
+      form.reset();
+      isResetting = false;
+      idInput.value = "";
+      cancelledInput.checked = false;
+      formTitle.textContent = "Thêm giải đấu";
+      populateSportOptions();
+    }
+
+    function editTournament(item) {
+      idInput.value = item.id;
+      populateSportOptions();
+      nameInput.value = item.name;
+      sportInput.value = item.sport;
+      startInput.value = item.startDate;
+      endInput.value = item.endDate;
+      venueInput.value = item.venue;
+      teamsInput.value = item.teams;
+      cancelledInput.checked = item.cancelled;
+
+      formTitle.textContent = "Chỉnh sửa giải đấu";
+      form.scrollIntoView({ behavior: "smooth", block: "center" });
+      nameInput.focus({ preventScroll: true });
+    }
+
+    function refresh() {
+      populateSportOptions();
+      render();
+    }
+
+    searchInput.addEventListener("input", render);
+    sportFilter.addEventListener("change", render);
+    statusFilter.addEventListener("change", render);
+
+    $('[data-action="filter-tournaments"]')?.addEventListener("click", render);
+
+    $('[data-action="add-tournament"]')?.addEventListener("click", () => {
+      resetForm();
+
+      if (activeSports.length === 0) {
+        showToast("Chưa có môn thể thao đang hoạt động. Hãy bật môn ở A-03 trước.", "error");
+        return;
+      }
+
+      form.scrollIntoView({ behavior: "smooth", block: "center" });
+      nameInput.focus({ preventScroll: true });
+    });
+
+    tbody.addEventListener("click", (event) => {
+      if (!(event.target instanceof Element)) return;
+
+      const button = event.target.closest("button[data-action]");
+      if (!button) return;
+
+      const row = button.closest("tr");
+      if (!row) return;
+
+      const item = tournaments.find((entry) => entry.id === row.dataset.id);
+      if (!item) return;
+
+      if (button.dataset.action === "edit-tournament") {
+        editTournament(item);
+      }
+
+      if (button.dataset.action === "delete-tournament") {
+        const confirmed = window.confirm(
+          `Bạn có chắc muốn xóa giải đấu "${item.name}" không?`
+        );
+
+        if (!confirmed) return;
+
+        tournaments = tournaments.filter((entry) => entry.id !== item.id);
+
+        if (saveTournaments()) {
+          resetForm();
+          refresh();
+          showToast("Đã xóa giải đấu.", "success");
+        }
+      }
+    });
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+
+      const name = nameInput.value.trim();
+      const sport = sportInput.value;
+      const startDate = startInput.value;
+      const endDate = endInput.value;
+      const venue = venueInput.value.trim();
+      const teams = Number(teamsInput.value);
+      const editingId = idInput.value;
+
+      if (!name || !sport || !startDate || !endDate || !venue) {
+        showToast("Vui lòng nhập đầy đủ thông tin giải đấu.", "error");
+        return;
+      }
+
+      if (endDate < startDate) {
+        showToast("Ngày kết thúc phải bằng hoặc sau ngày bắt đầu.", "error");
+        endInput.focus();
+        return;
+      }
+
+      if (!Number.isInteger(teams) || teams < 2 || teams > 128) {
+        showToast("Số đội tham gia phải là số nguyên từ 2 đến 128.", "error");
+        teamsInput.focus();
+        return;
+      }
+
+      const sportIsActive = activeSports.some(
+        (item) => item.name.trim() === sport
+      );
+
+      const oldItem = tournaments.find((item) => item.id === editingId);
+
+      if (!sportIsActive && (!oldItem || oldItem.sport !== sport)) {
+        showToast("Vui lòng chọn môn thể thao đang hoạt động.", "error");
+        return;
+      }
+
+      const duplicate = tournaments.some((item) =>
+        item.id !== editingId &&
+        item.name.toLocaleLowerCase("vi") === name.toLocaleLowerCase("vi")
+      );
+
+      if (duplicate) {
+        showToast("Tên giải đấu này đã tồn tại.", "error");
+        nameInput.focus();
+        return;
+      }
+
+      const item = {
+        id: editingId || createId(),
+        name,
+        sport,
+        startDate,
+        endDate,
+        venue,
+        teams,
+        cancelled: cancelledInput.checked
+      };
+
+      if (editingId) {
+        tournaments = tournaments.map((entry) =>
+          entry.id === editingId ? item : entry
+        );
+      } else {
+        tournaments.push(item);
+      }
+
+      if (saveTournaments()) {
+        resetForm();
+        refresh();
+        showToast(
+          editingId ? "Đã cập nhật giải đấu." : "Đã thêm giải đấu mới.",
+          "success"
+        );
+      }
+    });
+
+    form.addEventListener("reset", (event) => {
+      if (isResetting) return;
+
+      event.preventDefault();
+      resetForm();
+      showToast("Đã làm mới biểu mẫu.", "info");
+    });
+
+    loadTournaments();
+    refresh();
+  }
+
   /* ---------- SH-02: Trang Đăng nhập (pages/login.html) ---------- */
   function initLoginPage() {
     const form = $("#loginForm");
@@ -1911,6 +2400,7 @@ function updateDashboardSportTotal() {
     initSearch();
     initUserManagement();
     initSportConfig();
+    initTournamentManagement();
     initStateControls();
     initGrowthTooltip();
     initDonutTooltip();
