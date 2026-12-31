@@ -1,0 +1,424 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Trang xem giáo án và học bài dành cho học sinh SportCoach (S-02): nội dung giáo án đã xuất bản, hướng dẫn động tác, sơ đồ sân tập tương tác và đồng bộ tiến độ với S-01.">
+<title>Xem giáo án bài học (S-02) | SportCoach</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Bungee&display=swap" rel="stylesheet">
+<script type="module" id="modelViewerScript" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"></script>
+<style>
+/* Token Sport Light đồng bộ với css/style.css & V-02 (cục bộ cho S-02, không sửa css/style.css và css/responsive.css) */
+:root{
+  --green:#0e7a3d; --green-hi:#14934b; --green-deep:#0a5c2e;
+  --pine:#0c2b18; --pine-2:#123a22;
+  --lime:#a3e635; --lime-deep:#65a30d;
+  --blue:#1d6fe0; --blue-deep:#1554ad;
+  --orange:#f4632e; --orange-deep:#c94a1c;
+  --gold:#f5b301; --purple:#8b5cf6; --cyan:#0ea5e9;
+  --ok:#16a34a; --warn:#f59e0b; --danger:#e11d48;
+  --paper:#f3f4ee; --surface:#ffffff; --ink:#182420; --mut:#5c6b62; --line:#e2e6da;
+  --shadow:0 14px 34px -18px rgba(18,36,24,.28);
+  --r:16px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scrollbar-color:var(--green) #e9ece2;scrollbar-width:thin}
+body{font-family:'Be Vietnam Pro',system-ui,-apple-system,sans-serif;background:var(--paper);color:var(--ink);font-size:14.5px;line-height:1.6;min-height:100vh;display:flex;flex-direction:column;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+input,select,textarea{font-family:inherit;font-size:14px;color:var(--ink)}
+canvas,svg{display:block}
+::selection{background:var(--lime);color:var(--pine)}
+h1,h2{font-family:'Bungee','Be Vietnam Pro',sans-serif;font-weight:400;letter-spacing:.01em}
+
+.wrap{width:min(1200px,calc(100% - 36px));margin:0 auto}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.skip-link{position:absolute;left:-9999px;top:12px;z-index:200;background:var(--pine);color:var(--lime);padding:10px 16px;border-radius:10px;font-weight:800;font-size:13px}
+.skip-link:focus{left:12px;outline:3px solid var(--lime);outline-offset:2px}
+:is(a,button,input,select,[tabindex]):focus-visible{outline:3px solid rgba(14,122,61,.45);outline-offset:2px}
+
+/* ============ TOPBAR (đồng bộ vai trò Học sinh) ============ */
+.top{position:sticky;top:0;z-index:80;background:var(--pine);color:#fff;border-bottom:1px solid rgba(163,230,53,.18)}
+.top-inner{min-height:68px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:8px 0}
+.brand{display:flex;align-items:center;gap:11px;flex:0 0 auto}
+.brand-mark{width:40px;height:40px;border-radius:12px;background:linear-gradient(140deg,var(--lime),var(--green-hi));display:grid;place-items:center;color:var(--pine);box-shadow:0 8px 18px -8px rgba(163,230,53,.55)}
+.brand-mark svg{width:22px;height:22px}
+.brand-text strong{display:block;font-family:'Bungee','Be Vietnam Pro',sans-serif;font-weight:400;font-size:18px;line-height:1.08;letter-spacing:.02em;color:#fff}
+.brand-text small{display:block;font-size:10px;font-weight:700;color:#b9d1bf;letter-spacing:.12em;text-transform:uppercase}
+.top-links{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.top-links a{padding:7px 12px;border-radius:9px;font-size:13px;font-weight:700;color:#d8e8dc;transition:background .16s,color .16s;white-space:nowrap}
+.top-links a:hover{background:rgba(255,255,255,.1);color:var(--lime)}
+.top-links a[aria-current="page"]{background:rgba(163,230,53,.18);color:var(--lime);border:1px solid rgba(163,230,53,.35)}
+.hambtn{display:none;width:40px;height:40px;border-radius:10px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.08);color:#fff;place-items:center}
+.hambtn svg{width:20px;height:20px}
+
+main{flex:1;padding:24px 0 56px}
+
+/* ============ BREADCRUMB & PAGE HEAD ============ */
+.breadcrumb{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:600;color:var(--mut);margin-bottom:14px;flex-wrap:wrap}
+.breadcrumb a:hover{color:var(--green-deep);text-decoration:underline}
+
+.lesson-toolbar{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:18px;flex-wrap:wrap}
+.eyebrow{display:inline-block;color:var(--green);font-weight:800;font-size:11px;letter-spacing:.15em;text-transform:uppercase;margin-bottom:6px}
+.lesson-toolbar h1{font-size:clamp(22px,3.2vw,32px);line-height:1.2;color:var(--pine)}
+.toolbar-sub{color:var(--mut);font-size:13.5px;margin-top:4px}
+.week-picker-wrap{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.week-picker-label{font-size:11.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
+.week-select{min-width:220px;padding:10px 14px;border-radius:12px;border:1.5px solid #cbd5c2;background:var(--surface);font-weight:700;color:var(--pine);box-shadow:var(--shadow);cursor:pointer}
+.week-select:focus-visible{border-color:var(--green)}
+
+/* ============ BUTTONS & CHIPS ============ */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:9px 16px;border-radius:11px;font-weight:800;font-size:13px;transition:transform .16s,filter .16s,background .16s,border-color .16s;border:1.5px solid transparent;white-space:nowrap}
+.btn-p{background:linear-gradient(110deg,var(--green-hi),var(--green-deep));color:#fff;box-shadow:0 8px 18px -8px rgba(14,122,61,.6)}
+.btn-p:hover:not(:disabled){transform:translateY(-1px);filter:brightness(1.06)}
+.btn-g{background:var(--surface);border-color:var(--line);color:var(--ink)}
+.btn-g:hover:not(:disabled){border-color:var(--green);color:var(--green-deep)}
+.btn-done{background:#e5f5e9;border-color:#9bd7ac;color:var(--green-deep)}
+.btn-done:hover:not(:disabled){background:#d6efdc}
+.btn-sm{padding:7px 12px;font-size:12px;border-radius:9px}
+.btn:disabled{opacity:.48;cursor:not-allowed}
+
+.chip{display:inline-flex;align-items:center;font-size:11px;font-weight:800;padding:3px 9px;border-radius:999px;white-space:nowrap}
+.chip.ok{background:#e5f5e9;color:var(--green-deep);border:1px solid #bfe5c8}
+.chip.warn{background:#fff8ec;color:#8a4b00;border:1px solid #f4d9a6}
+.chip.danger{background:#fde6ec;color:#9f1239;border:1px solid #f4b7c7}
+.chip.blue{background:#e7eefc;color:var(--blue-deep);border:1px solid #c3d4f3}
+.chip.orange{background:#fdeee6;color:var(--orange-deep);border:1px solid #f6cdb9}
+.chip.purple{background:#f1ebfd;color:#6d28d9;border:1px solid #dccbf7}
+.chip.cyan{background:#e3f6fc;color:#0369a1;border:1px solid #bae6fd}
+.chip.mut{background:#f2f5ee;color:var(--mut);border:1px solid var(--line)}
+
+/* ============ STATES / ALERTS ============ */
+.state-card{background:var(--surface);border:1.5px dashed #bfd0b6;border-radius:var(--r);padding:36px 24px;text-align:center;box-shadow:var(--shadow)}
+.state-card--warn{border-color:#f0dfb8;background:#fffaf0}
+.state-card h2{font-family:'Be Vietnam Pro',system-ui,sans-serif;font-weight:800;font-size:19px;color:var(--pine);margin-bottom:8px}
+.state-card p{color:var(--mut);max-width:560px;margin:0 auto 18px;font-size:14px}
+.state-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+
+.inline-alert{padding:10px 14px;border-radius:12px;font-size:12.5px;font-weight:600;margin-bottom:14px;border:1px solid #f4d9a6;background:#fff8ec;color:#8a4b00}
+.inline-alert--error{background:#fff5f7;border-color:#f4b7c7;color:#9f1239}
+.inline-alert[hidden]{display:none}
+
+/* ============ HERO SUMMARY ============ */
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);min-width:0}
+.hero-card{background:linear-gradient(125deg,var(--pine) 0%,#124e2b 58%,#17713e 100%);color:#fff;border:0;padding:24px 26px;margin-bottom:20px;position:relative;overflow:hidden}
+.hero-card::after{content:"";position:absolute;right:-60px;top:-70px;width:240px;height:240px;border-radius:50%;border:28px solid rgba(163,230,53,.14);pointer-events:none}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(260px,.9fr);gap:24px;align-items:center;position:relative;z-index:1}
+.hero-eyebrow{color:var(--lime);font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.pub-badge{padding:2px 9px;border-radius:999px;background:rgba(163,230,53,.18);border:1px solid rgba(163,230,53,.4);color:var(--lime);font-size:10.5px;letter-spacing:.04em}
+.hero-card h2{font-size:clamp(20px,2.8vw,27px);line-height:1.25;color:#fff;margin-bottom:8px}
+.hero-theme{color:#d3e5d7;font-size:14.5px;margin-bottom:14px}
+.hero-meta{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.hero-pill{padding:5px 11px;border-radius:999px;font-size:12px;font-weight:700;background:rgba(255,255,255,.11);border:1px solid rgba(255,255,255,.22);color:#eef6ef}
+
+.hero-progress-box{background:rgba(12,43,24,.56);border:1px solid rgba(163,230,53,.28);border-radius:14px;padding:16px 18px}
+.hp-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:8px}
+.hp-top span{font-size:12px;font-weight:700;color:#c9decb}
+.hp-top strong{font-family:'Bungee','Be Vietnam Pro',sans-serif;font-weight:400;font-size:24px;color:var(--lime);line-height:1}
+.progressbar{height:10px;border-radius:999px;background:rgba(255,255,255,.18);overflow:hidden}
+.progressbar i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,var(--lime),#4ade80);transition:width .28s ease}
+.hp-note{margin-top:8px;font-size:12px;color:#d6e6d8;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+
+.objectives-box{margin-top:16px;padding-top:14px;border-top:1px dashed rgba(163,230,53,.26)}
+.objectives-title{font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--lime);margin-bottom:8px}
+.objectives-list{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:6px 16px}
+.objectives-list li{position:relative;padding-left:20px;font-size:13px;color:#eef6ef}
+.objectives-list li::before{content:"✓";position:absolute;left:0;top:0;color:var(--lime);font-weight:800}
+
+/* ============ MAIN WORKSPACE (BLOCKS + MOVE DETAIL) ============ */
+.lesson-grid{display:grid;grid-template-columns:minmax(310px,.92fr) minmax(0,1.28fr);gap:20px;align-items:start}
+
+.blocks-panel{padding:18px;display:flex;flex-direction:column;gap:14px}
+.panel-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.panel-head h3{font-size:15px;font-weight:800;color:var(--pine)}
+.panel-sub{font-size:12px;color:var(--mut);font-weight:600}
+
+.block-card{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fcfdf9}
+.block-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 14px;background:#f2f6ed;border-bottom:1px solid var(--line)}
+.block-card--warm .block-head{background:#fff8eb}
+.block-card--main .block-head{background:#eef7ef}
+.block-card--cool .block-head{background:#eef7fc}
+.block-title-wrap{display:flex;align-items:center;gap:9px;min-width:0}
+.block-dot{width:10px;height:10px;border-radius:50%;flex:0 0 auto;background:var(--green)}
+.block-card--warm .block-dot{background:var(--gold)}
+.block-card--main .block-dot{background:var(--green)}
+.block-card--cool .block-dot{background:var(--cyan)}
+.block-title-wrap strong{display:block;font-size:13.5px;color:var(--pine);line-height:1.25}
+.block-title-wrap small{display:block;font-size:11.5px;color:var(--mut)}
+.block-mins{font-size:11.5px;font-weight:800;color:var(--pine);background:rgba(255,255,255,.85);border:1px solid rgba(18,36,24,.1);padding:3px 9px;border-radius:999px;white-space:nowrap}
+
+.item-list{list-style:none;display:flex;flex-direction:column;gap:8px;padding:10px}
+.item-empty{padding:10px 8px;font-size:12.5px;color:var(--mut);text-align:center}
+.lesson-item{display:flex;align-items:center;gap:10px;padding:10px 11px;border-radius:12px;background:var(--surface);border:1.5px solid var(--line);transition:border-color .16s,background .16s,transform .16s}
+.lesson-item:hover{border-color:#9bc4a4}
+.lesson-item.is-active{border-color:var(--green);background:#f1f9f2;box-shadow:0 8px 18px -12px rgba(14,122,61,.45)}
+.lesson-item.is-done{border-color:#b8dec0}
+.item-select-btn{flex:1;min-width:0;text-align:left;display:flex;flex-direction:column;gap:3px}
+.item-title{font-size:13.5px;font-weight:800;color:var(--pine);line-height:1.3}
+.lesson-item.is-done .item-title{color:var(--green-deep)}
+.item-meta{font-size:11.5px;color:var(--mut);display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.item-note-preview{font-size:11.5px;color:#4f5f55;font-style:italic}
+.item-check-btn{width:34px;height:34px;flex:0 0 auto;border-radius:50%;border:2px solid #c6d2c1;background:var(--surface);color:transparent;display:grid;place-items:center;transition:all .16s}
+.item-check-btn:hover{border-color:var(--green)}
+.item-check-btn.is-done{background:linear-gradient(140deg,var(--green-hi),var(--green-deep));border-color:var(--green-deep);color:#fff}
+.item-check-btn svg{width:16px;height:16px}
+
+/* ============ MOVE DETAIL & PLAYER PANEL ============ */
+.detail-panel{overflow:hidden;display:flex;flex-direction:column}
+.detail-head{padding:18px 20px 14px;border-bottom:1px solid var(--line);display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.detail-title-wrap{min-width:0;flex:1 1 240px}
+.detail-block-tag{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--green-deep);margin-bottom:4px}
+.detail-title-wrap h3{font-size:clamp(18px,2.2vw,22px);font-weight:800;color:var(--pine);line-height:1.25}
+.detail-badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.detail-head-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+
+.teacher-note-box{margin:12px 20px 0;padding:10px 14px;border-radius:11px;background:#eef6ef;border-left:4px solid var(--green);font-size:13px;color:var(--ink)}
+.teacher-note-box[hidden]{display:none}
+.teacher-note-box strong{color:var(--green-deep)}
+
+.mode-bar{margin-top:12px;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 20px;background:#f3f7ef;border-top:1px solid var(--line);border-bottom:1px solid var(--line);flex-wrap:wrap}
+.mode-switch{display:inline-flex;align-items:center;gap:4px;padding:3px;border-radius:10px;background:rgba(12,43,24,.08);border:1px solid #cfdbc6}
+.mode-btn{padding:5px 11px;border-radius:7px;font-size:12px;font-weight:800;color:var(--pine);transition:background .15s,color .15s}
+.mode-btn.active{background:var(--pine);color:var(--lime)}
+.mode-btn:disabled{opacity:.42;cursor:not-allowed}
+.mode-note{font-size:11.5px;color:var(--mut);font-weight:600;flex:1 1 180px;text-align:right}
+
+.viewer-stage{position:relative;width:100%;aspect-ratio:16/9;min-height:240px;max-height:380px;background:linear-gradient(180deg,#f4f9ee 0%,#dcead2 100%);overflow:hidden}
+.viewer-stage canvas{width:100%;height:100%}
+.viewer-stage canvas[hidden]{display:none}
+.mv-wrap{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+}
+
+.mv-wrap[hidden]{
+  display:none;
+}
+
+/* ============ MOVEATLAS VIEWER ============ */
+.embed-wrap{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  overflow:hidden;
+  background:#f1f5f2;
+  border-radius:0;
+}
+
+.embed-wrap[hidden]{
+  display:none !important;
+}
+
+.moveatlas-frame{
+  display:block;
+  width:100%;
+  height:100%;
+  border:0;
+  background:#f1f5f2;
+}
+
+/* ============ GLB VIEWER ============ */
+.mv-el{
+  width:100%;
+  height:100%;
+  background:radial-gradient(circle at 50% 38%,#fff 0%,#e5efe0 68%,#cfe0c6 100%);
+  --poster-color:transparent;
+}
+.mv-hint{position:absolute;left:12px;bottom:10px;z-index:4;padding:3px 10px;border-radius:999px;background:rgba(12,43,24,.78);color:#e7f4e8;font-size:11px;font-weight:700;pointer-events:none}
+.mv-loading{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:rgba(244,249,238,.92);color:var(--pine);font-size:12.5px;font-weight:700}
+.mv-loading[hidden]{display:none}
+.spinner{width:28px;height:28px;border-radius:50%;border:3px solid #cfe0c6;border-top-color:var(--green);animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+.stage-phase-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 20px;background:#f7faf3;border-top:1px solid var(--line);font-size:12px;font-weight:700;color:var(--mut);flex-wrap:wrap}
+.phase-dot{display:inline-flex;align-items:center;gap:6px;color:var(--green-deep)}
+.phase-dot::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--orange)}
+
+.control-deck{background:var(--pine);color:#e4efe5;padding:13px 18px 15px;display:flex;flex-direction:column;gap:11px}
+.scrub-row{display:flex;align-items:center;gap:10px}
+.scrub-range{flex:1;min-width:0;appearance:none;-webkit-appearance:none;height:6px;border-radius:999px;background:linear-gradient(90deg,var(--lime) var(--fill,0%),rgba(255,255,255,.22) var(--fill,0%));cursor:pointer}
+.scrub-range::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:14px;border-radius:50%;background:var(--lime);border:2px solid var(--pine)}
+.scrub-range::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:var(--lime);border:2px solid var(--pine)}
+.time-meta{font-size:11.5px;font-weight:700;color:#b9cdbd;font-variant-numeric:tabular-nums;white-space:nowrap}
+
+.ctrl-main{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:space-between}
+.ctrl-left{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.pbtn-primary{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:8px 14px;border-radius:10px;background:var(--lime);color:var(--pine);font-size:12.5px;font-weight:800;min-width:108px}
+.pbtn-primary:hover{filter:brightness(1.06)}
+.pbtn-sec{display:inline-flex;align-items:center;justify-content:center;gap:5px;padding:8px 12px;border-radius:10px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);color:#eef6ef;font-size:12px;font-weight:700}
+.pbtn-sec:hover{background:rgba(255,255,255,.18)}
+.speed-group{display:inline-flex;align-items:center;gap:3px;padding:3px;border-radius:10px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16)}
+.speed-btn{padding:5px 9px;border-radius:7px;font-size:11.5px;font-weight:800;color:#d6e6d8;font-variant-numeric:tabular-nums}
+.speed-btn.active{background:var(--lime);color:var(--pine)}
+.rep-pill{display:inline-flex;align-items:baseline;gap:5px;padding:5px 12px;border-radius:10px;background:rgba(163,230,53,.14);border:1px solid rgba(163,230,53,.35);color:var(--lime);font-size:11.5px;font-weight:700}
+.rep-pill b{font-family:'Bungee','Be Vietnam Pro',sans-serif;font-weight:400;font-size:16px;line-height:1}
+
+.detail-body{padding:18px 20px;display:flex;flex-direction:column;gap:16px}
+.sec-label{font-size:11.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--green-deep);margin-bottom:7px}
+.move-desc{font-size:14px;color:var(--ink);line-height:1.6}
+.prep-box{padding:12px 14px;border-radius:12px;background:#eef7f0;border:1px solid #c7e4ce;border-left:4px solid var(--green);font-size:13.5px}
+.guide-list{list-style:none;display:flex;flex-direction:column;gap:8px}
+.guide-list li{display:flex;align-items:flex-start;gap:10px;font-size:13px;line-height:1.55}
+.g-mark{width:22px;height:22px;flex:0 0 auto;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:800;margin-top:1px}
+.g-step .g-mark{background:var(--pine);color:var(--lime)}
+.g-mistake .g-mark{background:#fde6ec;color:#9f1239;border:1px solid #f4b7c7}
+.g-mistake .g-mark::before{content:"×";font-size:14px;line-height:1}
+.g-safety .g-mark{background:#fef3c7;color:#8a4b00;border:1px solid #f4d9a6}
+.g-safety .g-mark::before{content:"!";font-size:12px;line-height:1}
+.guide-two-col{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.guide-subcard{padding:13px 14px;border-radius:13px;border:1px solid var(--line)}
+.guide-subcard--mistake{background:#fff9fa;border-color:#f5cfd8}
+.guide-subcard--mistake .sec-label{color:#9f1239}
+.guide-subcard--safety{background:#fffaf0;border-color:#f3dfb4}
+.guide-subcard--safety .sec-label{color:#8a4b00}
+
+.detail-nav-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 20px;border-top:1px solid var(--line);background:#fbfcf8;flex-wrap:wrap}
+.source-credit{font-size:11px;color:var(--mut)}
+.source-credit a{color:var(--green-deep);font-weight:700;text-decoration:underline}
+
+/* ============ INTERACTIVE SVG COURT MAP ============ */
+.court-section{margin-top:22px;padding:22px}
+.court-head{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;margin-bottom:14px;flex-wrap:wrap}
+.court-head h2{font-family:'Be Vietnam Pro',system-ui,sans-serif;font-weight:800;font-size:18px;color:var(--pine)}
+.court-head p{font-size:13px;color:var(--mut);margin-top:2px}
+.court-legend{display:flex;gap:10px;flex-wrap:wrap;font-size:11.5px;font-weight:700;color:var(--mut)}
+.legend-item{display:inline-flex;align-items:center;gap:5px}
+.legend-swatch{width:10px;height:10px;border-radius:3px}
+
+.court-grid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(260px,.85fr);gap:18px;align-items:stretch}
+.court-svg-wrap{position:relative;border-radius:14px;border:1px solid #c9d9c0;background:#e8f2e1;overflow:hidden;min-height:280px}
+.court-svg{width:100%;height:auto;display:block}
+.court-hotspot{cursor:pointer;outline:none}
+.court-hotspot .spot-ring{transition:transform .16s ease,opacity .16s ease;transform-box:fill-box;transform-origin:center}
+.court-hotspot:hover .spot-ring,.court-hotspot:focus-visible .spot-ring{opacity:.38;transform:scale(1.22)}
+.court-hotspot.is-selected .spot-ring{opacity:.42;transform:scale(1.28)}
+.court-hotspot:focus-visible .spot-body{stroke:#0c2b18;stroke-width:3}
+
+.court-info-box{border:1px solid var(--line);border-radius:14px;background:#fbfcf8;padding:16px 18px;display:flex;flex-direction:column;gap:10px;justify-content:space-between}
+.court-info-tag{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--green-deep)}
+.court-info-box h3{font-size:16px;font-weight:800;color:var(--pine);line-height:1.3}
+.court-info-box p{font-size:13px;color:var(--mut);line-height:1.55}
+.court-station-list{list-style:none;display:flex;flex-direction:column;gap:6px;margin-top:4px}
+.court-station-list li{font-size:12.5px;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:9px;padding:6px 10px;display:flex;justify-content:space-between;gap:8px;align-items:center}
+.court-zone-pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.zone-pill{padding:6px 11px;border-radius:999px;font-size:12px;font-weight:700;background:#f4f7f0;border:1.5px solid var(--line);color:var(--mut);transition:all .15s}
+.zone-pill:hover{border-color:var(--green);color:var(--pine)}
+.zone-pill.active{background:var(--pine);border-color:var(--pine);color:var(--lime)}
+
+/* ============ FOOTER & TOAST ============ */
+footer{background:var(--pine);color:#b9cdbd;padding:24px 0;border-top:1px solid rgba(163,230,53,.2);font-size:12.5px}
+.foot-inner{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.foot-links{display:flex;gap:16px;flex-wrap:wrap}
+.foot-links a:hover{color:var(--lime)}
+
+.toast-zone{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);z-index:150;display:flex;flex-direction:column;gap:8px;align-items:center;pointer-events:none}
+.toast{background:var(--pine);color:#eef4ec;padding:10px 18px;border-radius:999px;font-size:12.5px;font-weight:700;border:1.5px solid var(--lime-deep);box-shadow:0 16px 34px -10px rgba(0,0,0,.45)}
+
+/* ============ RESPONSIVE ============ */
+@media (max-width:1040px){
+  .hero-grid,.lesson-grid,.court-grid{grid-template-columns:1fr}
+  .viewer-stage{max-height:360px}
+}
+@media (max-width:800px){
+  .top-links{display:none;position:absolute;top:68px;left:0;right:0;background:var(--pine-2);border-bottom:1px solid rgba(163,230,53,.2);padding:10px 18px;flex-direction:column;align-items:stretch}
+  .top-links.open{display:flex}
+  .hambtn{display:grid}
+  .guide-two-col{grid-template-columns:1fr}
+  .mode-note{text-align:left;flex-basis:100%}
+}
+@media (max-width:520px){
+  .wrap{width:calc(100% - 24px)}
+  main{padding:18px 0 40px}
+  .hero-card{padding:18px}
+  .blocks-panel,.detail-body,.court-section{padding:15px}
+  .detail-head,.teacher-note-box,.mode-bar,.stage-phase-bar,.detail-nav-foot{padding-left:15px;padding-right:15px}
+  .teacher-note-box{margin-left:15px;margin-right:15px}
+  .week-select{min-width:0;width:100%}
+  .ctrl-main{flex-direction:column;align-items:stretch}
+  .ctrl-left{justify-content:space-between}
+  .pbtn-primary{flex:1}
+  .speed-group{width:100%;justify-content:space-between}
+  .speed-btn{flex:1;text-align:center}
+  .rep-pill{justify-content:center}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
+}
+</style>
+</head>
+<body>
+<a href="#mainContent" class="skip-link">Chuyển tới nội dung chính</a>
+
+<header class="top">
+  <div class="wrap top-inner">
+    <a class="brand" href="student-dashboard.html">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="14" r="6"/>
+          <path d="M8.5 3.5L12 8.5l3.5-5"/>
+        </svg>
+      </span>
+      <span class="brand-text">
+        <strong>SportCoach</strong>
+        <small>Khu vực học sinh</small>
+      </span>
+    </a>
+
+    <nav class="top-links" id="topLinks" aria-label="Điều hướng học sinh">
+      <a href="student-dashboard.html">Tổng quan (S-01)</a>
+      <a href="student-lesson-view.html" aria-current="page">Bài học (S-02)</a>
+      <a href="visitor-clip-preview.html">Xem thử (V-02)</a>
+      <a href="../demon/index.html#/student/diary">Nhật ký</a>
+      <a href="../demon/index.html#/student/progress">Tiến độ</a>
+    </nav>
+
+    <button type="button" class="hambtn" id="hamBtn" aria-label="Mở menu điều hướng" aria-expanded="false" aria-controls="topLinks">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+        <line x1="4" y1="7" x2="20" y2="7"/>
+        <line x1="4" y1="12" x2="20" y2="12"/>
+        <line x1="4" y1="17" x2="20" y2="17"/>
+      </svg>
+    </button>
+  </div>
+</header>
+
+<main id="mainContent" class="wrap">
+  <nav class="breadcrumb" aria-label="Đường dẫn">
+    <a href="student-dashboard.html">Dashboard học sinh (S-01)</a>
+    <span aria-hidden="true">/</span>
+    <span aria-current="page">Xem giáo án bài học (S-02)</span>
+  </nav>
+
+  <div id="lessonApp" aria-live="polite">
+    <div class="state-card">
+      <h2>Đang tải giáo án học tập…</h2>
+      <p>Hệ thống đang đọc dữ liệu giáo án đã xuất bản từ <code>sportcoach_db_v1</code>.</p>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap foot-inner">
+    <div><strong style="color:#fff">SportCoach</strong> — Học sinh · Màn hình Xem giáo án (S-02)</div>
+    <div class="foot-links">
+      <a href="student-dashboard.html">Tổng quan (S-01)</a>
+      <a href="visitor-sport-overview.html">Môn thể thao (V-01)</a>
+      <a href="visitor-clip-preview.html">Xem thử (V-02)</a>
+      <a href="../demon/sportcoach.html">Ứng dụng đầy đủ</a>
+    </div>
+  </div>
+</footer>
+
+<div class="toast-zone" id="toastZone" aria-live="polite"></div>
+
+<!-- Nạp V-02 trước để tái sử dụng dữ liệu hướng dẫn động tác, GLB CC0-1.0 và ClipPreviewPlayer (tự thoát an toàn khi không có #clipPreviewApp) -->
+<script src="../js/modules/visitor-clip-preview.js" defer></script>
+<script src="../js/modules/student-lesson-view.js" defer></script>
+</body>
+</html>
