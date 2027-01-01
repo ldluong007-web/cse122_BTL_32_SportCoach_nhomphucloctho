@@ -1,0 +1,1057 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Nhật ký luyện tập học sinh SportCoach (S-03): quản lý buổi tập, tìm kiếm, lọc, sắp xếp, đồng hồ bấm giờ và hẹn giờ luyện tập.">
+  <title>Nhật ký luyện tập (S-03) | SportCoach</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Bungee&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <style>
+    /* ===== SCOPED STYLES CHO S-03 TRAINING LOG (kế thừa token Sport Light từ css/style.css) ===== */
+    .tl-skip {
+      position: absolute;
+      left: -9999px;
+      top: 12px;
+      z-index: 200;
+      background: var(--pine);
+      color: var(--lime);
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-weight: 800;
+      font-size: 13px;
+    }
+    .tl-skip:focus {
+      left: 12px;
+      outline: 3px solid var(--lime);
+      outline-offset: 2px;
+    }
+
+    .top {
+      position: sticky;
+      top: 0;
+      z-index: 80;
+      border-bottom: 1px solid rgba(163, 230, 53, .18);
+    }
+    .top-inner {
+      padding: 8px 0;
+    }
+    .tl-brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      flex: 0 0 auto;
+    }
+    .tl-brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: linear-gradient(140deg, var(--lime), var(--green-hi));
+      display: grid;
+      place-items: center;
+      color: var(--pine);
+      box-shadow: 0 8px 18px -8px rgba(163, 230, 53, .55);
+    }
+    .tl-brand-mark svg {
+      width: 20px;
+      height: 20px;
+    }
+    .top-links {
+      gap: 6px;
+    }
+    .top-links a {
+      padding: 7px 12px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 700;
+      transition: background .16s, color .16s;
+      white-space: nowrap;
+    }
+    .top-links a:hover {
+      background: rgba(255, 255, 255, .1);
+      color: var(--lime);
+    }
+    .top-links a[aria-current="page"] {
+      background: rgba(163, 230, 53, .18);
+      color: var(--lime);
+      border: 1px solid rgba(163, 230, 53, .35);
+    }
+    .tl-hambtn {
+      display: none;
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, .22);
+      background: rgba(255, 255, 255, .08);
+      color: #fff;
+      place-items: center;
+      cursor: pointer;
+    }
+    .tl-hambtn svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    .tl-breadcrumb {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--mut);
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+    .tl-breadcrumb a:hover {
+      color: var(--green-deep);
+      text-decoration: underline;
+    }
+
+    /* Stats strip */
+    .tl-stats {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .tl-stat {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 14px 16px;
+      box-shadow: var(--shadow);
+      min-width: 0;
+    }
+    .tl-stat strong {
+      display: block;
+      font: 24px/1.15 Bungee, 'Be Vietnam Pro', sans-serif;
+      color: var(--pine);
+      margin-bottom: 3px;
+      font-variant-numeric: tabular-nums;
+    }
+    .tl-stat span {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--mut);
+    }
+
+    /* Layout */
+    .tl-layout {
+      display: grid;
+      grid-template-columns: minmax(330px, 410px) minmax(0, 1fr);
+      gap: 20px;
+      align-items: start;
+    }
+    .tl-col {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      min-width: 0;
+    }
+
+    /* Inline Banner */
+    .tl-banner {
+      padding: 12px 15px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 16px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .tl-banner[hidden] { display: none; }
+    .tl-banner--ok {
+      background: #edf7ee;
+      border-color: #a9d9b4;
+      color: var(--green-deep);
+    }
+    .tl-banner--err {
+      background: #fff3f5;
+      border-color: #f3b5c4;
+      color: #9f1239;
+    }
+    .tl-banner--warn {
+      background: #fff9eb;
+      border-color: #f2d9a0;
+      color: #7c4a08;
+    }
+    .tl-banner-close {
+      border: 0;
+      background: transparent;
+      color: inherit;
+      font-size: 18px;
+      line-height: 1;
+      cursor: pointer;
+      padding: 0 4px;
+      opacity: .75;
+    }
+    .tl-banner-close:hover { opacity: 1; }
+
+    /* Buttons */
+    .tl-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 9px 14px;
+      border-radius: 10px;
+      font: 700 13px 'Be Vietnam Pro', system-ui, sans-serif;
+      border: 1.5px solid transparent;
+      cursor: pointer;
+      transition: transform .15s, background .15s, border-color .15s, filter .15s;
+      white-space: nowrap;
+      text-decoration: none;
+    }
+    .tl-btn:disabled {
+      opacity: .46;
+      cursor: not-allowed;
+      transform: none;
+    }
+    .tl-btn-p {
+      background: linear-gradient(110deg, var(--green-hi), var(--green-deep));
+      color: #fff;
+      box-shadow: 0 8px 18px -10px rgba(14, 122, 61, .65);
+    }
+    .tl-btn-p:hover:not(:disabled) {
+      filter: brightness(1.06);
+      transform: translateY(-1px);
+    }
+    .tl-btn-g {
+      background: var(--surface);
+      border-color: var(--line);
+      color: var(--ink);
+    }
+    .tl-btn-g:hover:not(:disabled) {
+      border-color: var(--green);
+      color: var(--green-deep);
+    }
+    .tl-btn-soft {
+      background: #edf6ee;
+      border-color: #b7dec0;
+      color: var(--green-deep);
+    }
+    .tl-btn-soft:hover:not(:disabled) {
+      background: #dff0e2;
+    }
+    .tl-btn-warn {
+      background: #fff7e6;
+      border-color: #f2cf8a;
+      color: #8a4b00;
+    }
+    .tl-btn-warn:hover:not(:disabled) {
+      background: #ffefd0;
+    }
+    .tl-btn-d {
+      background: #fff3f5;
+      border-color: #f2b7c6;
+      color: #9f1239;
+    }
+    .tl-btn-d:hover:not(:disabled) {
+      background: #e11d48;
+      border-color: #e11d48;
+      color: #fff;
+    }
+    .tl-btn-sm {
+      padding: 6px 10px;
+      font-size: 12px;
+      border-radius: 8px;
+    }
+    .tl-btn-full {
+      width: 100%;
+    }
+
+    /* Timer Widget */
+    .tl-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      padding: 4px;
+      background: #edf1e7;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      margin-bottom: 14px;
+    }
+    .tl-tab {
+      border: 0;
+      background: transparent;
+      color: var(--mut);
+      padding: 8px 10px;
+      border-radius: 9px;
+      font: 700 12.5px 'Be Vietnam Pro', system-ui, sans-serif;
+      cursor: pointer;
+      transition: background .15s, color .15s, box-shadow .15s;
+    }
+    .tl-tab[aria-selected="true"] {
+      background: var(--surface);
+      color: var(--pine);
+      box-shadow: 0 4px 10px -6px rgba(12, 43, 24, .32);
+    }
+    .tl-clock-panel[hidden] { display: none; }
+    .tl-clock-box {
+      background: linear-gradient(140deg, var(--pine) 0%, #124a29 100%);
+      border-radius: 14px;
+      padding: 18px 16px;
+      text-align: center;
+      color: #fff;
+      margin-bottom: 12px;
+      border: 1px solid rgba(163, 230, 53, .22);
+    }
+    .tl-clock-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: #cce3d0;
+      margin-bottom: 8px;
+    }
+    .tl-status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #94a3b8;
+    }
+    .tl-clock-box.is-running .tl-status-dot {
+      background: var(--lime);
+      box-shadow: 0 0 0 4px rgba(163, 230, 53, .22);
+    }
+    .tl-clock-box.is-done {
+      background: linear-gradient(140deg, #9a3412 0%, #c2410c 100%);
+      border-color: #fed7aa;
+    }
+    .tl-clock-box.is-done .tl-status-dot {
+      background: #fef08a;
+    }
+    .tl-clock-display {
+      font: clamp(32px, 5vw, 40px)/1.1 Bungee, 'Be Vietnam Pro', monospace;
+      letter-spacing: .05em;
+      color: var(--lime);
+      font-variant-numeric: tabular-nums;
+      margin: 0;
+    }
+    .tl-clock-box.is-done .tl-clock-display {
+      color: #fef08a;
+    }
+    .tl-clock-sub {
+      margin-top: 6px;
+      font-size: 12px;
+      color: #d6e7da;
+    }
+    .tl-clock-progress {
+      height: 7px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, .18);
+      overflow: hidden;
+      margin-top: 12px;
+    }
+    .tl-clock-progress i {
+      display: block;
+      height: 100%;
+      background: linear-gradient(90deg, var(--lime), #4ade80);
+      transition: width .2s linear;
+    }
+    .tl-clock-box.is-done .tl-clock-progress i {
+      background: #fde047;
+    }
+    .tl-clock-actions {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .tl-cd-inputs {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .tl-cd-field label {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--mut);
+      margin-bottom: 4px;
+    }
+    .tl-cd-field input {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 10px;
+      border: 1.5px solid var(--line);
+      background: #fbfcf8;
+      font: 700 14px 'Be Vietnam Pro', system-ui, sans-serif;
+      text-align: center;
+      color: var(--pine);
+      font-variant-numeric: tabular-nums;
+    }
+    .tl-cd-field input:focus {
+      outline: none;
+      border-color: var(--green);
+      box-shadow: 0 0 0 3px rgba(14, 122, 61, .14);
+    }
+    .tl-presets {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .tl-preset {
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: #f6f8f2;
+      color: var(--pine);
+      font: 700 11.5px 'Be Vietnam Pro', system-ui, sans-serif;
+      cursor: pointer;
+    }
+    .tl-preset:hover:not(:disabled) {
+      border-color: var(--green);
+      background: #eaf5eb;
+    }
+    .tl-preset:disabled {
+      opacity: .5;
+      cursor: not-allowed;
+    }
+
+    /* Form */
+    .tl-form-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+    .tl-form-head h2 {
+      margin: 0;
+    }
+    .tl-mode-badge {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: #edf6ee;
+      color: var(--green-deep);
+      border: 1px solid #b9dec1;
+    }
+    .tl-mode-badge.is-edit {
+      background: #fff6e5;
+      color: #8a4b00;
+      border-color: #f2cf8a;
+    }
+    .tl-field {
+      margin-bottom: 12px;
+    }
+    .tl-field label {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+      color: var(--mut);
+      margin-bottom: 5px;
+    }
+    .tl-field input,
+    .tl-field select,
+    .tl-field textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1.5px solid var(--line);
+      background: #fbfcf8;
+      color: var(--ink);
+      font: 500 13.5px 'Be Vietnam Pro', system-ui, sans-serif;
+      transition: border-color .15s, box-shadow .15s;
+    }
+    .tl-field textarea {
+      min-height: 76px;
+      resize: vertical;
+      line-height: 1.5;
+    }
+    .tl-field input:focus,
+    .tl-field select:focus,
+    .tl-field textarea:focus {
+      outline: none;
+      border-color: var(--green);
+      background: #fff;
+      box-shadow: 0 0 0 3px rgba(14, 122, 61, .14);
+    }
+    .tl-field.is-invalid input,
+    .tl-field.is-invalid select,
+    .tl-field.is-invalid textarea {
+      border-color: #e11d48;
+      background: #fff7f8;
+    }
+    .tl-err {
+      margin-top: 4px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #be123c;
+      display: none;
+    }
+    .tl-field.is-invalid .tl-err {
+      display: block;
+    }
+    .tl-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .tl-row-3 {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 10px;
+    }
+    .tl-duration-tag {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 6px;
+      padding: 6px 10px;
+      border-radius: 9px;
+      background: #edf6ee;
+      border: 1px solid #c2e2c8;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--green-deep);
+    }
+    .tl-duration-tag[hidden] { display: none; }
+    .tl-duration-clear {
+      border: 0;
+      background: transparent;
+      color: var(--green-deep);
+      font-weight: 800;
+      font-size: 11.5px;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+    .tl-seg {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+    }
+    .tl-seg button {
+      padding: 8px 4px;
+      border-radius: 9px;
+      border: 1.5px solid var(--line);
+      background: #fbfcf8;
+      color: var(--mut);
+      font: 800 13px 'Be Vietnam Pro', system-ui, sans-serif;
+      cursor: pointer;
+      transition: all .15s;
+    }
+    .tl-seg button:hover {
+      border-color: var(--green);
+      color: var(--pine);
+    }
+    .tl-seg button.is-on {
+      background: linear-gradient(110deg, var(--green-hi), var(--green-deep));
+      border-color: var(--green-deep);
+      color: #fff;
+    }
+    .tl-feels {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+    .tl-feels button {
+      padding: 8px 6px;
+      border-radius: 9px;
+      border: 1.5px solid var(--line);
+      background: #fbfcf8;
+      color: var(--ink);
+      font: 700 12px 'Be Vietnam Pro', system-ui, sans-serif;
+      cursor: pointer;
+      transition: all .15s;
+    }
+    .tl-feels button:hover {
+      border-color: var(--green);
+    }
+    .tl-feels button.is-on {
+      background: #edf6ee;
+      border-color: var(--green);
+      color: var(--green-deep);
+    }
+    .tl-form-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 14px;
+      flex-wrap: wrap;
+    }
+    .tl-form-actions .tl-btn-p {
+      flex: 1 1 180px;
+    }
+
+    /* Filter Toolbar */
+    .tl-toolbar {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) repeat(3, minmax(120px, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .tl-toolbar input,
+    .tl-toolbar select {
+      width: 100%;
+      padding: 9px 11px;
+      border-radius: 10px;
+      border: 1.5px solid var(--line);
+      background: #fbfcf8;
+      color: var(--ink);
+      font: 600 12.5px 'Be Vietnam Pro', system-ui, sans-serif;
+    }
+    .tl-toolbar input:focus,
+    .tl-toolbar select:focus {
+      outline: none;
+      border-color: var(--green);
+      background: #fff;
+      box-shadow: 0 0 0 3px rgba(14, 122, 61, .12);
+    }
+    .tl-list-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+      font-size: 12.5px;
+      color: var(--mut);
+      font-weight: 600;
+    }
+
+    /* Entry cards */
+    .tl-list {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+    .tl-entry {
+      display: grid;
+      grid-template-columns: 64px minmax(0, 1fr) auto;
+      gap: 14px;
+      align-items: start;
+      padding: 14px 15px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: #fcfdf9;
+      transition: border-color .16s, box-shadow .16s, transform .16s;
+    }
+    .tl-entry:hover {
+      border-color: #9dc9a6;
+      box-shadow: 0 10px 24px -18px rgba(18, 36, 24, .35);
+      transform: translateY(-1px);
+    }
+    .tl-entry.is-editing {
+      border-color: #e6a42b;
+      background: #fffcf4;
+    }
+    .tl-date-box {
+      text-align: center;
+      background: linear-gradient(160deg, #eff6e8, #e0eed4);
+      border: 1px solid #d0e2c3;
+      border-radius: 11px;
+      padding: 8px 6px;
+    }
+    .tl-date-box strong {
+      display: block;
+      font: 20px/1.1 Bungee, 'Be Vietnam Pro', sans-serif;
+      color: var(--green-deep);
+    }
+    .tl-date-box span {
+      display: block;
+      font-size: 10.5px;
+      font-weight: 800;
+      color: var(--mut);
+      text-transform: uppercase;
+      margin-top: 2px;
+    }
+    .tl-entry-body {
+      min-width: 0;
+    }
+    .tl-entry-title {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--pine);
+      margin: 0 0 4px;
+      word-break: break-word;
+    }
+    .tl-entry-note {
+      font-size: 12.5px;
+      color: var(--mut);
+      margin: 0 0 9px;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      word-break: break-word;
+    }
+    .tl-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .tl-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      border: 1px solid var(--line);
+      background: #f3f6ef;
+      color: var(--pine);
+      white-space: nowrap;
+    }
+    .tl-chip--green {
+      background: #eaf6ec;
+      border-color: #bfe4c6;
+      color: var(--green-deep);
+    }
+    .tl-chip--blue {
+      background: #e9f1fc;
+      border-color: #c2d7f5;
+      color: #1554ad;
+    }
+    .tl-chip--orange {
+      background: #fff0e9;
+      border-color: #f6c9b4;
+      color: #b44216;
+    }
+    .tl-chip--warn {
+      background: #fff8e6;
+      border-color: #f2da9f;
+      color: #8a4b00;
+    }
+    .tl-chip--cyan {
+      background: #e8f7fc;
+      border-color: #b9e4f5;
+      color: #0369a1;
+    }
+    .tl-entry-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      align-items: stretch;
+    }
+
+    /* Empty / Loading / Error state cards */
+    .tl-state {
+      background: var(--surface);
+      border: 1.5px dashed #bfd0b6;
+      border-radius: var(--r);
+      padding: 34px 22px;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+    .tl-state--warn {
+      background: #fffaf0;
+      border-color: #eed49b;
+    }
+    .tl-state h2 {
+      font: 700 18px/1.3 'Be Vietnam Pro', system-ui, sans-serif;
+      color: var(--pine);
+      margin: 0 0 8px;
+    }
+    .tl-state p {
+      color: var(--mut);
+      max-width: 540px;
+      margin: 0 auto 16px;
+      font-size: 13.5px;
+    }
+    .tl-state-actions {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* Spinner */
+    .tl-spinner {
+      width: 28px;
+      height: 28px;
+      margin: 0 auto 12px;
+      border-radius: 50%;
+      border: 3px solid #d5e2ce;
+      border-top-color: var(--green);
+      animation: tlSpin .8s linear infinite;
+    }
+    @keyframes tlSpin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* Modal */
+    .tl-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 160;
+      background: rgba(12, 43, 24, .58);
+      backdrop-filter: blur(2px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+    .tl-modal-backdrop[hidden] { display: none; }
+    .tl-modal {
+      width: min(560px, 100%);
+      max-height: calc(100vh - 36px);
+      overflow-y: auto;
+      background: var(--surface);
+      border-radius: 18px;
+      border: 1px solid var(--line);
+      box-shadow: 0 24px 60px -20px rgba(12, 43, 24, .5);
+    }
+    .tl-modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--line);
+    }
+    .tl-modal-head h3 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--pine);
+    }
+    .tl-modal-close {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      border: 1px solid var(--line);
+      background: #f6f8f3;
+      color: var(--ink);
+      font-size: 18px;
+      line-height: 1;
+      cursor: pointer;
+    }
+    .tl-modal-close:hover {
+      border-color: var(--green);
+      color: var(--pine);
+    }
+    .tl-modal-body {
+      padding: 18px 20px;
+    }
+    .tl-detail-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .tl-detail-item {
+      background: #f7f9f4;
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      padding: 10px 12px;
+    }
+    .tl-detail-item small {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--mut);
+      text-transform: uppercase;
+      letter-spacing: .04em;
+      margin-bottom: 2px;
+    }
+    .tl-detail-item strong {
+      font-size: 14px;
+      color: var(--pine);
+      word-break: break-word;
+    }
+    .tl-detail-note {
+      background: #f7faf4;
+      border-left: 4px solid var(--green);
+      border-radius: 10px;
+      padding: 11px 14px;
+      font-size: 13.5px;
+      color: var(--ink);
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .tl-modal-foot {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      padding: 14px 20px;
+      border-top: 1px solid var(--line);
+      background: #fafbf8;
+      flex-wrap: wrap;
+    }
+
+    /* Toast */
+    .tl-toast-zone {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 200;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      align-items: center;
+      pointer-events: none;
+    }
+    .tl-toast {
+      background: var(--pine);
+      color: #eef6ef;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      border: 1.5px solid #65a30d;
+      box-shadow: 0 16px 34px -10px rgba(0, 0, 0, .45);
+      max-width: min(92vw, 480px);
+      text-align: center;
+    }
+    .tl-toast--err {
+      background: #881337;
+      border-color: #fda4af;
+    }
+
+    :is(a, button, input, select, textarea):focus-visible {
+      outline: 3px solid rgba(14, 122, 61, .45);
+      outline-offset: 2px;
+    }
+
+    /* Responsive S-03 */
+    @media (max-width: 1040px) {
+      .tl-layout {
+        grid-template-columns: 1fr;
+      }
+      .tl-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .tl-toolbar {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+    @media (max-width: 800px) {
+      .top-inner {
+        flex-direction: row;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+      .tl-hambtn {
+        display: grid;
+      }
+      .top-links {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        align-items: stretch;
+        padding: 8px 0 6px;
+        border-top: 1px solid rgba(255, 255, 255, .14);
+      }
+      .top-links.open {
+        display: flex;
+      }
+      .tl-entry {
+        grid-template-columns: 58px minmax(0, 1fr);
+      }
+      .tl-entry-actions {
+        grid-column: 1 / -1;
+        flex-direction: row;
+        justify-content: flex-end;
+      }
+    }
+    @media (max-width: 560px) {
+      .tl-stats {
+        grid-template-columns: 1fr 1fr;
+        gap: 9px;
+      }
+      .tl-row-2,
+      .tl-row-3,
+      .tl-toolbar,
+      .tl-detail-grid {
+        grid-template-columns: 1fr;
+      }
+      .tl-clock-actions {
+        grid-template-columns: 1fr 1fr;
+      }
+      .tl-clock-actions .tl-btn-reset {
+        grid-column: 1 / -1;
+      }
+      .tl-entry-actions .tl-btn {
+        flex: 1;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a href="#mainContent" class="tl-skip">Chuyển tới nội dung chính</a>
+
+  <header class="top">
+    <div class="wrap top-inner">
+      <a class="tl-brand" href="student-dashboard.html">
+        <span class="tl-brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="13" r="7"/>
+            <path d="M12 9v4l2.5 1.8"/>
+            <path d="M9 3h6"/>
+          </svg>
+        </span>
+        <span class="brand">SPORTCOACH<small>KHU VỰC HỌC SINH</small></span>
+      </a>
+
+      <button type="button" class="tl-hambtn" id="tlHamBtn" aria-label="Mở menu điều hướng" aria-expanded="false" aria-controls="tlTopLinks">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+          <line x1="4" y1="7" x2="20" y2="7"/>
+          <line x1="4" y1="12" x2="20" y2="12"/>
+          <line x1="4" y1="17" x2="20" y2="17"/>
+        </svg>
+      </button>
+
+      <nav class="top-links" id="tlTopLinks" aria-label="Điều hướng học sinh">
+        <a href="student-dashboard.html">Trang học sinh</a>
+        <a href="student-lesson-view.html">Bài học</a>
+        <a href="student-training-log.html" aria-current="page">Nhật ký</a>
+        <a href="student-progress.html">Tiến độ</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="mainContent" class="wrap">
+    <nav class="tl-breadcrumb" aria-label="Đường dẫn">
+      <a href="student-dashboard.html">Dashboard học sinh (S-01)</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">Nhật ký luyện tập (S-03)</span>
+    </nav>
+
+    <div id="trainingLogApp" aria-live="polite">
+      <div class="tl-state">
+        <div class="tl-spinner" aria-hidden="true"></div>
+        <h2>Đang tải nhật ký luyện tập…</h2>
+        <p>Hệ thống đang đọc dữ liệu học sinh từ cơ sở dữ liệu SportCoach.</p>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">SPORTCOACH · Nhật ký luyện tập học sinh (S-03)</footer>
+
+  <div class="tl-modal-backdrop" id="tlModalBackdrop" hidden>
+    <div class="tl-modal" id="tlModal" role="dialog" aria-modal="true" aria-labelledby="tlModalTitle"></div>
+  </div>
+
+  <div class="tl-toast-zone" id="tlToastZone" aria-live="polite"></div>
+
+  <script src="../js/modules/student-training-log.js" defer></script>
+</body>
+</html>
