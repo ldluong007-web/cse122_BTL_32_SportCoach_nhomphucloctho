@@ -124,7 +124,51 @@ h1,h2,h3.brand{font-family:'Bungee','Be Vietnam Pro',sans-serif;font-weight:400;
 .ptab:hover{border-color:rgba(163,230,53,.45)}
 .ptab.active{background:var(--lime);color:var(--pine)}
 .player{border-radius:14px;overflow:hidden;background:linear-gradient(165deg,#eaf3e4,#dcead2);border:1px solid #cfe0c2}
-.player canvas{width:100%;height:220px}
+.player {
+  border-radius: 14px;
+  overflow: hidden;
+  background: #eaf3e4;
+  border: 1px solid #cfe0c2;
+}
+
+.moveatlas-wrap {
+  position: relative;
+  width: 100%;
+  height: 360px;
+  overflow: hidden;
+  background: #eaf3e4;
+}
+
+.moveatlas-frame {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: #eaf3e4;
+}
+
+.moveatlas-loading {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #eaf3e4;
+  color: #0e7a3d;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.moveatlas-loading[hidden] {
+  display: none;
+}
+
+@media (max-width: 600px) {
+  .moveatlas-wrap {
+    height: 320px;
+  }
+}
 .pctrl{display:flex;align-items:center;gap:10px;padding:9px 12px;background:rgba(12,43,24,.94);color:#dcead9}
 .pbtn{width:34px;height:34px;flex:0 0 auto;border-radius:10px;background:var(--lime);color:var(--pine);display:grid;place-items:center;font-weight:800;font-size:13px}
 .pbtn:hover{filter:brightness(1.06)}
@@ -298,20 +342,22 @@ footer{background:var(--pine);color:#b9cdbd;padding:34px 0;border-top:1px solid 
           <button class="ptab" data-move="verticalJump">Bật nhảy</button>
         </div>
       </div>
-      <div class="player">
-        <canvas id="previewCanvas" aria-label="Mô phỏng động tác thể dục"></canvas>
-        <div class="pctrl">
-          <button class="pbtn" id="playBtn" aria-label="Phát hoặc tạm dừng">❚❚</button>
-          <label for="speedSel" style="font-size:11.5px;color:#b9cdbd">Tốc độ:</label>
-          <select class="pspeed" id="speedSel" aria-label="Tốc độ phát">
-            <option value="0.5">0.5×</option>
-            <option value="1" selected>1×</option>
-            <option value="1.5">1.5×</option>
-            <option value="2">2×</option>
-          </select>
-          <span class="preps" id="repCounter">0 nhịp</span>
+    <div class="player">
+      <div class="moveatlas-wrap">
+        <div class="moveatlas-loading" id="moveAtlasLoading">
+          Đang tải mô hình 3D...
         </div>
+
+        <iframe
+          id="moveAtlasFrame"
+          class="moveatlas-frame"
+          title="MoveAtlas 3D - Mô phỏng động tác thể dục"
+          loading="lazy"
+          allow="fullscreen"
+          allowfullscreen>
+        </iframe>
       </div>
+    </div>
       <div class="preview-foot">
         <span id="moveDesc">Bật tách chân kết hợp vỗ tay qua đầu — Khởi động toàn thân.</span>
         <a href="../demon/sportcoach.html#/student/library" style="color:var(--lime);font-weight:700">Xem đầy đủ →</a>
@@ -663,23 +709,68 @@ document.getElementById('feedbackForm').addEventListener('submit', e => {
   showToast('✔ Cảm ơn bạn! Góp ý của Khách đã được ghi nhận.');
 });
 
-// 6. Canvas Stick-Figure Preview Player (tái sử dụng từ sportcoach.html)
-const BASE={head:[100,36],neck:[100,50],hip:[100,104],le:[83,77],lh:[77,104],re:[117,77],rh:[123,104],lk:[93,140],lf:[89,176],rk:[107,140],rf:[111,176]};
-const PKEYS=Object.keys(BASE);
-const P=o=>Object.assign({},BASE,o);
-const JACK=P({head:[100,30],neck:[100,44],hip:[100,98],le:[72,36],lh:[54,14],re:[128,36],rh:[146,14],lk:[80,138],lf:[64,176],rk:[120,138],rf:[136,176]});
-const SQ_UP=P({le:[80,68],lh:[58,64],re:[120,68],rh:[142,64]});
-const SQ_DN=P({head:[100,72],neck:[100,86],hip:[100,136],le:[79,90],lh:[57,84],re:[121,90],rh:[143,84],lk:[79,150],lf:[85,176],rk:[121,150],rf:[115,176]});
-const KNEE_L=P({head:[100,34],neck:[100,48],hip:[100,102],le:[78,72],lh:[64,90],re:[118,66],rh:[132,52],lk:[94,112],lf:[86,134],rk:[107,142],rf:[111,176]});
-const KNEE_R=P({head:[100,34],neck:[100,48],hip:[100,102],le:[82,66],lh:[68,52],re:[122,72],rh:[136,90],lk:[93,142],lf:[89,176],rk:[106,112],rf:[114,134]});
-const JUMP=P({head:[100,22],neck:[100,36],hip:[100,84],le:[76,52],lh:[60,34],re:[124,52],rh:[140,34],lk:[88,112],lf:[80,136],rk:[112,112],rf:[120,136]});
-
+// 6. MoveAtlas 3D Preview Player
 const MOVES = {
-  jumpingJacks: { frames: [BASE, JACK], tempo: 1.1, desc: 'Bật tách chân kết hợp vỗ tay qua đầu — Khởi động toàn thân.' },
-  squat:        { frames: [SQ_UP, SQ_DN], tempo: 2.2, desc: 'Đứng lên ngồi xuống giữ lưng thẳng, gối không vượt mũi chân.' },
-  highKnees:    { frames: [BASE, KNEE_L, BASE, KNEE_R], tempo: 0.9, desc: 'Chạy tại chỗ nâng đùi vuông góc ngang hông, đánh tay nhịp nhàng.' },
-  verticalJump: { frames: [BASE, SQ_DN, JUMP, BASE], tempo: 1.2, desc: 'Khuỵu gối lấy đà bật cao, tiếp đất êm giảm chấn.' }
+  jumpingJacks: {
+    url: 'https://moveatlas-3d.pages.dev/?lang=vi#exercise/jumping_jack',
+    desc: 'Bật tách chân kết hợp vỗ tay qua đầu — Khởi động toàn thân.'
+  },
+
+  squat: {
+    url: 'https://moveatlas-3d.pages.dev/?lang=vi#exercise/bodyweight_squat',
+    desc: 'Đứng lên ngồi xuống, chú ý giữ tư thế ổn định.'
+  },
+
+  highKnees: {
+    url: 'https://moveatlas-3d.pages.dev/?lang=vi#exercise/high_knees',
+    desc: 'Chạy tại chỗ nâng đùi, kết hợp đánh tay nhịp nhàng.'
+  },
+
+  verticalJump: {
+    url: 'https://moveatlas-3d.pages.dev/?lang=vi#exercise/countermovement_jump',
+    desc: 'Khuỵu gối lấy đà bật nhảy và tiếp đất có kiểm soát.'
+  }
 };
+
+const moveAtlasFrame = document.getElementById('moveAtlasFrame');
+const moveAtlasLoading = document.getElementById('moveAtlasLoading');
+const moveDesc = document.getElementById('moveDesc');
+
+function loadMoveAtlas(moveId) {
+  const move = MOVES[moveId];
+
+  if (!move || !moveAtlasFrame) return;
+
+  // Cập nhật mô tả động tác
+  moveDesc.textContent = move.desc;
+
+  // Hiển thị trạng thái tải
+  moveAtlasLoading.hidden = false;
+
+  // Tải mô hình MoveAtlas tương ứng
+  moveAtlasFrame.src = move.url;
+}
+
+// Ẩn trạng thái tải khi MoveAtlas đã tải xong
+moveAtlasFrame.addEventListener('load', () => {
+  moveAtlasLoading.hidden = true;
+});
+
+// Xử lý chọn động tác
+document.querySelectorAll('#moveTabs .ptab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    document.querySelectorAll('#moveTabs .ptab').forEach(item => {
+      item.classList.remove('active');
+    });
+
+    tab.classList.add('active');
+
+    loadMoveAtlas(tab.dataset.move);
+  });
+});
+
+// Mặc định hiển thị Jumping Jacks
+loadMoveAtlas('jumpingJacks');
 
 const cv = document.getElementById('previewCanvas');
 const ctx = cv.getContext('2d');
