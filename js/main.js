@@ -1430,6 +1430,7 @@
     const table = $("#tournamentManagementTable");
     const tbody = $("#tournamentTableBody");
     const form = $("#tournamentForm");
+    const formCard = $(".tournament-edit-card");
 
     if (!table || !tbody || !form) return;
 
@@ -1442,6 +1443,9 @@
     const endInput = $("#tournamentEndDate");
     const venueInput = $("#tournamentVenue");
     const teamsInput = $("#tournamentTeams");
+    const scopeInput = $("#tournamentScope");
+    const targetInput = $("#tournamentTarget");
+    const athleteLimitInput = $("#tournamentAthleteLimit");
     const cancelledInput = $("#tournamentCancelled");
     const idInput = $("#tournamentId");
     const formTitle = $("#tournamentFormTitle");
@@ -1619,7 +1623,16 @@
         const saved = localStorage.getItem(STORAGE_KEY);
 
         if (!saved) {
-          tournaments = samples;
+                  tournaments = samples.map((item) => ({
+            ...item,
+            scope: "school",
+            target: "",
+            athleteLimit: 0,
+            registeredAthletes: 0,
+            attendedAthletes: 0,
+            pendingGrades: 0,
+            gradedAthletes: 0
+          }));
           saveTournaments();
           return;
         }
@@ -1643,7 +1656,32 @@
         ).map((item) => ({
           ...item,
           teams: Number(item.teams),
-          cancelled: item.cancelled === true
+          cancelled: item.cancelled === true,
+          scope: ["school", "grade", "class"].includes(item.scope)
+            ? item.scope
+            : "school",
+          target: typeof item.target === "string" ? item.target : "",
+          athleteLimit: Number.isInteger(Number(item.athleteLimit)) &&
+            Number(item.athleteLimit) >= 1 &&
+            Number(item.athleteLimit) <= 1000
+            ? Number(item.athleteLimit)
+            : 0,
+          registeredAthletes: Number.isInteger(Number(item.registeredAthletes)) &&
+            Number(item.registeredAthletes) >= 0
+            ? Number(item.registeredAthletes)
+            : 0,
+          attendedAthletes: Number.isInteger(Number(item.attendedAthletes)) &&
+            Number(item.attendedAthletes) >= 0
+            ? Number(item.attendedAthletes)
+            : 0,
+          pendingGrades: Number.isInteger(Number(item.pendingGrades)) &&
+            Number(item.pendingGrades) >= 0
+            ? Number(item.pendingGrades)
+            : 0,
+          gradedAthletes: Number.isInteger(Number(item.gradedAthletes)) &&
+            Number(item.gradedAthletes) >= 0
+            ? Number(item.gradedAthletes)
+            : 0
         }));
       } catch (error) {
         tournaments = samples;
@@ -1674,6 +1712,24 @@
       );
       row.append(createCell(item.venue));
       row.append(createCell(String(item.teams)));
+
+      const scopeLabels = {
+        school: "Toàn trường",
+        grade: "Theo khối",
+        class: "Theo lớp"
+      };
+
+      row.append(
+        createCell(scopeLabels[item.scope] || "Toàn trường")
+      );
+      row.append(createCell(item.target || "—"));
+      row.append(
+        createCell(
+          item.athleteLimit > 0
+            ? String(item.athleteLimit)
+            : "Chưa đặt"
+        )
+      );
 
       const statusCell = document.createElement("td");
       const status = getStatus(item);
@@ -1745,6 +1801,8 @@
       isResetting = false;
       idInput.value = "";
       cancelledInput.checked = false;
+      targetInput.required = false;
+      updateTargetField();
       formTitle.textContent = "Thêm giải đấu";
       populateSportOptions();
     }
@@ -1758,12 +1816,35 @@
       endInput.value = item.endDate;
       venueInput.value = item.venue;
       teamsInput.value = item.teams;
+      scopeInput.value = item.scope || "school";
+      targetInput.value = item.target || "";
+      athleteLimitInput.value = item.athleteLimit || "";
+      updateTargetField();
       cancelledInput.checked = item.cancelled;
 
       formTitle.textContent = "Chỉnh sửa giải đấu";
-      form.scrollIntoView({ behavior: "smooth", block: "center" });
+      formCard.scrollIntoView({ behavior: "smooth", block: "start" });
       nameInput.focus({ preventScroll: true });
     }
+
+    function updateTargetField() {
+      const needsTarget = scopeInput.value !== "school";
+
+      targetInput.required = needsTarget;
+      targetInput.disabled = !needsTarget;
+
+      targetInput.placeholder = scopeInput.value === "grade"
+        ? "Ví dụ: Khối 10"
+        : scopeInput.value === "class"
+          ? "Ví dụ: Lớp 10A1"
+          : "Không cần nhập đối tượng";
+
+      if (!needsTarget) {
+        targetInput.value = "";
+      }
+    }
+
+    scopeInput.addEventListener("change", updateTargetField);
 
     function refresh() {
       populateSportOptions();
@@ -1784,7 +1865,7 @@
         return;
       }
 
-      form.scrollIntoView({ behavior: "smooth", block: "center" });
+      formCard.scrollIntoView({ behavior: "smooth", block: "start" });
       nameInput.focus({ preventScroll: true });
     });
 
@@ -1830,6 +1911,31 @@
       const endDate = endInput.value;
       const venue = venueInput.value.trim();
       const teams = Number(teamsInput.value);
+      const scope = scopeInput.value;
+      const target = targetInput.value.trim();
+      const athleteLimit = Number(athleteLimitInput.value);
+
+      if (!["school", "grade", "class"].includes(scope)) {
+        showToast("Phạm vi tổ chức không hợp lệ.", "error");
+        scopeInput.focus();
+        return;
+      }
+
+      if (scope !== "school" && !target) {
+        showToast("Vui lòng nhập khối hoặc lớp tham gia.", "error");
+        targetInput.focus();
+        return;
+      }
+
+      if (
+        !Number.isInteger(athleteLimit) ||
+        athleteLimit < 1 ||
+        athleteLimit > 1000
+      ) {
+        showToast("Sức chứa phải là số nguyên từ 1 đến 1000.", "error");
+        athleteLimitInput.focus();
+        return;
+      }
       const editingId = idInput.value;
 
       if (!name || !sport || !startDate || !endDate || !venue) {
@@ -1879,6 +1985,13 @@
         endDate,
         venue,
         teams,
+        scope,
+        target: scope === "school" ? "" : target,
+        athleteLimit,
+        registeredAthletes: oldItem?.registeredAthletes || 0,
+        attendedAthletes: oldItem?.attendedAthletes || 0,
+        pendingGrades: oldItem?.pendingGrades || 0,
+        gradedAthletes: oldItem?.gradedAthletes || 0,
         cancelled: cancelledInput.checked
       };
 
