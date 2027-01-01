@@ -125,7 +125,39 @@ main{flex:1}
 .card:hover{transform:translateY(-3px);border-color:#c6d4be}
 .sport-card{display:flex;flex-direction:column;height:100%;padding:16px;overflow:hidden}
 .sport-media{position:relative;border-radius:12px;overflow:hidden;border:1px solid var(--line);margin-bottom:14px;aspect-ratio:16/7;display:flex;align-items:center;justify-content:center;background:#eef5e8}
-.sport-media svg{width:100%;height:100%;display:block}
+.sport-media svg{width:100%;height:100%;display:block;transition:transform .45s cubic-bezier(.22,.61,.36,1)}
+.sport-card:hover .sport-media svg{transform:scale(1.03)}
+
+/* Chuyển động nhẹ, mượt cho minh họa SVG trong thẻ môn thể thao (V-01) */
+@keyframes sportRunnerBob{0%,100%{transform:translate(0,0)}50%{transform:translate(4px,-4px)}}
+@keyframes sportFlagWave{0%,100%{transform:skewY(0deg)}50%{transform:skewY(-5deg)}}
+@keyframes sportSpeedPulse{0%,100%{opacity:.28;transform:translateX(-6px)}50%{opacity:.85;transform:translateX(6px)}}
+@keyframes sportBallFloat{0%,100%{transform:translate(200px,88px) rotate(0deg)}50%{transform:translate(200px,81px) rotate(10deg)}}
+@keyframes sportDashFlow{from{stroke-dashoffset:22}to{stroke-dashoffset:0}}
+@keyframes sportSwimmerGlide{0%,100%{transform:translate(0,0)}50%{transform:translate(7px,-3px)}}
+@keyframes sportWaveDrift{0%,100%{transform:translateX(0)}50%{transform:translateX(-12px)}}
+@keyframes sportWaveDriftAlt{0%,100%{transform:translateX(-8px)}50%{transform:translateX(6px)}}
+@keyframes sportBubbleRise{0%,100%{opacity:.35;transform:translateY(3px)}50%{opacity:.95;transform:translateY(-5px)}}
+@keyframes sportDancerBounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes sportBarEq{0%,100%{transform:scaleY(.68)}50%{transform:scaleY(1.14)}}
+@keyframes sportDotPulse{0%,100%{opacity:.38;transform:scale(.9)}50%{opacity:.9;transform:scale(1.22)}}
+
+.sport-anim-runner{animation:sportRunnerBob 2.6s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.sport-anim-flag{animation:sportFlagWave 2.8s ease-in-out infinite;transform-box:fill-box;transform-origin:left center}
+.sport-anim-speedline{animation:sportSpeedPulse 2.1s ease-in-out infinite}
+.sport-anim-ball{animation:sportBallFloat 3.6s ease-in-out infinite}
+.sport-anim-passline{animation:sportDashFlow 2.4s linear infinite}
+.sport-anim-swimmer{animation:sportSwimmerGlide 3.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.sport-anim-wave{animation:sportWaveDrift 4.2s ease-in-out infinite}
+.sport-anim-wave--alt{animation:sportWaveDriftAlt 4.8s ease-in-out infinite}
+.sport-anim-bubble{animation:sportBubbleRise 2.8s ease-in-out infinite}
+.sport-anim-bubble--delay{animation-delay:.9s}
+.sport-anim-dancer{animation:sportDancerBounce 2.2s ease-in-out infinite;transform-box:fill-box;transform-origin:bottom center}
+.sport-anim-bar{animation:sportBarEq 1.6s ease-in-out infinite;transform-box:fill-box;transform-origin:bottom center}
+.sport-anim-bar--d1{animation-delay:.25s}
+.sport-anim-bar--d2{animation-delay:.5s}
+.sport-anim-bar--d3{animation-delay:.75s}
+.sport-anim-dot{animation:sportDotPulse 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
 .sport-media--dien-kinh{background:linear-gradient(135deg,#e7f6eb 0%,#cfead6 100%)}
 .sport-media--bong-da{background:linear-gradient(135deg,#e7f0fd 0%,#d1e2fa 100%)}
 .sport-media--boi-loi{background:linear-gradient(135deg,#e3f6fc 0%,#c7eaf6 100%)}
@@ -258,8 +290,8 @@ footer{background:var(--pine);color:#b9cdbd;padding:30px 0;border-top:1px solid 
     <nav class="nav-links" id="navLinks" aria-label="Điều hướng chính">
       <a href="../demon/index.html">Trang chủ</a>
       <a href="visitor-sport-overview.html" aria-current="page">Môn thể thao</a>
-      <a href="../demon/index.html#xem-thu">Xem thử động tác</a>
-      <a href="../demon/index.html#gop-y">Góp ý</a>
+      <a href="visitor-clip-preview.html">Xem thử động tác</a>
+      <a href="visitor-sport-feedback.html">Góp ý</a>
     </nav>
 
     <div class="nav-actions">
@@ -441,8 +473,8 @@ footer{background:var(--pine);color:#b9cdbd;padding:30px 0;border-top:1px solid 
     <div class="foot-links">
       <a href="../demon/index.html">Trang chủ</a>
       <a href="visitor-sport-overview.html">Môn thể thao</a>
-      <a href="../demon/index.html#xem-thu">Xem thử động tác</a>
-      <a href="../demon/index.html#gop-y">Góp ý</a>
+      <a href="visitor-clip-preview.html">Xem thử động tác</a>
+      <a href="visitor-sport-feedback.html">Góp ý</a>
       <a href="../demon/login.html">Đăng nhập</a>
     </div>
   </div>
