@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="vi">
 <head>
   <meta charset="UTF-8">
@@ -206,6 +206,9 @@
                   <th scope="col">THỜI GIAN</th>
                   <th scope="col">ĐỊA ĐIỂM</th>
                   <th scope="col">SỐ ĐỘI</th>
+                  <th scope="col">PHẠM VI</th>
+                  <th scope="col">ĐỐI TƯỢNG</th>
+                  <th scope="col">SỨC CHỨA VĐV</th>
                   <th scope="col">TRẠNG THÁI</th>
                   <th scope="col">THAO TÁC</th>
                 </tr>
@@ -271,6 +274,21 @@
               </div>
 
               <div class="form-group">
+                <label for="tournamentScope">PHẠM VI TỔ CHỨC</label>
+                <select id="tournamentScope" required>
+                  <option value="school">Toàn trường</option>
+                  <option value="grade">Theo khối</option>
+                  <option value="class">Theo lớp</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="tournamentTarget">ĐỐI TƯỢNG THAM GIA</label>
+                <input id="tournamentTarget" type="text" maxlength="80"
+                  placeholder="Ví dụ: Khối 10 hoặc lớp 10A1">
+              </div>
+
+              <div class="form-group">
                 <label for="tournamentStartDate">NGÀY BẮT ĐẦU</label>
                 <input id="tournamentStartDate" type="date" required>
               </div>
@@ -282,23 +300,37 @@
 
               <div class="form-group">
                 <label for="tournamentVenue">ĐỊA ĐIỂM</label>
-                <input id="tournamentVenue" type="text" maxlength="120" placeholder="Nhập địa điểm tổ chức" required>
+                <input id="tournamentVenue" type="text" maxlength="120"
+                  placeholder="Nhập địa điểm tổ chức" required>
               </div>
 
               <div class="form-group">
                 <label for="tournamentTeams">SỐ ĐỘI THAM GIA</label>
-                <input id="tournamentTeams" type="number" min="2" max="128" step="1" placeholder="Ví dụ: 8" required>
+                <input id="tournamentTeams" type="number" min="2" max="128"
+                  step="1" placeholder="Ví dụ: 8" required>
+              </div>
+
+              <div class="form-group">
+                <label for="tournamentAthleteLimit">SỨC CHỨA VẬN ĐỘNG VIÊN</label>
+                <input id="tournamentAthleteLimit" type="number" min="1" max="1000"
+                  step="1" placeholder="Ví dụ: 40" required>
               </div>
             </div>
 
-            <label class="tournament-cancel-option">
-              <input id="tournamentCancelled" type="checkbox">
-              <span>Đánh dấu giải đấu đã hủy</span>
-            </label>
+            <div class="tournament-cancel-option">
+              <label>
+                <input type="checkbox" id="tournamentCancelled">
+                Hủy giải đấu
+              </label>
+            </div>
 
             <div class="tournament-form-actions">
-              <button type="submit" class="btn btn-primary">Lưu giải đấu</button>
-              <button type="reset" class="btn btn-outline">Làm mới</button>
+              <button type="submit" class="btn btn-primary">
+                Lưu giải đấu
+              </button>
+              <button type="reset" class="btn btn-secondary">
+                Làm mới
+              </button>
             </div>
 
             <p class="tournament-form-note">
