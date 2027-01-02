@@ -72,36 +72,36 @@ function route(){
 }
 const NAVS={
  teacher:[
-  {sub:'home',label:'Tổng quan',icon:'home'},
-  {sub:'plans',label:'Giáo án theo tuần',icon:'cal'},
-  {sub:'library',label:'Thư viện động tác',icon:'video'},
+  {sub:'home',label:'Tổng quan lớp',icon:'home'},
+  {sub:'plans',label:'Soạn giáo án',icon:'cal'},
+  {sub:'library',label:'Quản lý video động tác',icon:'video'},
   {sub:'grading',label:'Chấm điểm kỹ thuật',icon:'clip',badge:()=>pendingCount()},
-  {sub:'tournaments',label:'Giải đấu',icon:'trophy',badge:()=>liveTournamentsCount()}
+  {sub:'tournaments',label:'Thi đấu & Xếp hạng',icon:'trophy',badge:()=>liveTournamentsCount()}
  ],
  student:[
-  {sub:'home',label:'Học tuần này',icon:'home'},
-  {sub:'library',label:'Thư viện động tác',icon:'video'},
+  {sub:'home',label:'Giáo án & Video',icon:'home'},
+  {sub:'library',label:'Video động tác',icon:'video'},
   {sub:'diary',label:'Nhật ký luyện tập',icon:'book'},
   {sub:'progress',label:'Tiến độ thể lực',icon:'chart'},
   {sub:'supervision',label:'Giám sát & Kiểm tra',icon:'clip'},
-  {sub:'tournaments',label:'Giải đấu',icon:'trophy',badge:()=>liveTournamentsCount()}
+  {sub:'tournaments',label:'Thi đấu & Xếp hạng',icon:'trophy',badge:()=>liveTournamentsCount()}
  ]
 };
 const TITLES={
- 'teacher/home':['Bảng điều khiển','Tổng quan'],
- 'teacher/plans':['Soạn giảng','Giáo án theo tuần'],
- 'teacher/library':['Tư liệu giảng dạy','Thư viện video động tác'],
+ 'teacher/home':['Bảng điều khiển','Tổng quan lớp'],
+ 'teacher/plans':['Soạn giảng','Soạn giáo án theo tuần'],
+ 'teacher/library':['Tư liệu giảng dạy','Quản lý video động tác'],
  'teacher/grading':['Đánh giá học sinh','Chấm điểm kỹ thuật'],
- 'teacher/tournaments':['Thi đấu & Sự kiện','Giải đấu thể thao'],
+ 'teacher/tournaments':['Thi đấu & Sự kiện','Thi đấu & Bảng xếp hạng lớp'],
  'teacher/profile':['Tài khoản','Hồ sơ cá nhân'],
  'teacher/notifications':['Hệ thống','Trung tâm thông báo'],
  'teacher/settings':['Hệ thống','Cài đặt tài khoản & giao diện'],
- 'student/home':['Học tập','Bài học tuần này'],
+ 'student/home':['Học tập','Học giáo án & Video động tác'],
  'student/library':['Ôn tập','Thư viện video động tác'],
  'student/diary':['Tự luyện','Nhật ký luyện tập'],
  'student/progress':['Theo dõi','Tiến độ thể lực'],
  'student/supervision':['Giám sát & Kiểm tra','Nộp bài video & Hỏi giáo viên'],
- 'student/tournaments':['Thi đấu & Sự kiện','Giải đấu thể thao'],
+ 'student/tournaments':['Thi đấu & Sự kiện','Thi đấu & Bảng xếp hạng'],
  'student/profile':['Tài khoản','Hồ sơ cá nhân'],
  'student/notifications':['Hệ thống','Trung tâm thông báo'],
  'student/settings':['Hệ thống','Cài đặt tài khoản & giao diện']
