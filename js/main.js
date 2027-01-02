@@ -1978,6 +1978,7 @@
       }
 
       const item = {
+        ...(oldItem || {}),
         id: editingId || createId(),
         name,
         sport,
@@ -1992,7 +1993,10 @@
         attendedAthletes: oldItem?.attendedAthletes || 0,
         pendingGrades: oldItem?.pendingGrades || 0,
         gradedAthletes: oldItem?.gradedAthletes || 0,
-        cancelled: cancelledInput.checked
+        cancelled: cancelledInput.checked,
+        participants: Array.isArray(oldItem?.participants) ? oldItem.participants : [],
+        mediaBefore: Array.isArray(oldItem?.mediaBefore) ? oldItem.mediaBefore : [],
+        mediaAfter: Array.isArray(oldItem?.mediaAfter) ? oldItem.mediaAfter : []
       };
 
       if (editingId) {
