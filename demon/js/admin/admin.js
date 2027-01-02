@@ -66,7 +66,10 @@ function loadFeedback() {
   try { return JSON.parse(localStorage.getItem(FB_KEY) || '[]'); } catch (e) { return []; }
 }
 
-let currentTab = 'dashboard';
+const VALID_ADMIN_TABS = ['dashboard', 'users', 'sports', 'tournaments', 'storage', 'ai', 'database', 'feedback'];
+const reqTab = new URLSearchParams(location.search).get('tab');
+let currentTab = VALID_ADMIN_TABS.includes(reqTab) ? reqTab : 'dashboard';
+document.querySelectorAll('.snav').forEach(b => b.classList.toggle('active', b.dataset.tab === currentTab));
 let userSearch = '';
 let userRoleFilter = 'all';
 let dbLoginRoleFilter = 'all';

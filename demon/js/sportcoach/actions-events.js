@@ -377,6 +377,23 @@ const actions={
   const s=db.submissions.find(x=>x.id===el.dataset.id);if(!s)return;
   const vEl=$('#gradeSubVideo')||$('#supSubVideo');
   runVideoPoseRecognition(s,vEl);
+ },
+ 'notif-filter'(el){ui.notifFilter=el.dataset.f||'all';refresh();sTick();},
+ 'notif-read-all'(){
+  try{localStorage.setItem('sportcoach_notif_read_at',String(Date.now()));}catch(e){}
+  toast('✔ Đã đánh dấu tất cả thông báo là đã đọc.');sOk();refresh();
+ },
+ 'setting-toggle'(el){
+  const k=el.dataset.k;
+  if(k==='sound'){soundOn=!soundOn;const b=$('#soundBtn');if(b)b.innerHTML=soundOn?I.sndOn:I.sndOff;sTick();refresh();return;}
+  if(k==='compact'){ui.sideCollapsed=!ui.sideCollapsed;sTick();render();return;}
+  const st=loadAppSettings();st[k]=!st[k];saveAppSettings(st);sTick();refresh();
+ },
+ 'export-db-json'(){
+  const blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'});
+  const u=URL.createObjectURL(blob);
+  const a=document.createElement('a');a.href=u;a.download='sportcoach_db.json';a.click();
+  URL.revokeObjectURL(u);toast('⬇️ Đã xuất tệp sportcoach_db.json');
  }
 };
 function readRubricFromDOM(){const sc={};$$('#gradePanel input[data-input="rubric"]').forEach(r=>sc[r.dataset.k]=+r.value);return sc;}
@@ -1616,6 +1633,72 @@ if(liveBC){
   }
  };
 }
+
+/* ================= THÔNG BÁO & CÀI ĐẶT DÙNG CHUNG ================= */
+function loadAppSettings(){
+ try{return Object.assign({gradeAlert:true,weeklyGoalAlert:true},JSON.parse(localStorage.getItem('sportcoach_settings_v1')||'{}'));}
+ catch(e){return {gradeAlert:true,weeklyGoalAlert:true};}
+}
+function saveAppSettings(st){try{localStorage.setItem('sportcoach_settings_v1',JSON.stringify(st));}catch(e){}}
+function buildNotificationsList(){
+ const role=db.session.role||'student';
+ const readAt=+(localStorage.getItem('sportcoach_notif_read_at')||0);
+ const items=[];
+ (db.submissions||[]).slice(0,6).forEach(s=>{
+  const v=vid(s.videoId);
+  if(role==='teacher'&&s.status==='pending'){
+   items.push({id:'sub_'+s.id,title:'Bài nộp mới chờ chấm',desc:s.student+' ('+(s.className||'10A1')+') vừa nộp «'+(v?v.title:'Bài tập')+'»',time:fmtDateVN(s.date),unread:!readAt,href:'#/teacher/grading',tag:'Chờ chấm',cls:'warn'});
+  }else if(role==='student'&&s.student===db.users.student.name&&s.status==='graded'){
+   items.push({id:'grd_'+s.id,title:'Giáo viên đã chấm điểm',desc:'Bài «'+(v?v.title:'Bài tập')+'» đạt '+gradeTotal(s.scores).toFixed(1)+'/10',time:fmtDateVN(s.date),unread:!readAt,href:'#/student/supervision',tag:'Đã chấm',cls:'ok'});
+  }
+ });
+ (db.questions||[]).slice(0,5).forEach(q=>{
+  if(role==='student'&&q.status==='answered'){
+   items.push({id:'qa_'+q.id,title:'Giáo viên đã trả lời câu hỏi',desc:q.question,time:fmtDateVN(q.replyDate||q.date),unread:!readAt,href:'#/student/supervision',tag:'Hỏi đáp',cls:'blue'});
+  }
+ });
+ (db.webLogs||[]).slice(0,5).forEach((l,i)=>{
+  items.push({id:'log_'+i,title:l.action||'Hoạt động hệ thống',desc:l.detail||'',time:l.time||todayISO(),unread:false,href:l.hash||('#/'+role+'/home'),tag:'Nhật ký',cls:'mut'});
+ });
+ return items;
+}
+function notificationsPageHTML(){
+ const f=ui.notifFilter||'all';
+ const all=buildNotificationsList();
+ const list=f==='unread'?all.filter(x=>x.unread):all;
+ return '<div class="pagehead"><div><span class="kicker">Hệ thống · Thông báo</span><h2>TRUNG TÂM THÔNG BÁO</h2><p class="sub">Theo dõi bài nộp, kết quả chấm điểm, phản hồi hỏi đáp và hoạt động mới nhất.</p></div>'
+  +'<div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="fchip'+(f==='all'?' active':'')+'" data-action="notif-filter" data-f="all">Tất cả ('+all.length+')</button><button type="button" class="fchip'+(f==='unread'?' active':'')+'" data-action="notif-filter" data-f="unread">Chưa đọc ('+all.filter(x=>x.unread).length+')</button><button type="button" class="btn btn-g btn-sm" data-action="notif-read-all">✔ Đánh dấu đã đọc</button></div></div>'
+  +'<div class="card" style="padding:18px">'
+  +(list.length?list.map(it=>'<a href="'+esc(it.href)+'" style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;margin-bottom:8px;background:'+(it.unread?'#f4faee':'#fff')+'">'
+    +'<div style="min-width:0"><b style="font-size:13.5px;color:var(--pine);display:block">'+esc(it.title)+'</b><span style="font-size:12.5px;color:var(--mut)">'+esc(it.desc)+'</span></div>'
+    +'<div style="text-align:right;flex:0 0 auto"><span class="chip '+it.cls+'">'+esc(it.tag)+'</span><div style="font-size:11px;color:var(--mut);margin-top:4px">'+esc(it.time)+'</div></div>'
+    +'</a>').join(''):'<div class="empty" style="padding:28px">Không có thông báo nào trong mục này.</div>')
+  +'</div>';
+}
+function settingsPageHTML(){
+ const st=loadAppSettings();
+ const role=db.session.role||'student';
+ return '<div class="pagehead"><div><span class="kicker">Hệ thống · Tuỳ chỉnh</span><h2>CÀI ĐẶT TÀI KHOẢN &amp; GIAO DIỆN</h2><p class="sub">Tuỳ chỉnh âm thanh, thông báo, chế độ hiển thị và sao lưu dữ liệu cục bộ.</p></div></div>'
+  +'<div class="sup-two-col">'
+  +'<section class="card sup-panel-card"><div class="sup-panel-head"><div><h3>🎛️ Tuỳ chọn hiển thị &amp; Thông báo</h3><p>Lưu tự động trên trình duyệt của bạn.</p></div></div>'
+  +'<div style="display:flex;flex-direction:column;gap:10px">'
+  +'<label style="display:flex;align-items:center;justify-content:space-between;padding:10px 12px;border:1px solid var(--line);border-radius:12px;cursor:pointer"><span><b>🔊 Hiệu ứng âm thanh thao tác</b><small style="display:block;color:var(--mut)">Phát tiếng phản hồi nhẹ khi bấm nút</small></span><button type="button" class="btn btn-sm '+(soundOn?'btn-p':'btn-g')+'" data-action="setting-toggle" data-k="sound">'+(soundOn?'Đang bật':'Đang tắt')+'</button></label>'
+  +'<label style="display:flex;align-items:center;justify-content:space-between;padding:10px 12px;border:1px solid var(--line);border-radius:12px;cursor:pointer"><span><b>📐 Thu gọn thanh menu bên</b><small style="display:block;color:var(--mut)">Tăng diện tích hiển thị nội dung chính</small></span><button type="button" class="btn btn-sm '+(ui.sideCollapsed?'btn-p':'btn-g')+'" data-action="setting-toggle" data-k="compact">'+(ui.sideCollapsed?'Thu gọn':'Mở rộng')+'</button></label>'
+  +'<label style="display:flex;align-items:center;justify-content:space-between;padding:10px 12px;border:1px solid var(--line);border-radius:12px;cursor:pointer"><span><b>🔔 Cảnh báo chấm điểm &amp; phản hồi</b><small style="display:block;color:var(--mut)">Thông báo ngay khi có bài chấm mới</small></span><button type="button" class="btn btn-sm '+(st.gradeAlert?'btn-p':'btn-g')+'" data-action="setting-toggle" data-k="gradeAlert">'+(st.gradeAlert?'Đang bật':'Đang tắt')+'</button></label>'
+  +'<label style="display:flex;align-items:center;justify-content:space-between;padding:10px 12px;border:1px solid var(--line);border-radius:12px;cursor:pointer"><span><b>🎯 Nhắc mục tiêu 150 phút/tuần</b><small style="display:block;color:var(--mut)">Theo dõi tiến độ rèn luyện hàng tuần</small></span><button type="button" class="btn btn-sm '+(st.weeklyGoalAlert?'btn-p':'btn-g')+'" data-action="setting-toggle" data-k="weeklyGoalAlert">'+(st.weeklyGoalAlert?'Đang bật':'Đang tắt')+'</button></label>'
+  +'</div></section>'
+  +'<section class="card sup-panel-card"><div class="sup-panel-head"><div><h3>💾 Dữ liệu &amp; Hồ sơ</h3><p>Quản lý dữ liệu mẫu và liên kết nhanh tới hồ sơ.</p></div></div>'
+  +'<div style="display:flex;flex-direction:column;gap:10px">'
+  +'<a class="btn btn-g" href="#/'+role+'/profile">👤 Mở Hồ sơ cá nhân &amp; Đổi Avatar</a>'
+  +'<button type="button" class="btn btn-p" data-action="export-db-json">⬇️ Xuất dữ liệu JSON (Mock DB)</button>'
+  +'<button type="button" class="btn btn-d" data-action="reset-db">🔄 Khôi phục dữ liệu mẫu ban đầu</button>'
+  +'</div></section>'
+  +'</div>';
+}
+PAGES['student/notifications']={html:notificationsPageHTML};
+PAGES['teacher/notifications']={html:notificationsPageHTML};
+PAGES['student/settings']={html:settingsPageHTML};
+PAGES['teacher/settings']={html:settingsPageHTML};
 
 /* ================= KHỞI ĐỘNG ỨNG DỤNG ================= */
 // Tải dữ liệu, xác định trang ban đầu và bắt đầu dựng giao diện.
