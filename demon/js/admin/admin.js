@@ -546,8 +546,9 @@ async function fetchStorageData() {
   let items = [];
   let policy = loadLocalRetention();
 
+  const isLocalHost = /^(localhost|127\.0\.0\.1)$/i.test(location.hostname);
   try {
-    const h = await fetch(MINIO_API + '/health', { signal: AbortSignal.timeout(1500) });
+    const h = isLocalHost ? await fetch(MINIO_API + '/health', { signal: AbortSignal.timeout(1500) }) : { ok: false };
     if (h.ok) {
       online = true;
       const [ov, lecs, subs, ress] = await Promise.all([

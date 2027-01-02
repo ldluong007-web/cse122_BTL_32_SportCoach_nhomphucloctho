@@ -231,8 +231,10 @@ function setSync(busy){
  el.querySelector('span:last-child').textContent=busy?'Đang đồng bộ…':(minioOnline?'MinIO Online':'Lưu cục bộ');
 }
 const MINIO_API='http://localhost:8080/api';
+const IS_LOCAL_HOST=/^(localhost|127\.0\.0\.1)$/i.test(location.hostname);
 let minioOnline=false;
 async function checkMinIO(){
+ if(!IS_LOCAL_HOST){minioOnline=false;setSync(false);return false;}
  try{
   const res=await fetch(MINIO_API+'/health',{signal:AbortSignal.timeout(1500)});
   minioOnline=res.ok;
