@@ -1,0 +1,15 @@
+/* ============ TRÌNH PHÁT ĐỘNG TÁC ============ */
+.player{border-radius:14px;overflow:hidden;background:linear-gradient(165deg,#eaf3e4,#dcead2);border:1px solid #cfe0c2;position:relative}
+.player canvas{width:100%;height:230px}
+.player.mini canvas{height:150px}
+.pctrl{display:flex;align-items:center;gap:10px;padding:9px 12px;background:rgba(12,43,24,.9);color:#dcead9}
+.pbtn{width:34px;height:34px;flex:0 0 auto;border-radius:10px;background:var(--lime);color:var(--pine);display:grid;place-items:center;transition:transform .15s, filter .15s}
+.pbtn:hover{transform:scale(1.08);filter:brightness(1.05)}
+.pbtn svg{width:16px;height:16px}
+.pseek{flex:1;-webkit-appearance:none;appearance:none;height:6px;border-radius:4px;background:linear-gradient(90deg,var(--lime) var(--fill,0%),rgba(255,255,255,.22) var(--fill,0%));cursor:pointer}
+.pseek::-webkit-slider-thumb{-webkit-appearance:none;width:15px;height:15px;border-radius:50%;background:#fff;border:3px solid var(--lime-deep);box-shadow:0 2px 6px rgba(0,0,0,.35)}
+.pseek::-moz-range-thumb{width:13px;height:13px;border-radius:50%;background:#fff;border:3px solid var(--lime-deep)}
+.ptime{font-size:11.5px;font-weight:700;min-width:38px;text-align:center;font-variant-numeric:tabular-nums}
+.pspeed{background:rgba(255,255,255,.12);color:#dcead9;border:1px solid rgba(255,255,255,.2);border-radius:8px;padding:4px 6px;font-size:11.5px;font-weight:700}
+.pspeed option{color:var(--ink)}
+.preps{font-size:11px;font-weight:800;color:var(--lime);min-width:48px;text-align:right;white-space:nowrap}

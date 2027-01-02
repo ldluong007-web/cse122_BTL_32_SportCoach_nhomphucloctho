@@ -41,11 +41,9 @@ Hệ thống có bốn vai trò:
 
 ### Hiện trạng
 
-- Đã có prototype SPA tích hợp trong `demon/sportcoach.html` với 8 route nghiệp vụ (4 route Học sinh, 4 route Giáo viên).
-- Đã có trang giới thiệu, đăng nhập và đăng ký trong thư mục `demon/`.
-- Kiểm kê 24 màn hình: **11 màn hình đã có trong prototype** (SH-01 → SH-03, S-01 → S-04, T-01 → T-04), **3 màn hình một phần** (V-01 → V-03, nội dung nằm trong `demon/index.html`) và **10 màn hình dự kiến** (SH-04 → SH-09, T-05, A-01 → A-03).
-- **Chưa có màn hình nào đạt đầy đủ định nghĩa hoàn thành của đề cương.**
-- Các thư mục `pages/`, `css/`, `js/`, `assets/`, `db.json` chưa được tách riêng.
+- Đã hoàn thiện hệ thống **SportCoach** trong thư mục `demon/` với đầy đủ 4 vai trò (Khách, Học sinh, Giáo viên, Quản trị viên), gồm ứng dụng tích hợp `demon/sportcoach.html`, `demon/admin.html`, các trang độc lập theo bảng kiểm kê (`profile.html`, `settings.html`, `notifications.html`, `404.html`, `403.html`, `500.html`, `coming-soon.html`, `maintenance.html`, `blank.html`, ...) và `demon/db.json`.
+- Tích hợp **WebRTC Live Call** (tạo phòng theo mã cho giáo viên & học sinh tham gia), **AI Pose Recognition** (`demon/js/sportcoach/pose-ai.js` nhận diện tư thế trực tiếp khi live video và khi nộp bài), **Chatbot AI** (cấu hình API từ trang Quản trị viên), và lưu trữ video qua **MinIO** (`storage/`).
+- Giữ nguyên bộ tài liệu phân tích thiết kế trong `docs/` và `design/` từ các nhánh `feature/*` của nhóm.
 
 Chi tiết hiện trạng: [`docs/current-project-audit.md`](docs/current-project-audit.md) và [`docs/screen-list.md`](docs/screen-list.md).
 
@@ -60,7 +58,8 @@ Chi tiết hiện trạng: [`docs/current-project-audit.md`](docs/current-projec
 | Điều hướng | Hash router tự viết trong prototype |
 | Đồ hoạ | Canvas 2D, SVG |
 | Âm thanh | Web Audio API (âm báo khi chấm điểm) |
-| Lưu trữ | LocalStorage |
+| Lưu trữ | LocalStorage, `demon/db.json`, MinIO (`storage/`) |
+| Realtime & AI | WebRTC Live Call, MediaPipe/Canvas Pose AI (`pose-ai.js`), Gemini API (Admin) |
 | Phông chữ | Google Fonts: Be Vietnam Pro, Bungee |
 | Công cụ | Không dùng framework, không có bước build |
 
@@ -73,13 +72,19 @@ Chi tiết hiện trạng: [`docs/current-project-audit.md`](docs/current-projec
 ```text
 BTL_32_SportCoach_nhomphucloctho/
 ├── README.md
-├── decuong                              ← Đề cương môn học (tệp văn bản UTF-8, không có phần mở rộng)
 ├── demon/
-│   ├── index.html                       ← Trang giới thiệu
-│   ├── login.html                       ← Đăng nhập
-│   ├── register.html                    ← Đăng ký
-│   ├── sportcoach.html                  ← Prototype SPA tích hợp
-│   └── README.md                        ← Mô tả prototype
+│   ├── index.html                       ← Trang giới thiệu & xem thử (V-01..V-03)
+│   ├── login.html                       ← Đăng nhập (SH-02)
+│   ├── register.html                    ← Đăng ký (SH-03)
+│   ├── sportcoach.html                  ← Ứng dụng chính Học sinh & Giáo viên (S-01..S-04, T-01..T-05)
+│   ├── admin.html                       ← Trang Quản trị viên & cấu hình AI API (A-01..A-03)
+│   ├── profile.html / settings.html / notifications.html ← Trang cá nhân, cài đặt, thông báo
+│   ├── 404.html / 403.html / 500.html / coming-soon.html / maintenance.html / blank.html ← Các trang trạng thái
+│   ├── db.json                          ← Dữ liệu mẫu chuẩn hóa
+│   ├── css/                             ← Stylesheet theo từng module
+│   ├── js/                              ← Logic chia module (sportcoach/, admin/, shared/, pose-ai.js...)
+│   └── assets/                          ← Video & tài nguyên giao diện
+├── storage/                             ← Docker MinIO & script đồng bộ lưu trữ video
 ├── docs/
 │   ├── current-project-audit.md         ← Báo cáo kiểm tra hiện trạng
 │   ├── project-proposal.md              ← Đề cương dự án
@@ -89,18 +94,9 @@ BTL_32_SportCoach_nhomphucloctho/
     ├── figma-link.txt                   ← Link thiết kế Figma và trạng thái xác minh
     ├── sitemap.svg                      ← Sơ đồ trang
     ├── user-flow.svg                    ← Luồng người dùng
-    ├── wireframe/
-    │   ├── wireframe-shared.svg         ← Wireframe màn hình dùng chung
-    │   ├── wireframe-guest-student.svg  ← Wireframe Khách và Học sinh
-    │   └── wireframe-teacher-admin.svg  ← Wireframe Giáo viên và Quản trị viên
-    └── ui-design/
-        ├── design-system.svg            ← Design system dùng chung
-        ├── ui-shared-01.svg             ← UI mockup màn hình dùng chung
-        ├── ui-guest-student.svg         ← UI mockup Khách và Học sinh
-        └── ui-teacher-admin.svg         ← UI mockup Giáo viên và Quản trị viên
+    ├── wireframe/                       ← Wireframe màn hình dùng chung, Học sinh, Giáo viên/Admin
+    └── ui-design/                       ← Design system & UI mockup
 ```
-
-> Cấu trúc đích theo đề cương (`pages/`, `css/`, `js/`, `assets/`, `db.json`) sẽ được bổ sung khi tách prototype ở các mốc tiếp theo.
 
 ---
 
@@ -146,7 +142,6 @@ Sau đó mở `http://localhost:8000/demon/index.html`.
 > Lưu ý: nếu mở `demon/sportcoach.html` trực tiếp mà chưa đăng nhập, prototype sẽ chuyển về màn hình đăng nhập.
 
 ---
-link xem qua web bằng githud page: https://ldluong007-web.github.io/cse122_BTL_32_SportCoach_nhomphucloctho/demon/index.html
 
 ## 7. Liên kết
 

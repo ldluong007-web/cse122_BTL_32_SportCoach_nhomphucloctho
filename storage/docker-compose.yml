@@ -1,0 +1,39 @@
+services:
+  minio:
+    image: minio/minio:latest
+    container_name: sportcoach-minio
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER:-sportcoach}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:-sportcoach123}
+    command: server /data --console-address ":9001"
+    volumes:
+      - minio_data:/data
+    healthcheck:
+      test: ["CMD", "mc", "ready", "local"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  minio-init:
+    image: minio/mc:latest
+    container_name: sportcoach-minio-init
+    depends_on:
+      minio:
+        condition: service_healthy
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER:-sportcoach}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:-sportcoach123}
+    entrypoint: >
+      /bin/sh -c "
+      mc alias set local http://minio:9000 $$MINIO_ROOT_USER $$MINIO_ROOT_PASSWORD;
+      mc mb --ignore-existing local/sportcoach-lectures;
+      mc mb --ignore-existing local/sportcoach-submissions;
+      mc mb --ignore-existing local/sportcoach-results;
+      echo 'MinIO buckets initialized: sportcoach-lectures, sportcoach-submissions, sportcoach-results';
+      "
+
+volumes:
+  minio_data:
