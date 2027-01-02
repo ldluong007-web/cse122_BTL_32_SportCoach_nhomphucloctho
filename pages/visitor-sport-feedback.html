@@ -1,0 +1,822 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Trang gửi góp ý dành cho Khách của hệ thống SportCoach (V-03): đánh giá, chọn chủ đề và gửi phản hồi về môn thể thao, video hoặc giao diện.">
+  <title>Gửi góp ý (V-03) | SportCoach</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Bungee&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <style>
+    /* ===== SCOPED STYLES CHO V-03 SPORT FEEDBACK (kế thừa token Sport Light từ css/style.css) ===== */
+    .fb-skip {
+      position: absolute;
+      left: -9999px;
+      top: 12px;
+      z-index: 200;
+      background: var(--pine);
+      color: var(--lime);
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-weight: 800;
+      font-size: 13px;
+    }
+    .fb-skip:focus {
+      left: 12px;
+      outline: 3px solid var(--lime);
+      outline-offset: 2px;
+    }
+
+    /* Visitor Navbar đồng bộ V-01 & V-02 */
+    .fb-nav {
+      position: sticky;
+      top: 0;
+      z-index: 80;
+      background: rgba(243, 244, 238, .94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+    .fb-nav-inner {
+      min-height: 70px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 8px 0;
+    }
+    .fb-brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      flex: 0 0 auto;
+    }
+    .fb-brand-mark {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: linear-gradient(140deg, var(--lime), var(--green-hi));
+      display: grid;
+      place-items: center;
+      color: var(--pine);
+      box-shadow: 0 8px 18px -8px rgba(163, 230, 53, .6);
+    }
+    .fb-brand-mark svg {
+      width: 22px;
+      height: 22px;
+    }
+    .fb-brand-title {
+      font: 18px/1.1 Bungee, 'Be Vietnam Pro', sans-serif;
+      color: var(--pine);
+    }
+    .fb-brand-sub {
+      font-size: 10px;
+      font-weight: 800;
+      color: var(--green);
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+    .fb-nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .fb-nav-links a {
+      padding: 8px 13px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 13.5px;
+      color: var(--mut);
+      transition: background .16s, color .16s;
+      white-space: nowrap;
+    }
+    .fb-nav-links a:hover {
+      background: #e7ece0;
+      color: var(--pine);
+    }
+    .fb-nav-links a[aria-current="page"] {
+      background: #e5f5e9;
+      color: var(--green-deep);
+    }
+    .fb-nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex: 0 0 auto;
+    }
+    .fb-guest-pill {
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: #e5f5e9;
+      color: var(--green-deep);
+      border: 1px solid #bfe5c8;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+    .fb-guest-pill i {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #16a34a;
+      display: inline-block;
+    }
+    .fb-hambtn {
+      display: none;
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--pine);
+      place-items: center;
+      cursor: pointer;
+    }
+    .fb-hambtn svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    /* Buttons */
+    .fb-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 11px;
+      font: 700 13.5px 'Be Vietnam Pro', system-ui, sans-serif;
+      border: 1.5px solid transparent;
+      cursor: pointer;
+      transition: transform .15s, filter .15s, background .15s, border-color .15s, color .15s;
+      white-space: nowrap;
+      text-decoration: none;
+    }
+    .fb-btn:disabled {
+      opacity: .52;
+      cursor: not-allowed;
+      transform: none;
+      filter: none;
+    }
+    .fb-btn-p {
+      background: linear-gradient(110deg, var(--green-hi), var(--green-deep));
+      color: #fff;
+      box-shadow: 0 8px 20px -10px rgba(14, 122, 61, .65);
+    }
+    .fb-btn-p:hover:not(:disabled) {
+      transform: translateY(-1px);
+      filter: brightness(1.06);
+    }
+    .fb-btn-g {
+      background: var(--surface);
+      border-color: var(--line);
+      color: var(--ink);
+    }
+    .fb-btn-g:hover:not(:disabled) {
+      border-color: var(--green);
+      color: var(--green-deep);
+    }
+    .fb-btn-sm {
+      padding: 7px 13px;
+      font-size: 12.5px;
+      border-radius: 9px;
+    }
+
+    /* Hero */
+    .fb-hero {
+      background: linear-gradient(155deg, #e9f2e4 0%, var(--paper) 70%);
+      border-bottom: 1px solid var(--line);
+      padding: 28px 0 24px;
+    }
+    .fb-breadcrumb {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--mut);
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+    .fb-breadcrumb a:hover {
+      color: var(--green-deep);
+      text-decoration: underline;
+    }
+    .fb-hero h1 {
+      font: clamp(22px, 3.2vw, 34px)/1.2 Bungee, 'Be Vietnam Pro', sans-serif;
+      color: var(--pine);
+      margin: 6px 0 10px;
+    }
+    .fb-hero p {
+      margin: 0;
+      color: var(--mut);
+      max-width: 660px;
+      font-size: 14.5px;
+    }
+
+    /* Layout */
+    .fb-main {
+      padding: 28px 0 56px;
+    }
+    .fb-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(280px, .8fr);
+      gap: 20px;
+      align-items: start;
+    }
+    .fb-side {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      min-width: 0;
+    }
+
+    /* Alert / Result Banner */
+    .fb-alert {
+      padding: 13px 16px;
+      border-radius: 12px;
+      font-size: 13.5px;
+      line-height: 1.5;
+      margin-bottom: 16px;
+      border: 1.5px solid var(--line);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .fb-alert[hidden] { display: none; }
+    .fb-alert--ok {
+      background: #edf7ee;
+      border-color: #9dd4aa;
+      color: var(--green-deep);
+    }
+    .fb-alert--err {
+      background: #fff3f5;
+      border-color: #f3b5c4;
+      color: #9f1239;
+    }
+    .fb-alert strong {
+      display: block;
+      margin-bottom: 2px;
+    }
+    .fb-alert-close {
+      border: 0;
+      background: transparent;
+      color: inherit;
+      font-size: 18px;
+      line-height: 1;
+      cursor: pointer;
+      padding: 0 4px;
+      opacity: .72;
+    }
+    .fb-alert-close:hover { opacity: 1; }
+
+    /* Form Controls */
+    .fb-card-head {
+      margin-bottom: 18px;
+    }
+    .fb-card-head h2 {
+      margin: 0 0 4px;
+      font-size: 18px;
+      color: var(--pine);
+    }
+    .fb-card-head p {
+      margin: 0;
+      font-size: 13px;
+      color: var(--mut);
+    }
+    .fb-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    .fb-field {
+      margin-bottom: 16px;
+    }
+    .fb-label-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .fb-field label,
+    .fb-group-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+      color: var(--mut);
+      margin-bottom: 6px;
+    }
+    .fb-label-row label {
+      margin-bottom: 0;
+    }
+    .fb-req {
+      color: #be123c;
+    }
+    .fb-opt {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--mut);
+      text-transform: none;
+      letter-spacing: 0;
+    }
+    .fb-char {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--mut);
+      font-variant-numeric: tabular-nums;
+    }
+    .fb-field input,
+    .fb-field select,
+    .fb-field textarea {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 11px;
+      border: 1.5px solid var(--line);
+      background: #fbfcf8;
+      color: var(--ink);
+      font: 500 14px 'Be Vietnam Pro', system-ui, sans-serif;
+      transition: border-color .15s, box-shadow .15s, background .15s;
+    }
+    .fb-field textarea {
+      min-height: 130px;
+      resize: vertical;
+      line-height: 1.55;
+    }
+    .fb-field input:hover,
+    .fb-field select:hover,
+    .fb-field textarea:hover {
+      border-color: #b7cbb5;
+    }
+    .fb-field input:focus,
+    .fb-field select:focus,
+    .fb-field textarea:focus {
+      outline: none;
+      border-color: var(--green);
+      background: #fff;
+      box-shadow: 0 0 0 3px rgba(14, 122, 61, .14);
+    }
+    .fb-field.is-invalid input,
+    .fb-field.is-invalid select,
+    .fb-field.is-invalid textarea {
+      border-color: #e11d48;
+      background: #fff7f8;
+    }
+    .fb-field.is-invalid .fb-rating-group {
+      border-color: #e11d48;
+      background: #fff7f8;
+    }
+    .fb-err {
+      margin-top: 5px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #be123c;
+      display: none;
+    }
+    .fb-field.is-invalid .fb-err {
+      display: block;
+    }
+
+    /* Star Rating */
+    .fb-rating-group {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1.5px solid var(--line);
+      background: #fbfcf8;
+    }
+    .fb-stars {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .fb-star {
+      width: 42px;
+      height: 42px;
+      border-radius: 11px;
+      border: 1.5px solid var(--line);
+      background: var(--surface);
+      color: #c2cbc0;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: transform .14s, color .14s, border-color .14s, background .14s;
+    }
+    .fb-star svg {
+      width: 22px;
+      height: 22px;
+      fill: currentColor;
+    }
+    .fb-star:hover {
+      transform: translateY(-1px);
+      border-color: #f5b301;
+      color: #f5b301;
+      background: #fffbeb;
+    }
+    .fb-star.is-active {
+      color: #f59e0b;
+      border-color: #f5b301;
+      background: #fff8e1;
+    }
+    .fb-rating-text {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--pine);
+    }
+    .fb-rating-text.is-empty {
+      color: var(--mut);
+      font-weight: 600;
+    }
+
+    /* Actions */
+    .fb-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--line);
+      flex-wrap: wrap;
+    }
+    .fb-actions-btns {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .fb-privacy-inline {
+      font-size: 12px;
+      color: var(--mut);
+      margin: 0;
+    }
+
+    /* Side Info Cards */
+    .fb-info-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--r);
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+    }
+    .fb-info-card--accent {
+      background: linear-gradient(135deg, var(--pine) 0%, #134d2a 100%);
+      color: #fff;
+      border: 0;
+    }
+    .fb-info-card h3 {
+      margin: 0 0 10px;
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--pine);
+    }
+    .fb-info-card--accent h3 {
+      color: var(--lime);
+    }
+    .fb-info-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .fb-info-list li {
+      display: flex;
+      gap: 9px;
+      align-items: flex-start;
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--mut);
+    }
+    .fb-info-card--accent .fb-info-list li {
+      color: #dcebe0;
+    }
+    .fb-dot-mark {
+      width: 20px;
+      height: 20px;
+      border-radius: 6px;
+      background: #e9f5eb;
+      color: var(--green-deep);
+      display: grid;
+      place-items: center;
+      font-size: 11px;
+      font-weight: 800;
+      flex: 0 0 auto;
+      margin-top: 2px;
+    }
+    .fb-info-card--accent .fb-dot-mark {
+      background: rgba(163, 230, 53, .18);
+      color: var(--lime);
+    }
+    .fb-quick-links {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .fb-quick-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 11px;
+      border: 1px solid var(--line);
+      background: #fbfcf8;
+      color: var(--pine);
+      font-size: 13px;
+      font-weight: 700;
+      transition: border-color .15s, background .15s;
+    }
+    .fb-quick-link:hover {
+      border-color: var(--green);
+      background: #edf6ee;
+      color: var(--green-deep);
+    }
+
+    /* Footer */
+    .fb-footer {
+      background: var(--pine);
+      color: #b9cdbd;
+      padding: 22px 0;
+      border-top: 1px solid rgba(163, 230, 53, .2);
+      font-size: 12.5px;
+    }
+    .fb-foot-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .fb-foot-links {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .fb-foot-links a:hover {
+      color: var(--lime);
+    }
+
+    :is(a, button, input, select, textarea):focus-visible {
+      outline: 3px solid rgba(14, 122, 61, .45);
+      outline-offset: 2px;
+    }
+
+    /* Responsive V-03 */
+    @media (max-width: 960px) {
+      .fb-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 820px) {
+      .fb-nav-inner {
+        flex-wrap: wrap;
+      }
+      .fb-guest-pill {
+        display: none;
+      }
+      .fb-hambtn {
+        display: grid;
+      }
+      .fb-nav-links {
+        display: none;
+        order: 3;
+        width: 100%;
+        flex-direction: column;
+        align-items: stretch;
+        padding: 10px 0 4px;
+        border-top: 1px solid var(--line);
+      }
+      .fb-nav-links.open {
+        display: flex;
+      }
+    }
+    @media (max-width: 560px) {
+      .fb-row-2 {
+        grid-template-columns: 1fr;
+        gap: 0;
+      }
+      .fb-nav-actions .fb-btn-g {
+        display: none;
+      }
+      .fb-star {
+        width: 38px;
+        height: 38px;
+      }
+      .fb-actions-btns {
+        width: 100%;
+      }
+      .fb-actions-btns .fb-btn {
+        flex: 1;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a href="#mainContent" class="fb-skip">Chuyển tới nội dung chính</a>
+
+  <header class="fb-nav">
+    <div class="wrap fb-nav-inner">
+      <a href="../demon/index.html" class="fb-brand">
+        <span class="fb-brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+          </svg>
+        </span>
+        <div>
+          <div class="fb-brand-title">SportCoach</div>
+          <div class="fb-brand-sub">Giáo dục thể chất</div>
+        </div>
+      </a>
+
+      <nav class="fb-nav-links" id="fbNavLinks" aria-label="Điều hướng chính">
+        <a href="../demon/index.html">Trang chủ</a>
+        <a href="visitor-sport-overview.html">Môn thể thao</a>
+        <a href="visitor-clip-preview.html">Xem thử động tác</a>
+        <a href="visitor-sport-feedback.html" aria-current="page">Góp ý</a>
+      </nav>
+
+      <div class="fb-nav-actions">
+        <span class="fb-guest-pill" title="Bạn đang xem với vai trò Khách"><i></i>Chế độ Khách</span>
+        <a href="../demon/login.html" class="fb-btn fb-btn-g fb-btn-sm">Đăng nhập</a>
+        <a href="../demon/register.html" class="fb-btn fb-btn-p fb-btn-sm">Tạo tài khoản</a>
+        <button type="button" class="fb-hambtn" id="fbHamBtn" aria-label="Mở menu điều hướng" aria-expanded="false" aria-controls="fbNavLinks">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <line x1="4" y1="7" x2="20" y2="7"/>
+            <line x1="4" y1="12" x2="20" y2="12"/>
+            <line x1="4" y1="17" x2="20" y2="17"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <section class="fb-hero" aria-labelledby="fbPageTitle">
+    <div class="wrap">
+      <nav class="fb-breadcrumb" aria-label="Đường dẫn">
+        <a href="../demon/index.html">Trang chủ</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">Gửi góp ý (V-03)</span>
+      </nav>
+      <span class="eyebrow">KÊNH TƯƠNG TÁC KHÁCH · V-03</span>
+      <h1 id="fbPageTitle">Gửi góp ý cho SportCoach</h1>
+      <p>Chia sẻ cảm nhận về môn thể thao, video hướng dẫn hoặc giao diện để đội ngũ SportCoach cải thiện trải nghiệm luyện tập tốt hơn.</p>
+    </div>
+  </section>
+
+  <main id="mainContent" class="wrap fb-main">
+    <div class="fb-layout">
+      <section class="card" aria-labelledby="fbFormHeading">
+        <div class="fb-card-head">
+          <h2 id="fbFormHeading">Biểu mẫu góp ý</h2>
+          <p>Các trường đánh dấu <span class="fb-req">*</span> là bắt buộc. Thông tin góp ý được giữ riêng tư và chỉ phục vụ mục đích cải thiện hệ thống.</p>
+        </div>
+
+        <div class="fb-alert" id="fbAlert" role="status" aria-live="polite" hidden></div>
+
+        <form id="visitorFeedbackForm" novalidate>
+          <div class="fb-row-2">
+            <div class="fb-field" id="wrapName">
+              <label for="fbName">Họ và tên <span class="fb-req">*</span></label>
+              <input id="fbName" name="name" type="text" maxlength="100" autocomplete="name" placeholder="Ví dụ: Nguyễn Văn An" required>
+              <div class="fb-err" id="errName">Vui lòng nhập họ và tên (tối thiểu 2 ký tự).</div>
+            </div>
+
+            <div class="fb-field" id="wrapEmail">
+              <label for="fbEmail">Email <span class="fb-opt">(không bắt buộc)</span></label>
+              <input id="fbEmail" name="email" type="email" maxlength="120" autocomplete="email" placeholder="Ví dụ: ban@email.com">
+              <div class="fb-err" id="errEmail">Địa chỉ email chưa đúng định dạng.</div>
+            </div>
+          </div>
+
+          <div class="fb-field" id="wrapTopic">
+            <label for="fbTopic">Chủ đề góp ý <span class="fb-req">*</span></label>
+            <select id="fbTopic" name="topic" required>
+              <option value="">— Chọn chủ đề góp ý —</option>
+              <option value="Góp ý về môn thể thao">Góp ý về môn thể thao</option>
+              <option value="Góp ý về video hướng dẫn">Góp ý về video hướng dẫn</option>
+              <option value="Góp ý về giao diện">Góp ý về giao diện</option>
+              <option value="Báo lỗi hệ thống">Báo lỗi hệ thống</option>
+              <option value="Góp ý khác">Góp ý khác</option>
+            </select>
+            <div class="fb-err" id="errTopic">Vui lòng chọn chủ đề góp ý.</div>
+          </div>
+
+          <div class="fb-field" id="wrapRating">
+            <span class="fb-group-label" id="fbRatingLabel">Đánh giá mức độ hài lòng <span class="fb-req">*</span></span>
+            <div class="fb-rating-group" role="radiogroup" aria-labelledby="fbRatingLabel" id="fbRatingGroup">
+              <div class="fb-stars" id="fbStars">
+                <button type="button" class="fb-star" role="radio" aria-checked="false" aria-label="1 sao - Rất chưa hài lòng" data-rating="1">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.92 5.91 6.53.95-4.72 4.6 1.11 6.5L12 17.39l-5.84 3.07 1.11-6.5-4.72-4.6 6.53-.95L12 2.5z"/></svg>
+                </button>
+                <button type="button" class="fb-star" role="radio" aria-checked="false" aria-label="2 sao - Chưa hài lòng" data-rating="2">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.92 5.91 6.53.95-4.72 4.6 1.11 6.5L12 17.39l-5.84 3.07 1.11-6.5-4.72-4.6 6.53-.95L12 2.5z"/></svg>
+                </button>
+                <button type="button" class="fb-star" role="radio" aria-checked="false" aria-label="3 sao - Bình thường" data-rating="3">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.92 5.91 6.53.95-4.72 4.6 1.11 6.5L12 17.39l-5.84 3.07 1.11-6.5-4.72-4.6 6.53-.95L12 2.5z"/></svg>
+                </button>
+                <button type="button" class="fb-star" role="radio" aria-checked="false" aria-label="4 sao - Hài lòng" data-rating="4">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.92 5.91 6.53.95-4.72 4.6 1.11 6.5L12 17.39l-5.84 3.07 1.11-6.5-4.72-4.6 6.53-.95L12 2.5z"/></svg>
+                </button>
+                <button type="button" class="fb-star" role="radio" aria-checked="false" aria-label="5 sao - Rất hài lòng" data-rating="5">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.92 5.91 6.53.95-4.72 4.6 1.11 6.5L12 17.39l-5.84 3.07 1.11-6.5-4.72-4.6 6.53-.95L12 2.5z"/></svg>
+                </button>
+              </div>
+              <span class="fb-rating-text is-empty" id="fbRatingText">Chưa chọn mức đánh giá</span>
+            </div>
+            <div class="fb-err" id="errRating">Vui lòng chọn mức đánh giá từ 1 đến 5 sao.</div>
+          </div>
+
+          <div class="fb-field" id="wrapMsg">
+            <div class="fb-label-row">
+              <label for="fbMsg">Nội dung góp ý <span class="fb-req">*</span></label>
+              <span class="fb-char" id="fbCharCount">0 / 1000</span>
+            </div>
+            <textarea id="fbMsg" name="msg" maxlength="1000" placeholder="Hãy mô tả chi tiết điều bạn thích, đề xuất cải thiện hoặc lỗi bạn gặp phải..." required></textarea>
+            <div class="fb-err" id="errMsg">Vui lòng nhập nội dung góp ý (tối thiểu 10 ký tự).</div>
+          </div>
+
+          <div class="fb-actions">
+            <p class="fb-privacy-inline">Góp ý được lưu cục bộ trong <code>sportcoach_guest_feedback</code> (cùng cơ chế với trang Khách &amp; Quản trị viên).</p>
+            <div class="fb-actions-btns">
+              <button type="reset" class="fb-btn fb-btn-g" id="fbResetBtn">Xóa nội dung</button>
+              <button type="submit" class="fb-btn fb-btn-p" id="fbSubmitBtn">Gửi góp ý</button>
+            </div>
+          </div>
+        </form>
+      </section>
+
+      <aside class="fb-side" aria-label="Thông tin hỗ trợ và điều hướng">
+        <div class="fb-info-card fb-info-card--accent">
+          <h3>Góp ý của bạn giúp ích gì?</h3>
+          <ul class="fb-info-list">
+            <li><span class="fb-dot-mark">1</span><span>Bổ sung các môn thể thao và động tác sát với chương trình học.</span></li>
+            <li><span class="fb-dot-mark">2</span><span>Cải thiện chất lượng hướng dẫn trực quan và tốc độ mô phỏng.</span></li>
+            <li><span class="fb-dot-mark">3</span><span>Phát hiện sớm lỗi hiển thị hoặc thao tác trên điện thoại, máy tính bảng.</span></li>
+          </ul>
+        </div>
+
+        <div class="fb-info-card">
+          <h3>Bảo mật &amp; quyền riêng tư</h3>
+          <ul class="fb-info-list">
+            <li><span class="fb-dot-mark">✓</span><span>Không hiển thị công khai nội dung góp ý của người gửi khác.</span></li>
+            <li><span class="fb-dot-mark">✓</span><span>Email là tùy chọn và không lưu thêm dữ liệu cá nhân nhạy cảm.</span></li>
+            <li><span class="fb-dot-mark">✓</span><span>Chỉ ghi nhận thành công sau khi dữ liệu thực sự được lưu trên trình duyệt.</span></li>
+          </ul>
+        </div>
+
+        <div class="fb-info-card">
+          <h3>Khám phá tiếp</h3>
+          <div class="fb-quick-links">
+            <a class="fb-quick-link" href="visitor-sport-overview.html">
+              <span>Khám phá môn thể thao (V-01)</span>
+              <span aria-hidden="true">→</span>
+            </a>
+            <a class="fb-quick-link" href="visitor-clip-preview.html">
+              <span>Xem thử động tác (V-02)</span>
+              <span aria-hidden="true">→</span>
+            </a>
+            <a class="fb-quick-link" href="../demon/index.html">
+              <span>Quay lại trang chủ Khách</span>
+              <span aria-hidden="true">→</span>
+            </a>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="fb-footer">
+    <div class="wrap fb-foot-inner">
+      <div><strong style="color:#fff">SportCoach</strong> — Nhóm Phúc Lộc Thọ (BTL 32 · CSE122)</div>
+      <div class="fb-foot-links">
+        <a href="../demon/index.html">Trang chủ</a>
+        <a href="visitor-sport-overview.html">Môn thể thao</a>
+        <a href="visitor-clip-preview.html">Xem thử động tác</a>
+        <a href="visitor-sport-feedback.html">Góp ý</a>
+        <a href="../demon/login.html">Đăng nhập</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/modules/visitor-sport-feedback.js" defer></script>
+</body>
+</html>
