@@ -245,19 +245,19 @@
       svgEl('path', { d: 'M-20 148 Q120 120 260 132 T420 108', fill: 'none', stroke: '#ffffff', 'stroke-opacity': '0.7', 'stroke-width': '2', 'stroke-dasharray': '10 8' }, svg);
       svgEl('path', { d: 'M-20 122 Q120 94 260 106 T420 82', fill: 'none', stroke: '#0e7a3d', 'stroke-opacity': '0.16', 'stroke-width': '14' }, svg);
       svgEl('circle', { cx: '298', cy: '54', r: '24', fill: '#a3e635', 'fill-opacity': '0.45' }, svg);
-      const runner = svgEl('g', { stroke: '#0c2b18', 'stroke-linecap': 'round', 'stroke-linejoin': 'round', fill: 'none' }, svg);
+      const runner = svgEl('g', { class: 'sport-anim-runner', stroke: '#0c2b18', 'stroke-linecap': 'round', 'stroke-linejoin': 'round', fill: 'none' }, svg);
       svgEl('circle', { cx: '212', cy: '48', r: '10', fill: '#0c2b18' }, runner);
       svgEl('path', { d: 'M206 60 L192 92', 'stroke-width': '7' }, runner);
       svgEl('path', { d: 'M201 70 L226 64 L238 50', 'stroke-width': '5.5', stroke: '#0e7a3d' }, runner);
       svgEl('path', { d: 'M201 70 L178 78 L166 94', 'stroke-width': '5.5', stroke: '#0e7a3d' }, runner);
       svgEl('path', { d: 'M192 92 L222 104 L214 134', 'stroke-width': '6.5' }, runner);
       svgEl('path', { d: 'M192 92 L166 112 L144 108', 'stroke-width': '6.5' }, runner);
-      const lines = svgEl('g', { stroke: '#14934b', 'stroke-width': '3', 'stroke-linecap': 'round', opacity: '0.65' }, svg);
+      const lines = svgEl('g', { class: 'sport-anim-speedline', stroke: '#14934b', 'stroke-width': '3', 'stroke-linecap': 'round', opacity: '0.65' }, svg);
       svgEl('line', { x1: '118', y1: '74', x2: '152', y2: '74' }, lines);
       svgEl('line', { x1: '106', y1: '90', x2: '146', y2: '90' }, lines);
       svgEl('line', { x1: '126', y1: '106', x2: '142', y2: '106' }, lines);
       svgEl('line', { x1: '302', y1: '42', x2: '302', y2: '128', stroke: '#0c2b18', 'stroke-width': '3.5', 'stroke-linecap': 'round' }, svg);
-      svgEl('path', { d: 'M302 44 H338 L328 56 L338 68 H302 Z', fill: '#f4632e', stroke: '#0c2b18', 'stroke-width': '2', 'stroke-linejoin': 'round' }, svg);
+      svgEl('path', { class: 'sport-anim-flag', d: 'M302 44 H338 L328 56 L338 68 H302 Z', fill: '#f4632e', stroke: '#0c2b18', 'stroke-width': '2', 'stroke-linejoin': 'round' }, svg);
       return svg;
     }
 
@@ -267,10 +267,10 @@
       svgEl('circle', { cx: '200', cy: '88', r: '34', fill: 'none', stroke: '#1d6fe0', 'stroke-opacity': '0.22', 'stroke-width': '2' }, svg);
       svgEl('rect', { x: '34', y: '54', width: '44', height: '68', fill: 'none', stroke: '#1d6fe0', 'stroke-opacity': '0.18', 'stroke-width': '2' }, svg);
       svgEl('rect', { x: '322', y: '54', width: '44', height: '68', fill: 'none', stroke: '#1d6fe0', 'stroke-opacity': '0.18', 'stroke-width': '2' }, svg);
-      svgEl('path', { d: 'M104 128 Q144 82 178 96', fill: 'none', stroke: '#1d6fe0', 'stroke-opacity': '0.45', 'stroke-width': '2.5', 'stroke-dasharray': '6 5', 'stroke-linecap': 'round' }, svg);
+      svgEl('path', { class: 'sport-anim-passline', d: 'M104 128 Q144 82 178 96', fill: 'none', stroke: '#1d6fe0', 'stroke-opacity': '0.45', 'stroke-width': '2.5', 'stroke-dasharray': '6 5', 'stroke-linecap': 'round' }, svg);
       svgEl('circle', { cx: '104', cy: '128', r: '6', fill: '#f4632e' }, svg);
-      svgEl('circle', { cx: '294', cy: '52', r: '10', fill: '#a3e635', 'fill-opacity': '0.6', stroke: '#0c2b18', 'stroke-width': '1.5' }, svg);
-      const ball = svgEl('g', { transform: 'translate(200,88)' }, svg);
+      svgEl('circle', { class: 'sport-anim-dot', cx: '294', cy: '52', r: '10', fill: '#a3e635', 'fill-opacity': '0.6', stroke: '#0c2b18', 'stroke-width': '1.5' }, svg);
+      const ball = svgEl('g', { class: 'sport-anim-ball', transform: 'translate(200,88)' }, svg);
       svgEl('circle', { r: '30', fill: '#ffffff', stroke: '#0c2b18', 'stroke-width': '3' }, ball);
       svgEl('path', { d: 'M0 -13 L12 -4 L7 10 L-7 10 L-12 -4 Z', fill: '#0c2b18' }, ball);
       svgEl('line', { x1: '0', y1: '-13', x2: '0', y2: '-29', stroke: '#0c2b18', 'stroke-width': '2.2' }, ball);
@@ -286,16 +286,17 @@
       svgEl('line', { x1: '0', y1: '62', x2: '400', y2: '62', stroke: '#0ea5e9', 'stroke-opacity': '0.16', 'stroke-width': '2', 'stroke-dasharray': '12 10' }, svg);
       svgEl('line', { x1: '0', y1: '144', x2: '400', y2: '144', stroke: '#0ea5e9', 'stroke-opacity': '0.22', 'stroke-width': '2', 'stroke-dasharray': '12 10' }, svg);
       svgEl('circle', { cx: '316', cy: '48', r: '18', fill: '#f5b301', 'fill-opacity': '0.32' }, svg);
-      svgEl('circle', { cx: '152', cy: '70', r: '11', fill: '#0c2b18' }, svg);
-      svgEl('path', { d: 'M166 76 Q194 58 228 66 L262 76', fill: 'none', stroke: '#0c2b18', 'stroke-width': '6.5', 'stroke-linecap': 'round' }, svg);
-      svgEl('path', { d: 'M180 74 Q198 46 230 56', fill: 'none', stroke: '#0e7a3d', 'stroke-width': '5.5', 'stroke-linecap': 'round' }, svg);
-      svgEl('path', { d: 'M220 74 L244 90', fill: 'none', stroke: '#0c2b18', 'stroke-width': '5', 'stroke-linecap': 'round' }, svg);
-      svgEl('circle', { cx: '132', cy: '54', r: '3.5', fill: '#0ea5e9' }, svg);
-      svgEl('circle', { cx: '122', cy: '64', r: '2.5', fill: '#0ea5e9' }, svg);
-      svgEl('circle', { cx: '242', cy: '44', r: '3', fill: '#0ea5e9', opacity: '0.7' }, svg);
-      svgEl('path', { d: 'M-10 92 Q25 76 60 92 T130 92 T200 92 T270 92 T340 92 T410 92', fill: 'none', stroke: '#0ea5e9', 'stroke-width': '4', 'stroke-linecap': 'round' }, svg);
-      svgEl('path', { d: 'M-10 112 Q25 96 60 112 T130 112 T200 112 T270 112 T340 112 T410 112', fill: 'none', stroke: '#1d6fe0', 'stroke-opacity': '0.65', 'stroke-width': '3.5', 'stroke-linecap': 'round' }, svg);
-      svgEl('path', { d: 'M-10 132 Q25 116 60 132 T130 132 T200 132 T270 132 T340 132 T410 132', fill: 'none', stroke: '#0e7a3d', 'stroke-opacity': '0.3', 'stroke-width': '3', 'stroke-linecap': 'round' }, svg);
+      const swimmer = svgEl('g', { class: 'sport-anim-swimmer' }, svg);
+      svgEl('circle', { cx: '152', cy: '70', r: '11', fill: '#0c2b18' }, swimmer);
+      svgEl('path', { d: 'M166 76 Q194 58 228 66 L262 76', fill: 'none', stroke: '#0c2b18', 'stroke-width': '6.5', 'stroke-linecap': 'round' }, swimmer);
+      svgEl('path', { d: 'M180 74 Q198 46 230 56', fill: 'none', stroke: '#0e7a3d', 'stroke-width': '5.5', 'stroke-linecap': 'round' }, swimmer);
+      svgEl('path', { d: 'M220 74 L244 90', fill: 'none', stroke: '#0c2b18', 'stroke-width': '5', 'stroke-linecap': 'round' }, swimmer);
+      svgEl('circle', { class: 'sport-anim-bubble', cx: '132', cy: '54', r: '3.5', fill: '#0ea5e9' }, svg);
+      svgEl('circle', { class: 'sport-anim-bubble sport-anim-bubble--delay', cx: '122', cy: '64', r: '2.5', fill: '#0ea5e9' }, svg);
+      svgEl('circle', { class: 'sport-anim-bubble sport-anim-bubble--delay', cx: '242', cy: '44', r: '3', fill: '#0ea5e9', opacity: '0.7' }, svg);
+      svgEl('path', { class: 'sport-anim-wave', d: 'M-10 92 Q25 76 60 92 T130 92 T200 92 T270 92 T340 92 T410 92', fill: 'none', stroke: '#0ea5e9', 'stroke-width': '4', 'stroke-linecap': 'round' }, svg);
+      svgEl('path', { class: 'sport-anim-wave--alt', d: 'M-10 112 Q25 96 60 112 T130 112 T200 112 T270 112 T340 112 T410 112', fill: 'none', stroke: '#1d6fe0', 'stroke-opacity': '0.65', 'stroke-width': '3.5', 'stroke-linecap': 'round' }, svg);
+      svgEl('path', { class: 'sport-anim-wave', d: 'M-10 132 Q25 116 60 132 T130 132 T200 132 T270 132 T340 132 T410 132', fill: 'none', stroke: '#0e7a3d', 'stroke-opacity': '0.3', 'stroke-width': '3', 'stroke-linecap': 'round' }, svg);
       return svg;
     }
 
@@ -304,21 +305,21 @@
       svgEl('path', { d: 'M98 118 Q138 38 200 38 T302 118', fill: 'none', stroke: '#8b5cf6', 'stroke-opacity': '0.26', 'stroke-width': '2.5', 'stroke-dasharray': '7 6' }, svg);
       svgEl('circle', { cx: '96', cy: '54', r: '14', fill: '#a3e635', 'fill-opacity': '0.45' }, svg);
       const bars = svgEl('g', { fill: '#8b5cf6', opacity: '0.55' }, svg);
-      svgEl('rect', { x: '292', y: '84', width: '6', height: '26', rx: '3' }, bars);
-      svgEl('rect', { x: '304', y: '68', width: '6', height: '42', rx: '3' }, bars);
-      svgEl('rect', { x: '316', y: '78', width: '6', height: '32', rx: '3' }, bars);
-      svgEl('rect', { x: '328', y: '92', width: '6', height: '18', rx: '3' }, bars);
-      const dancer = svgEl('g', { stroke: '#0c2b18', 'stroke-linecap': 'round', 'stroke-linejoin': 'round', fill: 'none' }, svg);
+      svgEl('rect', { class: 'sport-anim-bar', x: '292', y: '84', width: '6', height: '26', rx: '3' }, bars);
+      svgEl('rect', { class: 'sport-anim-bar sport-anim-bar--d1', x: '304', y: '68', width: '6', height: '42', rx: '3' }, bars);
+      svgEl('rect', { class: 'sport-anim-bar sport-anim-bar--d2', x: '316', y: '78', width: '6', height: '32', rx: '3' }, bars);
+      svgEl('rect', { class: 'sport-anim-bar sport-anim-bar--d3', x: '328', y: '92', width: '6', height: '18', rx: '3' }, bars);
+      const dancer = svgEl('g', { class: 'sport-anim-dancer', stroke: '#0c2b18', 'stroke-linecap': 'round', 'stroke-linejoin': 'round', fill: 'none' }, svg);
       svgEl('circle', { cx: '200', cy: '48', r: '10.5', fill: '#0c2b18' }, dancer);
       svgEl('line', { x1: '200', y1: '60', x2: '200', y2: '98', 'stroke-width': '7' }, dancer);
       svgEl('path', { d: 'M200 68 L176 48 L160 28', 'stroke-width': '5.5', stroke: '#8b5cf6' }, dancer);
       svgEl('path', { d: 'M200 68 L224 48 L240 28', 'stroke-width': '5.5', stroke: '#8b5cf6' }, dancer);
       svgEl('path', { d: 'M200 98 L180 120 L168 142', 'stroke-width': '6.5' }, dancer);
       svgEl('path', { d: 'M200 98 L220 120 L232 142', 'stroke-width': '6.5' }, dancer);
-      svgEl('circle', { cx: '200', cy: '98', r: '4', fill: '#f4632e' }, svg);
+      svgEl('circle', { cx: '200', cy: '98', r: '4', fill: '#f4632e' }, dancer);
       const dots = svgEl('g', { fill: '#0e7a3d', opacity: '0.6' }, svg);
-      svgEl('circle', { cx: '130', cy: '90', r: '4' }, dots);
-      svgEl('circle', { cx: '268', cy: '54', r: '4.5' }, dots);
+      svgEl('circle', { class: 'sport-anim-dot', cx: '130', cy: '90', r: '4' }, dots);
+      svgEl('circle', { class: 'sport-anim-dot', cx: '268', cy: '54', r: '4.5' }, dots);
       return svg;
     }
 
