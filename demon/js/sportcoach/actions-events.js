@@ -1362,22 +1362,21 @@ function handleLivePayload(data){
   toast('📵 Người kia đã kết thúc cuộc gọi.');
  }
 }
-const RTC_ICE_SERVERS=[
- {urls:'stun:stun.l.google.com:19302'},
- {urls:'stun:stun1.l.google.com:19302'},
- {urls:'stun:stun2.l.google.com:19302'},
- {urls:'stun:stun.cloudflare.com:3478'},
- {
-  urls:[
-   'turn:openrelay.metered.ca:80',
-   'turn:openrelay.metered.ca:443',
-   'turn:openrelay.metered.ca:443?transport=tcp',
-   'turns:openrelay.metered.ca:443?transport=tcp'
-  ],
-  username:'openrelayproject',
-  credential:'openrelayproject'
- }
-];
+function getIceServers(){
+ const base=[
+  {urls:'stun:stun.l.google.com:19302'},
+  {urls:'stun:stun1.l.google.com:19302'},
+  {urls:'stun:stun.cloudflare.com:3478'},
+  {urls:'stun:global.relay.metered.ca:80'}
+ ];
+ try{
+  const custom=JSON.parse(localStorage.getItem('sportcoach_turn_v1')||'null');
+  if(Array.isArray(custom))return base.concat(custom);
+  if(custom&&custom.urls&&custom.username&&custom.credential)base.push(custom);
+ }catch(e){}
+ return base;
+}
+const RTC_ICE_SERVERS=getIceServers();
 let liveBlankTimer=null;
 function createSilentBlankStream(){
  try{
@@ -1432,9 +1431,19 @@ function bindPeerCallEvents(call,remoteLabel){
   setLiveConnStatus('⚠️ Lỗi kết nối video P2P (thử bật lại phòng hoặc đổi mạng)',false);
  });
  if(call.peerConnection){
+  let iceTimer=null;
   call.peerConnection.addEventListener('iceconnectionstatechange',()=>{
    const st=call.peerConnection.iceConnectionState;
-   if(st==='checking')setLiveConnStatus('🔄 Đang đàm phán kết nối P2P/TURN…',false);
+   if(iceTimer){clearTimeout(iceTimer);iceTimer=null;}
+   if(st==='checking'){
+    setLiveConnStatus('🔄 Đang kết nối P2P…',false);
+    iceTimer=setTimeout(()=>{
+     if(call.peerConnection&&call.peerConnection.iceConnectionState==='checking'){
+      if(call.peerConnection.restartIce)try{call.peerConnection.restartIce();}catch(e){}
+      setLiveConnStatus('⚠️ Kết nối khác mạng chậm (đang thử nối lại…)',false);
+     }
+    },6000);
+   }
    else if(st==='connected'||st==='completed')setLiveConnStatus('🟢 Đã kết nối trực tiếp · '+remoteLabel,true);
    else if(st==='failed'){
     setLiveConnStatus('⚠️ Kết nối P2P bị chặn bởi tường lửa/mạng',false);
