@@ -1,0 +1,731 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Tiến độ học tập và thể lực học sinh SportCoach (S-04): thống kê luyện tập, biểu đồ Canvas thuần và bộ lọc thời gian.">
+  <title>Tiến độ luyện tập (S-04) | SportCoach</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Bungee&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <style>
+    /* ===== SCOPED STYLES CHO S-04 PROGRESS (kế thừa token Sport Light từ css/style.css) ===== */
+    .sp-skip {
+      position: absolute;
+      left: -9999px;
+      top: 12px;
+      z-index: 200;
+      background: var(--pine);
+      color: var(--lime);
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-weight: 800;
+      font-size: 13px;
+    }
+    .sp-skip:focus {
+      left: 12px;
+      outline: 3px solid var(--lime);
+      outline-offset: 2px;
+    }
+
+    .top {
+      position: sticky;
+      top: 0;
+      z-index: 80;
+      border-bottom: 1px solid rgba(163, 230, 53, .18);
+    }
+    .top-inner {
+      padding: 8px 0;
+    }
+    .sp-brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      flex: 0 0 auto;
+    }
+    .sp-brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: linear-gradient(140deg, var(--lime), var(--green-hi));
+      display: grid;
+      place-items: center;
+      color: var(--pine);
+      box-shadow: 0 8px 18px -8px rgba(163, 230, 53, .55);
+    }
+    .sp-brand-mark svg {
+      width: 20px;
+      height: 20px;
+    }
+    .top-links {
+      gap: 6px;
+    }
+    .top-links a {
+      padding: 7px 12px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 700;
+      transition: background .16s, color .16s;
+      white-space: nowrap;
+    }
+    .top-links a:hover {
+      background: rgba(255, 255, 255, .1);
+      color: var(--lime);
+    }
+    .top-links a[aria-current="page"] {
+      background: rgba(163, 230, 53, .18);
+      color: var(--lime);
+      border: 1px solid rgba(163, 230, 53, .35);
+    }
+    .sp-hambtn {
+      display: none;
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, .22);
+      background: rgba(255, 255, 255, .08);
+      color: #fff;
+      place-items: center;
+      cursor: pointer;
+    }
+    .sp-hambtn svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    .sp-breadcrumb {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--mut);
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+    .sp-breadcrumb a:hover {
+      color: var(--green-deep);
+      text-decoration: underline;
+    }
+
+    .sp-banner {
+      padding: 12px 15px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 16px;
+      border: 1px solid #f2d9a0;
+      background: #fff9eb;
+      color: #7c4a08;
+    }
+    .sp-banner[hidden] { display: none; }
+
+    /* Filter Bar */
+    .sp-filter-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 12px 16px;
+      box-shadow: var(--shadow);
+    }
+    .sp-filter-label {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--pine);
+    }
+    .sp-filter-sub {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--mut);
+      margin-top: 2px;
+    }
+    .sp-range-group {
+      display: inline-flex;
+      gap: 6px;
+      padding: 4px;
+      background: #edf1e7;
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      flex-wrap: wrap;
+    }
+    .sp-range-btn {
+      border: 0;
+      background: transparent;
+      color: var(--mut);
+      padding: 8px 13px;
+      border-radius: 8px;
+      font: 700 12.5px 'Be Vietnam Pro', system-ui, sans-serif;
+      cursor: pointer;
+      transition: background .15s, color .15s, box-shadow .15s;
+      white-space: nowrap;
+    }
+    .sp-range-btn:hover {
+      color: var(--pine);
+    }
+    .sp-range-btn[aria-pressed="true"] {
+      background: var(--pine);
+      color: var(--lime);
+      box-shadow: 0 6px 14px -8px rgba(12, 43, 24, .5);
+    }
+
+    /* KPI Stats */
+    .sp-stats {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    .sp-stat {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      padding: 16px 18px;
+      box-shadow: var(--shadow);
+      min-width: 0;
+      position: relative;
+      overflow: hidden;
+    }
+    .sp-stat::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 4px;
+      background: var(--sp-accent, var(--green));
+    }
+    .sp-stat-label {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: .04em;
+      color: var(--mut);
+      margin-bottom: 6px;
+    }
+    .sp-stat strong {
+      display: block;
+      font: 26px/1.12 Bungee, 'Be Vietnam Pro', sans-serif;
+      color: var(--pine);
+      font-variant-numeric: tabular-nums;
+      margin-bottom: 4px;
+    }
+    .sp-stat small {
+      display: block;
+      font-size: 12px;
+      color: var(--mut);
+      font-weight: 600;
+    }
+
+    /* Goal card */
+    .sp-goal-card {
+      margin-bottom: 18px;
+      background: linear-gradient(125deg, var(--pine) 0%, #124e2b 62%, #17713e 100%);
+      color: #fff;
+      border: 0;
+    }
+    .sp-goal-top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+    .sp-goal-top h2 {
+      margin: 0;
+      color: #fff;
+      font-size: 16px;
+    }
+    .sp-goal-pct {
+      font: 24px/1 Bungee, 'Be Vietnam Pro', sans-serif;
+      color: var(--lime);
+    }
+    .sp-goal-bar {
+      height: 11px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, .18);
+      overflow: hidden;
+      margin: 10px 0 8px;
+    }
+    .sp-goal-bar i {
+      display: block;
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, var(--lime), #4ade80);
+      transition: width .3s ease;
+    }
+    .sp-goal-note {
+      margin: 0;
+      font-size: 12.5px;
+      color: #d6e7da;
+    }
+    .sp-goal-foot {
+      margin-top: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 11.5px;
+      color: #b7d2be;
+    }
+    .sp-goal-foot a {
+      color: var(--lime);
+      font-weight: 800;
+      text-decoration: underline;
+    }
+
+    /* Charts Grid */
+    .sp-charts-top {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: 18px;
+      margin-bottom: 18px;
+    }
+    .sp-charts-bottom {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr);
+      gap: 18px;
+      align-items: start;
+    }
+    .sp-chart-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+    .sp-chart-head h2 {
+      margin: 0 0 3px;
+      font-size: 16px;
+      color: var(--pine);
+    }
+    .sp-chart-sub {
+      margin: 0;
+      font-size: 12.5px;
+      color: var(--mut);
+    }
+    .sp-chart-badge {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      background: #edf6ee;
+      color: var(--green-deep);
+      border: 1px solid #bfe4c6;
+      white-space: nowrap;
+    }
+    .sp-canvas-wrap {
+      position: relative;
+      width: 100%;
+      min-height: 250px;
+    }
+    .sp-canvas-wrap--donut {
+      min-height: 230px;
+    }
+    .sp-canvas-wrap canvas {
+      display: block;
+      width: 100%;
+      height: 250px;
+    }
+    .sp-canvas-wrap--donut canvas {
+      height: 230px;
+    }
+    .sp-chart-empty {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      min-height: 220px;
+      padding: 20px;
+      border-radius: 12px;
+      border: 1.5px dashed #cbd7c8;
+      background: #f8faf6;
+      color: var(--mut);
+      font-size: 13px;
+    }
+    .sp-chart-empty strong {
+      display: block;
+      color: var(--pine);
+      margin-bottom: 5px;
+      font-size: 14px;
+    }
+    .sp-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 16px;
+      margin-top: 12px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--mut);
+    }
+    .sp-legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .sp-legend-swatch {
+      width: 11px;
+      height: 11px;
+      border-radius: 3px;
+      flex: 0 0 auto;
+    }
+    .sp-donut-layout {
+      display: grid;
+      grid-template-columns: minmax(190px, 230px) minmax(0, 1fr);
+      gap: 16px;
+      align-items: center;
+    }
+    .sp-donut-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .sp-donut-list li {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 11px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: #fbfcf8;
+      font-size: 12.5px;
+    }
+    .sp-donut-name {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+      color: var(--pine);
+      font-weight: 700;
+    }
+    .sp-donut-name span:last-child {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .sp-donut-val {
+      color: var(--mut);
+      font-weight: 700;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Class Comparison */
+    .sp-compare-empty {
+      padding: 20px;
+      border-radius: 13px;
+      border: 1.5px dashed #cbd7c8;
+      background: #f8faf6;
+      text-align: center;
+    }
+    .sp-compare-empty strong {
+      display: block;
+      font-size: 15px;
+      color: var(--pine);
+      margin-bottom: 6px;
+    }
+    .sp-compare-empty p {
+      margin: 0 auto;
+      max-width: 460px;
+      font-size: 12.5px;
+      color: var(--mut);
+      line-height: 1.55;
+    }
+    .sp-compare-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .sp-compare-row {
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: #fbfcf8;
+    }
+    .sp-compare-top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+    .sp-compare-top strong {
+      font-size: 13.5px;
+      color: var(--pine);
+    }
+    .sp-compare-top span {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--green-deep);
+    }
+    .sp-compare-track {
+      display: grid;
+      grid-template-columns: 78px minmax(0, 1fr) 74px;
+      gap: 8px;
+      align-items: center;
+      font-size: 12px;
+      margin-top: 6px;
+    }
+    .sp-compare-bar {
+      height: 9px;
+      border-radius: 99px;
+      background: #e6ebe0;
+      overflow: hidden;
+    }
+    .sp-compare-bar i {
+      display: block;
+      height: 100%;
+      border-radius: inherit;
+    }
+    .sp-compare-bar--me i {
+      background: var(--green);
+    }
+    .sp-compare-bar--class i {
+      background: var(--orange);
+    }
+    .sp-compare-num {
+      text-align: right;
+      font-weight: 700;
+      color: var(--pine);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    /* Tooltip */
+    .sp-tooltip {
+      position: fixed;
+      z-index: 200;
+      pointer-events: none;
+      background: var(--pine);
+      color: #f0f8f1;
+      border: 1.5px solid #65a30d;
+      border-radius: 10px;
+      padding: 8px 11px;
+      font-size: 12px;
+      line-height: 1.45;
+      box-shadow: 0 14px 32px -12px rgba(0, 0, 0, .5);
+      max-width: 240px;
+      transform: translate(-50%, calc(-100% - 12px));
+    }
+    .sp-tooltip[hidden] { display: none; }
+    .sp-tooltip strong {
+      display: block;
+      color: var(--lime);
+      margin-bottom: 2px;
+    }
+
+    /* Buttons & State Cards */
+    .sp-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 9px 15px;
+      border-radius: 10px;
+      font: 700 13px 'Be Vietnam Pro', system-ui, sans-serif;
+      border: 1.5px solid transparent;
+      cursor: pointer;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .sp-btn-p {
+      background: linear-gradient(110deg, var(--green-hi), var(--green-deep));
+      color: #fff;
+    }
+    .sp-btn-g {
+      background: var(--surface);
+      border-color: var(--line);
+      color: var(--ink);
+    }
+    .sp-btn-g:hover {
+      border-color: var(--green);
+      color: var(--green-deep);
+    }
+    .sp-state {
+      background: var(--surface);
+      border: 1.5px dashed #bfd0b6;
+      border-radius: var(--r);
+      padding: 36px 24px;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+    .sp-state--warn {
+      background: #fffaf0;
+      border-color: #eed49b;
+    }
+    .sp-state h2 {
+      font: 700 18px/1.3 'Be Vietnam Pro', system-ui, sans-serif;
+      color: var(--pine);
+      margin: 0 0 8px;
+    }
+    .sp-state p {
+      color: var(--mut);
+      max-width: 540px;
+      margin: 0 auto 16px;
+      font-size: 13.5px;
+    }
+    .sp-state-actions {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .sp-spinner {
+      width: 28px;
+      height: 28px;
+      margin: 0 auto 12px;
+      border-radius: 50%;
+      border: 3px solid #d5e2ce;
+      border-top-color: var(--green);
+      animation: spSpin .8s linear infinite;
+    }
+    @keyframes spSpin {
+      to { transform: rotate(360deg); }
+    }
+
+    :is(a, button):focus-visible {
+      outline: 3px solid rgba(14, 122, 61, .45);
+      outline-offset: 2px;
+    }
+
+    /* Responsive S-04 */
+    @media (max-width: 1040px) {
+      .sp-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .sp-charts-top,
+      .sp-charts-bottom {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 800px) {
+      .top-inner {
+        flex-direction: row;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+      .sp-hambtn {
+        display: grid;
+      }
+      .top-links {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        align-items: stretch;
+        padding: 8px 0 6px;
+        border-top: 1px solid rgba(255, 255, 255, .14);
+      }
+      .top-links.open {
+        display: flex;
+      }
+      .sp-donut-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 520px) {
+      .sp-stats {
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+      }
+      .sp-stat {
+        padding: 13px 14px;
+      }
+      .sp-stat strong {
+        font-size: 22px;
+      }
+      .sp-range-group {
+        width: 100%;
+      }
+      .sp-range-btn {
+        flex: 1;
+        padding: 8px 8px;
+        font-size: 12px;
+        text-align: center;
+      }
+      .sp-compare-track {
+        grid-template-columns: 64px minmax(0, 1fr) 62px;
+        font-size: 11.5px;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a href="#mainContent" class="sp-skip">Chuyển tới nội dung chính</a>
+
+  <header class="top">
+    <div class="wrap top-inner">
+      <a class="sp-brand" href="student-dashboard.html">
+        <span class="sp-brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 19V5"/>
+            <path d="M4 19h16"/>
+            <path d="m7 14 4-4 3 3 5-6"/>
+          </svg>
+        </span>
+        <span class="brand">SPORTCOACH<small>KHU VỰC HỌC SINH</small></span>
+      </a>
+
+      <button type="button" class="sp-hambtn" id="spHamBtn" aria-label="Mở menu điều hướng" aria-expanded="false" aria-controls="spTopLinks">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+          <line x1="4" y1="7" x2="20" y2="7"/>
+          <line x1="4" y1="12" x2="20" y2="12"/>
+          <line x1="4" y1="17" x2="20" y2="17"/>
+        </svg>
+      </button>
+
+      <nav class="top-links" id="spTopLinks" aria-label="Điều hướng học sinh">
+        <a href="student-dashboard.html">Trang học sinh</a>
+        <a href="student-lesson-view.html">Bài học</a>
+        <a href="student-training-log.html">Nhật ký</a>
+        <a href="student-progress.html" aria-current="page">Tiến độ</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="mainContent" class="wrap">
+    <nav class="sp-breadcrumb" aria-label="Đường dẫn">
+      <a href="student-dashboard.html">Dashboard học sinh (S-01)</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">Tiến độ luyện tập (S-04)</span>
+    </nav>
+
+    <div id="progressApp" aria-live="polite">
+      <div class="sp-state">
+        <div class="sp-spinner" aria-hidden="true"></div>
+        <h2>Đang tải dữ liệu tiến độ…</h2>
+        <p>Hệ thống đang tổng hợp nhật ký luyện tập của bạn từ cơ sở dữ liệu SportCoach.</p>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">SPORTCOACH · Tiến độ học tập và thể lực học sinh (S-04)</footer>
+
+  <div class="sp-tooltip" id="spTooltip" role="tooltip" hidden></div>
+
+  <script src="../js/modules/student-progress.js" defer></script>
+</body>
+</html>
