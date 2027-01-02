@@ -148,6 +148,7 @@ Sau đó mở `http://localhost:8000/demon/index.html`.
 - **GitHub:** https://github.com/ldluong007-web/cse122_BTL_32_SportCoach_nhomphucloctho
 - **Figma:** https://www.figma.com/design/vieVYNJpHOzApbkQsEHH5e/SportCoach-%E2%80%93-UI-UX-Design?node-id=1-535 — chi tiết tại [`design/figma-link.txt`](design/figma-link.txt).
 - **link demom ** https://ldluong007-web.github.io/cse122_BTL_32_SportCoach_nhomphucloctho/demon/index.html
+- **link phân admin ** https://ldluong007-web.github.io/cse122_BTL_32_SportCoach_nhomphucloctho/demon/admin.htm
 ---
 
 ## 8. Tài liệu
