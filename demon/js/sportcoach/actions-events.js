@@ -1149,6 +1149,7 @@ function saveLiveState(st){
 }
 function stopLiveMedia(){
  if(typeof stopLivePoseAI==='function')stopLivePoseAI();
+ if(liveBlankTimer){clearInterval(liveBlankTimer);liveBlankTimer=null;}
  if(liveClockTimer){clearInterval(liveClockTimer);liveClockTimer=null;}
  if(liveDemoRaf){cancelAnimationFrame(liveDemoRaf);liveDemoRaf=null;}
  if(liveCall){try{liveCall.close();}catch(e){}liveCall=null;}
@@ -1300,8 +1301,15 @@ function attachRemoteStream(stream,peerLabel){
  if(rv){
   rv.srcObject=stream;
   rv.style.display='block';
+  rv.muted=false;
   const p=rv.play();
-  if(p&&p.catch)p.catch(()=>{});
+  if(p&&p.catch){
+   p.catch(()=>{
+    rv.muted=true;
+    rv.play().catch(()=>{});
+    toast('🔇 Trình duyệt chặn tự phát tiếng — bấm vào video để bật âm thanh.');
+   });
+  }
  }
  if(sb)sb.style.display='none';
  setLiveConnStatus('🟢 Đã kết nối trực tiếp'+(peerLabel?' · '+peerLabel:''),true);
@@ -1354,17 +1362,55 @@ function handleLivePayload(data){
   toast('📵 Người kia đã kết thúc cuộc gọi.');
  }
 }
+const RTC_ICE_SERVERS=[
+ {urls:'stun:stun.l.google.com:19302'},
+ {urls:'stun:stun1.l.google.com:19302'},
+ {urls:'stun:stun2.l.google.com:19302'},
+ {urls:'stun:stun.cloudflare.com:3478'},
+ {
+  urls:[
+   'turn:openrelay.metered.ca:80',
+   'turn:openrelay.metered.ca:443',
+   'turn:openrelay.metered.ca:443?transport=tcp',
+   'turns:openrelay.metered.ca:443?transport=tcp'
+  ],
+  username:'openrelayproject',
+  credential:'openrelayproject'
+ }
+];
+let liveBlankTimer=null;
 function createSilentBlankStream(){
  try{
-  const cv=document.createElement('canvas');cv.width=16;cv.height=16;
-  const ctx=cv.getContext('2d');if(ctx){ctx.fillStyle='#0f172a';ctx.fillRect(0,0,16,16);}
-  return cv.captureStream?cv.captureStream(1):null;
+  const cv=document.createElement('canvas');cv.width=320;cv.height=240;
+  const ctx=cv.getContext('2d');
+  const drawBlank=()=>{
+   if(!ctx)return;
+   ctx.fillStyle='#0f172a';ctx.fillRect(0,0,320,240);
+   ctx.fillStyle='#94a3b8';ctx.font='600 13px sans-serif';ctx.textAlign='center';
+   ctx.fillText('Đang chờ camera…',160,124);
+  };
+  drawBlank();
+  if(liveBlankTimer)clearInterval(liveBlankTimer);
+  liveBlankTimer=setInterval(()=>{
+   if(!$('#modalWrap')||!$('#modalWrap').classList.contains('open')){clearInterval(liveBlankTimer);liveBlankTimer=null;return;}
+   drawBlank();
+  },500);
+  const stream=cv.captureStream?cv.captureStream(4):null;
+  if(!stream)return null;
+  try{
+   const aCtx=new (window.AudioContext||window.webkitAudioContext)();
+   const dst=aCtx.createMediaStreamDestination();
+   const at=dst.stream.getAudioTracks()[0];
+   if(at)stream.addTrack(at);
+  }catch(e){}
+  return stream;
  }catch(e){return null;}
 }
 function setupLocalRTCPC(roomCode,isHost){
  if(typeof RTCPeerConnection==='undefined')return null;
- const pc=new RTCPeerConnection({iceServers:[{urls:'stun:stun.l.google.com:19302'}]});
- if(liveStream)liveStream.getTracks().forEach(t=>pc.addTrack(t,liveStream));
+ const pc=new RTCPeerConnection({iceServers:RTC_ICE_SERVERS,iceCandidatePoolSize:4});
+ const initMedia=liveStream||createSilentBlankStream();
+ if(initMedia)initMedia.getTracks().forEach(t=>pc.addTrack(t,initMedia));
  pc.onicecandidate=ev=>{
   if(ev.candidate&&liveRoomBC)liveRoomBC.postMessage({type:'rtc-ice',fromHost:isHost,candidate:ev.candidate.toJSON?ev.candidate.toJSON():ev.candidate});
  };
@@ -1379,6 +1425,29 @@ function setupLocalRTCPC(roomCode,isHost){
  };
  return pc;
 }
+function bindPeerCallEvents(call,remoteLabel){
+ if(!call)return;
+ call.on('stream',rs=>attachRemoteStream(rs,remoteLabel));
+ call.on('error',()=>{
+  setLiveConnStatus('⚠️ Lỗi kết nối video P2P (thử bật lại phòng hoặc đổi mạng)',false);
+ });
+ if(call.peerConnection){
+  call.peerConnection.addEventListener('iceconnectionstatechange',()=>{
+   const st=call.peerConnection.iceConnectionState;
+   if(st==='checking')setLiveConnStatus('🔄 Đang đàm phán kết nối P2P/TURN…',false);
+   else if(st==='connected'||st==='completed')setLiveConnStatus('🟢 Đã kết nối trực tiếp · '+remoteLabel,true);
+   else if(st==='failed'){
+    setLiveConnStatus('⚠️ Kết nối P2P bị chặn bởi tường lửa/mạng',false);
+    toast('⚠️ Kết nối video khác mạng bị gián đoạn, đang thử nối lại…');
+    if(call.peerConnection.restartIce)try{call.peerConnection.restartIce();}catch(e){}
+   }
+  });
+ }
+ call.on('close',()=>{
+  liveCall=null;
+  resetRemoteStandby(remoteLabel,liveIsHost?'Đã rời khỏi phòng Live':'Cuộc gọi đã kết thúc');
+ });
+}
 function callHostPeer(roomCode,stream){
  if(!livePeer||!livePeer.open)return;
  const media=stream||createSilentBlankStream();
@@ -1388,20 +1457,25 @@ function callHostPeer(roomCode,stream){
   const call=livePeer.call('sportcoach-live-'+roomCode,media);
   if(!call)return;
   liveCall=call;
-  call.on('stream',rs=>attachRemoteStream(rs));
-  call.on('close',()=>{liveCall=null;resetRemoteStandby('Giáo viên','Cuộc gọi đã kết thúc');});
+  bindPeerCallEvents(call,'Giáo viên');
  }catch(e){}
 }
+function replaceTracksOnPC(pc,stream){
+ if(!pc||!stream||typeof pc.getSenders!=='function')return;
+ const senders=pc.getSenders();
+ stream.getTracks().forEach(t=>{
+  const match=senders.find(s=>s.track&&s.track.kind===t.kind);
+  if(match)match.replaceTrack(t).catch(()=>{});
+  else try{pc.addTrack(t,stream);}catch(e){}
+ });
+}
 function syncLocalTracksToRTC(stream){
- if(livePC&&stream){
-  const senders=livePC.getSenders();
-  stream.getTracks().forEach(t=>{
-   const match=senders.find(s=>s.track&&s.track.kind===t.kind);
-   if(match)match.replaceTrack(t).catch(()=>{});
-   else try{livePC.addTrack(t,stream);}catch(e){}
-  });
- }
- if(!liveIsHost&&livePeer&&livePeer.open&&liveRoomCode){
+ if(!stream)return;
+ if(liveBlankTimer){clearInterval(liveBlankTimer);liveBlankTimer=null;}
+ if(livePC)replaceTracksOnPC(livePC,stream);
+ if(liveCall&&liveCall.peerConnection){
+  replaceTracksOnPC(liveCall.peerConnection,stream);
+ }else if(!liveIsHost&&livePeer&&livePeer.open&&liveRoomCode){
   callHostPeer(liveRoomCode,stream);
  }
 }
@@ -1454,7 +1528,8 @@ function initLiveWebRTC(roomCode,isHost){
  }
  if(typeof Peer!=='undefined'){
   try{
-   livePeer=isHost?new Peer('sportcoach-live-'+roomCode,{debug:0}):new Peer(undefined,{debug:0});
+   const peerOpts={debug:0,config:{iceServers:RTC_ICE_SERVERS,iceCandidatePoolSize:4}};
+   livePeer=isHost?new Peer('sportcoach-live-'+roomCode,peerOpts):new Peer(undefined,peerOpts);
    livePeer.on('open',()=>{
     if(isHost){
      setLiveConnStatus('🟡 Sẵn sàng · Mã phòng: '+roomCode,false);
@@ -1481,14 +1556,23 @@ function initLiveWebRTC(roomCode,isHost){
     livePeer.on('call',call=>{
      liveCall=call;
      call.answer(liveStream||createSilentBlankStream()||undefined);
-     call.on('stream',rs=>attachRemoteStream(rs));
-     call.on('close',()=>{liveCall=null;resetRemoteStandby('Học sinh','Đã rời khỏi phòng Live');});
+     bindPeerCallEvents(call,'Học sinh');
     });
    }
+   livePeer.on('disconnected',()=>{
+    if(livePeer&&!livePeer.destroyed){try{livePeer.reconnect();}catch(e){}}
+   });
    livePeer.on('error',err=>{
     if(err&&err.type==='peer-unavailable'&&!isHost){
      setLiveConnStatus('⚠️ Không thấy phòng '+roomCode+' trên mạng',false);
      toast('⚠️ Không tìm thấy phòng '+roomCode+' (kiểm tra mã hoặc Giáo viên chưa mở phòng).');
+    }else if(err&&err.type==='unavailable-id'&&isHost){
+     const newCode=genRoomCode();
+     liveRoomCode=newCode;
+     const st=loadLiveState();st.roomCode=newCode;saveLiveState(st);
+     toast('🔄 Mã phòng cũ đang bận, đã tự tạo mã mới: '+newCode);
+     try{livePeer.destroy();}catch(e){}
+     initLiveWebRTC(newCode,true);
     }
    });
   }catch(e){}
@@ -1572,8 +1656,8 @@ async function openLiveCallModal(joinCode){
   const cur=loadLiveState();
   if(el&&cur.startedAt)el.textContent=fmtCallSec((Date.now()-cur.startedAt)/1000);
  },1000);
- await connectLiveCamera();
  initLiveWebRTC(st.roomCode,isT);
+ connectLiveCamera();
 }
 function endLiveCall(){
  const role=db.session.role;
