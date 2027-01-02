@@ -1,0 +1,707 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="4600" height="3010" viewBox="0 0 4600 3010" font-family="'Be Vietnam Pro', 'Segoe UI', Arial, sans-serif" role="img" aria-labelledby="wireframeTitle wireframeDesc">
+  <title id="wireframeTitle">SportCoach - Wireframe các màn hình dùng chung</title>
+  <desc id="wireframeDesc">Chín khung wireframe desktop 1440x900 gồm SH-01, SH-02, SH-03, SH-04, SH-05, SH-06, SH-07, SH-08 và SH-09. SH-01, SH-02, SH-03 có trang riêng trong prototype demon/; SH-04 đến SH-09 là wireframe dự kiến.</desc>
+
+  <defs>
+    <g id="simpleShell">
+      <rect x="4" y="8" width="1440" height="900" rx="18" fill="#182420" opacity="0.06"/>
+      <rect width="1440" height="900" rx="18" fill="#FFFFFF" stroke="#5C6B62" stroke-width="2"/>
+      <path d="M18 1 H1422 A17 17 0 0 1 1439 18 V49 H1 V18 A17 17 0 0 1 18 1 Z" fill="#F3F4EE"/>
+      <line x1="1" y1="49" x2="1439" y2="49" stroke="#E2E6DA" stroke-width="1.5"/>
+      <circle cx="24" cy="25" r="5" fill="#E2E6DA"/>
+      <circle cx="42" cy="25" r="5" fill="#E2E6DA"/>
+      <circle cx="60" cy="25" r="5" fill="#E2E6DA"/>
+      <text x="1416" y="30" text-anchor="end" font-size="11" font-weight="700" letter-spacing="0.8" fill="#5C6B62">SHARED · 1440 × 900</text>
+
+      <rect x="1" y="49" width="1438" height="68" fill="#FFFFFF"/>
+      <line x1="1" y1="117" x2="1439" y2="117" stroke="#E2E6DA" stroke-width="1.5"/>
+      <rect x="24" y="69" width="32" height="32" rx="8" fill="#E2E6DA"/>
+      <text x="68" y="91" font-size="19" font-weight="800" fill="#182420">SportCoach</text>
+      <text x="1416" y="91" text-anchor="end" font-size="12" font-weight="700" fill="#5C6B62">Về trang chủ →</text>
+
+      <rect x="0" y="117" width="1440" height="783" fill="#F3F4EE"/>
+      <line x1="80" y1="850" x2="1360" y2="850" stroke="#E2E6DA" stroke-width="1.2"/>
+      <text x="720" y="876" text-anchor="middle" font-size="11" font-weight="500" fill="#5C6B62">© 2026 SportCoach · Hệ thống học thể dục thể thao</text>
+    </g>
+
+    <g id="publicShell">
+      <rect x="4" y="8" width="1440" height="900" rx="18" fill="#182420" opacity="0.06"/>
+      <rect width="1440" height="900" rx="18" fill="#FFFFFF" stroke="#5C6B62" stroke-width="2"/>
+      <path d="M18 1 H1422 A17 17 0 0 1 1439 18 V49 H1 V18 A17 17 0 0 1 18 1 Z" fill="#F3F4EE"/>
+      <line x1="1" y1="49" x2="1439" y2="49" stroke="#E2E6DA" stroke-width="1.5"/>
+      <circle cx="24" cy="25" r="5" fill="#E2E6DA"/>
+      <circle cx="42" cy="25" r="5" fill="#E2E6DA"/>
+      <circle cx="60" cy="25" r="5" fill="#E2E6DA"/>
+      <text x="1416" y="30" text-anchor="end" font-size="11" font-weight="700" letter-spacing="0.8" fill="#5C6B62">SHARED · 1440 × 900</text>
+
+      <rect x="1" y="49" width="1438" height="68" fill="#FFFFFF"/>
+      <line x1="1" y1="117" x2="1439" y2="117" stroke="#E2E6DA" stroke-width="1.5"/>
+      <rect x="24" y="69" width="32" height="32" rx="8" fill="#E2E6DA"/>
+      <text x="68" y="91" font-size="19" font-weight="800" fill="#182420">SportCoach</text>
+      <text x="300" y="91" font-size="13" font-weight="700" fill="#182420">Trang chủ</text>
+      <rect x="300" y="112" width="70" height="3" rx="1.5" fill="#182420"/>
+      <text x="410" y="91" font-size="13" font-weight="500" fill="#5C6B62">Môn thể thao</text>
+      <text x="536" y="91" font-size="13" font-weight="500" fill="#5C6B62">Bài học</text>
+      <text x="626" y="91" font-size="13" font-weight="500" fill="#5C6B62">Giới thiệu</text>
+      <rect x="1170" y="69" width="124" height="36" rx="8" fill="#FFFFFF" stroke="#5C6B62" stroke-width="1.5"/>
+      <text x="1232" y="91" text-anchor="middle" font-size="12" font-weight="700" fill="#182420">Đăng nhập</text>
+      <rect x="1306" y="69" width="110" height="36" rx="8" fill="#182420"/>
+      <text x="1361" y="91" text-anchor="middle" font-size="12" font-weight="700" fill="#FFFFFF">Đăng ký</text>
+
+      <line x1="60" y1="850" x2="1380" y2="850" stroke="#E2E6DA" stroke-width="1.2"/>
+      <text x="80" y="876" font-size="11" font-weight="600" fill="#5C6B62">© 2026 SportCoach</text>
+      <text x="720" y="876" text-anchor="middle" font-size="11" font-weight="500" fill="#5C6B62">Điều khoản · Bảo mật · Liên hệ</text>
+      <text x="1360" y="876" text-anchor="end" font-size="11" font-weight="500" fill="#5C6B62">CSE122 · Nhóm Phúc Lộc Thọ</text>
+    </g>
+
+    <g id="authBrandPanel">
+      <rect x="80" y="160" width="560" height="600" rx="20" fill="#FFFFFF" stroke="#E2E6DA"/>
+      <rect x="112" y="190" width="40" height="40" rx="10" fill="#E2E6DA"/>
+      <text x="164" y="218" font-size="22" font-weight="800" fill="#182420">SportCoach</text>
+      <text x="112" y="286" font-size="30" font-weight="800" fill="#182420">Học thể chất</text>
+      <text x="112" y="324" font-size="30" font-weight="800" fill="#182420">chủ động mỗi ngày</text>
+      <text x="112" y="366" font-size="12" font-weight="500" fill="#5C6B62">Nền tảng học thể dục thể thao dành cho học sinh,</text>
+      <text x="112" y="388" font-size="12" font-weight="500" fill="#5C6B62">giáo viên và nhà trường.</text>
+      <circle cx="124" cy="438" r="10" fill="#E2E6DA"/>
+      <path d="M119 438 L123 442 L129 434" fill="none" stroke="#182420" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="146" y="443" font-size="12" font-weight="600" fill="#182420">Lộ trình học theo từng môn thể thao</text>
+      <circle cx="124" cy="480" r="10" fill="#E2E6DA"/>
+      <path d="M119 480 L123 484 L129 476" fill="none" stroke="#182420" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="146" y="485" font-size="12" font-weight="600" fill="#182420">Video minh họa và bài tập theo tuần</text>
+      <circle cx="124" cy="522" r="10" fill="#E2E6DA"/>
+      <path d="M119 522 L123 526 L129 518" fill="none" stroke="#182420" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="146" y="527" font-size="12" font-weight="600" fill="#182420">Theo dõi tiến độ và thành tích cá nhân</text>
+      <rect x="112" y="570" width="496" height="170" rx="14" fill="#F3F4EE" stroke="#E2E6DA" stroke-width="1.2" stroke-dasharray="8 6"/>
+      <rect x="148" y="664" width="56" height="48" rx="6" fill="#E2E6DA"/>
+      <rect x="224" y="636" width="56" height="76" rx="6" fill="#E2E6DA"/>
+      <rect x="300" y="608" width="56" height="104" rx="6" fill="#E2E6DA"/>
+      <polyline points="148,650 224,622 300,594 452,598" fill="none" stroke="#5C6B62" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="148" cy="650" r="4" fill="#5C6B62"/>
+      <circle cx="224" cy="622" r="4" fill="#5C6B62"/>
+      <circle cx="300" cy="594" r="4" fill="#5C6B62"/>
+      <circle cx="452" cy="598" r="4" fill="#5C6B62"/>
+      <text x="360" y="718" text-anchor="middle" font-size="10" font-weight="600" fill="#5C6B62">Minh họa tiến độ học tập</text>
+    </g>
+
+    <g id="accountShell">
+      <rect x="4" y="8" width="1440" height="900" rx="18" fill="#182420" opacity="0.06"/>
+      <rect width="1440" height="900" rx="18" fill="#FFFFFF" stroke="#5C6B62" stroke-width="2"/>
+      <path d="M18 1 H1422 A17 17 0 0 1 1439 18 V49 H1 V18 A17 17 0 0 1 18 1 Z" fill="#F3F4EE"/>
+      <line x1="1" y1="49" x2="1439" y2="49" stroke="#E2E6DA" stroke-width="1.5"/>
+      <circle cx="24" cy="25" r="5" fill="#E2E6DA"/>
+      <circle cx="42" cy="25" r="5" fill="#E2E6DA"/>
+      <circle cx="60" cy="25" r="5" fill="#E2E6DA"/>
+      <text x="1416" y="30" text-anchor="end" font-size="11" font-weight="700" letter-spacing="0.8" fill="#5C6B62">SHARED · 1440 × 900</text>
+
+      <rect x="1" y="49" width="1438" height="68" fill="#FFFFFF"/>
+      <line x1="1" y1="117" x2="1439" y2="117" stroke="#E2E6DA" stroke-width="1.5"/>
+      <rect x="24" y="69" width="32" height="32" rx="8" fill="#E2E6DA"/>
+      <text x="68" y="91" font-size="19" font-weight="800" fill="#182420">SportCoach</text>
+      <rect x="280" y="66" width="440" height="40" rx="10" fill="#F3F4EE" stroke="#E2E6DA"/>
+      <circle cx="304" cy="86" r="7" fill="none" stroke="#5C6B62" stroke-width="1.8"/>
+      <line x1="309" y1="91" x2="315" y2="97" stroke="#5C6B62" stroke-width="1.8" stroke-linecap="round"/>
+      <text x="328" y="91" font-size="13" font-weight="500" fill="#5C6B62">Tìm kiếm bài học, thông báo</text>
+      <rect x="1168" y="68" width="36" height="36" rx="8" fill="#F3F4EE" stroke="#E2E6DA"/>
+      <path d="M1180 88 C1180 82 1184 79 1189 79 C1194 79 1198 82 1198 88 L1198 91 H1180 Z" fill="none" stroke="#5C6B62" stroke-width="1.6"/>
+      <circle cx="1189" cy="94" r="2" fill="#5C6B62"/>
+      <rect x="1220" y="68" width="36" height="36" rx="8" fill="#F3F4EE" stroke="#E2E6DA"/>
+      <text x="1238" y="91" text-anchor="middle" font-size="15" font-weight="700" fill="#5C6B62">?</text>
+      <circle cx="1288" cy="86" r="20" fill="#E2E6DA"/>
+      <text x="1288" y="91" text-anchor="middle" font-size="12" font-weight="700" fill="#182420">MA</text>
+      <text x="1316" y="82" font-size="13" font-weight="700" fill="#182420">Minh Anh</text>
+      <text x="1316" y="98" font-size="11" font-weight="500" fill="#5C6B62">Học sinh · Lớp 10A1</text>
+
+      <rect x="0" y="117" width="240" height="783" fill="#F3F4EE"/>
+      <line x1="240" y1="117" x2="240" y2="900" stroke="#E2E6DA" stroke-width="1.5"/>
+      <text x="24" y="142" font-size="10" font-weight="700" letter-spacing="1.2" fill="#5C6B62">TÀI KHOẢN</text>
+      <rect x="28" y="172" width="24" height="24" rx="6" fill="#E2E6DA"/>
+      <text x="64" y="190" font-size="13" font-weight="500" fill="#5C6B62">Hồ sơ cá nhân</text>
+      <rect x="28" y="236" width="24" height="24" rx="6" fill="#E2E6DA"/>
+      <text x="64" y="254" font-size="13" font-weight="500" fill="#5C6B62">Cài đặt</text>
+      <rect x="28" y="300" width="24" height="24" rx="6" fill="#E2E6DA"/>
+      <text x="64" y="318" font-size="13" font-weight="500" fill="#5C6B62">Thông báo</text>
+      <rect x="198" y="292" width="22" height="20" rx="10" fill="#182420"/>
+      <text x="209" y="306" text-anchor="middle" font-size="9" font-weight="700" fill="#FFFFFF">3</text>
+      <line x1="16" y1="344" x2="224" y2="344" stroke="#E2E6DA" stroke-width="1.2"/>
+      <rect x="28" y="364" width="24" height="24" rx="6" fill="#E2E6DA"/>
+      <text x="64" y="382" font-size="13" font-weight="500" fill="#5C6B62">Về trang chủ</text>
+
+      <line x1="16" y1="416" x2="224" y2="416" stroke="#E2E6DA" stroke-width="1.2"/>
+      <rect x="16" y="436" width="208" height="96" rx="12" fill="#FFFFFF" stroke="#E2E6DA"/>
+      <text x="32" y="462" font-size="10" font-weight="700" letter-spacing="1" fill="#5C6B62">VAI TRÒ</text>
+      <text x="32" y="486" font-size="13" font-weight="700" fill="#182420">Học sinh</text>
+      <text x="32" y="508" font-size="10" font-weight="500" fill="#5C6B62">Lớp 10A1 · Bóng đá</text>
+
+      <rect x="16" y="556" width="208" height="100" rx="12" fill="#FFFFFF" stroke="#E2E6DA"/>
+      <text x="32" y="582" font-size="11" font-weight="700" fill="#182420">Cần hỗ trợ?</text>
+      <text x="32" y="604" font-size="10" font-weight="500" fill="#5C6B62">Gửi yêu cầu đến nhà trường</text>
+      <rect x="32" y="616" width="176" height="30" rx="7" fill="#FFFFFF" stroke="#5C6B62" stroke-width="1.2"/>
+      <text x="120" y="636" text-anchor="middle" font-size="10" font-weight="700" fill="#182420">Gửi yêu cầu</text>
+
+      <line x1="16" y1="756" x2="224" y2="756" stroke="#E2E6DA" stroke-width="1.2"/>
+      <rect x="16" y="780" width="208" height="88" rx="12" fill="#FFFFFF" stroke="#E2E6DA"/>
+      <circle cx="48" cy="812" r="18" fill="#E2E6DA"/>
+      <text x="48" y="816" text-anchor="middle" font-size="11" font-weight="700" fill="#182420">MA</text>
+      <text x="76" y="808" font-size="12" font-weight="700" fill="#182420">Minh Anh</text>
+      <text x="76" y="826" font-size="10" font-weight="500" fill="#5C6B62">Học sinh · Lớp 10A1</text>
+      <text x="76" y="846" font-size="10" font-weight="700" fill="#5C6B62">Xem hồ sơ</text>
+    </g>
+  </defs>
+
+  <rect width="4600" height="3010" fill="#F3F4EE"/>
+  <text x="60" y="38" font-size="13" font-weight="700" letter-spacing="2.4" fill="#182420">WIREFRAME • DÙNG CHUNG • SPORTCOACH</text>
+  <text x="60" y="62" font-size="13" font-weight="500" fill="#5C6B62">9 màn hình desktop 1440 × 900 • SH-01 → SH-03 có trong prototype, SH-04 → SH-09 là DỰ KIẾN</text>
+  <text x="4540" y="38" text-anchor="end" font-size="12" font-weight="700" fill="#5C6B62">CSE122 • Mốc 1</text>
+  <text x="4540" y="62" text-anchor="end" font-size="12" font-weight="500" fill="#5C6B62">SVG wireframe • Không phải mockup cuối</text>
+
+  <!-- SH-01 -->
+  <g transform="translate(60,90)">
+    <use href="#publicShell" xlink:href="#publicShell"/>
+    <text x="84" y="30" font-size="15" font-weight="700" fill="#182420">01 · SH-01 · Trang chủ</text>
+
+    <rect x="0" y="117" width="1440" height="333" fill="#F3F4EE"/>
+    <text x="80" y="175" font-size="11" font-weight="700" letter-spacing="2" fill="#5C6B62">HỌC THỂ CHẤT CHỦ ĐỘNG</text>
+    <text x="80" y="225" font-size="44" font-weight="800" fill="#182420">Học thể chất</text>
+    <text x="80" y="275" font-size="44" font-weight="800" fill="#182420">chủ động mỗi ngày</text>
+    <text x="80" y="315" font-size="14" font-weight="500" fill="#5C6B62">Nền tảng học thể dục thể thao dành cho học sinh,</text>
+    <text x="80" y="338" font-size="14" font-weight="500" fill="#5C6B62">giáo viên và nhà trường.</text>
+    <rect x="80" y="360" width="150" height="44" rx="10" fill="#182420"/>
+    <text x="155" y="387" text-anchor="middle" font-size="12" font-weight="700" fill="#FFFFFF">Bắt đầu học</text>
+    <rect x="246" y="360" width="210" height="44" rx="10" fill="#FFFFFF" stroke="#5C6B62" stroke-width="1.5"/>
+    <path d="M268 374 L268 390 L282 382 Z" fill="#182420"/>
+    <text x="294" y="387" font-size="12" font-weight="700" fill="#182420">Xem video giới thiệu</text>
+    <text x="80" y="435" font-size="11" font-weight="600" fill="#5C6B62">12 môn thể thao · 48 bài học · 6 giải đấu</text>
+
+    <rect x="760" y="150" width="600" height="270" rx="18" fill="#FFFFFF" stroke="#E2E6DA" stroke-width="1.5" stroke-dasharray="8 6"/>
+    <rect x="780" y="170" width="96" height="24" rx="12" fill="#F3F4EE"/>
+    <text x="828" y="186" text-anchor="middle" font-size="9" font-weight="700" fill="#5C6B62">VIDEO</text>
+    <circle cx="1060" cy="280" r="46" fill="#E2E6DA"/>
+    <path d="M1048 262 L1048 298 L1078 280 Z" fill="#5C6B62"/>
+    <text x="1060" y="352" text-anchor="middle" font-size="12" font-weight="700" fill="#5C6B62">Video giới thiệu hệ thống</text>
+    <text x="1060" y="372" text-anchor="middle" font-size="10" font-weight="500" fill="#5C6B62">Thời lượng 02:30</text>
+    <rect x="780" y="392" width="560" height="6" rx="3" fill="#E2E6DA"/>
+    <rect x="780" y="392" width="180" height="6" rx="3" fill="#5C6B62"/>
+
+    <text x="80" y="500" font-size="24" font-weight="800" fill="#182420">Vì sao chọn SportCoach?</text>
+    <text x="80" y="522" font-size="12" font-weight="500" fill="#5C6B62">Ba trụ cột giúp việc học thể chất trở nên rõ ràng và đều đặn.</text>
+    <rect x="80" y="540" width="400" height="120" rx="14" fill="#FFFFFF" stroke="#E2E6DA"/>
+    <rect x="100" y="560" width="40" height="40" rx="10" fill="#F3F4EE"/>
+    <text x="156" y="586" font-size="14" font-weight="800" fill="#182420">Lộ trình rõ ràng</text>
+    <text x="100" y="620" font-size="11" font-weight="500" fill="#5C6B62">Bài học được sắp xếp theo môn,</text>
+    <text x="100" y="638" font-size="11" font-weight="500" fill="#5C6B62">cấp độ và tuần học.</text>
+    <rect x="520" y="540" width="400" height="120" rx="14" fill="#FFFFFF" stroke="#E2E6DA"/>
+    <rect x="540" y="560" width="40" height="40" rx="10" fill="#F3F4EE"/>
+    <text x="596" y="586" font-size="14" font-weight="800" fill="#182420">Video trực quan</text>
+    <text x="540" y="620" font-size="11" font-weight="500" fill="#5C6B62">Kho video minh họa động tác</text>
+    <text x="540" y="638" font-size="11" font-weight="500" fill="#5C6B62">do giảng viên biên soạn.</text>
+    <rect x="960" y="540" width="400" height="120" rx="14" fill="#FFFFFF" stroke="#E2E6DA"/>
+    <rect x="980" y="560" width="40" height="40" rx="10" fill="#F3F4EE"/>
+    <text x="1036" y="586" font-size="14" font-weight="800" fill="#182420">Theo dõi tiến độ</text>
+    <text x="980" y="620" font-size="11" font-weight="500" fill="#5C6B62">Nhật ký luyện tập và biểu đồ</text>
+    <text x="980" y="638" font-size="11" font-weight="500" fill="#5C6B62">tiến bộ theo từng tuần.</text>
+
+    <text x="80" y="700" font-size="22" font-weight="800" fill="#182420">Môn thể thao nổi bật</text>
+    <text x="1360" y="700" text-anchor="end" font-size="12" font-weight="700" fill="#5C6B62">Xem tất cả →</text>
+    <rect x="80" y="720" width="300" height="100" rx="14" fill="#FFFFFF" stroke="#E2E6DA"/>
+    <rect x="100" y="740" width="48" height="48" rx="12" fill="#F3F4EE"/>
+    <text x="164" y="758" font-size="14" font-weight="800" fill="#182420">Bóng đá</text>
+    <text x="164" y="780" font-size="10" font-weight="500" fill="#5C6B62">12 bài học · Cơ bản</text>
+    <text x="360" y="764" text-anchor="end" font-size="14" font-weight="700" fill="#5C6B62">→</text>
+    <rect x="400" y="720" width="300" height="100" rx="14" fill="#FFFFFF" stroke="#E2E6DA"/>
+    <rect x="420" y="740" width="48" height="48" rx="12" fill="#F3F4EE"/>
+    <text x="484" y="758" font-size="14" font-weight="800" fill="#182420">Bóng rổ</text>
+    <text x="484" y="780" font-size="10" font-weight="500" fill="#5C6B62">10 bài học · Trung cấp</text>
+    <text x="680" y="764" text-anchor="end" font-size="14" font-weight="700" fill="#5C6B62">→</text>
+    <rect x="720" y="720" width="300" height="100" rx="14" fill="#FFFFFF" stroke="#E2E6DA"/>
+    <rect x="740" y="740" width="48" height="48" rx="12" fill="#F3F4EE"/>
+    <text x="804" y="758" font-size="14" font-weight="800" fill="#182420">Cầu lông</text>
+    <text x="804" y="780" font-size="10" font-weight="500" fill="#5C6B62">8 bài học · Cơ bản</text>
+    <text x="1000" y="764" text-anchor="end" font-size="14" font-weight="700" fill="#5C6B62">→</text>
+    <rect x="1040" y="720" width="300" height="100" rx="14" fill="#FFFFFF" stroke="#E2E6DA"/>
+    <rect x="1060" y="740" width="48" height="48" rx="12" fill="#F3F4EE"/>
+    <text x="1124" y="758" font-size="14" font-weight="800" fill="#182420">Bơi lội</text>
+    <text x="1124" y="780" font-size="10" font-weight="500" fill="#5C6B62">6 bài học · Cơ bản</text>
+    <text x="1320" y="764" text-anchor="end" font-size="14" font-weight="700" fill="#5C6B62">→</text>
+  </g>
+
+  <!-- SH-02 -->
+  <g transform="translate(1580,90)">
+    <use href="#simpleShell" xlink:href="#simpleShell"/>
+    <use href="#authBrandPanel" xlink:href="#authBrandPanel"/>
+    <text x="84" y="30" font-size="15" font-weight="700" fill="#182420">02 · SH-02 · Đăng nhập</text>
+
+    <rect x="720" y="130" width="640" height="650" rx="20" fill="#FFFFFF" stroke="#E2E6DA"/>
+    <text x="760" y="192" font-size="30" font-weight="800" fill="#182420">Đăng nhập</text>
+    <text x="760" y="222" font-size="13" font-weight="500" fill="#5C6B62">Chào mừng bạn quay lại SportCoach.</text>
+
+    <text x="760" y="272" font-size="11" font-weight="700" fill="#182420">Email</text>
+    <rect x="760" y="282" width="560" height="46" rx="10" fill="#F3F4EE" stroke="#E2E6DA"/>
+    <text x="776" y="310" font-size="12" font-weight="500" fill="#5C6B62">minhanh@school.edu.vn</text>
+    <text x="760" y="356" font-size="11" font-weight="700" fill="#182420">Mật khẩu</text>
+    <rect x="760" y="366" width="560" height="46" rx="10" fill="#F3F4EE" stroke="#E2E6DA"/>
+    <text x="776" y="394" font-size="12" font-weight="500" fill="#5C6B62">Nhập mật khẩu</text>
+    <text x="1300" y="394" text-anchor="end" font-size="10" font-weight="700" fill="#5C6B62">Hiện</text>
+
+    <rect x="760" y="430" width="18" height="18" rx="4" fill="#FFFFFF" stroke="#5C6B62" stroke-width="1.5"/>
+    <text x="788" y="444" font-size="11" font-weight="500" fill="#182420">Ghi nhớ đăng nhập</text>
+    <text x="1320" y="444" text-anchor="end" font-size="11" font-weight="700" fill="#182420">Quên mật khẩu?</text>
+
+    <rect x="760" y="480" width="560" height="46" rx="10" fill="#182420"/>
+    <text x="1040" y="508" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">Đăng nhập</text>
+
+    <line x1="760" y1="552" x2="930" y2="552" stroke="#E2E6DA" stroke-width="1.2"/>
+    <text x="980" y="557" text-anchor="middle" font-size="10" font-weight="500" fill="#5C6B62">hoặc</text>
+    <line x1="1030" y1="552" x2="1320" y2="552" stroke="#E2E6DA" stroke-width="1.2"/>
+
+    <text x="1048" y="592" text-anchor="end" font-size="12" font-weight="500" fill="#5C6B62">Chưa có tài khoản?</text>
+    <text x="1064" y="592" font-size="12" font-weight="700" fill="#182420">Đăng ký ngay</text>
+    <rect x="760" y="624" width="560" height="64" rx="12" fill="#F3F4EE"/>
+    <text x="780" y="650" font-size="11" font-weight="600" fill="#182420">Bạn cần hỗ trợ đăng nhập?</text>
+    <text x="780" y="670" font-size="10" font-weight="500" fill="#5C6B62">Liên hệ giáo viên chủ nhiệm hoặc quản trị viên nhà trường.</text>
+    <text x="1040" y="730" text-anchor="middle" font-size="10" font-weight="500" fill="#5C6B62">Bằng cách đăng nhập, bạn đồng ý với Điều khoản sử dụng.</text>
+  </g>
+
+  <!-- SH-03 -->
+  <g transform="translate(3100,90)">
+    <use href="#simpleShell" xlink:href="#simpleShell"/>
+    <use href="#authBrandPanel" xlink:href="#authBrandPanel"/>
+    <text x="84" y="30" font-size="15" font-weight="700" fill="#182420">03 · SH-03 · Đăng ký</text>
+
+    <rect x="720" y="110" width="640" height="700" rx="20" fill="#FFFFFF" stroke="#E2E6DA"/>
+    <text x="760" y="170" font-size="30" font-weight="800" fill="#182420">Tạo tài khoản</text>
+    <text x="760" y="198" font-size="13" font-weight="500" fill="#5C6B62">Bắt đầu hành trình học thể chất của bạn.</text>
+
+    <text x="760" y="240" font-size="11" font-weight="700" fill="#182420">Họ tên</text>
+    <rect x="760" y="250" width="560" height="38" rx="8" fill="#F3F4EE" stroke="#E2E6DA"/>
+    <text x="774" y="274" font-size="11" font-weight="500" fill="#5C6B62">Nguyễn Minh Anh</text>
+    <text x="760" y="312" font-size="11" font-weight="700" fill="#182420">Email</text>
+    <rect x="760" y="322" width="560" height="38" rx="8" fill="#F3F4EE" stroke="#E2E6DA"/>
+    <text x="774" y="346" font-size="11" font-weight="500" fill="#5C6B62">minhanh@school.edu.vn</text>
+    <text x="760" y="384" font-size="11" font-weight="700" fill="#182420">Mật khẩu</text>
+    <rect x="760" y="394" width="560" height="38" rx="8" fill="#F3F4EE" stroke="#E2E6DA"/>
+    <text x="774" y="418" font-size="11" font-weight="500" fill="#5C6B62">Tối thiểu 8 ký tự</text>
+    <text x="760" y="456" font-size="11" font-weight="700" fill="#182420">Xác nhận mật khẩu</text>
+    <rect x="760" y="466" width="560" height="38" rx="8" fill="#F3F4EE" stroke="#E2E6DA"/>
+    <text x="774" y="490" font-size="11" font-weight="500" fill="#5C6B62">Nhập lại mật khẩu</text>
+
+    <text x="760" y="528" font-size="11" font-weight="700" fill="#182420">Vai trò</text>
+    <rect x="760" y="538" width="240" height="40" rx="8" fill="#182420"/>
+    <text x="880" y="563" text-anchor="middle" font-size="11" font-weight="700" fill="#FFFFFF">Học sinh</text>
+    <rect x="1016" y="538" width="240" height="40" rx="8" fill="#FFFFFF" stroke="#E2E6DA"/>
+    <text x="1136" y="563" text-anchor="middle" font-size="11" font-weight="700" fill="#5C6B62">Giảng viên</text>
+    <text x="760" y="598" font-size="10" font-weight="500" fill="#5C6B62">Tài khoản quản trị do nhà trường cấp.</text>
+
+    <rect x="760" y="618" width="18" height="18" rx="4" fill="#FFFFFF" stroke="#5C6B62" stroke-width="1.5"/>
+    <text x="788" y="632" font-size="11" font-weight="500" fill="#182420">Tôi đồng ý với Điều khoản sử dụng và Chính sách bảo mật.</text>
+
+    <rect x="760" y="664" width="560" height="46" rx="10" fill="#182420"/>
+    <text x="1040" y="692" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">Tạo tài khoản</text>
+
+    <text x="1048" y="740" text-anchor="end" font-size="12" font-weight="500" fill="#5C6B62">Đã có tài khoản?</text>
+    <text x="1064" y="740" font-size="12" font-weight="700" fill="#182420">Đăng nhập</text>
+    <text x="1040" y="772" text-anchor="middle" font-size="10" font-weight="500" fill="#5C6B62">Tài khoản sẽ được xác minh bởi nhà trường.</text>
+  </g>
+
+  <!-- SH-04 -->
+  <g transform="translate(60,1070)">
+    <use href="#simpleShell" xlink:href="#simpleShell"/>
+    <use href="#authBrandPanel" xlink:href="#authBrandPanel"/>
+    <text x="84" y="30" font-size="15" font-weight="700" fill="#182420">04 · SH-04 · Quên mật khẩu · DỰ KIẾN</text>
+
+    <rect x="720" y="180" width="640" height="500" rx="20" fill="#FFFFFF" stroke="#E2E6DA"/>
+    <text x="760" y="242" font-size="30" font-weight="800" fill="#182420">Quên mật khẩu?</text>
+    <text x="760" y="274" font-size="13" font-weight="500" fill="#5C6B62">Nhập email đã đăng ký để nhận liên kết đặt lại mật khẩu.</text>
+    <text x="760" y="296" font-size="12" font-weight="500" fill="#5C6B62">Liên kết sẽ có hiệu lực trong 30 phút.</text>
+
+    <text x="760" y="342" font-size="11" font-weight="700" fill="#182420">Email</text>
+    <rect x="760" y="352" width="560" height="46" rx="10" fill="#F3F4EE" stroke="#E2E6DA"/>
+    <text x="776" y="380" font-size="12" font-weight="500" fill="#5C6B62">minhanh@school.edu.vn</text>
+
+    <rect x="760" y="418" width="560" height="46" rx="10" fill="#182420"/>
+    <text x="1040" y="446" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">Gửi yêu cầu</text>
+
+    <rect x="760" y="492" width="560" height="104" rx="12" fill="#F3F4EE" stroke="#E2E6DA"/>
+    <circle cx="792" cy="532" r="14" fill="#E2E6DA"/>
+    <path d="M785 532 L790 537 L799 526" fill="none" stroke="#182420" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="818" y="530" font-size="12" font-weight="700" fill="#182420">Đã gửi yêu cầu</text>
+    <text x="818" y="550" font-size="10" font-weight="500" fill="#5C6B62">Nếu email tồn tại, hệ thống đã gửi liên kết đặt lại mật khẩu.</text>
+    <text x="818" y="570" font-size="10" font-weight="500" fill="#5C6B62">Vui lòng kiểm tra hộp thư đến và thư rác.</text>
+
+    <text x="1040" y="630" text-anchor="middle" font-size="12" font-weight="700" fill="#5C6B62">← Quay lại đăng nhập</text>
+    <text x="1040" y="660" text-anchor="middle" font-size="10" font-weight="500" fill="#5C6B62">Chưa nhận được email? Bạn có thể gửi lại sau 60 giây.</text>
+  </g>
+
+  <!-- SH-05 -->
+  <g transform="translate(1580,1070)">
+    <use href="#accountShell" xlink:href="#accountShell"/>
+    <text x="84" y="30" font-size="15" font-weight="700" fill="#182420">05 · SH-05 · Hồ sơ cá nhân · DỰ KIẾN</text>
+    <rect x="16" y="160" width="208" height="48" rx="10" fill="#E2E6DA"/>
+    <rect x="16" y="168" width="4" height="32" rx="2" fill="#182420"/>
+    <rect x="28" y="172" width="24" height="24" rx="6" fill="#5C6B62"/>
+    <text x="64" y="190" font-size="13" font-weight="700" fill="#182420">Hồ sơ cá nhân</text>
+
+    <text x="264" y="168" font-size="28" font-weight="800" fill="#182420">Hồ sơ cá nhân</text>
+    <text x="264" y="194" font-size="13" font-weight="500" fill="#5C6B62">Quản lý thông tin cá nhân và lớp học của bạn.</text>
+    <rect x="1170" y="140" width="238" height="40" rx="8" fill="#FFFFFF" stroke="#5C6B62" stroke-width="1.5"/>
+    <text x="1289" y="165" text-anchor="middle" font-size="12" font-weight="700" fill="#182420">Chỉnh sửa hồ sơ</text>
+
+    <rect x="264" y="220" width="400" height="620" rx="16" fill="#FFFFFF" stroke="#E2E6DA"/>
+    <circle cx="464" cy="300" r="52" fill="#E2E6DA"/>
+    <text x="464" y="310" text-anchor="middle" font-size="28" font-weight="800" fill="#182420">MA</text>
+    <text x="464" y="390" text-anchor="middle" font-size="20" font-weight="800" fill="#182420">Nguyễn Minh Anh</text>
+    <text x="464" y="414" text-anchor="middle" font-size="12" font-weight="600" fill="#5C6B62">Học sinh · Lớp 10A1</text>
+    <text x="464" y="446" text-anchor="middle" font-size="11" font-weight="500" fill="#5C6B62">minhanh@school.edu.vn</text>
+    <text x="464" y="468" text-anchor="middle" font-size="11" font-weight="500" fill="#5C6B62">0912 345 678</text>
+
+    <line x1="284" y1="496" x2="644" y2="496" stroke="#E2E6DA" stroke-width="1.2"/>
+    <text x="284" y="526" font-size="13" font-weight="800" fill="#182420">Thông tin lớp học</text>
+    <text x="284" y="556" font-size="11" font-weight="600" fill="#5C6B62">Lớp</text>
+    <text x="420" y="556" font-size="11" font-weight="600" fill="#182420">10A1</text>
+    <text x="284" y="582" font-size="11" font-weight="600" fill="#5C6B62">Giáo viên</text>
+    <text x="420" y="582" font-size="11" font-weight="600" fill="#182420">Thầy Minh Quân</text>
+    <text x="284" y="608" font-size="11" font-weight="600" fill="#5C6B62">Môn thể thao</text>
+    <text x="420" y="608" font-size="11" font-weight="600" fill="#182420">Bóng đá</text>
+    <text x="284" y="634" font-size="11" font-weight="600" fill="#5C6B62">Tham gia</text>
+    <text x="420" y="634" font-size="11" font-weight="600" fill="#182420">01/09/2026</text>
+    <text x="284" y="660" font-size="11" font-weight="600" fill="#5C6B62">Trạng thái</text>
+    <rect x="420" y="646" width="92" height="24" rx="12" fill="#E2E6DA"/>
+    <text x="466" y="662" text-anchor="middle" font-size="9" font-weight="700" fill="#182420">Đang hoạt động</text>
+    <line x1="284" y1="692" x2="644" y2="692" stroke="#E2E6DA" stroke-width="1.2"/>
+    <rect x="364" y="720" width="200" height="40" rx="8" fill="#FFFFFF" stroke="#5C6B62" stroke-width="1.5"/>
+    <text x="464" y="745" text-anchor="middle" font-size="11" font-weight="700" fill="#182420">Đổi ảnh đại diện</text>
+    <text x="464" y="786" text-anchor="middle" font-size="10" font-weight="500" fill="#5C6B62">JPG, PNG tối đa 5 MB</text>
+
+    <rect x="692" y="220" width="716" height="620" rx="16" fill="#FFFFFF" stroke="#E2E6DA"/>
+    <text x="712" y="256" font-size="16" font-weight="800" fill="#182420">Thông tin cá nhân</text>
+    <text x="712" y="286" font-size="11" font-weight="700" fill="#182420">Họ tên</text>
+    <rect x="712" y="296" width="300" height="38" rx="8" fill="#F3F4EE" stroke="#E2E6DA"/>
+    <text x="726" y="320" font-size="11" font-weight="500" fill="#5C6B62">Nguyễn Minh Anh</text>
+    <text x="1032" y="286" font-size="11" font-weight="700" fill="#182420">Email</text>
+    <rect x="1032" y="296" width="356" height="38" rx="8" fill="#F3F4EE" stroke="#E2E6DA"/>
+    <text x="1046" y="320" font-size="11" font-weight="500" fill="#5C6B62">minhanh@school.edu.vn</text>
+    <text x="712" y="362" font-size="11" font-weight="700" fill="#182420">Số điện thoại</text>
+    <rect x="712" y="372" width="300" height="38" rx="8" fill="#F3F4EE" stroke="#E2E6DA"/>
+    <text x="726" y="396" font-size="11" font-weight="500" fill="#5C6B62">0912 345 678</text>
+    <text x="1032" y="362" font-size="11" font-weight="700" fill="#182420">Ngày sinh</text>
+    <rect x="1032" y="372" width="356" height="38" rx="8" fill="#F3F4EE" stroke="#E2E6DA"/>
+    <text x="1046" y="396" font-size="11" font-weight="500" fill="#5C6B62">15/08/2010</text>
+    <text x="712" y="438" font-size="11" font-weight="700" fill="#182420">Giới tính</text>
+    <rect x="712" y="448" width="300" height="38" rx="8" fill="#F3F4EE" stroke="#E2E6DA"/>
+    <text x="726" y="472" font-size="11" font-weight="500" fill="#5C6B62">Nữ</text>
+    <path d="M982 464 L988 470 L994 464" fill="none" stroke="#5C6B62" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="1032" y="438" font-size="11" font-weight="700" fill="#182420">Địa chỉ</text>
+    <rect x="1032" y="448" width="356" height="38" rx="8" fill="#F3F4EE" stroke="#E2E6DA"/>
+    <text x="1046" y="472" font-size="11" font-weight="500" fill="#5C6B62">Quận 1, TP. Hồ Chí Minh</text>
+
+    <line x1="712" y1="516" x2="1388" y2="516" stroke="#E2E6DA" stroke-width="1.2"/>
+    <text x="712" y="540" font-size="16" font-weight="800" fill="#182420">Thông tin học tập</text>
+    <text x="712" y="568" font-size="11" font-weight="700" fill="#182420">Lớp</text>
+    <rect x="712" y="578" width="300" height="38" rx="8" fill="#F3F4EE" stroke="#E2E6DA"/>
+    <text x="726" y="602" font-size="11" font-weight="500" fill="#5C6B62">10A1</text>
+    <text x="1032" y="568" font-size="11" font-weight="700" fill="#182420">Môn thể thao</text>
+    <rect x="1032" y="578" width="356" height="38" rx="8" fill="#F3F4EE" stroke="#E2E6DA"/>
+    <text x="1046" y="602" font-size="11" font-weight="500" fill="#5C6B62">Bóng đá</text>
+    <path d="M1352 594 L1358 600 L1364 594" fill="none" stroke="#5C6B62" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="712" y="644" font-size="11" font-weight="700" fill="#182420">Giáo viên phụ trách</text>
+    <rect x="712" y="654" width="300" height="38" rx="8" fill="#F3F4EE" stroke="#E2E6DA"/>
+    <text x="726" y="678" font-size="11" font-weight="500" fill="#5C6B62">Thầy Minh Quân</text>
+    <text x="1032" y="644" font-size="11" font-weight="700" fill="#182420">Mã học sinh</text>
+    <rect x="1032" y="654" width="356" height="38" rx="8" fill="#F3F4EE" stroke="#E2E6DA"/>
+    <text x="1046" y="678" font-size="11" font-weight="500" fill="#5C6B62">HS-10A1-024</text>
+
+    <rect x="1032" y="760" width="160" height="44" rx="10" fill="#182420"/>
+    <text x="1112" y="787" text-anchor="middle" font-size="12" font-weight="700" fill="#FFFFFF">Lưu hồ sơ</text>
+    <rect x="1204" y="760" width="100" height="44" rx="10" fill="#FFFFFF" stroke="#5C6B62" stroke-width="1.5"/>
+    <text x="1254" y="787" text-anchor="middle" font-size="12" font-weight="700" fill="#182420">Hủy</text>
+    <text x="712" y="826" font-size="10" font-weight="500" fill="#5C6B62">Thông tin được bảo mật theo chính sách của nhà trường.</text>
+  </g>
+
+  <!-- SH-06 -->
+  <g transform="translate(3100,1070)">
+    <use href="#accountShell" xlink:href="#accountShell"/>
+    <text x="84" y="30" font-size="15" font-weight="700" fill="#182420">06 · SH-06 · Cài đặt · DỰ KIẾN</text>
+    <rect x="16" y="224" width="208" height="48" rx="10" fill="#E2E6DA"/>
+    <rect x="16" y="232" width="4" height="32" rx="2" fill="#182420"/>
+    <rect x="28" y="236" width="24" height="24" rx="6" fill="#5C6B62"/>
+    <text x="64" y="254" font-size="13" font-weight="700" fill="#182420">Cài đặt</text>
+
+    <text x="264" y="168" font-size="28" font-weight="800" fill="#182420">Cài đặt</text>
+    <text x="264" y="194" font-size="13" font-weight="500" fill="#5C6B62">Tùy chỉnh tài khoản, giao diện và cách nhận thông báo.</text>
+
+    <text x="264" y="232" font-size="12" font-weight="700" fill="#182420">Tài khoản</text>
+    <rect x="264" y="246" width="78" height="2" fill="#182420"/>
+    <text x="374" y="232" font-size="12" font-weight="500" fill="#5C6B62">Giao diện</text>
+    <text x="486" y="232" font-size="12" font-weight="500" fill="#5C6B62">Thông báo</text>
+    <text x="604" y="232" font-size="12" font-weight="500" fill="#5C6B62">Bảo mật</text>
+
+    <rect x="264" y="270" width="716" height="240" rx="16" fill="#FFFFFF" stroke="#E2E6DA"/>
+    <text x="284" y="302" font-size="16" font-weight="800" fill="#182420">Cài đặt tài khoản</text>
+    <text x="284" y="332" font-size="11" font-weight="700" fill="#182420">Họ tên</text>
+    <rect x="284" y="342" width="200" height="36" rx="8" fill="#F3F4EE" stroke="#E2E6DA"/>
+    <text x="296" y="365" font-size="10" font-weight="500" fill="#5C6B62">Nguyễn Minh Anh</text>
+    <text x="504" y="332" font-size="11" font-weight="700" fill="#182420">Email</text>
+    <rect x="504" y="342" width="240" height="36" rx="8" fill="#F3F4EE" stroke="#E2E6DA"/>
+    <text x="516" y="365" font-size="10" font-weight="500" fill="#5C6B62">minhanh@school.edu.vn</text>
+    <text x="764" y="332" font-size="11" font-weight="700" fill="#182420">Số điện thoại</text>
+    <rect x="764" y="342" width="196" height="36" rx="8" fill="#F3F4EE" stroke="#E2E6DA"/>
+    <text x="776" y="365" font-size="10" font-weight="500" fill="#5C6B62">0912 345 678</text>
+    <text x="284" y="404" font-size="11" font-weight="700" fill="#182420">Ngôn ngữ</text>
+    <rect x="284" y="414" width="200" height="36" rx="8" fill="#F3F4EE" stroke="#E2E6DA"/>
+    <text x="296" y="437" font-size="10" font-weight="500" fill="#5C6B62">Tiếng Việt</text>
+    <path d="M456 429 L462 435 L468 429" fill="none" stroke="#5C6B62" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="504" y="404" font-size="11" font-weight="700" fill="#182420">Múi giờ</text>
+    <rect x="504" y="414" width="240" height="36" rx="8" fill="#F3F4EE" stroke="#E2E6DA"/>
+    <text x="516" y="437" font-size="10" font-weight="500" fill="#5C6B62">GMT+7 · TP. Hồ Chí Minh</text>
+    <path d="M716 429 L722 435 L728 429" fill="none" stroke="#5C6B62" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="764" y="404" font-size="11" font-weight="700" fill="#182420">Vai trò</text>
+    <rect x="764" y="414" width="196" height="36" rx="8" fill="#F3F4EE"/>
+    <text x="776" y="437" font-size="10" font-weight="600" fill="#5C6B62">Học sinh · Lớp 10A1</text>
+    <text x="284" y="480" font-size="10" font-weight="500" fill="#5C6B62">Thông tin định danh do nhà trường quản lý.</text>
+
+    <rect x="1000" y="270" width="408" height="240" rx="16" fill="#FFFFFF" stroke="#E2E6DA"/>
+    <text x="1020" y="302" font-size="16" font-weight="800" fill="#182420">Tùy chọn giao diện</text>
+    <text x="1020" y="326" font-size="11" font-weight="700" fill="#182420">Chế độ hiển thị</text>
+    <rect x="1020" y="336" width="116" height="36" rx="8" fill="#182420"/>
+    <text x="1078" y="359" text-anchor="middle" font-size="10" font-weight="700" fill="#FFFFFF">Sáng</text>
+    <rect x="1146" y="336" width="116" height="36" rx="8" fill="#FFFFFF" stroke="#E2E6DA"/>
+    <text x="1204" y="359" text-anchor="middle" font-size="10" font-weight="600" fill="#5C6B62">Tối</text>
+    <rect x="1272" y="336" width="116" height="36" rx="8" fill="#FFFFFF" stroke="#E2E6DA"/>
+    <text x="1330" y="359" text-anchor="middle" font-size="10" font-weight="600" fill="#5C6B62">Hệ thống</text>
+    <text x="1020" y="400" font-size="11" font-weight="700" fill="#182420">Cỡ chữ</text>
+    <rect x="1020" y="410" width="368" height="36" rx="8" fill="#F3F4EE" stroke="#E2E6DA"/>
+    <text x="1034" y="433" font-size="10" font-weight="500" fill="#5C6B62">Trung bình</text>
+    <path d="M1352 425 L1358 431 L1364 425" fill="none" stroke="#5C6B62" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="1020" y="474" font-size="11" font-weight="600" fill="#182420">Giao diện gọn</text>
+    <rect x="1340" y="460" width="48" height="24" rx="12" fill="#E2E6DA"/>
+    <circle cx="1376" cy="472" r="9" fill="#FFFFFF"/>
+
+    <rect x="264" y="530" width="560" height="250" rx="16" fill="#FFFFFF" stroke="#E2E6DA"/>
+    <text x="284" y="562" font-size="16" font-weight="800" fill="#182420">Tùy chọn thông báo</text>
+    <text x="284" y="592" font-size="11" font-weight="700" fill="#182420">Thông báo qua email</text>
+    <text x="284" y="608" font-size="9" font-weight="500" fill="#5C6B62">Nhận cập nhật bài học và điểm số.</text>
+    <rect x="744" y="586" width="48" height="24" rx="12" fill="#E2E6DA"/>
+    <circle cx="780" cy="598" r="9" fill="#FFFFFF"/>
+    <text x="284" y="636" font-size="11" font-weight="700" fill="#182420">Thông báo đẩy</text>
+    <text x="284" y="652" font-size="9" font-weight="500" fill="#5C6B62">Nhận thông báo ngay trên thiết bị.</text>
+    <rect x="744" y="630" width="48" height="24" rx="12" fill="#182420"/>
+    <circle cx="786" cy="642" r="9" fill="#FFFFFF"/>
+    <text x="284" y="680" font-size="11" font-weight="700" fill="#182420">Báo cáo tiến độ hằng tuần</text>
+    <text x="284" y="696" font-size="9" font-weight="500" fill="#5C6B62">Nhận tóm tắt tiến độ vào sáng thứ hai.</text>
+    <rect x="744" y="674" width="48" height="24" rx="12" fill="#182420"/>
+    <circle cx="786" cy="686" r="9" fill="#FFFFFF"/>
+    <text x="284" y="724" font-size="11" font-weight="700" fill="#182420">Nhắc lịch giải đấu</text>
+    <text x="284" y="740" font-size="9" font-weight="500" fill="#5C6B62">Nhắc trước 24 giờ khi giải đấu bắt đầu.</text>
+    <rect x="744" y="718" width="48" height="24" rx="12" fill="#E2E6DA"/>
+    <circle cx="780" cy="730" r="9" fill="#FFFFFF"/>
+
+    <rect x="848" y="530" width="560" height="250" rx="16" fill="#FFFFFF" stroke="#E2E6DA"/>
+    <text x="868" y="562" font-size="16" font-weight="800" fill="#182420">Đổi mật khẩu</text>
+    <text x="868" y="588" font-size="10" font-weight="700" fill="#182420">Mật khẩu hiện tại</text>
+    <rect x="868" y="596" width="520" height="30" rx="7" fill="#F3F4EE" stroke="#E2E6DA"/>
+    <text x="880" y="616" font-size="10" font-weight="500" fill="#5C6B62">Nhập mật khẩu hiện tại</text>
+    <text x="868" y="642" font-size="10" font-weight="700" fill="#182420">Mật khẩu mới</text>
+    <rect x="868" y="650" width="520" height="30" rx="7" fill="#F3F4EE" stroke="#E2E6DA"/>
+    <text x="880" y="670" font-size="10" font-weight="500" fill="#5C6B62">Tối thiểu 8 ký tự</text>
+    <text x="868" y="696" font-size="10" font-weight="700" fill="#182420">Xác nhận mật khẩu mới</text>
+    <rect x="868" y="704" width="520" height="30" rx="7" fill="#F3F4EE" stroke="#E2E6DA"/>
+    <text x="880" y="724" font-size="10" font-weight="500" fill="#5C6B62">Nhập lại mật khẩu mới</text>
+    <rect x="868" y="744" width="160" height="28" rx="7" fill="#182420"/>
+    <text x="948" y="763" text-anchor="middle" font-size="10" font-weight="700" fill="#FFFFFF">Cập nhật mật khẩu</text>
+
+    <rect x="1128" y="800" width="100" height="44" rx="10" fill="#FFFFFF" stroke="#5C6B62" stroke-width="1.5"/>
+    <text x="1178" y="827" text-anchor="middle" font-size="12" font-weight="700" fill="#182420">Hủy</text>
+    <rect x="1244" y="800" width="164" height="44" rx="10" fill="#182420"/>
+    <text x="1326" y="827" text-anchor="middle" font-size="12" font-weight="700" fill="#FFFFFF">Lưu thay đổi</text>
+    <text x="264" y="827" font-size="10" font-weight="500" fill="#5C6B62">Thay đổi sẽ áp dụng cho toàn bộ thiết bị.</text>
+  </g>
+
+  <!-- SH-07 -->
+  <g transform="translate(60,2050)">
+    <use href="#accountShell" xlink:href="#accountShell"/>
+    <text x="84" y="30" font-size="15" font-weight="700" fill="#182420">07 · SH-07 · Thông báo · DỰ KIẾN</text>
+    <rect x="16" y="288" width="208" height="48" rx="10" fill="#E2E6DA"/>
+    <rect x="16" y="296" width="4" height="32" rx="2" fill="#182420"/>
+    <rect x="28" y="300" width="24" height="24" rx="6" fill="#5C6B62"/>
+    <text x="64" y="318" font-size="13" font-weight="700" fill="#182420">Thông báo</text>
+    <rect x="198" y="292" width="22" height="20" rx="10" fill="#182420"/>
+    <text x="209" y="306" text-anchor="middle" font-size="9" font-weight="700" fill="#FFFFFF">3</text>
+
+    <text x="264" y="168" font-size="28" font-weight="800" fill="#182420">Thông báo</text>
+    <text x="264" y="194" font-size="13" font-weight="500" fill="#5C6B62">Cập nhật hoạt động học tập, giải đấu và hệ thống.</text>
+    <rect x="1160" y="140" width="248" height="40" rx="8" fill="#182420"/>
+    <text x="1284" y="165" text-anchor="middle" font-size="12" font-weight="700" fill="#FFFFFF">Đánh dấu tất cả đã đọc</text>
+
+    <text x="264" y="232" font-size="12" font-weight="700" fill="#182420">Tất cả (8)</text>
+    <rect x="264" y="246" width="78" height="2" fill="#182420"/>
+    <text x="390" y="232" font-size="12" font-weight="500" fill="#5C6B62">Chưa đọc (3)</text>
+    <text x="520" y="232" font-size="12" font-weight="500" fill="#5C6B62">Học tập</text>
+    <text x="620" y="232" font-size="12" font-weight="500" fill="#5C6B62">Hệ thống</text>
+    <text x="720" y="232" font-size="12" font-weight="500" fill="#5C6B62">Giải đấu</text>
+
+    <rect x="264" y="270" width="880" height="560" rx="16" fill="#FFFFFF" stroke="#E2E6DA"/>
+    <text x="284" y="302" font-size="16" font-weight="800" fill="#182420">Danh sách thông báo</text>
+    <text x="1124" y="302" text-anchor="end" font-size="11" font-weight="600" fill="#5C6B62">8 thông báo</text>
+    <line x1="284" y1="316" x2="1124" y2="316" stroke="#E2E6DA" stroke-width="1.2"/>
+
+    <circle cx="286" cy="356" r="4" fill="#182420"/>
+    <rect x="300" y="334" width="40" height="40" rx="10" fill="#F3F4EE"/>
+    <text x="356" y="352" font-size="12" font-weight="700" fill="#182420">Bài học mới: Kỹ thuật chuyền bóng</text>
+    <text x="356" y="370" font-size="10" font-weight="500" fill="#5C6B62">Giáo viên đã thêm bài học vào lớp 10A1.</text>
+    <text x="356" y="388" font-size="9" font-weight="500" fill="#5C6B62">10 phút trước</text>
+    <rect x="790" y="342" width="76" height="22" rx="11" fill="#F3F4EE"/>
+    <text x="828" y="357" text-anchor="middle" font-size="9" font-weight="700" fill="#5C6B62">Học tập</text>
+    <text x="884" y="357" font-size="10" font-weight="700" fill="#182420">Chưa đọc</text>
+    <text x="1124" y="357" text-anchor="end" font-size="10" font-weight="700" fill="#5C6B62">Đánh dấu</text>
+    <line x1="284" y1="396" x2="1124" y2="396" stroke="#F3F4EE" stroke-width="1"/>
+
+    <circle cx="286" cy="432" r="4" fill="#182420"/>
+    <rect x="300" y="410" width="40" height="40" rx="10" fill="#F3F4EE"/>
+    <text x="356" y="428" font-size="12" font-weight="700" fill="#182420">Nhắc lịch giải bóng đá khối 10</text>
+    <text x="356" y="446" font-size="10" font-weight="500" fill="#5C6B62">Giải đấu bắt đầu lúc 15:30 ngày 15/12.</text>
+    <text x="356" y="464" font-size="9" font-weight="500" fill="#5C6B62">2 giờ trước</text>
+    <rect x="790" y="418" width="76" height="22" rx="11" fill="#E2E6DA"/>
+    <text x="828" y="433" text-anchor="middle" font-size="9" font-weight="700" fill="#182420">Giải đấu</text>
+    <text x="884" y="433" font-size="10" font-weight="700" fill="#182420">Chưa đọc</text>
+    <text x="1124" y="433" text-anchor="end" font-size="10" font-weight="700" fill="#5C6B62">Đánh dấu</text>
+    <line x1="284" y1="472" x2="1124" y2="472" stroke="#F3F4EE" stroke-width="1"/>
+
+    <circle cx="286" cy="508" r="4" fill="#182420"/>
+    <rect x="300" y="486" width="40" height="40" rx="10" fill="#F3F4EE"/>
+    <text x="356" y="504" font-size="12" font-weight="700" fill="#182420">Cập nhật chính sách bảo mật</text>
+    <text x="356" y="522" font-size="10" font-weight="500" fill="#5C6B62">Điều khoản sử dụng có thay đổi từ 01/12.</text>
+    <text x="356" y="540" font-size="9" font-weight="500" fill="#5C6B62">Hôm qua</text>
+    <rect x="790" y="494" width="76" height="22" rx="11" fill="#F3F4EE"/>
+    <text x="828" y="509" text-anchor="middle" font-size="9" font-weight="700" fill="#5C6B62">Hệ thống</text>
+    <text x="884" y="509" font-size="10" font-weight="700" fill="#182420">Chưa đọc</text>
+    <text x="1124" y="509" text-anchor="end" font-size="10" font-weight="700" fill="#5C6B62">Đánh dấu</text>
+    <line x1="284" y1="548" x2="1124" y2="548" stroke="#F3F4EE" stroke-width="1"/>
+
+    <circle cx="286" cy="584" r="4" fill="#E2E6DA"/>
+    <rect x="300" y="562" width="40" height="40" rx="10" fill="#F3F4EE"/>
+    <text x="356" y="580" font-size="12" font-weight="700" fill="#182420">Đánh giá kỹ năng đã được cập nhật</text>
+    <text x="356" y="598" font-size="10" font-weight="500" fill="#5C6B62">Giáo viên đã chấm điểm kỹ năng tháng 11.</text>
+    <text x="356" y="616" font-size="9" font-weight="500" fill="#5C6B62">2 ngày trước</text>
+    <rect x="790" y="570" width="76" height="22" rx="11" fill="#F3F4EE"/>
+    <text x="828" y="585" text-anchor="middle" font-size="9" font-weight="700" fill="#5C6B62">Học tập</text>
+    <text x="884" y="585" font-size="10" font-weight="600" fill="#5C6B62">Đã đọc</text>
+    <text x="1124" y="585" text-anchor="end" font-size="10" font-weight="700" fill="#5C6B62">Xem</text>
+    <line x1="284" y1="624" x2="1124" y2="624" stroke="#F3F4EE" stroke-width="1"/>
+
+    <circle cx="286" cy="660" r="4" fill="#E2E6DA"/>
+    <rect x="300" y="638" width="40" height="40" rx="10" fill="#F3F4EE"/>
+    <text x="356" y="656" font-size="12" font-weight="700" fill="#182420">Mật khẩu đã được thay đổi</text>
+    <text x="356" y="674" font-size="10" font-weight="500" fill="#5C6B62">Tài khoản của bạn vừa đổi mật khẩu thành công.</text>
+    <text x="356" y="692" font-size="9" font-weight="500" fill="#5C6B62">3 ngày trước</text>
+    <rect x="790" y="646" width="76" height="22" rx="11" fill="#E2E6DA"/>
+    <text x="828" y="661" text-anchor="middle" font-size="9" font-weight="700" fill="#182420">Tài khoản</text>
+    <text x="884" y="661" font-size="10" font-weight="600" fill="#5C6B62">Đã đọc</text>
+    <text x="1124" y="661" text-anchor="end" font-size="10" font-weight="700" fill="#5C6B62">Xem</text>
+    <line x1="284" y1="700" x2="1124" y2="700" stroke="#F3F4EE" stroke-width="1"/>
+
+    <circle cx="286" cy="736" r="4" fill="#E2E6DA"/>
+    <rect x="300" y="714" width="40" height="40" rx="10" fill="#F3F4EE"/>
+    <text x="356" y="732" font-size="12" font-weight="700" fill="#182420">Kết quả giải cầu lông học sinh</text>
+    <text x="356" y="750" font-size="10" font-weight="500" fill="#5C6B62">Đội 10A1 đạt hạng nhì chung cuộc.</text>
+    <text x="356" y="768" font-size="9" font-weight="500" fill="#5C6B62">5 ngày trước</text>
+    <rect x="790" y="722" width="76" height="22" rx="11" fill="#E2E6DA"/>
+    <text x="828" y="737" text-anchor="middle" font-size="9" font-weight="700" fill="#182420">Giải đấu</text>
+    <text x="884" y="737" font-size="10" font-weight="600" fill="#5C6B62">Đã đọc</text>
+    <text x="1124" y="737" text-anchor="end" font-size="10" font-weight="700" fill="#5C6B62">Xem</text>
+
+    <text x="284" y="812" font-size="10" font-weight="500" fill="#5C6B62">Hiển thị 1-6 / 8 thông báo</text>
+    <rect x="1036" y="796" width="24" height="24" rx="5" fill="#FFFFFF" stroke="#E2E6DA"/>
+    <text x="1048" y="812" text-anchor="middle" font-size="10" font-weight="600" fill="#5C6B62">‹</text>
+    <rect x="1066" y="796" width="24" height="24" rx="5" fill="#182420"/>
+    <text x="1078" y="812" text-anchor="middle" font-size="10" font-weight="700" fill="#FFFFFF">1</text>
+    <rect x="1096" y="796" width="24" height="24" rx="5" fill="#FFFFFF" stroke="#E2E6DA"/>
+    <text x="1108" y="812" text-anchor="middle" font-size="10" font-weight="600" fill="#5C6B62">2</text>
+
+    <rect x="1184" y="270" width="224" height="560" rx="16" fill="#FFFFFF" stroke="#E2E6DA"/>
+    <text x="1204" y="302" font-size="16" font-weight="800" fill="#182420">Phân loại</text>
+    <text x="1204" y="332" font-size="11" font-weight="600" fill="#182420">Học tập</text>
+    <text x="1388" y="332" text-anchor="end" font-size="10" font-weight="700" fill="#5C6B62">3</text>
+    <text x="1204" y="368" font-size="11" font-weight="600" fill="#182420">Hệ thống</text>
+    <text x="1388" y="368" text-anchor="end" font-size="10" font-weight="700" fill="#5C6B62">2</text>
+    <text x="1204" y="404" font-size="11" font-weight="600" fill="#182420">Giải đấu</text>
+    <text x="1388" y="404" text-anchor="end" font-size="10" font-weight="700" fill="#5C6B62">2</text>
+    <text x="1204" y="440" font-size="11" font-weight="600" fill="#182420">Tài khoản</text>
+    <text x="1388" y="440" text-anchor="end" font-size="10" font-weight="700" fill="#5C6B62">1</text>
+
+    <line x1="1204" y1="470" x2="1388" y2="470" stroke="#E2E6DA" stroke-width="1.2"/>
+    <text x="1204" y="500" font-size="13" font-weight="800" fill="#182420">Trạng thái</text>
+    <text x="1204" y="528" font-size="11" font-weight="600" fill="#182420">Chưa đọc</text>
+    <text x="1388" y="528" text-anchor="end" font-size="10" font-weight="700" fill="#182420">3</text>
+    <text x="1204" y="556" font-size="11" font-weight="600" fill="#5C6B62">Đã đọc</text>
+    <text x="1388" y="556" text-anchor="end" font-size="10" font-weight="700" fill="#5C6B62">5</text>
+
+    <line x1="1204" y1="586" x2="1388" y2="586" stroke="#E2E6DA" stroke-width="1.2"/>
+    <text x="1204" y="616" font-size="13" font-weight="800" fill="#182420">Tùy chọn</text>
+    <text x="1204" y="646" font-size="10" font-weight="600" fill="#182420">Thông báo qua email</text>
+    <rect x="1348" y="634" width="40" height="20" rx="10" fill="#182420"/>
+    <circle cx="1378" cy="644" r="7" fill="#FFFFFF"/>
+    <text x="1204" y="682" font-size="10" font-weight="600" fill="#182420">Thông báo đẩy</text>
+    <rect x="1348" y="670" width="40" height="20" rx="10" fill="#182420"/>
+    <circle cx="1378" cy="680" r="7" fill="#FFFFFF"/>
+    <text x="1204" y="718" font-size="10" font-weight="600" fill="#182420">Nhắc giải đấu</text>
+    <rect x="1348" y="706" width="40" height="20" rx="10" fill="#E2E6DA"/>
+    <circle cx="1358" cy="716" r="7" fill="#FFFFFF"/>
+    <rect x="1204" y="758" width="184" height="36" rx="8" fill="#182420"/>
+    <text x="1296" y="781" text-anchor="middle" font-size="10" font-weight="700" fill="#FFFFFF">Đánh dấu tất cả</text>
+  </g>
+
+  <!-- SH-08 -->
+  <g transform="translate(1580,2050)">
+    <use href="#simpleShell" xlink:href="#simpleShell"/>
+    <text x="84" y="30" font-size="15" font-weight="700" fill="#182420">08 · SH-08 · Trang 403 · DỰ KIẾN</text>
+
+    <rect x="400" y="170" width="640" height="590" rx="24" fill="#FFFFFF" stroke="#E2E6DA"/>
+    <circle cx="720" cy="250" r="44" fill="#F3F4EE"/>
+    <rect x="704" y="246" width="32" height="26" rx="4" fill="none" stroke="#5C6B62" stroke-width="2.2"/>
+    <path d="M710 246 V238 C710 230 716 224 724 224 C732 224 738 230 738 238 V246" fill="none" stroke="#5C6B62" stroke-width="2.2" stroke-linecap="round"/>
+    <circle cx="720" cy="258" r="3" fill="#5C6B62"/>
+    <line x1="720" y1="261" x2="720" y2="266" stroke="#5C6B62" stroke-width="2" stroke-linecap="round"/>
+
+    <text x="720" y="356" text-anchor="middle" font-size="104" font-weight="800" fill="#182420">403</text>
+    <text x="720" y="408" text-anchor="middle" font-size="28" font-weight="800" fill="#182420">Không có quyền truy cập</text>
+    <text x="720" y="446" text-anchor="middle" font-size="13" font-weight="500" fill="#5C6B62">Bạn không có quyền truy cập trang này.</text>
+    <text x="720" y="468" text-anchor="middle" font-size="13" font-weight="500" fill="#5C6B62">Vui lòng quay lại hoặc liên hệ quản trị viên nhà trường.</text>
+
+    <rect x="515" y="510" width="210" height="44" rx="10" fill="#FFFFFF" stroke="#5C6B62" stroke-width="1.5"/>
+    <text x="620" y="537" text-anchor="middle" font-size="12" font-weight="700" fill="#182420">Quay lại trang trước</text>
+    <rect x="745" y="510" width="180" height="44" rx="10" fill="#182420"/>
+    <text x="835" y="537" text-anchor="middle" font-size="12" font-weight="700" fill="#FFFFFF">Về trang chủ</text>
+
+    <line x1="500" y1="596" x2="940" y2="596" stroke="#E2E6DA" stroke-width="1.2"/>
+    <text x="720" y="626" text-anchor="middle" font-size="10" font-weight="500" fill="#5C6B62">Mã lỗi: 403_FORBIDDEN</text>
+    <text x="720" y="648" text-anchor="middle" font-size="10" font-weight="500" fill="#5C6B62">Nếu bạn cho rằng đây là lỗi, vui lòng liên hệ nhà trường.</text>
+    <rect x="610" y="680" width="220" height="36" rx="8" fill="#F3F4EE" stroke="#E2E6DA"/>
+    <text x="720" y="703" text-anchor="middle" font-size="10" font-weight="600" fill="#5C6B62">Trung tâm hỗ trợ</text>
+  </g>
+
+  <!-- SH-09 -->
+  <g transform="translate(3100,2050)">
+    <use href="#simpleShell" xlink:href="#simpleShell"/>
+    <text x="84" y="30" font-size="15" font-weight="700" fill="#182420">09 · SH-09 · Trang 404 · DỰ KIẾN</text>
+
+    <rect x="400" y="170" width="640" height="590" rx="24" fill="#FFFFFF" stroke="#E2E6DA"/>
+    <circle cx="720" cy="250" r="44" fill="#F3F4EE"/>
+    <circle cx="714" cy="244" r="15" fill="none" stroke="#5C6B62" stroke-width="2.2"/>
+    <line x1="725" y1="255" x2="736" y2="266" stroke="#5C6B62" stroke-width="2.2" stroke-linecap="round"/>
+    <text x="714" y="251" text-anchor="middle" font-size="16" font-weight="700" fill="#5C6B62">?</text>
+
+    <text x="720" y="356" text-anchor="middle" font-size="104" font-weight="800" fill="#182420">404</text>
+    <text x="720" y="408" text-anchor="middle" font-size="28" font-weight="800" fill="#182420">Không tìm thấy trang</text>
+    <text x="720" y="446" text-anchor="middle" font-size="13" font-weight="500" fill="#5C6B62">Trang bạn tìm có thể đã bị di chuyển hoặc không tồn tại.</text>
+    <text x="720" y="468" text-anchor="middle" font-size="13" font-weight="500" fill="#5C6B62">Hãy kiểm tra lại đường dẫn hoặc quay về trang chủ.</text>
+
+    <rect x="620" y="510" width="200" height="44" rx="10" fill="#182420"/>
+    <text x="720" y="537" text-anchor="middle" font-size="12" font-weight="700" fill="#FFFFFF">Về trang chủ</text>
+    <text x="720" y="592" text-anchor="middle" font-size="11" font-weight="700" fill="#5C6B62">Hoặc quay lại trang trước</text>
+
+    <line x1="500" y1="626" x2="940" y2="626" stroke="#E2E6DA" stroke-width="1.2"/>
+    <text x="720" y="656" text-anchor="middle" font-size="10" font-weight="500" fill="#5C6B62">Mã lỗi: 404_NOT_FOUND</text>
+    <text x="720" y="678" text-anchor="middle" font-size="10" font-weight="500" fill="#5C6B62">Nếu bạn cần hỗ trợ, vui lòng liên hệ giáo viên hoặc quản trị viên.</text>
+    <rect x="610" y="706" width="220" height="34" rx="8" fill="#F3F4EE" stroke="#E2E6DA"/>
+    <text x="720" y="728" text-anchor="middle" font-size="10" font-weight="600" fill="#5C6B62">Tìm kiếm bài học</text>
+  </g>
+</svg>

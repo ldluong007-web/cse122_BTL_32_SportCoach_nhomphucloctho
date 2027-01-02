@@ -1,0 +1,89 @@
+SPORTCOACH — LINK THIẾT KẾ FIGMA / CANVA
+========================================
+
+TRẠNG THÁI: ĐÃ CÓ LINK FIGMA
+Cập nhật lần cuối: 01/12/2026
+Người chịu trách nhiệm cập nhật: Nhóm trưởng PHUNG VU QUYEN
+
+GHI CHÚ HIỆN TRẠNG:
+- Nhóm đã tạo file thiết kế trên Figma và cung cấp link tại mục 1.
+- File Figma gồm 3 Page: Sitemap & User Flow, Wireframe, UI Design & Components.
+- Tệp này chỉ ghi nhận hiện trạng: các nội dung đã tạo và các nội dung còn phải kiểm tra được tách riêng ở mục 2.
+
+--------------------------------------------------
+1. THÔNG TIN LINK THIẾT KẾ
+--------------------------------------------------
+Công cụ: Figma
+Link thiết kế: https://www.figma.com/design/vieVYNJpHOzApbkQsEHH5e/SportCoach-%E2%80%93-UI-UX-Design?node-id=1-535
+Quyền truy cập: Người có link xem được — nhóm kiểm tra lại bằng chế độ ẩn danh trước khi nộp
+Ngày tạo: 01/12/2026
+Người tạo: Nhóm trưởng PHUNG VU QUYEN
+Ghi chú: Sitemap & User Flow + Wireframe + UI Design & Components
+
+Cấu trúc 3 Page của file Figma:
+1. Sitemap & User Flow
+2. Wireframe
+3. UI Design & Components
+
+--------------------------------------------------
+2. TÌNH TRẠNG NỘI DUNG
+--------------------------------------------------
+a) Nội dung đã tạo (theo xác nhận của nhóm, chưa kiểm tra trực tiếp trên file Figma):
+- Sitemap.
+- User Flow.
+- Wireframe.
+- Design System.
+- UI Mockup.
+
+b) Nội dung cần kiểm tra/bổ sung (chưa có bằng chứng hoàn thành):
+- Đủ 24 màn hình theo docs/screen-list.md.
+- Responsive cho tablet và mobile.
+- Prototype có liên kết điều hướng giữa các màn hình.
+- Các trạng thái Loading, Empty và Error.
+
+c) Bộ thiết kế cục bộ trong repository (đối chiếu ngày 01/12/2026):
+- design/sitemap.svg, design/user-flow.svg: phủ đủ 24 mã màn hình.
+- design/wireframe/: 3 tệp (dùng chung, Khách và Học sinh, Giáo viên và Quản trị viên); có màn hình V-03.
+- design/ui-design/: design-system.svg và 3 tệp UI mockup; có màn hình V-03.
+- Đây là bản thiết kế đã có trong repository, chưa xác nhận khớp từng khung với file Figma.
+
+--------------------------------------------------
+3. PHẠM VI THIẾT KẾ CẦN CÓ
+--------------------------------------------------
+- Sơ đồ trang và luồng người dùng.
+- Bảng kiểm kê màn hình.
+- Bản thiết kế phải bao phủ đủ 24 màn hình theo docs/screen-list.md, gồm 9 màn hình dùng chung, 3 màn hình Khách, 4 màn hình Học sinh, 5 màn hình Giáo viên và 3 màn hình Quản trị viên.
+- Wireframe.
+- Mockup desktop.
+- Bản responsive cho tablet và mobile.
+- Prototype có liên kết điều hướng giữa các màn hình để thể hiện các luồng nghiệp vụ chính:
+  - Khách → Đăng nhập → Học sinh/Giáo viên.
+  - Học sinh → Xem bài học → Ghi nhật ký → Theo dõi tiến độ.
+  - Giáo viên → Soạn giáo án → Quản lý video → Chấm điểm.
+  - Quản trị viên → Quản lý tài khoản → Cấu hình hệ thống.
+- Hướng dẫn thành phần UI dùng chung.
+- Thống nhất design system: màu sắc, kiểu chữ, nút, biểu mẫu và thanh điều hướng.
+- Mỗi màn hình phải có mã màn hình và thành viên phụ trách khớp với docs/screen-list.md.
+- Trạng thái tải, rỗng và lỗi.
+
+--------------------------------------------------
+4. QUY TẮC
+--------------------------------------------------
+- Không đưa link giả hoặc link chưa kiểm tra vào tài liệu.
+- Không tự tạo link Figma/Canva.
+- Không đổi quyền truy cập sang riêng tư sau khi đã nộp.
+- Nếu chưa có thiết kế, giữ nguyên trạng thái "CHƯA CÓ LINK".
+- Khi cập nhật link, ghi lại ngày cập nhật ở đầu tệp.
+- Đồng thời cập nhật link vào README.md mục "Thiết kế giao diện Figma".
+
+--------------------------------------------------
+5. CHECKLIST XÁC MINH (nhóm tự đánh dấu sau khi kiểm tra thực tế)
+--------------------------------------------------
+[ ] Đã có bản thiết kế thật trên Figma/Canva
+[ ] Đã bật quyền xem cho người có link
+[ ] Link xem được mà không cần xin quyền, không chỉ nội bộ nhóm
+[ ] Mỗi màn hình có mã và thành viên phụ trách khớp docs/screen-list.md
+[ ] Design system thống nhất: màu sắc, kiểu chữ, nút, biểu mẫu, thanh điều hướng
+[ ] Đã kiểm tra link bằng cửa sổ ẩn danh
+[ ] Đã ghi ngày, người tạo và phạm vi thiết kế
+[ ] Đã cập nhật README.md
