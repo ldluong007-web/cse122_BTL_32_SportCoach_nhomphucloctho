@@ -286,13 +286,16 @@ function render() {
   if (currentTab === 'tournaments') {
     let scDb = null;
     try { scDb = JSON.parse(localStorage.getItem('sportcoach_db_v1') || 'null'); } catch (e) {}
-    const tours = (scDb && Array.isArray(scDb.tournaments)) ? scDb.tournaments : [];
-    const natEvents = (scDb && Array.isArray(scDb.nationalEvents)) ? scDb.nationalEvents : [];
+    if (!scDb || typeof scDb !== 'object') scDb = { v: 1, tournaments: [], nationalEvents: [] };
+    if (!Array.isArray(scDb.tournaments)) scDb.tournaments = [];
+    const tours = scDb.tournaments;
+    const natEvents = Array.isArray(scDb.nationalEvents) ? scDb.nationalEvents : [];
     const actLogs = window.SportCoachDB
       ? SportCoachDB.getActivityLogs('all').filter(a => (a.page || '').includes('tournament') || (a.action || '').toLowerCase().includes('giải') || (a.action || '').toLowerCase().includes('sự kiện'))
       : [];
     const fmtDT = iso => { try { return new Date(iso).toLocaleString('vi-VN'); } catch (e) { return iso || '—'; } };
     const stOf = t => {
+      if (t.cancelled) return { label: '⛔ Đã hủy', cls: 'danger' };
       const now = Date.now(), s = new Date(t.startTime).getTime(), e = new Date(t.endTime).getTime();
       if (now >= s && now <= e) return { label: '🔴 Đang diễn ra', cls: 'danger' };
       if (now < s) return { label: '🟡 Sắp diễn ra', cls: 'warn' };
@@ -304,8 +307,8 @@ function render() {
     page.innerHTML = `
       <div class="pagehead">
         <div>
-          <h2>Giám sát Giải đấu &amp; Hoạt động</h2>
-          <p class="sub">Theo dõi toàn bộ giải đấu cấp trường, tư liệu ảnh/video trước &amp; sau cuộc thi, người tham gia và nhật ký thao tác.</p>
+          <h2>Quản lý &amp; Giám sát Giải đấu</h2>
+          <p class="sub">Tạo, chỉnh sửa, hủy giải đấu (phạm vi, đối tượng, địa điểm, số đội, sức chứa VĐV) và theo dõi tư liệu, nhật ký sự kiện.</p>
         </div>
         <button class="btn btn-g btn-sm" id="refreshTourAdminBtn">🔄 Làm mới dữ liệu</button>
       </div>
@@ -314,6 +317,40 @@ function render() {
         <div class="stat-card sc-blue"><div class="si">👥</div><b>${totalParts}</b><span>Lượt VĐV tham gia</span></div>
         <div class="stat-card sc-green"><div class="si">📸</div><b>${totalMedia}</b><span>Ảnh / Video đã tải lên</span></div>
         <div class="stat-card sc-purple"><div class="si">🇻🇳</div><b>${natEvents.length}</b><span>Sự kiện cả nước</span></div>
+      </div>
+
+      <div class="card" style="margin-bottom:18px">
+        <h3 style="margin-bottom:12px;color:var(--pine)" id="tourFormTitle">➕ Tạo / Cập nhật Giải đấu</h3>
+        <form id="adminTourForm">
+          <input type="hidden" id="tEditId" value="">
+          <div class="form-row">
+            <div class="field"><label for="tTitle">Tên giải đấu *</label><input id="tTitle" required placeholder="VD: Hội khỏe Phù Đổng cấp trường"></div>
+            <div class="field"><label for="tSport">Môn thể thao *</label><select id="tSport">${data.sports.map(s => `<option value="${esc(s.name)}">${esc(s.name)}</option>`).join('')}</select></div>
+          </div>
+          <div class="form-row">
+            <div class="field"><label for="tScope">Phạm vi tổ chức *</label><select id="tScope"><option value="Toàn trường">Toàn trường</option><option value="Theo khối">Theo khối</option><option value="Theo lớp">Theo lớp</option></select></div>
+            <div class="field"><label for="tTarget">Đối tượng tham gia</label><input id="tTarget" maxlength="80" placeholder="VD: Khối 10 hoặc lớp 10A1"></div>
+          </div>
+          <div class="form-row">
+            <div class="field"><label for="tStart">Bắt đầu *</label><input id="tStart" type="datetime-local" required></div>
+            <div class="field"><label for="tEnd">Kết thúc *</label><input id="tEnd" type="datetime-local" required></div>
+          </div>
+          <div class="form-row">
+            <div class="field"><label for="tVenue">Địa điểm *</label><input id="tVenue" maxlength="120" placeholder="VD: Sân vận động trường" required></div>
+            <div class="field"><label for="tTeams">Số đội tham gia *</label><input id="tTeams" type="number" min="2" max="128" value="8" required></div>
+          </div>
+          <div class="form-row">
+            <div class="field"><label for="tMax">Sức chứa VĐV *</label><input id="tMax" type="number" min="1" max="1000" value="40" required></div>
+            <div class="field"><label for="tDesc">Mô tả / Thể lệ</label><input id="tDesc" placeholder="Ghi chú thể lệ giải đấu..."></div>
+          </div>
+          <label style="display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;margin-bottom:12px;cursor:pointer">
+            <input type="checkbox" id="tCancelled"> Đánh dấu hủy giải đấu
+          </label>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button type="submit" class="btn btn-p btn-sm">💾 Lưu giải đấu</button>
+            <button type="button" class="btn btn-g btn-sm" id="tResetBtn">🔄 Làm mới form</button>
+          </div>
+        </form>
       </div>
 
       <div class="card" style="margin-bottom:18px">
@@ -327,9 +364,20 @@ function render() {
               <div style="display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap">
                 <div>
                   <b style="font-size:15px;color:var(--pine)">${esc(t.title)}</b>
-                  <div style="font-size:12px;color:var(--mut);margin-top:2px">Môn: <b>${esc(t.sport)}</b> · Phạm vi: <b>${esc(t.scope)}</b> · GV tạo: <b>${esc(t.creator)}</b> · ⏱ ${esc(fmtDT(t.startTime))} → ${esc(fmtDT(t.endTime))}</div>
+                  <div style="font-size:12px;color:var(--mut);margin-top:2px">
+                    Môn: <b>${esc(t.sport)}</b> · Phạm vi: <b>${esc(t.scope || 'Toàn trường')}</b>
+                    ${t.targetGroup ? ` · Đối tượng: <b>${esc(t.targetGroup)}</b>` : ''}
+                    ${t.venue ? ` · Địa điểm: <b>${esc(t.venue)}</b>` : ''}
+                    ${t.teamCount ? ` · Số đội: <b>${esc(t.teamCount)}</b>` : ''}
+                    · GV tạo: <b>${esc(t.creator || 'Admin')}</b> · ⏱ ${esc(fmtDT(t.startTime))} → ${esc(fmtDT(t.endTime))}
+                  </div>
                 </div>
-                <span class="chip ${st.cls}">${st.label}</span>
+                <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
+                  <span class="chip ${st.cls}">${st.label}</span>
+                  <button class="btn btn-g btn-sm" data-tour-edit="${esc(t.id)}">✏️ Sửa</button>
+                  <button class="btn btn-g btn-sm" data-tour-toggle="${esc(t.id)}">${t.cancelled ? '♻️ Mở lại' : '⛔ Hủy'}</button>
+                  <button class="btn btn-d btn-sm" data-tour-del="${esc(t.id)}">🗑️ Xóa</button>
+                </div>
               </div>
               ${t.description ? `<p style="font-size:13px;color:var(--ink);margin-top:8px;background:#f1f6ec;padding:8px 11px;border-radius:9px">${esc(t.description)}</p>` : ''}
               <div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:10px;font-size:12.5px">
@@ -351,7 +399,7 @@ function render() {
               ` : ''}
             </div>
           `;
-        }).join('') : '<p style="color:var(--mut);font-size:13.5px">Chưa có dữ liệu giải đấu trong localStorage (hãy mở trang Giải đấu trong sportcoach.html để khởi tạo).</p>'}
+        }).join('') : '<p style="color:var(--mut);font-size:13.5px">Chưa có giải đấu nào. Hãy tạo giải đấu mới bằng biểu mẫu phía trên.</p>'}
       </div>
 
       <div class="card">
@@ -374,7 +422,98 @@ function render() {
         </div>
       </div>
     `;
+
+    const saveScTours = () => { localStorage.setItem('sportcoach_db_v1', JSON.stringify(scDb)); };
+    const toLocalInput = iso => { try { const d = new Date(iso); return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 16); } catch (e) { return ''; } };
+
     document.getElementById('refreshTourAdminBtn').addEventListener('click', () => { toast('🔄 Đã làm mới dữ liệu giải đấu.'); render(); });
+    document.getElementById('tResetBtn').addEventListener('click', () => {
+      document.getElementById('adminTourForm').reset();
+      document.getElementById('tEditId').value = '';
+      document.getElementById('tourFormTitle').textContent = '➕ Tạo / Cập nhật Giải đấu';
+    });
+
+    document.getElementById('adminTourForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const editId = document.getElementById('tEditId').value;
+      const startVal = document.getElementById('tStart').value;
+      const endVal = document.getElementById('tEnd').value;
+      if (new Date(endVal).getTime() <= new Date(startVal).getTime()) {
+        toast('⚠️ Thời gian kết thúc phải sau thời gian bắt đầu.');
+        return;
+      }
+      const payload = {
+        title: document.getElementById('tTitle').value.trim(),
+        sport: document.getElementById('tSport').value,
+        scope: document.getElementById('tScope').value,
+        targetGroup: document.getElementById('tTarget').value.trim(),
+        startTime: new Date(startVal).toISOString(),
+        endTime: new Date(endVal).toISOString(),
+        venue: document.getElementById('tVenue').value.trim(),
+        teamCount: Number(document.getElementById('tTeams').value || 8),
+        maxParticipants: Number(document.getElementById('tMax').value || 40),
+        description: document.getElementById('tDesc').value.trim(),
+        cancelled: document.getElementById('tCancelled').checked
+      };
+      if (editId) {
+        const idx = scDb.tournaments.findIndex(x => x.id === editId);
+        if (idx >= 0) scDb.tournaments[idx] = { ...scDb.tournaments[idx], ...payload };
+        toast('✅ Đã cập nhật giải đấu: ' + payload.title);
+      } else {
+        scDb.tournaments.unshift({
+          id: 'tour_' + Date.now(),
+          ...payload,
+          creator: 'Quản trị viên',
+          participants: [],
+          mediaBefore: [],
+          mediaAfter: []
+        });
+        toast('✅ Đã tạo giải đấu mới: ' + payload.title);
+      }
+      saveScTours();
+      render();
+    });
+
+    page.querySelectorAll('[data-tour-edit]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const t = scDb.tournaments.find(x => x.id === btn.dataset.tourEdit);
+        if (!t) return;
+        document.getElementById('tEditId').value = t.id;
+        document.getElementById('tourFormTitle').textContent = '✏️ Đang chỉnh sửa: ' + t.title;
+        document.getElementById('tTitle').value = t.title || '';
+        document.getElementById('tSport').value = t.sport || data.sports[0]?.name || '';
+        document.getElementById('tScope').value = t.scope || 'Toàn trường';
+        document.getElementById('tTarget').value = t.targetGroup || '';
+        document.getElementById('tStart').value = toLocalInput(t.startTime);
+        document.getElementById('tEnd').value = toLocalInput(t.endTime);
+        document.getElementById('tVenue').value = t.venue || '';
+        document.getElementById('tTeams').value = t.teamCount || 8;
+        document.getElementById('tMax').value = t.maxParticipants || 40;
+        document.getElementById('tDesc').value = t.description || '';
+        document.getElementById('tCancelled').checked = !!t.cancelled;
+        document.getElementById('tTitle').focus();
+      });
+    });
+
+    page.querySelectorAll('[data-tour-toggle]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const t = scDb.tournaments.find(x => x.id === btn.dataset.tourToggle);
+        if (!t) return;
+        t.cancelled = !t.cancelled;
+        saveScTours();
+        toast(t.cancelled ? '⛔ Đã đánh dấu hủy giải đấu.' : '♻️ Đã mở lại giải đấu.');
+        render();
+      });
+    });
+
+    page.querySelectorAll('[data-tour-del]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        scDb.tournaments = scDb.tournaments.filter(x => x.id !== btn.dataset.tourDel);
+        saveScTours();
+        toast('🗑️ Đã xóa giải đấu.');
+        render();
+      });
+    });
   }
 
   if (currentTab === 'database') {

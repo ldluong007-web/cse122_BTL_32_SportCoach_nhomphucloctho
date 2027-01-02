@@ -148,9 +148,39 @@ section.alt{background:#ebefe4;border-top:1px solid var(--line);border-bottom:1p
 .card h3{font-size:16px;font-weight:800;color:var(--pine);margin-bottom:7px}
 .card p{font-size:13.5px;color:var(--mut)}
 
-/* Sports chips */
-.sport-card{display:flex;gap:14px;align-items:flex-start}
+/* Sports chips & animated SVG illustrations (tích hợp từ feature/hoang-linh-chi) */
+.sport-card{display:flex;flex-direction:column;gap:14px;align-items:stretch}
+.sport-illus{width:100%;height:140px;border-radius:14px;overflow:hidden;border:1px solid #d4e4c9;background:linear-gradient(155deg,#f4f9ef 0%,#e8f4e2 100%);display:block}
+.sport-illus svg{width:100%;height:100%;display:block}
 .sport-emoji{width:50px;height:50px;flex:0 0 auto;border-radius:14px;display:grid;place-items:center;font-size:24px;background:#eef5e8;border:1px solid #d4e4c9}
+.sport-anim-runner{animation:sc-runner 2.4s ease-in-out infinite;transform-origin:196px 96px}
+.sport-anim-speedline{animation:sc-speed 1.6s ease-in-out infinite}
+.sport-anim-flag{animation:sc-flag 2.2s ease-in-out infinite;transform-origin:302px 56px}
+.sport-anim-ball{animation:sc-ball 5.5s linear infinite}
+.sport-anim-passline{animation:sc-dash 2.2s linear infinite}
+.sport-anim-swimmer{animation:sc-swim 2.6s ease-in-out infinite;transform-origin:196px 70px}
+.sport-anim-wave{animation:sc-wave 3.2s ease-in-out infinite}
+.sport-anim-wave--alt{animation:sc-wave 3.2s ease-in-out infinite reverse}
+.sport-anim-bubble{animation:sc-bubble 2.4s ease-in-out infinite}
+.sport-anim-bubble--delay{animation-delay:.9s}
+.sport-anim-dancer{animation:sc-dance 2.2s ease-in-out infinite;transform-origin:200px 98px}
+.sport-anim-bar{animation:sc-bar 1.4s ease-in-out infinite;transform-origin:bottom}
+.sport-anim-bar--d1{animation-delay:.2s}
+.sport-anim-bar--d2{animation-delay:.4s}
+.sport-anim-bar--d3{animation-delay:.6s}
+.sport-anim-dot{animation:sc-dot 2s ease-in-out infinite}
+@keyframes sc-runner{0%,100%{transform:translateX(0) translateY(0)}50%{transform:translateX(4px) translateY(-3px)}}
+@keyframes sc-speed{0%,100%{opacity:.35;transform:translateX(0)}50%{opacity:.85;transform:translateX(6px)}}
+@keyframes sc-flag{0%,100%{transform:skewY(0deg)}50%{transform:skewY(-4deg)}}
+@keyframes sc-ball{0%{transform:translate(200px,88px) rotate(0deg)}100%{transform:translate(200px,88px) rotate(360deg)}}
+@keyframes sc-dash{to{stroke-dashoffset:-22}}
+@keyframes sc-swim{0%,100%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(-3px) rotate(-1.5deg)}}
+@keyframes sc-wave{0%,100%{transform:translateX(0)}50%{transform:translateX(-10px)}}
+@keyframes sc-bubble{0%,100%{transform:translateY(0);opacity:.4}50%{transform:translateY(-8px);opacity:.95}}
+@keyframes sc-dance{0%,100%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(-4px) rotate(2deg)}}
+@keyframes sc-bar{0%,100%{transform:scaleY(.75)}50%{transform:scaleY(1.15)}}
+@keyframes sc-dot{0%,100%{transform:scale(1);opacity:.6}50%{transform:scale(1.25);opacity:1}}
+@media (prefers-reduced-motion:reduce){.sport-illus *{animation:none !important}}
 .chip{display:inline-flex;align-items:center;font-size:11px;font-weight:800;padding:3px 10px;border-radius:999px;margin-top:8px}
 .chip.ok{background:#e5f5e9;color:var(--ok);border:1px solid #bfe5c8}
 .chip.blue{background:#e7eefc;color:var(--blue-deep);border:1px solid #c3d4f3}
