@@ -40,6 +40,19 @@ const actions={
  },
  'new-video'(){openModal(videoFormHTML(null));sPop();},
  'edit-video'(el,e){e.stopPropagation();const v=vid(el.dataset.id);if(v){openModal(videoFormHTML(v));sPop();}},
+ 'toggle-video-disabled'(el){
+  const v=vid(el.dataset.id);if(!v)return;
+  v.disabled=!v.disabled;persist();sTick();
+  toast(v.disabled?'⏸️ Đã vô hiệu hóa «'+v.title+'» (ẩn với học sinh).':'▶️ Đã kích hoạt lại «'+v.title+'».');
+  openDrawer(videoDrawerHTML(v));mountPlayer('dv',v.anim,{tempo:v.tempo});refreshGrid();
+ },
+ 'set-week-status'(el){
+  const w=week(el.dataset.id);if(!w)return;
+  const st=el.dataset.st||'archived';
+  w.status=st;persist();sTick();
+  toast(st==='archived'?'📦 Đã chuyển giáo án vào Lưu trữ.':'⛔ Đã đánh dấu giáo án Đã hủy.');
+  closeDrawer();refresh();
+ },
  'del-video'(el,e){
   e.stopPropagation();
   const id=el.dataset.id;const idx=db.videos.findIndex(v=>v.id===id);if(idx<0)return;
@@ -516,7 +529,7 @@ const forms={
   const act=f.activity.value.trim();
   $('#dAct').classList.toggle('invalid',act.length<3);
   if(act.length<3)return;
-  db.diary.unshift({id:uid(),date:f.date.value||todayISO(),activity:act,videoId:f.videoId.value,minutes:clamp(+f.minutes.value||25,1,300),intensity:ui.diary.intensity,feel:ui.diary.feel,note:f.note.value.trim()});
+  db.diary.unshift({id:uid(),date:f.date.value||todayISO(),activity:act,videoId:f.videoId.value,minutes:clamp(+f.minutes.value||25,1,300),distance:Math.max(0,+((f.distance&&f.distance.value)||0)),laps:Math.max(0,+((f.laps&&f.laps.value)||0)),intensity:ui.diary.intensity,feel:ui.diary.feel,note:f.note.value.trim()});
   persist();sOk();toast('📔 Đã ghi buổi tập — biểu đồ đã cập nhật!');
   logWebActivity('Ghi nhật ký luyện tập',act+' ('+clamp(+f.minutes.value||25,1,300)+' phút)','#/'+'student/diary');
   refresh();
