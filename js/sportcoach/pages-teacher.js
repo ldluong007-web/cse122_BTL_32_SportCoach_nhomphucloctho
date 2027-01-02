@@ -73,22 +73,26 @@ PAGES['teacher/plans']={
   const weeks=db.weeks.filter(w=>st==='all'||w.status===st);
   const pubC=db.weeks.filter(w=>w.status==='published').length;
   const draftC=db.weeks.filter(w=>w.status==='draft').length;
-  return '<div class="pagehead"><div><h2>GIÁO ÁN THEO TUẦN <span class="lib-count-pill">'+weeks.length+' tuần</span></h2><p class="sub">Mỗi giáo án gồm 3 khối: Khởi động — Vận động chính — Thả lỏng. Bấm vào thẻ tuần để soạn hoặc xuất bản.</p></div>'
+  const archC=db.weeks.filter(w=>w.status==='archived').length;
+  const cancC=db.weeks.filter(w=>w.status==='cancelled').length;
+  return '<div class="pagehead"><div><h2>GIÁO ÁN THEO TUẦN <span class="lib-count-pill">'+weeks.length+' tuần</span></h2><p class="sub">Mỗi giáo án gồm 3 khối: Khởi động — Vận động chính — Thả lỏng. Bấm vào thẻ tuần để soạn, xuất bản hoặc lưu trữ.</p></div>'
   +'<button type="button" class="btn btn-p" data-action="new-week">'+I.plus+' Tạo tuần mới</button></div>'
   +'<div class="plan-toolbar">'
   +'<div class="filters">'
   +'<button type="button" class="fchip'+(st==='all'?' active':'')+'" data-action="plan-filter" data-f="all">Tất cả ('+db.weeks.length+')</button>'
   +'<button type="button" class="fchip'+(st==='published'?' active':'')+'" data-action="plan-filter" data-f="published">Đã xuất bản ('+pubC+')</button>'
   +'<button type="button" class="fchip'+(st==='draft'?' active':'')+'" data-action="plan-filter" data-f="draft">Bản nháp ('+draftC+')</button>'
+  +'<button type="button" class="fchip'+(st==='archived'?' active':'')+'" data-action="plan-filter" data-f="archived">Lưu trữ ('+archC+')</button>'
+  +'<button type="button" class="fchip'+(st==='cancelled'?' active':'')+'" data-action="plan-filter" data-f="cancelled">Đã hủy ('+cancC+')</button>'
   +'</div>'
   +'</div>'
   +(weeks.length?'<div class="weekgrid">'
-  +weeks.map(w=>'<button type="button" class="wcard '+(w.status==='draft'?'draft':'')+'" data-action="open-week" data-id="'+w.id+'">'
-   +'<div class="wtop"><h4>'+esc(w.label)+'</h4><span class="chip '+(w.status==='published'?'ok':'warn')+'">'+(w.status==='published'?'● Đã xuất bản':'✎ Bản nháp')+'</span></div>'
+  +weeks.map(w=>{const stMap={published:['ok','● Đã xuất bản'],draft:['warn','✎ Bản nháp'],archived:['mut','📦 Đã lưu trữ'],cancelled:['danger','⛔ Đã hủy']};const stInfo=stMap[w.status]||stMap.draft;return '<button type="button" class="wcard '+(w.status!=='published'?'draft':'')+'" data-action="open-week" data-id="'+w.id+'">'
+   +'<div class="wtop"><h4>'+esc(w.label)+'</h4><span class="chip '+stInfo[0]+'">'+stInfo[1]+'</span></div>'
    +'<div class="wrange">🗓 '+esc(w.range)+' · Lớp '+esc(w.class)+'</div>'
    +'<div class="wtheme">'+esc(w.theme)+'</div>'
    +'<div class="wmeta"><span>🧩 '+weekItemCount(w)+' động tác</span><span>⏱ '+w.blocks.reduce((a,b)=>a+b.mins,0)+' phút</span><span>🎯 '+w.objectives.length+' mục tiêu</span></div>'
-   +'</button>').join('')
+   +'</button>';}).join('')
   +'</div>':'<div class="empty"><div class="big">📅</div>Không có giáo án nào ở trạng thái này.</div>');
  },
  mount(){}
@@ -114,6 +118,8 @@ function weekEditorHTML(w){
  +blocks
  +'<div style="display:flex;gap:10px;margin-top:18px;flex-wrap:wrap">'
  +'<button class="btn '+(w.status==='published'?'btn-g':'btn-p')+'" data-action="toggle-publish" data-id="'+w.id+'">'+(w.status==='published'?'⬇ Gỡ xuất bản':'🚀 Xuất bản cho học sinh')+'</button>'
+ +'<button class="btn btn-g" data-action="set-week-status" data-st="archived" data-id="'+w.id+'">📦 Lưu trữ</button>'
+ +'<button class="btn btn-g" data-action="set-week-status" data-st="cancelled" data-id="'+w.id+'">⛔ Hủy tuần</button>'
  +'<button class="btn btn-d" data-action="del-week" data-id="'+w.id+'">'+I.trash+' Xoá tuần</button>'
  +'</div></div>';
 }
@@ -148,6 +154,7 @@ function libPageHTML(role){
 }
 function filteredVideos(){
  let arr=db.videos.slice();
+ if(db&&db.session&&db.session.role==='student')arr=arr.filter(v=>!v.disabled);
  if(ui.lib.cat!=='all')arr=arr.filter(v=>v.cat===ui.lib.cat);
  if(ui.lib.level&&ui.lib.level!=='all')arr=arr.filter(v=>v.level===ui.lib.level);
  if(ui.lib.q){const q=ui.lib.q.toLowerCase();arr=arr.filter(v=>v.title.toLowerCase().includes(q)||v.cat.toLowerCase().includes(q)||ANIMS[v.anim].label.toLowerCase().includes(q));}
@@ -164,7 +171,7 @@ function vcardHTML(v,role){
  +'<span class="chip '+LEVELS[v.level]+' lvl">'+esc(v.level)+'</span><span class="dur">▶ '+v.dur+'s</span>'
  +(role==='teacher'?'<span class="vtools"><button type="button" class="vtool" data-action="edit-video" data-id="'+v.id+'" title="Sửa" aria-label="Sửa video">'+I.pencil+'</button><button type="button" class="vtool del" data-action="del-video" data-id="'+v.id+'" title="Xoá" aria-label="Xoá video">'+I.trash+'</button></span>':'')
  +'</div>'
- +'<div class="vbody"><span class="chip '+c.cls+'">'+c.emoji+' '+esc(v.cat)+'</span><h4>'+esc(v.title)+'</h4>'
+ +'<div class="vbody"><span class="chip '+c.cls+'">'+c.emoji+' '+esc(v.cat)+'</span>'+(v.disabled?' <span class="chip danger">⛔ Vô hiệu hóa</span>':'')+'<h4>'+esc(v.title)+'</h4>'
  +'<div class="vmeta"><span>⏱ '+v.tempo+'s/nhịp · 👁 '+v.views+'</span><span class="vgo">Xem &amp; Tập →</span></div></div></div>';
 }
 function vgridHTML(role,list){
@@ -223,7 +230,7 @@ function videoDrawerHTML(v){
  +'<ul class="objlist">'+v.steps.map(s=>'<li>'+esc(s)+'</li>').join('')+'</ul>'
  +'<div style="display:flex;gap:10px;margin-top:20px;flex-wrap:wrap">'
  +(role==='teacher'
-   ?'<button class="btn btn-g btn-sm" data-action="edit-video" data-id="'+v.id+'">'+I.pencil+' Sửa video</button><button class="btn btn-d btn-sm" data-action="del-video" data-id="'+v.id+'">'+I.trash+' Xoá</button>'
+   ?'<button class="btn btn-g btn-sm" data-action="edit-video" data-id="'+v.id+'">'+I.pencil+' Sửa video</button><button class="btn btn-g btn-sm" data-action="toggle-video-disabled" data-id="'+v.id+'">'+(v.disabled?'▶️ Kích hoạt':'⏸️ Vô hiệu hóa')+'</button><button class="btn btn-d btn-sm" data-action="del-video" data-id="'+v.id+'">'+I.trash+' Xoá</button>'
    :'<button class="btn btn-p btn-sm" data-action="log-video" data-id="'+v.id+'">📔 Ghi vào nhật ký luyện tập</button>')
  +'</div></div>';
 }
