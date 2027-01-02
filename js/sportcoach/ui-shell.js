@@ -94,13 +94,17 @@ const TITLES={
  'teacher/grading':['Đánh giá học sinh','Chấm điểm kỹ thuật'],
  'teacher/tournaments':['Thi đấu & Sự kiện','Giải đấu thể thao'],
  'teacher/profile':['Tài khoản','Hồ sơ cá nhân'],
+ 'teacher/notifications':['Hệ thống','Trung tâm thông báo'],
+ 'teacher/settings':['Hệ thống','Cài đặt tài khoản & giao diện'],
  'student/home':['Học tập','Bài học tuần này'],
  'student/library':['Ôn tập','Thư viện video động tác'],
  'student/diary':['Tự luyện','Nhật ký luyện tập'],
  'student/progress':['Theo dõi','Tiến độ thể lực'],
  'student/supervision':['Giám sát & Kiểm tra','Nộp bài video & Hỏi giáo viên'],
  'student/tournaments':['Thi đấu & Sự kiện','Giải đấu thể thao'],
- 'student/profile':['Tài khoản','Hồ sơ cá nhân']
+ 'student/profile':['Tài khoản','Hồ sơ cá nhân'],
+ 'student/notifications':['Hệ thống','Trung tâm thông báo'],
+ 'student/settings':['Hệ thống','Cài đặt tài khoản & giao diện']
 };
 let tourTimer=null,natRotateTimer=null;
 let wbTimer=null,wbIdx=0,wbGo=null,wbCount=0;
@@ -136,6 +140,8 @@ function shellHTML(r){
  +'<div class="crumb">'+esc(t[0])+'<b>'+esc(t[1])+'</b></div>'
  +'<div class="spacer"></div>'
  +'<div class="sync" id="sync"><span class="sd"></span><span>Đã đồng bộ</span></div>'
+ +'<a class="ticon" href="#/'+role+'/notifications" title="Thông báo" aria-label="Thông báo">🔔</a>'
+ +'<a class="ticon" href="#/'+role+'/settings" title="Cài đặt" aria-label="Cài đặt">⚙️</a>'
  +'<button class="ticon" id="soundBtn" data-action="toggle-sound" title="Âm thanh: Bật" aria-label="Bật tắt âm thanh">'+(soundOn?I.sndOn:I.sndOff)+'</button>'
  +'</header>'
  +'<main class="page" id="page"></main>'
